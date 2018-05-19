@@ -6,39 +6,23 @@
 		<meta name="viewport" content="width=device-width, initial-scale=1.0">
 		<title>Blog de voyage - Diaporama</title>
 		<meta name="description" content="Blog de voyage de Clara et Elias" />
-		<link rel="shortcut icon" href="../favicon.ico">
-		<link rel="stylesheet" type="text/css" href="css/main.css" />
-		<link rel="stylesheet" type="text/css" href="css/menu.css" />
-    <link rel="stylesheet" type="text/css" href="css/commonstyle.css" />
-    <link rel="stylesheet" type="text/css" href="css/fontello.css" />
-    <link rel="stylesheet" type="text/css" href="css/mapNav/default.css" />
-    <link rel="stylesheet" type="text/css" href="css/mapNav/component.css" />
-		<link rel="stylesheet" type="text/css" href="libDiaporama/pgwslider.css" />
-		<link rel="stylesheet" type="text/css" href="css/photos.css" />
-		<script src="js/modernizr-2.6.2.min.js"></script>
+		<link rel="shortcut icon" href="./favicon.ico">
+		<link rel="stylesheet" type="text/css" href="./css/main.css" />
+		<link rel="stylesheet" type="text/css" href="./css/menu.css" />
+    <link rel="stylesheet" type="text/css" href="./css/commonstyle.css" />
+    <link rel="stylesheet" type="text/css" href="./css/fontello.css" />
+    <link rel="stylesheet" type="text/css" href="./css/mapNav/default.css" />
+    <link rel="stylesheet" type="text/css" href="./css/mapNav/component.css" />
+		<link rel="stylesheet" type="text/css" href="./css/photos.css" />
+		<script src="./js/modernizr-2.6.2.min.js"></script>
 
 	</head>
 	<body>
 		<div class="container">
-            <nav>
-                <div id="dl-menu" class="dl-menuwrapper">
-                    <button class="dl-trigger">Open Menu</button>
-										<ul class="dl-menu">
-                        <li>
-                            <a href="#">Amérique du Sud</a>
-                            <ul class="dl-submenu">
-																<li class="diapoEntry" id="diapo1"><a href="./diaporamas/diapo1.html"> 13/05 - 20/05 </a></li>
-                            </ul>
-                        </li>
-                        <li>
-                            <a href="#">US</a>
-                            <ul class="dl-submenu">
-															<li class="diapoEntry" id="diapo2"><a href="./diaporamas/diapo2.html"> 20/05 - 30/05 </a></li>
-                            </ul>
-                        </li>
-                    </ul>
-                </div><!-- /dl-menuwrapper -->
-            </nav>
+      <!-- Menu de gauche -->
+      <nav id="diapoMenu">
+        <!-- rempli par menuDiapo.html -->
+      </nav>
 			<article id="mainContent">
 			</article>
 			<aside>
@@ -59,22 +43,22 @@
 				<!-- End Nav Structure -->
 			</div>
 		</div><!-- /container -->
-		<script src="js/polyfills.js"></script>
-		<script src="js/menu.js"></script>
-        <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.9.1/jquery.min.js"></script>
-        <script src="js/jquery.dlmenu.js"></script>
-				<script src="libDiaporama/pgwslider.js"></script>
-        <script>
-            $(function() {
-                $( '#dl-menu' ).dlmenu({
-                    animationClasses : {
-                        classin : 'dl-animate-in-4',
-                        classout : 'dl-animate-out-4'
-                    }
-                });
-                // on ouvre le menu au chargement de la page
-                $( 'button.dl-trigger').click();
+		<script src="./js/polyfills.js"></script>
+		<script src="./js/menu.js"></script>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.9.1/jquery.min.js"></script>
+    <script src="./js/jquery.dlmenu.js"></script>
+    <script>
+        // on charge le contenu du menu de gauche
+        $('#diapoMenu').load('./menuDiapo.html', function() {
+            $( '#dl-menu' ).dlmenu({
+                animationClasses : {
+                    classin : 'dl-animate-in-4',
+                    classout : 'dl-animate-out-4'
+                }
             });
-        </script>
+            // on ouvre le menu au chargement de la page
+            $( 'button.dl-trigger').click();
+        });
+    </script>
 	</body>
 </html>
