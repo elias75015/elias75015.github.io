@@ -1,7 +1,7 @@
 {
  "titre": "Seoul",
- "titreEs": "¡Seúl!\nHemos llegado a Seúl y estamos súper emocionados. La ciudad es una mezcla increíble de tradición y modernidad. Ya hemos empezado a explorar y estamos descubriendo rincones fascinantes. ¡No podemos esperar a ver qué más nos depara esta aventura!",
- "titreEsAuto": "32b634b889",
+ "titreEs": "Seúl",
+ "titreEsAuto": "e3ada17b92",
  "lieu": "Séoul",
  "date": "2026-12-29",
  "lat": 37.566,
@@ -12,14 +12,14 @@
   {
    "t": "texte",
    "v": "Corée République de Guinée Bissau top mais ça va être compliqué pour moi ce que vous allez surmonter les obstacles qui a trouvé le moyen est formellement interdite sauf autorisations supplémentaires sur la carte grise de la semaine prochaine c'est un peu à l'arrache",
-   "es": "Corea, República de Guinea-Bissau... ¡qué top! Pero esto va a ser complicado para nosotros. Veremos cómo superamos los obstáculos. Parece que hay cosas que están formalmente prohibidas, a menos que tengas permisos adicionales. En la tarjeta de circulación de la semana que viene... ¡esto es un poco improvisado!",
-   "esAuto": "653fa6d6f6"
+   "es": "Guinea-Bissau, República de Corea: lo mejor, pero esto va a ser complicado para mí. Lo que ustedes superarán, los obstáculos que encontró, es formalmente prohibido, salvo autorizaciones adicionales que se indicarán en la tarjeta de circulación la semana que viene. Esto es un poco improvisado",
+   "esAuto": "68d22b52bd"
   },
   {
    "t": "texte",
    "v": "Très bon état de santé de mon côté je vais essayer de passer à il a été vérifiée par le yoga et de ton côté tu peux passer demain à la maison pour tous les deux clubs",
-   "es": "Estoy muy bien de salud, así que voy a intentar empezar a hacer yoga. Y tú, ¿puedes venir mañana a casa? Tenemos que hablar de los dos clubes",
-   "esAuto": "f426d4b3ed"
+   "es": "Mi estado de salud es muy bueno. Voy a intentar hacer yoga. Por tu parte, puedes venir mañana a casa, para los dos",
+   "esAuto": "81a8455cc0"
   },
   {
    "t": "photo",
@@ -28,14 +28,14 @@
    "h": 1600,
    "o": 81040,
    "legende": "Test perso je suis disponible ",
-   "legendeEs": "¡Hola! Aquí tenéis un test personal, ¡y estoy disponible para responder a vuestras preguntas!",
-   "legendeEsAuto": "817219b253"
+   "legendeEs": "Prueba personal: estoy disponible",
+   "legendeEsAuto": "c6e93a2b1e"
   },
   {
    "t": "texte",
    "v": "Paragraphe de la zone de notification rendez-vous sur le site de la zone de notification rendez-vous sur le site de la sieste et après",
-   "es": "Aquí tenéis información sobre la zona de espera para citas en el centro de atención al cliente, así como sobre el área de descanso. ¡Espero que os sirva!",
-   "esAuto": "dc009a2012"
+   "es": "Párrafo sobre la zona de notificación de citas en el sitio web de la zona de notificación de citas, y después",
+   "esAuto": "584a737552"
   }
  ]
 }
