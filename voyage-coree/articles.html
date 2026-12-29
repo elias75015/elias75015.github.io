@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+	<title>Carnet - Voyage en Corée</title>
+	<meta name="description" content="Blog de voyage de Clara et Elias" />
+	<!-- FAVICON.ICO -->
+	<link rel="apple-touch-icon" sizes="180x180" href="../common/img/favicon/apple-touch-icon.png">
+	<link rel="icon" type="image/png" sizes="32x32" href="../common/img/favicon/favicon-32x32.png">
+	<link rel="icon" type="image/png" sizes="16x16" href="../common/img/favicon/favicon-16x16.png">
+	<link rel="manifest" href="../common/img/favicon/site.webmanifest">
+	<!-- CSS -->
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Gowun+Dodum&family=Lato:wght@400;700&display=swap" />
+	<link rel="stylesheet" href="../common/css/fontello.css" />
+	<link rel="stylesheet" href="../common/css/blog.css" />
+	<link rel="stylesheet" href="./css/theme.css" />
+</head>
+
+<body>
+	<header class="haut">
+		<a class="marque" href="./index.html">Corée</a>
+		<nav class="rubriques" aria-label="Rubriques">
+			<a href="./index.html"><span class="icon-flight" aria-hidden="true"></span>Accueil</a>
+			<a href="./itineraire.html"><span class="icon-map-signs" aria-hidden="true"></span>Carte</a>
+			<a href="./articles.html" aria-current="page"><span class="icon-newspaper" aria-hidden="true"></span>Carnet</a>
+			<a href="./photos.html"><span class="icon-camera-outline" aria-hidden="true"></span>Photos</a>
+		</nav>
+		<a class="retour" href="../index.html">Tous les voyages</a>
+	</header>
+	<div class="page">
+		<nav class="liste" aria-label="Articles">
+			<ul></ul>
+		</nav>
+		<main id="mainContent">
+			<h2>Carnet de voyage</h2>
+			<p>Choisissez un article dans la liste pour lire nos aventures, étape par étape.</p>
+		</main>
+	</div>
+	<script src="../common/js/blog.js"></script>
+	<script>Blog.remplir('articles').then(Blog.articles);</script>
+</body>
+
+</html>

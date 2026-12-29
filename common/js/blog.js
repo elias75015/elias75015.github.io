@@ -1,4 +1,5 @@
-/* Comportements communs aux pages des deux blogs. Chaque page appelle Blog.articles(), Blog.photos(), etc. */
+/* Comportements communs aux pages des blogs. Chaque page appelle Blog.articles(), Blog.photos(), etc.
+   Le blog Corée est rempli par le back-office (/admin/) : ses menus et ses articles viennent de contenu.json. */
 const Blog = (() => {
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const main = $('#mainContent'), menu = $('.liste'), site = document.title;
@@ -65,17 +66,37 @@ const Blog = (() => {
 
   /* ---- carnet ---- */
   let asked = 0;
+  async function fromPage(id) { const r = await fetch(`articles/${id}.html`); return r.ok ? new DOMParser().parseFromString(await r.text(), 'text/html').body : null; }
+  async function fromData(id, es) { // article du back-office : du texte et des photos, jamais de HTML
+    let x; if (id === 'apercu') x = parent.apercu; else { const r = await fetch(`articles/${id}.json`, {cache: 'no-cache'}); if (!r.ok) return null; x = await r.json(); }
+    const has = x.blocs.some(b => b.es) || x.titreEs; if (es && !has) return null;
+    const pick = (o, k) => (es && o[k + 'Es']) || o[k] || '', box = document.createElement('body');
+    if (has) box.append(el('img', {className: 'articleTranslate'}));
+    box.append(el('p', {id: 'date', textContent: `${es ? 'El' : 'Le'} ${x.date}` + (x.lieu ? `, ${es ? 'en' : 'à'} ${x.lieu}` : '')}), el('h2', {id: 'title', textContent: pick(x, 'titre') || 'Sans titre'}));
+    const links = [x.diapo && [`photos.html#${x.diapo}`, es ? 'Ver las fotos' : 'Voir le diaporama'], x.iti && [`itineraire.html#e-${id}`, es ? 'Ver en el mapa' : 'Voir sur la carte']].filter(Boolean);
+    if (links.length && id !== 'apercu') box.append(el('p', {className: 'renvois'}, ...links.map(([href, t]) => el('a', {href, textContent: t}))));
+    for (const b of x.blocs) {
+      if (b.t === 'photo') { const cap = pick(b, 'legende'), img = el('img', {src: b.url, width: b.w, height: b.h, loading: 'lazy', decoding: 'async', alt: cap}); box.append(el('div', {className: 'photo'}, img, ...(cap ? [el('p', {textContent: cap})] : []))); }
+      else for (const t of ((es && b.es) || b.v || '').split(/\n{2,}/)) if (t.trim()) { const p = el('p'); t.trim().split('\n').forEach((l, k) => p.append(...(k ? [el('wbr'), el('span', {className: 'ligne', textContent: l})] : [l]))); box.append(p); }
+    }
+    return box;
+  }
   async function openArticle(id) {
-    const es = /ES$/.test(id), base = es ? id.slice(0, -2) : id, li = entry(base), mine = ++asked; if (!li) return false;
-    let r; try { r = await fetch(`articles/${id}.html`); if (!r.ok && es) { history.replaceState(null, '', '#' + base); return openArticle(base); } if (!r.ok) throw 0; } catch { return failed(); }
-    const doc = new DOMParser().parseFromString(await r.text(), 'text/html').body; if (mine !== asked) return false;
+    const es = /ES$/.test(id), base = es ? id.slice(0, -2) : id, li = entry(base), mine = ++asked; if (!li && !(data && base === 'apercu')) return false;
+    let doc;
+    try {
+      doc = data ? await fromData(base, es) : await fromPage(id);
+      if (!doc && es) { history.replaceState(null, '', '#' + base); return openArticle(base); }
+      if (!doc) throw 0;
+    } catch { return failed(); }
+    if (mine !== asked) return false;
     doc.querySelectorAll('script, br').forEach(x => x.remove());
     doc.querySelectorAll('p').forEach(p => { if (!p.textContent.trim() && !p.children.length) p.remove(); });
     const flag = $('.articleTranslate', doc), title = $('#title', doc), date = $('#date', doc), art = el('article', {lang: es ? 'es' : 'fr'});
     flag?.remove();
     if (date) date.textContent = date.textContent.trim().replace(/(\d{4}-\d\d-\d\d)/, d => day(d, es ? 'es' : 'fr'));
-    const name = title?.textContent.trim() || label($(':scope > a', li));
-    $$('.photo img', doc).forEach((img, k) => { img.alt = es ? `Foto ${k + 1}: ${name}` : `Photo ${k + 1} : ${name}`; });
+    const name = title?.textContent.trim() || (li ? label($(':scope > a', li)) : 'Sans titre');
+    $$('.photo img', doc).forEach((img, k) => { img.alt ||= es ? `Foto ${k + 1}: ${name}` : `Photo ${k + 1} : ${name}`; });
     // liens vers les cartes, photos et médias cités en tête d'article
     if (title && title.nextElementSibling?.tagName === 'H3') {
       const box = el('aside', {className: 'associe'}); let n = title.nextElementSibling;
@@ -88,8 +109,8 @@ const Blog = (() => {
       const b = el('button', {type: 'button', className: 'langue'}, el('img', {src: `../common/img/${es ? 'franceText' : 'espText'}.png`, alt: ''}), es ? 'Lire en français' : 'Leer en español');
       b.lang = es ? 'fr' : 'es'; b.onclick = () => { location.hash = es ? base : base + 'ES'; }; art.append(b);
     }
-    art.append(...doc.children, neighbours('.articleEntry', li, es ? 'ES' : ''));
-    main.replaceChildren(art); mark(li); document.title = `${name} - ${site}`;
+    art.append(...doc.children, ...(li ? [neighbours('.articleEntry', li, es ? 'ES' : '')] : []));
+    main.replaceChildren(art); if (li) mark(li); document.title = `${name} - ${site}`;
   }
   // retrouve l'entrée du même nom dans les menus Carte, Photos et Médias
   let index;
@@ -111,7 +132,7 @@ const Blog = (() => {
   let splide;
   async function openSlides(id) {
     const li = entry(id), mine = ++asked; if (!li) return false;
-    let d; try { const r = await fetch(`diaporamas/${id}.json`); if (!r.ok) throw 0; d = await r.json(); } catch { return failed(); }
+    let d; try { const r = await fetch(`diaporamas/${id}.json`, data ? {cache: 'no-cache'} : {}); if (!r.ok) throw 0; d = await r.json(); } catch { return failed(); }
     if (mine !== asked) return false;
     const name = label($(':scope > a', li)), shots = Object.values(d.images), cap = el('p', {className: 'legende'}); cap.setAttribute('aria-live', 'polite');
     const list = el('ul', {className: 'splide__list'}, ...shots.map((p, k) => {
@@ -156,6 +177,8 @@ const Blog = (() => {
   }
 
   /* ---- carte : common/js/map.js pose les onclick sur les <li>, on ajoute l'état affiché et l'adresse ---- */
+  let wait = 0, known = new Set();
+  const metres = (lon, lat) => [lon * 20037508.34 / 180, Math.log(Math.tan((90 + lat) * Math.PI / 360)) * 20037508.34 / Math.PI];
   function carte() {
     main.classList.add('carte');
     for (const li of $$('li.itiLayer', menu)) { // l'itinéraire complet devient une entrée à part entière de son groupe
@@ -163,6 +186,10 @@ const Blog = (() => {
       li.dataset.iti = li.id; $(':scope > ul', li).prepend(go);
     }
     buildMenu('Itinéraires et randonnées');
+    for (const li of $$('li.etape', menu)) {
+      const a = $(':scope > a', li); a.setAttribute('role', 'button');
+      li.addEventListener('click', e => { e.preventDefault(); clearInterval(wait); map.getLibMap().getView().animate({center: metres(+li.dataset.lon, +li.dataset.lat), zoom: 13, duration: 500}); mark(li); close(); });
+    }
     const leaves = $$('li.itineraire, li.kmlLayer, li.gpxLayer, li.baseLayer', menu), on = (li, v) => $(':scope > a', li).setAttribute('aria-pressed', v);
     for (const li of leaves) {
       const a = $(':scope > a', li); a.setAttribute('role', 'button'); on(li, li.id === 'OSM');
@@ -175,7 +202,7 @@ const Blog = (() => {
         close();
       });
     }
-    let wait = 0, known = new Set();
+    known = new Set();
     menu.addEventListener('click', () => { known = new Set(vectors()); }, true); // avant que map.js n'ajoute le tracé
     function frame() { // cadre le tracé entier avec une marge, dès qu'il est chargé
       clearInterval(wait); let left = 40;
@@ -195,8 +222,9 @@ const Blog = (() => {
     }
     const vectors = () => map.getLibMap().getLayers().getArray().map(l => l.getSource?.()).filter(s => s?.getFeatures);
     return () => { // une fois la carte prête : le tracé demandé par l'adresse, sinon l'itinéraire du voyage
-      const li = location.hash.length > 1 && entry(location.hash.slice(1)); const target = li && leaves.includes(li) ? li : $('li.itineraire', menu);
+      const li = location.hash.length > 1 && entry(location.hash.slice(1)); const all = $('li.itineraire', menu), target = li && leaves.includes(li) ? li : all;
       if (target) { reveal(target); $(':scope > a', target).click(); }
+      if (li && li.matches('.etape')) setTimeout(() => $(':scope > a', li).click(), 1500);
     };
   }
 
@@ -215,7 +243,38 @@ const Blog = (() => {
     sort(names.indexOf('Date'), 1);
   }
 
+  /* ---- blog alimenté par le back-office ---- */
+  let data;
+  const short = iso => iso.slice(8, 10) + '/' + iso.slice(5, 7), byDate = (a, b) => (a.date || a.datedebut).localeCompare(b.date || b.datedebut);
+  async function remplir(page) {
+    try { const r = await fetch('contenu.json', {cache: 'no-cache'}); if (!r.ok) throw 0; data = await r.json(); } catch { failed(); throw Error('contenu'); }
+    const ul = menu && $(':scope > ul', menu), item = (id, cls, text, extra = {}) => { const li = el('li', {id, className: cls}, el('a', {href: '#' + id, textContent: text})); Object.assign(li.dataset, extra); return li; };
+    const group = (text, items, li = el('li')) => { li.append(el('a', {href: '#', textContent: text}), el('ul', {}, ...items)); return li; };
+    if (page === 'articles') ul.append(...[...data.articles].sort(byDate).map(x => item(x.id, 'articleEntry', `${short(x.date)} - ${x.lieu || x.titre}`)));
+    if (page === 'photos') ul.append(...[...data.diaporamas].sort(byDate).map(x => item(x.id, 'diapoEntry', x.titre)));
+    if (page === 'carte') {
+      const steps = [...data.etapes].sort(byDate).map(x => item(x.id, 'etape', `${short(x.date)} - ${x.lieu}`, {lat: x.lat, lon: x.lon}));
+      if (steps.length) ul.append(group('Étapes', steps, el('li', {id: 'itineraire', className: 'itiLayer'})));
+      if (data.randos.length) ul.append(group('Balades et randos', [...data.randos].sort(byDate).map(x => item(x.id, 'gpxLayer', `${short(x.date)} - ${x.titre}`))));
+      ul.append(group('Fonds de carte', [item('OSM', 'baseLayer', 'OpenStreetMap'), item('NAT_GEO', 'baseLayer', 'National Geographic')]));
+    }
+    if (ul && !ul.children.length) menu.hidden = true;
+    const none = page === 'articles' && !data.articles.length ? 'Le premier article arrive bientôt.' : page === 'photos' && !data.diaporamas.length ? 'Les premières photos arrivent bientôt.' : '';
+    if (none) main.replaceChildren(el('p', {className: 'cherche', textContent: none}));
+    return data;
+  }
+  async function accueil() {
+    const d = await remplir('accueil').catch(() => null); if (!d) return;
+    $('#titre').textContent = d.titre; $('#intro').replaceChildren(...d.intro.split(/\n+/).filter(t => t.trim()).map(t => el('p', {textContent: t.trim()})));
+    if (d.couverture) $('#background1').style.backgroundImage = `url("${encodeURI(d.couverture)}")`;
+    const last = [...d.articles].sort(byDate).reverse().slice(0, 4), shots = [...d.diaporamas].sort(byDate).reverse().slice(0, 2), step = [...d.etapes].sort(byDate).pop();
+    const card = (href, small, text, img) => el('a', {href, className: 'carton'}, ...(img ? [el('img', {src: img, alt: '', loading: 'lazy'})] : []), el('span', {}, el('small', {textContent: small}), text));
+    const cards = [...(step ? [card(`itineraire.html#${step.id}`, 'Dernière étape, ' + day(step.date), step.lieu)] : []), ...last.map(x => card(`articles.html#${x.id}`, 'Carnet, ' + day(x.date), x.titre, x.vignette)), ...shots.map(x => card(`photos.html#${x.id}`, `Diaporama, ${x.n} photo${x.n > 1 ? 's' : ''}`, x.titre, x.vignette))];
+    $('#nouvelles').hidden = !cards.length; $('#nouvelles div').replaceChildren(...cards);
+  }
+
   return {
+    remplir, accueil,
     articles() { buildMenu('Choisir un article'); route('.articleEntry', openArticle); },
     photos() { buildMenu('Choisir un diaporama'); route('.diapoEntry', openSlides); },
     medias, carte, infos

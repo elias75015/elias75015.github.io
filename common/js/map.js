@@ -1,7 +1,7 @@
 /**
  * Function to create the map
  */
-function createMap (onReady) {
+function createMap (onReady, centre) {
     return Gp.Map.load(
     "mainContent",   // identifiant du conteneur HTML
     // options d'affichage de la carte (Gp.MapOptions)
@@ -10,12 +10,12 @@ function createMap (onReady) {
         apiKey : "essentiels",
         // centrage de la carte
         center : {
-            x : -60,
-            y : -18,
+            x : centre ? centre.x : -60,
+            y : centre ? centre.y : -18,
             projection : "CRS:84"
         },
         // niveau de zoom de la carte (de 1 à 21)
-        zoom : 4,
+        zoom : centre ? centre.zoom : 4,
         mapEventsOptions : {
             mapLoaded : function () { if (onReady) { onReady(); } }
         },

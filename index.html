@@ -20,6 +20,10 @@
 <body>
 	<h1>Blog de voyage de Clara et Elias</h1>
 	<main>
+		<a id="vcoree" href="./voyage-coree/index.html" hidden>
+			<strong>Corée</strong>
+			<span>Le voyage en cours</span>
+		</a>
 		<a id="v2018" href="./voyage-2018/index.html">
 			<strong>Voyage 2018</strong>
 			<span>De Buenos Aires à Los Angeles</span>
@@ -29,6 +33,15 @@
 			<span>De Rio de Janeiro à Montevideo</span>
 		</a>
 	</main>
+	<script>
+		// le volet Corée apparaît quand on l'active depuis le back-office
+		fetch('./voyage-coree/contenu.json', {cache: 'no-cache'}).then(function (r) { return r.json(); }).then(function (c) {
+			if (!c.visible) return;
+			var a = document.getElementById('vcoree');
+			if (c.couverture) a.style.backgroundImage = 'url("./voyage-coree/' + encodeURI(c.couverture.replace(/^\.\//, '')) + '")';
+			a.hidden = false;
+		}).catch(function () {});
+	</script>
 </body>
 
 </html>

@@ -1,0 +1,12 @@
+/* Voyage en Corée : tons céladon, encre et kaki */
+:root {
+  --fond: #e3ece6; --texte: #17332d; --trait: #17332d59; --vide: #17332d14;
+  --barre: #17453d; --barre-texte: #f3f7f4; --barre-survol: #215a50; --accent: #f2a35e; --accent-texte: #17332d;
+  --liste: #17453d; --liste-texte: #f3f7f4; --liste-trait: #ffffff2e; --liste-survol: #215a50;
+  --titre: 'Gowun Batang', Georgia, serif; --corps: 'Gowun Dodum', 'Segoe UI', sans-serif;
+}
+.liste { background-image: url("../img/paysage.svg"); }
+.bandeau { background-image: url("../img/paysage.svg"); }
+.bandeau h1 { font-family: var(--titre); font-weight: 700; letter-spacing: .06em; text-indent: 0; text-transform: none; }
+.bandeau h1 span { display: block; font-size: .55em; font-weight: 400; letter-spacing: .3em; margin-top: 4px; }
+#background1 { height: 58vh; }
