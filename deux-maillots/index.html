@@ -2,6 +2,8 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-JWi4Qo3qckQSxPtN5YJ518vDg9WgJHPZ8oxdcA4ZGkM='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; connect-src 'self' wss://broker.emqx.io:8084 wss://broker.hivemq.com:8884 wss://mqtt.eclipseprojects.io:443; worker-src blob:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Deux maillots, un joueur</title>
 <meta name="claude:search" content="Jeu de quiz football en français : deux clubs s'affichent, il faut trouver un joueur passé par les deux. Parties de 10 rounds de 30 secondes, quatre niveaux de facile à hardcore, un mode solo autour d'un seul club, un type de partie nationalité et club, nombre de réponses possibles affiché. En ligne avec code ou lien : un mode duel à deux et un mode salon de 2 à 5 joueurs, où les joueurs choisissent les clubs à tour de rôle. Terrain vert, maillots dessinés, chrono dans le rond central. Du même genre que les grilles de foot quotidiennes.">
@@ -85,7 +87,7 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:tra
 .join{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:end;border-top:1px solid var(--line);padding-top:18px;margin-top:8px}
 .join .alt{height:54px;padding:0 20px}
 #jc{text-transform:uppercase;letter-spacing:.12em}
-#code{font:700 clamp(72px,23vw,130px)/1 "Barlow Condensed",sans-serif;letter-spacing:.06em;margin:4px 0 0;user-select:all}
+#code{white-space:nowrap;font:700 clamp(48px,15.5vw,100px)/1 "Barlow Condensed",sans-serif;letter-spacing:.06em;margin:4px 0 0;user-select:all}
 #link{overflow-wrap:anywhere;font-size:15px;color:var(--soft);user-select:all;margin:0}
 #opts summary{min-height:48px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-weight:600;cursor:pointer;list-style:none}
 #opts summary::-webkit-details-marker{display:none}
@@ -138,7 +140,7 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:tra
         <button id="oReset" type="button">Revenir aux réglages par défaut</button>
       </details>
       <button class="main" id="create" type="button">Créer une partie</button>
-      <div class="join"><label for="jc">Code reçu<input class="field" id="jc" type="text" maxlength="5" autocomplete="off" autocapitalize="characters" spellcheck="false"></label><button class="alt" id="join" type="button">Rejoindre</button></div>
+      <div class="join"><label for="jc">Code reçu<input class="field" id="jc" type="text" maxlength="11" autocomplete="off" autocapitalize="characters" spellcheck="false"></label><button class="alt" id="join" type="button">Rejoindre</button></div>
     </div>
     <div class="form" id="waiting" hidden>
       <button class="main" id="share" type="button">Copier le lien</button>
@@ -1265,7 +1267,10 @@ $('copy').addEventListener('click', async () => {
    une coupure se répare donc en renvoyant le dernier. */
 const ONLINE_URL = 'https://claude.ai/artifact/4uPdP8zP75bH1GxfHscMmg';
 const inClaude = !!window.claude?.use, LETTERS = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789', READY_S = 30;
-const pid = store.get('pid', null) || Math.random().toString(36).slice(2, 12); store.set('pid', pid);
+const rnd = n => { const l = 256 - 256 % n; let x; do x = crypto.getRandomValues(new Uint8Array(1))[0]; while (x >= l); return x % n; };
+const token = n => Array.from({length:n}, () => rnd(36).toString(36)).join('');
+const CODE_N = 8, showCode = c => c.slice(0,4) + '-' + c.slice(4), readCode = s => String(s).toUpperCase().replace(/[^A-Z0-9]/g, ''), goodCode = c => c.length === CODE_N && [...c].every(x => LETTERS.includes(x));
+const pid = store.get('pid', null) || token(16); store.set('pid', pid);
 let N = null;
 const SECRET = `<svg viewBox="0 0 120 122" aria-hidden="true"><path d="${SHIRT}" fill="var(--deep)" stroke="#fff" stroke-width="3" stroke-dasharray="7 5" stroke-linejoin="round"/><text x="60" y="84" text-anchor="middle" fill="#fff" font-family="Barlow Condensed,sans-serif" font-weight="700" font-size="58">?</text></svg>`;
 const MYSTERY = t => !t ? SECRET : `<svg viewBox="0 0 120 122" aria-hidden="true"><rect x="7" y="21" width="106" height="78" rx="12" fill="var(--deep)" stroke="#fff" stroke-width="3" stroke-dasharray="7 5"/><text x="60" y="80" text-anchor="middle" fill="#fff" font-family="Barlow Condensed,sans-serif" font-weight="700" font-size="58">?</text></svg>`;
@@ -1273,9 +1278,9 @@ const secretName = t => t ? 'Nationalité secrète' : 'Club secret';
 const pickTitle = (t, second, who) => who ? `${who} choisit ${second ? (t ? 'le club' : 'le deuxième club') : t ? 'la nationalité' : 'le premier club'}` : second ? (t ? 'Choisis le club' : 'Choisis le deuxième club') : t ? 'Choisis une nationalité' : 'Choisis le premier club';
 function hintPq(nat){ $('pq').placeholder = nat ? 'Pays ou région' : 'Club ou pays'; $('pq').setAttribute('aria-label', nat ? 'Chercher un pays' : 'Chercher un club ou un pays'); }
 
-const hashCode = () => (location.hash.match(/^#(?:partie|salon)-([A-Za-z0-9]{5})$/)?.[1] || '').toUpperCase();
+const hashCode = () => { const c = readCode(location.hash.match(/^#(?:partie|salon)-([A-Za-z0-9-]{8,9})$/)?.[1] || ''); return goodCode(c) ? c : ''; };
 const isSalon = code => code[0] === 'S'; // les codes de salon commencent par S, ceux de duel jamais
-const newCode = salon => (salon ? 'S' : LETTERS.replace('S','')[Math.floor(Math.random()*(LETTERS.length-1))]) + Array.from({length:4}, () => LETTERS[Math.floor(Math.random()*LETTERS.length)]).join('');
+const newCode = salon => (salon ? 'S' : LETTERS.replace('S','')[rnd(LETTERS.length-1)]) + Array.from({length:CODE_N-1}, () => LETTERS[rnd(LETTERS.length)]).join('');
 const linkFor = code => (inClaude ? ONLINE_URL : location.href.split('#')[0]) + (isSalon(code) ? '#salon-' : '#partie-') + code;
 const setHash = h => { try { history.replaceState(null, '', h || location.pathname + location.search); } catch {} };
 const clean = s => String(s ?? '').replace(/\s+/g,' ').trim().slice(0,14);
@@ -1296,24 +1301,44 @@ async function openRoom(code, host, onMsg, onStat){ // dans Claude
 }
 // page hébergée ailleurs : relais MQTT publics, en WebSocket chiffré. On parle à tous à la fois : un seul suffit.
 const RELAYS = window.RELAYS || ['wss://broker.emqx.io:8084/mqtt', 'wss://broker.hivemq.com:8884/mqtt', 'wss://mqtt.eclipseprojects.io:443/mqtt'];
+/* Les relais sont publics : tout y passe chiffré (AES-GCM). La clé et l'adresse de la partie viennent du code
+   d'invitation, qui n'est jamais envoyé. Un message illisible, trop gros ou rejoué est ignoré. */
+async function vault(code){
+  const te = new TextEncoder(), base = await crypto.subtle.importKey('raw', te.encode(code), 'PBKDF2', false, ['deriveBits']);
+  const bits = new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2', hash:'SHA-256', salt:te.encode('deux-maillots/4'), iterations:250000}, base, 384));
+  const key = await crypto.subtle.importKey('raw', bits.slice(0,32), 'AES-GCM', false, ['encrypt','decrypt']), seen = new Map();
+  return {
+    topic: 'deux-maillots/4/' + [...bits.slice(32)].map(x => x.toString(16).padStart(2,'0')).join(''),
+    async seal(o, where){ const iv = crypto.getRandomValues(new Uint8Array(12)), c = new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM', iv, additionalData:te.encode(where)}, key, te.encode(JSON.stringify(o)))), out = new Uint8Array(12 + c.length); out.set(iv); out.set(c, 12); return out; },
+    async open(raw, where){
+      if (raw.length < 30 || raw.length > 20000) return null;
+      try {
+        const u = new Uint8Array(raw), m = JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM', iv:u.slice(0,12), additionalData:te.encode(where)}, key, u.slice(12))));
+        if (!m || typeof m.sid !== 'string' || !Number.isInteger(m.n) || !m.o || typeof m.o !== 'object') return null;
+        if (m.n <= (seen.get(m.sid) || 0) || !seen.has(m.sid) && seen.size > 200) return null; // déjà reçu, par l'autre relais ou rejoué
+        seen.set(m.sid, m.n); return m;
+      } catch { return null; }
+    }
+  };
+}
+// un message mal formé ne doit jamais arrêter la partie
+const guard = f => (...a) => { try { return f(...a); } catch (e) { console.warn('message ignoré', e); } };
 async function loadMqtt(){
   if (!window.mqtt) await new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'mqtt.min.js'; s.onload = ok; s.onerror = () => no(Error('script')); document.head.append(s); });
 }
 async function openRelay(code, host, onMsg, onStat){
   await loadMqtt();
-  const base = 'deux-maillots/3/' + code + '/', mine = base + (host ? 'h' : 'g'), theirs = base + (host ? 'g' : 'h');
-  const sid = Math.random().toString(36).slice(2, 10); let out = null, n = 0, heard = 0, from = '', seen = 0, last = '', up = false;
-  const send = () => { if (!out) return; const t = JSON.stringify({sid, n: ++n, o: out}); for (const c of links) if (c.connected) c.publish(mine, t); };
+  const V = await vault(code), mine = V.topic + (host ? '/h' : '/g'), theirs = V.topic + (host ? '/g' : '/h');
+  const sid = token(12); let out = null, n = 0, heard = 0, from = '', last = '', up = false;
+  const send = async () => { if (!out) return; const t = await V.seal({sid, n: ++n, o: out}, mine); for (const c of links) if (c.connected) c.publish(mine, t); };
   const links = RELAYS.map(url => {
-    const c = window.mqtt.connect(url, {clientId: 'dm-' + sid + Math.random().toString(36).slice(2, 6), clean: true, keepalive: 30, connectTimeout: 8000, reconnectPeriod: 2500});
+    const c = window.mqtt.connect(url, {clientId: 'dm-' + token(16), clean: true, keepalive: 30, connectTimeout: 8000, reconnectPeriod: 2500});
     c.on('connect', () => { up = true; onStat(host ? 'En attente de ton ami…' : 'Connexion à la partie…'); c.subscribe(theirs, send); });
     c.on('error', () => {});
-    c.on('message', (_, raw) => {
-      let m; try { m = JSON.parse(raw.toString()); } catch { return; }
-      if (!m || typeof m.o !== 'object' || !m.o) return;
+    c.on('message', async (_, raw) => {
+      const m = await V.open(raw, theirs); if (!m) return;
       if (host && N?.s.g && m.o.pid !== N.s.g) return;            // un troisième joueur : ignoré
-      if (m.sid === from && m.n <= seen) return;                   // même message reçu par l'autre relais
-      const back = m.sid !== from || !heard; from = m.sid; seen = m.n; heard = Date.now();
+      const back = m.sid !== from || !heard; from = m.sid; heard = Date.now();
       const t = JSON.stringify(m.o); if (back) send();
       if (back || t !== last) { last = t; onMsg(m.o); }
     });
@@ -1387,7 +1412,7 @@ function lobby(code, salon){
   $('setup').hidden = false; $('waiting').hidden = $('code').hidden = true; $('netL').hidden = false; $('netT').textContent = code ? (salonMode ? 'Rejoins le salon' : 'Rejoins le duel') : salonMode ? 'Mode salon' : 'Mode duel';
   joining = !!code;
   $('create').textContent = salonMode ? 'Créer un salon' : 'Créer un duel'; $('opts').hidden = !!code; $('opts').open = false; $('oBon').hidden = !salonMode; $('kindNet').hidden = !!code; cfg = {...saneCfg(store.get('cfg', null)), t:type}; setType(type); cfgView(); netLead(); $('oUni').checked = store.get('bonus',3) & 1; $('oTop').checked = store.get('bonus',3) & 2; $('plys').innerHTML = $('bon').textContent = ''; $('go').hidden = true;
-  $('nick').value = store.get('nom',''); $('jc').value = code || ''; stat('');
+  $('nick').value = store.get('nom',''); $('jc').value = code ? showCode(code) : ''; stat('');
   $('netH').textContent = inClaude ? 'Sur cette page Claude, tes amis ont besoin d’un compte Claude et d’une invitation par e-mail (menu Partager).' : '';
   $('create').className = code ? 'alt' : 'main'; $('join').className = code ? 'main' : 'alt'; $('join').style.width = 'auto';
 }
@@ -1396,11 +1421,11 @@ async function connect(host, code, saved){
   closeSalon(); N?.t?.close();
   const me = N = {host, me: host ? 0 : 1, code, name, k: 0, s: saved?.s || {v:1, ph:'lobby', k:0, g:'', names:[name,''], start:0, cfg}};
   setHash('#partie-' + code);
-  $('setup').hidden = true; $('waiting').hidden = !host; $('plys').innerHTML = $('bon').textContent = ''; $('go').hidden = true; $('code').hidden = false; $('code').textContent = code; $('netL').hidden = true;
+  $('setup').hidden = true; $('waiting').hidden = !host; $('plys').innerHTML = $('bon').textContent = ''; $('go').hidden = true; $('code').hidden = false; $('code').textContent = showCode(code); $('netL').hidden = true;
   $('netT').textContent = host ? 'Envoie ce code à ton ami' : 'Duel'; if (host) $('bon').textContent = cfgText(N.s.cfg); $('link').textContent = linkFor(code); $('share').textContent = !inClaude && navigator.share ? 'Partager le lien' : 'Copier le lien';
   stat(host ? 'En attente de ton ami…' : 'Connexion à la partie…');
   try {
-    const t = await (inClaude ? openRoom : openRelay)(code, host, m => { if (N === me) m ? receive(m) : lost(true); }, (x,e) => { if (N === me && x) stat(x,e); });
+    const t = await (inClaude ? openRoom : openRelay)(code, host, guard(m => { if (N === me) m ? receive(m) : lost(true); }), (x,e) => { if (N === me && x) stat(x,e); });
     if (N !== me) return t.close();
     N.t = t; push();
     if (host && N.s.ph !== 'lobby') changed();
@@ -1414,12 +1439,12 @@ async function connect(host, code, saved){
 const counts = s => CLUB_IDS.map(i => canPair(s, s.A, i) ? partners.get(keyOf(s.A,i)) : 0);
 const forGuest = s => s.ph === 'second' && firstOf(s) === 0 ? {...s, A:null, cnt:counts(s)} : s;
 function push(){ N.t?.set(N.host ? {h:1, pid, s:forGuest(N.s)} : {pid, n:N.name, a:N.a || null}); }
-function keep(){ store.set('net2', {host:N.host, code:N.code, name:N.name, s:N.host ? N.s : null, at:Date.now()}); }
+function keep(){ store.set('net3', {host:N.host, code:N.code, name:N.name, s:N.host ? N.s : null, at:Date.now()}); }
 function offerResume(){
-  const r = store.get('net2', null), b = $('resume'); b.hidden = !(r && Date.now() - r.at < 72e5);
-  if (!b.hidden) { b.textContent = (r.mode === 'salon' ? 'Reprendre le salon ' : 'Reprendre le duel ') + r.code; b.onclick = () => { lobby(r.code); $('nick').value = r.name; r.mode === 'salon' ? openSalon(r.code, false, r) : connect(r.host, r.code, r); }; }
+  const r = store.get('net3', null), b = $('resume'); b.hidden = !(r && Date.now() - r.at < 72e5);
+  if (!b.hidden) { b.textContent = (r.mode === 'salon' ? 'Reprendre le salon ' : 'Reprendre le duel ') + showCode(r.code); b.onclick = () => { lobby(r.code); $('nick').value = r.name; r.mode === 'salon' ? openSalon(r.code, false, r) : connect(r.host, r.code, r); }; }
 }
-function leave(){ lost(false); N?.t?.close(); N = null; clearTimeout(timer); store.set('net2', null); setHash(''); home(); }
+function leave(){ lost(false); N?.t?.close(); N = null; clearTimeout(timer); store.set('net3', null); setHash(''); home(); }
 function lost(yes){
   if (N) N.away = yes; const who = N ? other() : '';
   for (const e of document.querySelectorAll('.off')) { e.hidden = !yes || !who; e.textContent = `Connexion perdue avec ${who}. La partie reprendra à son retour.`; }
@@ -1564,12 +1589,12 @@ const netScoreText = () => `Deux maillots, un joueur : ${N.s.names[0]} ${N.s.sc[
 $('goNet').addEventListener('click', () => lobby());
 $('netBack').addEventListener('click', () => { if (M) leaveSalon(); else if (N) leave(); else { setHash(''); home(); } });
 $('create').addEventListener('click', () => { if (!cfgView()) { $('opts').open = true; return stat('Élargis les options avancées pour pouvoir jouer.', true); } const c = newCode(salonMode); salonMode ? openSalon(c, true) : connect(true, c); });
-$('join').addEventListener('click', () => { const c = $('jc').value.trim().toUpperCase(); if (!/^[A-Z0-9]{5}$/.test(c)) return stat('Le code compte 5 lettres ou chiffres.', true); isSalon(c) ? openSalon(c, false) : connect(false, c); });
+$('join').addEventListener('click', () => { const c = readCode($('jc').value); if (!goodCode(c)) return stat('Le code compte 8 lettres ou chiffres, sans I, L, O, 0 ni 1.', true); isSalon(c) ? openSalon(c, false) : connect(false, c); });
 $('jc').addEventListener('keydown', e => { if (e.key === 'Enter') $('join').click(); });
 $('nick').addEventListener('keydown', e => { if (e.key === 'Enter') ($('jc').value ? $('join') : $('create')).click(); });
 $('share').addEventListener('click', async () => {
   const code = (M || N).code, url = linkFor(code);
-  if (!inClaude && navigator.share) { try { await navigator.share({title:'Deux maillots, un joueur', text:`Rejoins ma partie, code ${code}`, url}); } catch {} return; }
+  if (!inClaude && navigator.share) { try { await navigator.share({title:'Deux maillots, un joueur', text:`Rejoins ma partie, code ${showCode(code)}`, url}); } catch {} return; }
   try { await navigator.clipboard.writeText(url); $('share').textContent = 'Lien copié'; } catch { $('share').textContent = 'Copie le lien ci-dessous'; }
 });
 $('pq').addEventListener('input', pickList);
@@ -1584,8 +1609,8 @@ addEventListener('hashchange', () => { const c = hashCode(); if (c && c !== (M |
    chacun diffuse aussi ses propres actions du round (M.a), de sorte que si l'hôte part,
    le joueur suivant reprend la partie là où elle en est. */
 const TOURS = {2:10, 3:9, 4:8, 5:10}, MAXP = 5, PICK_S = 60, RANK_S = 10, GONE = 14000;
-const rid = () => Math.random().toString(36).slice(2, 10);
-const tab = {get(){ try { return JSON.parse(sessionStorage.getItem('2m1j-salon2')); } catch { return null; } }, set(v){ try { v ? sessionStorage.setItem('2m1j-salon2', JSON.stringify(v)) : sessionStorage.removeItem('2m1j-salon2'); } catch {} }};
+const rid = () => token(12);
+const tab = {get(){ try { return JSON.parse(sessionStorage.getItem('2m1j-salon3')); } catch { return null; } }, set(v){ try { v ? sessionStorage.setItem('2m1j-salon3', JSON.stringify(v)) : sessionStorage.removeItem('2m1j-salon3'); } catch {} }};
 let M = null;
 
 /* canal commun : set(objet) diffuse, on(objet) reçoit, alive() dit si notre propre connexion marche */
@@ -1600,17 +1625,14 @@ async function busRoom(code, on, onStat){
 }
 async function busRelay(code, on, onStat){
   await loadMqtt();
-  const topic = 'deux-maillots/3/' + code, sid = rid(), top = new Map(); let out = null, n = 0, echo = 0;
-  const send = () => { if (!out) return; const t = JSON.stringify({sid, n: ++n, o: out}); for (const c of links) if (c.connected) c.publish(topic, t); };
+  const V = await vault(code), topic = V.topic, sid = rid(); let out = null, n = 0, echo = 0;
+  const send = async () => { if (!out) return; const t = await V.seal({sid, n: ++n, o: out}, topic); for (const c of links) if (c.connected) c.publish(topic, t); };
   const links = RELAYS.map(url => {
-    const c = window.mqtt.connect(url, {clientId: 'dm-' + sid + rid().slice(0,4), clean: true, keepalive: 30, connectTimeout: 8000, reconnectPeriod: 2500});
+    const c = window.mqtt.connect(url, {clientId: 'dm-' + token(16), clean: true, keepalive: 30, connectTimeout: 8000, reconnectPeriod: 2500});
     c.on('connect', () => c.subscribe(topic, send)); c.on('error', () => {});
-    c.on('message', (_, raw) => {
-      let m; try { m = JSON.parse(raw.toString()); } catch { return; }
-      if (!m || typeof m !== 'object') return;
-      if (m.sid === sid) { echo = Date.now(); return; }
-      if (m.n <= (top.get(m.sid) || 0)) return;  // déjà reçu par un autre relais
-      top.set(m.sid, m.n); on(m.o);
+    c.on('message', async (_, raw) => {
+      const m = await V.open(raw, topic); if (!m) return;
+      if (m.sid === sid) echo = Date.now(); else on(m.o);
     });
     return c;
   });
@@ -1642,7 +1664,7 @@ function tell(){ M.bus?.set(packet()); }
 function publish(){ M.s = JSON.parse(JSON.stringify(M.s)); M.s.ver++; mine(); tell(); keepSalon(); salonView(); }
 function keepSalon(){
   const v = {mode:'salon', code:M.code, name:M.name, pid:M.pid, s:M.s, a:M.a, x:isHost() ? M.x : null, at:Date.now()};
-  tab.set(v); if (M.s && M.s.ph !== 'lobby' && myI() >= 0) store.set('net2', v);
+  tab.set(v); if (M.s && M.s.ph !== 'lobby' && myI() >= 0) store.set('net3', v);
 }
 
 async function openSalon(code, creating, saved){
@@ -1652,11 +1674,11 @@ async function openSalon(code, creating, saved){
   if (creating) M.s = {id:rid(), ep:1, ver:1, host:M.pid, ph:'lobby', P:[{id:M.pid, n:name}], r:0, plan:[], sc:[0], d:[0], hist:[], A:null, B:null, cnt:null, auto:0, opt:($('oUni').checked ? 1 : 0) + ($('oTop').checked ? 2 : 0), cfg};
   if (creating) store.set('bonus', M.s.opt);
   setHash('#salon-' + code); S = {view:'net', net:SALON}; show('net');
-  $('setup').hidden = true; $('code').hidden = false; $('code').textContent = code; $('netL').hidden = true; $('waiting').hidden = false; $('netT').textContent = 'Salon';
+  $('setup').hidden = true; $('code').hidden = false; $('code').textContent = showCode(code); $('netL').hidden = true; $('waiting').hidden = false; $('netT').textContent = 'Salon';
   $('link').textContent = linkFor(code); $('share').textContent = !inClaude && navigator.share ? 'Partager le lien' : 'Copier le lien'; $('plys').innerHTML = $('bon').textContent = ''; $('go').hidden = true;
   stat(creating ? '' : 'Connexion au salon…');
   try {
-    const bus = await (inClaude ? busRoom : busRelay)(code, o => { if (M === me) hear(o); }, (x,e) => { if (M === me) stat(x,e); });
+    const bus = await (inClaude ? busRoom : busRelay)(code, guard(o => { if (M === me) hear(o); }), (x,e) => { if (M === me) stat(x,e); });
     if (M !== me) return bus.close();
     M.bus = bus; tell(); M.loop = setInterval(() => { if (M === me) beatSalon(); }, 400);
     if (isHost()) salonView();
@@ -1666,7 +1688,7 @@ async function openSalon(code, creating, saved){
   }
 }
 function closeSalon(bye){ if (!M) return; const m = M; M = null; clearInterval(m.loop); if (bye) m.bus?.set({pid:m.pid, bye:1}); setTimeout(() => m.bus?.close(), bye ? 500 : 0); }
-function leaveSalon(){ closeSalon(true); tab.set(null); store.set('net2', null); setHash(''); home(); }
+function leaveSalon(){ closeSalon(true); tab.set(null); store.set('net3', null); setHash(''); home(); }
 
 /* ---- messages ---- */
 function newer(s){
@@ -1675,9 +1697,11 @@ function newer(s){
 }
 function hear(o){
   if (!o || typeof o.pid !== 'string' || o.pid === M.pid) return;
+  if (!M.seen.has(o.pid) && M.seen.size > 60) return;
   if (o.bye) { M.seen.set(o.pid, 1); return beatSalon(); }
   M.seen.set(o.pid, Date.now()); M.last.set(o.pid, {n:o.n, a:o.a});
-  if (o.s && o.s.host === o.pid) { const s = saneSalon(o.s); if (s && (newer(s) || !M.heard && s.ep === M.s.ep && s.host === M.s.host && s.ver === M.s.ver)) { M.s = s; mine(); M.lostAt = 0; M.heard = true; keepSalon(); salonView(); } }
+  if (o.s && o.s.host === o.pid && (!M.s || M.s.P.some(p => p.id === o.pid))) { // l'état officiel ne peut venir que d'un joueur connu
+    const s = saneSalon(o.s); if (s && (newer(s) || !M.heard && s.ep === M.s.ep && s.host === M.s.host && s.ver === M.s.ver)) { M.s = s; mine(); M.lostAt = 0; M.heard = true; keepSalon(); salonView(); } }
   if (!isHost()) return;
   const s = M.s, i = s.P.findIndex(p => p.id === o.pid);
   if (i >= 0) absorb(i, o.a);
@@ -1776,7 +1800,7 @@ function salonView(){
 function lobbySalon(){
   const s = M.s, n = s.P.length, inside = myI() >= 0;
   if (S.view !== 'net') { S = {view:'net', net:SALON}; show('net'); }
-  $('setup').hidden = $('netL').hidden = true; $('code').hidden = $('waiting').hidden = false; $('netT').textContent = 'Salon'; $('code').textContent = M.code;
+  $('setup').hidden = $('netL').hidden = true; $('code').hidden = $('waiting').hidden = false; $('netT').textContent = 'Salon'; $('code').textContent = showCode(M.code);
   $('plys').innerHTML = s.P.map(p => `<li>${esc(p.n)}${p.id === M.pid ? ' <span>toi</span>' : p.id === s.host ? ' <span>hôte</span>' : ''}</li>`).join('') + (n < MAXP ? `<li class="free">${MAXP - n > 1 ? `Encore ${MAXP - n} places` : 'Encore une place'}</li>` : '');
   $('bon').textContent = ['Sans point bonus.', 'Bonus : réponse unique +1.', 'Bonus : premier à trouver +1.', 'Bonus : réponse unique +1, premier à trouver +1.'][s.opt] + ' ' + cfgText(s.cfg);
   $('go').hidden = !isHost(); $('go').disabled = n < 2; $('go').textContent = n < 2 ? 'En attente d’un autre joueur…' : `Lancer à ${n} joueurs, ${TOURS[n]} rounds`;
@@ -1855,7 +1879,7 @@ async function boot(saved){
   $('load').hidden = true; $('levels').hidden = $('solo').hidden = $('note').hidden = $('online').hidden = $('kindBox').hidden = false;
   $('note').textContent = `${players.length.toLocaleString('fr-FR')} joueurs actifs depuis 2000 et ${NC} clubs : première et deuxième division des cinq grands championnats en 2026-27, première division du Portugal, clubs européens vus en coupe d’Europe depuis 2016, et les grands clubs d’Amérique du Sud, de MLS, du Mexique et de la péninsule arabique. Une seule nationalité par joueur, celle de sa carrière internationale : Riyad Mahrez compte comme Algérien, pas comme Français. Les quatre niveaux piochent dans les clubs européens de première division et les habitués des coupes d’Europe. Un joueur compte s’il a joué au moins un match officiel avec l’équipe première. Pour ceux dont les matchs manquent dans la base, le passage est déduit des transferts. Données à jour à l’automne 2025, plus les principaux transferts de 2026. Données Transfermarkt, via des bases publiques. Drapeaux Twemoji, licence CC BY 4.0.`;
   home();
-  const code = hashCode(), here = tab.get(), old = store.get('net2', null);
+  const code = hashCode(), here = tab.get(), old = store.get('net3', null);
   if (code && here?.code === code) return openSalon(code, false, here);
   if (code && old?.code === code) return $('resume').onclick();
   if (code) return lobby(code);
