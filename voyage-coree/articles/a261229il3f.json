@@ -1,7 +1,7 @@
 {
  "titre": "Seoul",
  "titreEs": "Seúl",
- "titreEsAuto": "e3ada17b92",
+ "titreEsAuto": "89f9b13ba8",
  "lieu": "Séoul",
  "date": "2026-12-29",
  "lat": 37.566,
@@ -12,14 +12,14 @@
   {
    "t": "texte",
    "v": "Corée République de Guinée Bissau top mais ça va être compliqué pour moi ce que vous allez surmonter les obstacles qui a trouvé le moyen est formellement interdite sauf autorisations supplémentaires sur la carte grise de la semaine prochaine c'est un peu à l'arrache",
-   "es": "Guinea-Bissau, República de Corea: lo mejor, pero esto va a ser complicado para mí. Lo que ustedes superarán, los obstáculos que encontró, es formalmente prohibido, salvo autorizaciones adicionales que se indicarán en la tarjeta de circulación la semana que viene. Esto es un poco improvisado",
-   "esAuto": "68d22b52bd"
+   "es": "Guinea-Bissau, República de Corea: lo mejor, pero esto va a ser complicado para mí. Lo que vosotros vais a superar son los obstáculos. Ha encontrado la manera, pero está formalmente prohibido, salvo con autorizaciones adicionales que constarán en la tarjeta de circulación. La semana que viene, esto se hará un poco a la manera",
+   "esAuto": "0ed7e0dc97"
   },
   {
    "t": "texte",
    "v": "Très bon état de santé de mon côté je vais essayer de passer à il a été vérifiée par le yoga et de ton côté tu peux passer demain à la maison pour tous les deux clubs",
-   "es": "Mi estado de salud es muy bueno. Voy a intentar hacer yoga. Por tu parte, puedes venir mañana a casa, para los dos",
-   "esAuto": "81a8455cc0"
+   "es": "Mi estado de salud es muy bueno. Voy a intentar practicar yoga. Por vuestra parte, podéis ir mañana a la casa para ambos clubes",
+   "esAuto": "a0912fd81d"
   },
   {
    "t": "photo",
@@ -29,13 +29,13 @@
    "o": 81040,
    "legende": "Test perso je suis disponible ",
    "legendeEs": "Prueba personal: estoy disponible",
-   "legendeEsAuto": "c6e93a2b1e"
+   "legendeEsAuto": "9d8fa71e40"
   },
   {
    "t": "texte",
    "v": "Paragraphe de la zone de notification rendez-vous sur le site de la zone de notification rendez-vous sur le site de la sieste et après",
    "es": "Párrafo sobre la zona de notificación de citas en el sitio web de la zona de notificación de citas, y después",
-   "esAuto": "584a737552"
+   "esAuto": "53399a0d94"
   }
  ]
 }
