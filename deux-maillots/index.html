@@ -1,0 +1,908 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Deux maillots, un joueur</title>
+<meta name="claude:search" content="Jeu de quiz football en français : deux clubs européens s'affichent, il faut trouver un joueur passé par les deux. Parties de 10 rounds d'une minute, quatre niveaux de facile à hardcore, nombre de réponses possibles affiché. Un mode en ligne à deux, avec code ou lien, où les joueurs choisissent les clubs à tour de rôle. Terrain vert, maillots dessinés, chrono dans le rond central. Du même genre que les grilles de foot quotidiennes.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light;--grass:#13803f;--grass2:#107339;--deep:#07331b;--panel:#fff;--ink:#0b2114;--soft:#51655a;--line:#d5dfd8;--card:#ffe11a;--red:#d8222f;--ok:#0c7a39;--tint:#eef5f0}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--grass:#0d5a2c;--grass2:#0b4f27;--deep:#04200f;--panel:#0a1a11;--ink:#eef6f0;--soft:#a3b8aa;--line:#234031;--ok:#4fd483;--red:#ff6670;--tint:#11281b}}
+:root[data-theme=dark]{color-scheme:dark;--grass:#0d5a2c;--grass2:#0b4f27;--deep:#04200f;--panel:#0a1a11;--ink:#eef6f0;--soft:#a3b8aa;--line:#234031;--ok:#4fd483;--red:#ff6670;--tint:#11281b}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--panel);color:var(--ink);font:500 16px/1.45 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.big{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:700;line-height:1.02;margin:0;text-wrap:balance}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--card);outline-offset:2px}
+.wrap{width:100%;max-width:820px;margin:0 auto;padding-inline:16px}
+[hidden]{display:none!important}
+.pitch{position:relative;color:#fff;overflow:hidden;background:repeating-linear-gradient(90deg,var(--grass) 0 11%,var(--grass2) 11% 22%)}
+.alt{border:2px solid var(--ink);background:none;border-radius:10px;min-height:50px;font-weight:600;padding:0 10px}
+.main:disabled{opacity:.6}
+.main{border:0;border-radius:10px;background:var(--card);color:#1a1a00;min-height:52px;padding:0 24px;font:700 22px "Barlow Condensed",sans-serif;width:100%}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#home .pitch{padding:26px 0 0}
+#home h1{font-size:clamp(42px,11vw,72px);max-width:9em}
+#home .lead{margin:10px 0 0;max-width:34em;font-size:17px}
+.poster{display:block;width:100%;max-width:620px;margin:6px auto 0}
+.levels{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:10px;padding-block:20px}
+.lv{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;text-align:left;background:var(--tint);border:0;border-radius:12px;padding:12px 14px;min-height:76px}
+.lv:hover{background:var(--line)}
+.lv svg{width:50px;height:50px}
+.lv b{display:block;font:700 25px/1 "Barlow Condensed",sans-serif}
+.lv span{color:var(--soft);font-size:15px}
+.lv i{font-style:normal;text-align:right;font-size:14px;color:var(--soft)}
+.lv i strong{display:block;color:var(--ink);font:700 22px/1 "Barlow Condensed",sans-serif}
+.note{color:var(--soft);font-size:14px;margin:0;padding-bottom:32px;max-width:62ch}
+#load{padding-block:20px;color:var(--soft)}
+#online{display:grid;gap:10px;padding-top:20px}
+</style>
+<main id="home">
+  <div class="pitch"><div class="wrap">
+    <h1>Deux maillots, un joueur</h1>
+    <p class="lead">Dix rounds, une minute chacun. Trouve un footballeur qui a joué dans les deux clubs.</p>
+    <svg class="poster" id="poster" viewBox="0 0 620 250" role="img" aria-label="Deux maillots face à face dans le rond central"></svg>
+  </div></div>
+  <div class="wrap">
+    <p id="load">Chargement des joueurs…</p>
+    <div id="online" hidden><button class="main" id="goNet" type="button">Défier un ami en ligne</button><button class="alt" id="resume" type="button" hidden></button></div>
+    <div class="levels" id="levels" hidden></div>
+    <p class="note" id="note" hidden></p>
+  </div>
+</main>
+
+<style>
+#net .pitch{padding:0 0 22px}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:8px;font:700 20px "Barlow Condensed",sans-serif}
+.back{background:none;border:0;min-height:44px;padding:0 12px 0 0;color:#fff;font:600 18px "Barlow Condensed",sans-serif}
+#net h1{font-size:clamp(36px,9.5vw,56px)}
+#net .lead{margin:8px 0 0;max-width:36em}
+.form{display:grid;gap:12px;padding-block:20px 8px;max-width:520px}
+.form label{font-weight:600;display:grid;gap:6px}
+.field{width:100%;height:54px;border:2px solid var(--ink);border-radius:10px;background:var(--panel);color:var(--ink);font:600 19px Barlow,sans-serif;padding:0 14px}
+.join{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:end;border-top:1px solid var(--line);padding-top:18px;margin-top:8px}
+.join .alt{height:54px;padding:0 20px}
+#jc{text-transform:uppercase;letter-spacing:.12em}
+#code{font:700 clamp(72px,23vw,130px)/1 "Barlow Condensed",sans-serif;letter-spacing:.06em;margin:4px 0 0;user-select:all}
+#link{overflow-wrap:anywhere;font-size:15px;color:var(--soft);user-select:all;margin:0}
+.stat{font-weight:600;margin:0;min-height:26px}
+.stat.err{color:var(--red)}
+.hint{color:var(--soft);font-size:15px;margin:0;max-width:60ch}
+</style>
+<main id="net" hidden>
+  <div class="pitch"><div class="wrap">
+    <div class="bar"><button class="back" id="netBack" type="button">Retour</button></div>
+    <h1 id="netT">Défier un ami</h1>
+    <p class="lead" id="netL">À chaque round, l’un choisit un club, l’autre choisit le deuxième sans connaître le premier. Le premier qui trouve un joueur marque le point.</p>
+    <p id="code" hidden></p>
+  </div></div>
+  <div class="wrap">
+    <div class="form" id="setup">
+      <label for="nick">Ton prénom<input class="field" id="nick" type="text" maxlength="14" autocomplete="given-name"></label>
+      <button class="main" id="create" type="button">Créer une partie</button>
+      <div class="join"><label for="jc">Code reçu<input class="field" id="jc" type="text" maxlength="5" autocomplete="off" autocapitalize="characters" spellcheck="false"></label><button class="alt" id="join" type="button">Rejoindre</button></div>
+    </div>
+    <div class="form" id="waiting" hidden>
+      <button class="main" id="share" type="button">Copier le lien</button>
+      <p id="link"></p>
+    </div>
+    <p class="stat" id="netS" role="status"></p>
+    <p class="hint" id="netH"></p>
+  </div>
+</main>
+
+<style>
+.vs{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:center;padding-bottom:6px;font-size:16px}
+.vs span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vs span:last-child{text-align:right}
+.vs b{font:700 30px/1 "Barlow Condensed",sans-serif;font-variant-numeric:tabular-nums}
+.off{margin:0;padding:8px 16px;background:var(--red);color:#fff;text-align:center;font-weight:600;font-size:15px}
+:root[data-theme=dark] .off{color:#1c0003}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .off{color:#1c0003}}
+#pick .pitch{padding-bottom:16px}
+#pick h1{font-size:clamp(30px,8vw,46px)}
+.chosen{display:flex;align-items:center;gap:12px;margin-top:10px;font-size:17px}
+.chosen svg{width:64px;flex:none}
+.chosen b{display:block;font:700 24px/1.05 "Barlow Condensed",sans-serif}
+.tools{display:grid;grid-template-columns:1fr auto;gap:10px;position:sticky;top:0;background:var(--panel);padding-block:12px;z-index:1}
+#plist h2{font-size:20px;padding:18px 0 4px;color:var(--soft)}
+#plist button{display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center;width:100%;min-height:56px;border:0;border-bottom:1px solid var(--line);background:none;text-align:left;padding:4px 6px}
+#plist button:hover{background:var(--tint)}
+#plist svg{width:42px;height:42px}
+#plist b{font-weight:600;font-size:17px;display:block}
+#plist span{color:var(--soft);font-size:14px}
+#plist i{font:700 26px/1 "Barlow Condensed",sans-serif;font-style:normal;text-align:right;font-variant-numeric:tabular-nums}
+#plist{padding-bottom:110px}
+#plist button[aria-pressed=true]{background:var(--card);color:#1a1a00}#plist button[aria-pressed=true] span{color:#4a4400}
+#okbar{position:fixed;inset:auto 0 0;z-index:2;background:var(--panel);border-top:1px solid var(--line);padding-block:12px}
+#sort{border:0;background:none;color:var(--ink);text-decoration:underline;text-underline-offset:3px;min-height:44px;padding:0;font-weight:600}
+#pwait{padding-block:28px;font-size:18px;max-width:46ch}
+</style>
+<main id="pick" hidden>
+  <div class="pitch"><div class="wrap">
+    <div class="bar"><button class="back quit" type="button">Quitter</button><span id="pr"></span></div>
+    <div class="vs" id="vs1"></div>
+    <h1 id="pt"></h1>
+    <div class="chosen" id="pa"></div>
+  </div></div>
+  <p class="off" hidden></p>
+  <div class="wrap">
+    <p id="pwait" hidden></p>
+    <div id="pbox">
+      <div class="tools"><input class="field" id="pq" type="text" placeholder="Club ou pays" aria-label="Chercher un club ou un pays" autocomplete="off" spellcheck="false"><button class="alt" id="rand" type="button">Au hasard</button></div>
+      <button id="sort" type="button"></button>
+      <div id="plist"></div>
+    </div>
+  </div>
+  <div id="okbar" hidden><div class="wrap"><button class="main" id="okpick" type="button"></button></div></div>
+</main>
+
+<style>
+.dots{display:flex;gap:5px}
+.dots i{width:11px;height:15px;border-radius:2px;background:#ffffff40}
+.dots i.now{background:#fff}.dots i.y{background:var(--card)}.dots i.n{background:var(--deep)}
+.duel{position:relative;display:grid;grid-template-columns:1fr 108px 1fr;align-items:center;padding-block:10px 20px;gap:4px}
+.duel::before{content:"";position:absolute;left:50%;top:-80px;bottom:-20px;border-left:3px solid #ffffff8c}
+.club{text-align:center}
+.club svg{width:min(100%,150px);height:auto;display:block;margin:0 auto}
+.club h2{font-size:clamp(20px,5.6vw,30px);margin-top:4px;min-height:2.04em;display:grid;place-items:center}
+.clock{position:relative;width:108px;height:108px;margin-top:-40px}
+.clock svg{width:100%;height:100%;display:block}
+.clock b{position:absolute;inset:0;display:grid;place-items:center;font:700 46px/1 "Barlow Condensed",sans-serif;font-variant-numeric:tabular-nums}
+.clock.hot b{color:var(--card);animation:pulse 1s infinite}
+@keyframes pulse{50%{transform:scale(1.12)}}
+.count{margin:0;padding:10px 0;background:var(--deep);color:#fff;text-align:center;font-size:17px}
+.count b{font:700 26px/1 "Barlow Condensed",sans-serif;color:var(--card);margin-right:4px}
+.ask{padding-block:14px 30px}
+.ask input{width:100%;height:54px;border:2px solid var(--ink);border-radius:10px;background:var(--panel);color:var(--ink);font:600 19px Barlow,sans-serif;padding:0 14px}
+.ask input::placeholder{color:var(--soft);font-weight:500}
+#sug{list-style:none;margin:6px 0 0;padding:0}
+#sug button{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;min-height:46px;border:0;border-bottom:1px solid var(--line);background:none;text-align:left;font-size:18px;font-weight:600;padding:4px 10px}
+#sug li.on button,#sug button:hover{background:var(--tint)}
+#sug span{color:var(--soft);font-size:14px;font-weight:500;white-space:nowrap}
+#msg{min-height:26px;margin:10px 0 0;font-weight:600;color:var(--red)}
+#skip{border:0;background:none;color:var(--soft);text-decoration:underline;text-underline-offset:3px;min-height:44px;padding:0}
+.shake{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+body.typing .duel{padding-block:0 8px;grid-template-columns:1fr 64px 1fr}
+body.typing .club{display:flex;align-items:center;gap:6px;text-align:left}
+body.typing .club:last-child{flex-direction:row-reverse;text-align:right}
+body.typing .club svg{width:46px;flex:none;margin:0}
+body.typing .club h2{font-size:clamp(15px,4.3vw,18px);min-height:0;margin:0;flex:1;display:block}
+body.typing .clock{width:64px;height:64px;margin:0}body.typing .clock b{font-size:29px}
+body.typing .count{padding:4px 0;font-size:15px}body.typing .count b{font-size:20px}
+body.typing .ask{padding-top:8px}
+body.typing .bar{padding-block:0}body.typing .vs{padding-bottom:0}body.typing .vs b{font-size:22px}
+</style>
+<main id="play" hidden>
+  <div class="pitch"><div class="wrap">
+    <div class="bar"><button class="back quit" type="button">Quitter</button><div class="dots" id="dots" aria-hidden="true"></div><span id="where"></span></div>
+    <div class="vs" id="vs2" hidden></div>
+    <div class="duel">
+      <div class="club" id="ca"></div>
+      <div class="clock" id="clock"><svg viewBox="0 0 108 108" aria-hidden="true"><circle cx="54" cy="54" r="50" fill="var(--grass)" stroke="#ffffff59" stroke-width="5"/><circle id="ring" cx="54" cy="54" r="50" fill="none" stroke="#fff" stroke-width="5" pathLength="100" stroke-dasharray="100" transform="rotate(-90 54 54)"/></svg><b id="sec" role="timer">60</b></div>
+      <div class="club" id="cb"></div>
+    </div>
+  </div></div>
+  <p class="off" hidden></p>
+  <p class="count" id="count"></p>
+  <div class="wrap">
+    <div class="ask" id="ask">
+      <input id="guess" type="text" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false" enterkeyhint="go" placeholder="Nom du joueur" aria-label="Nom du joueur" aria-controls="sug">
+      <ul id="sug"></ul>
+      <p id="msg" role="status"></p>
+      <button id="skip" type="button">Passer et voir les réponses</button>
+    </div>
+<style>
+#result{padding-block:18px 36px}
+#result .big{font-size:38px}
+#result .sub{margin:4px 0 16px;color:var(--soft)}
+.path{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));column-gap:28px}
+.path li{border-bottom:1px solid var(--line);padding:9px 0}
+.path b{font-weight:600;font-size:17px}
+.path div{color:var(--soft);font-size:14.5px}
+.path li.me b{color:var(--ok)}
+#more{margin-top:12px;border:2px solid var(--ink);background:none;border-radius:10px;min-height:46px;padding:0 18px;font-weight:600}
+</style>
+    <section id="result" hidden>
+      <h2 class="big" id="rt"></h2><p class="sub" id="rs"></p>
+      <button class="main" id="next" type="button"></button>
+      <ul class="path" id="answers"></ul>
+      <button id="more" type="button" hidden></button>
+    </section>
+  </div>
+</main>
+
+<style>
+#end .pitch{padding:28px 0;text-align:center}
+#end .score{font:700 clamp(110px,34vw,190px)/.86 "Barlow Condensed",sans-serif;font-variant-numeric:tabular-nums}
+#end .score small{font-size:.4em}
+#end p{margin:8px 0 0;font-size:18px}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding-block:18px 6px}
+.acts .main:first-child{grid-column:1/-1}
+.recap{list-style:none;margin:0;padding:8px 0 40px}
+.recap li{display:grid;grid-template-columns:1fr auto;gap:2px 12px;border-bottom:1px solid var(--line);padding:10px 0}
+.recap b{font-weight:600}.recap span{color:var(--soft);font-size:15px}
+.recap em{font-style:normal;font-weight:600;text-align:right}.recap .y em{color:var(--ok)}.recap .n em{color:var(--red)}
+</style>
+<main id="end" hidden>
+  <p class="off" hidden></p>
+  <div class="pitch"><div class="wrap"><div class="score" id="fs"></div><p id="ft"></p></div></div>
+  <div class="wrap">
+    <div class="acts"><button class="main" id="again" type="button">Rejouer ce niveau</button><button class="alt" id="menu" type="button">Changer de niveau</button><button class="alt" id="copy" type="button">Copier mon score</button></div>
+    <ol class="recap" id="recap"></ol>
+  </div>
+</main>
+
+<script>
+{
+// nom, couleur, couleur 2, motif du maillot, pays
+const CLUBS = [
+  ["Real Madrid", "#fff", "#c9a227", "p", "Espagne"],
+  ["FC Barcelone", "#a50044", "#004d98", "v", "Espagne"],
+  ["Atlético Madrid", "#cb3524", "#fff", "v", "Espagne"],
+  ["Séville FC", "#fff", "#d81e05", "p", "Espagne"],
+  ["Betis Séville", "#0b9a4b", "#fff", "v", "Espagne"],
+  ["Real Sociedad", "#1660ad", "#fff", "v", "Espagne"],
+  ["Villarreal", "#ffe14d", "#0a4d9c", "p", "Espagne"],
+  ["Athletic Bilbao", "#ee2523", "#fff", "v", "Espagne"],
+  ["Valence CF", "#fff", "#111", "p", "Espagne"],
+  ["Espanyol Barcelone", "#1a7fd0", "#fff", "v", "Espagne"],
+  ["Grenade CF", "#c8102e", "#fff", "h", "Espagne"],
+  ["Getafe", "#1450a0", "#fff", "p", "Espagne"],
+  ["Gérone", "#cd2534", "#fff", "v", "Espagne"],
+  ["Celta Vigo", "#8ac3ee", "#c8102e", "p", "Espagne"],
+  ["Rayo Vallecano", "#fff", "#e53027", "d", "Espagne"],
+  ["Manchester City", "#6cabdd", "#fff", "p", "Angleterre"],
+  ["Manchester United", "#da291c", "#111", "p", "Angleterre"],
+  ["Tottenham", "#fff", "#132257", "p", "Angleterre"],
+  ["Arsenal", "#ef0107", "#fff", "s", "Angleterre"],
+  ["Liverpool", "#c8102e", "#f6eb61", "p", "Angleterre"],
+  ["Chelsea", "#034694", "#fff", "p", "Angleterre"],
+  ["Leicester", "#0053a0", "#fdbe11", "p", "Angleterre"],
+  ["West Ham", "#7a263a", "#5cc3ee", "s", "Angleterre"],
+  ["Aston Villa", "#670e36", "#95bfe5", "s", "Angleterre"],
+  ["Brighton", "#0057b8", "#fff", "v", "Angleterre"],
+  ["Everton", "#003399", "#fff", "p", "Angleterre"],
+  ["Newcastle", "#111", "#fff", "v", "Angleterre"],
+  ["Wolverhampton", "#fdb913", "#111", "p", "Angleterre"],
+  ["Southampton", "#d71920", "#fff", "v", "Angleterre"],
+  ["Nottingham Forest", "#dd0000", "#fff", "p", "Angleterre"],
+  ["Crystal Palace", "#1b458f", "#c4122e", "v", "Angleterre"],
+  ["Paris Saint-Germain", "#0b2a5b", "#da291c", "c", "France"],
+  ["Olympique de Marseille", "#fff", "#2faee0", "p", "France"],
+  ["Olympique Lyonnais", "#fff", "#c8102e", "c", "France"],
+  ["AS Monaco", "#e63312", "#fff", "d", "France"],
+  ["Stade Rennais", "#e2001a", "#111", "p", "France"],
+  ["OGC Nice", "#c8102e", "#111", "v", "France"],
+  ["LOSC Lille", "#e01e13", "#1d2b5c", "p", "France"],
+  ["RC Lens", "#ffd400", "#d50a1e", "v", "France"],
+  ["AS Saint-Étienne", "#0a8a43", "#fff", "p", "France"],
+  ["FC Nantes", "#fcd405", "#0a7a3b", "p", "France"],
+  ["Toulouse FC", "#5b2d8e", "#fff", "p", "France"],
+  ["Stade Brestois", "#e2001a", "#fff", "p", "France"],
+  ["Girondins de Bordeaux", "#0d1b46", "#fff", "e", "France"],
+  ["RC Strasbourg", "#0a8fd8", "#fff", "p", "France"],
+  ["Bayern Munich", "#dc052d", "#fff", "p", "Allemagne"],
+  ["Borussia Dortmund", "#fde100", "#111", "p", "Allemagne"],
+  ["Bayer Leverkusen", "#e32221", "#111", "v", "Allemagne"],
+  ["RB Leipzig", "#fff", "#dd0741", "p", "Allemagne"],
+  ["Eintracht Francfort", "#111", "#e1000f", "v", "Allemagne"],
+  ["Hoffenheim", "#1c63b7", "#fff", "p", "Allemagne"],
+  ["Mönchengladbach", "#fff", "#0a7a3b", "p", "Allemagne"],
+  ["Union Berlin", "#d4011d", "#fff", "p", "Allemagne"],
+  ["SC Fribourg", "#d01a22", "#111", "p", "Allemagne"],
+  ["Schalke 04", "#004d9d", "#fff", "p", "Allemagne"],
+  ["VfL Wolfsburg", "#65b32e", "#fff", "p", "Allemagne"],
+  ["FC Cologne", "#fff", "#ed1c24", "h", "Allemagne"],
+  ["VfB Stuttgart", "#fff", "#e32219", "b", "Allemagne"],
+  ["Hertha Berlin", "#005ca9", "#fff", "v", "Allemagne"],
+  ["Mayence 05", "#c3141e", "#fff", "p", "Allemagne"],
+  ["Heidenheim", "#e2001a", "#003b79", "p", "Allemagne"],
+  ["Inter Milan", "#0a64b4", "#111", "v", "Italie"],
+  ["AC Milan", "#e4002b", "#111", "v", "Italie"],
+  ["Juventus", "#fff", "#111", "v", "Italie"],
+  ["AS Rome", "#8e1f2f", "#f0bc42", "p", "Italie"],
+  ["Naples", "#12a0d7", "#fff", "p", "Italie"],
+  ["Lazio Rome", "#87d8f7", "#fff", "p", "Italie"],
+  ["Atalanta Bergame", "#1e71b8", "#111", "v", "Italie"],
+  ["Fiorentina", "#5a2d8f", "#fff", "p", "Italie"],
+  ["Bologne", "#a21c26", "#1a2f48", "v", "Italie"],
+  ["Sassuolo", "#0a9a50", "#111", "v", "Italie"],
+  ["Benfica Lisbonne", "#e30613", "#fff", "p", "Portugal"],
+  ["FC Porto", "#0a4fa3", "#fff", "v", "Portugal"],
+  ["Sporting Portugal", "#0a8052", "#fff", "h", "Portugal"],
+  ["SC Braga", "#dc052d", "#fff", "s", "Portugal"],
+  ["Vitória Guimarães", "#fff", "#111", "p", "Portugal"],
+  ["Ajax Amsterdam", "#fff", "#d2122e", "c", "Pays-Bas"],
+  ["PSV Eindhoven", "#ed1c24", "#fff", "v", "Pays-Bas"],
+  ["Feyenoord Rotterdam", "#e2001a", "#fff", "e2", "Pays-Bas"],
+  ["AZ Alkmaar", "#d9001b", "#fff", "p", "Pays-Bas"],
+  ["Vitesse Arnhem", "#ffd800", "#111", "v", "Pays-Bas"],
+  ["FC Twente", "#d5002b", "#fff", "p", "Pays-Bas"],
+  ["FC Utrecht", "#fff", "#d71920", "d", "Pays-Bas"],
+  ["Club Bruges", "#0067b1", "#111", "v", "Belgique"],
+  ["La Gantoise", "#0a4ea2", "#fff", "p", "Belgique"],
+  ["Anderlecht", "#5a2a82", "#fff", "p", "Belgique"],
+  ["KRC Genk", "#1b4a9c", "#fff", "p", "Belgique"],
+  ["Standard de Liège", "#d7141a", "#fff", "p", "Belgique"],
+  ["Union Saint-Gilloise", "#ffd500", "#0a3d8f", "p", "Belgique"],
+  ["Royal Antwerp", "#d3122a", "#fff", "p", "Belgique"],
+  ["Cercle Bruges", "#0a8a4a", "#111", "v", "Belgique"],
+  ["Zulte Waregem", "#8a1230", "#0a7a3b", "p", "Belgique"],
+  ["Celtic Glasgow", "#0a8a4a", "#fff", "h", "Écosse"],
+  ["Glasgow Rangers", "#1b458f", "#fff", "p", "Écosse"],
+  ["Heart of Midlothian", "#7b1b38", "#fff", "p", "Écosse"],
+  ["Aberdeen", "#d6001c", "#fff", "p", "Écosse"],
+  ["Galatasaray", "#a90432", "#fdb912", "e", "Turquie"],
+  ["Fenerbahçe", "#0a2d6b", "#ffe500", "v", "Turquie"],
+  ["Beşiktaş", "#111", "#fff", "v", "Turquie"],
+  ["Başakşehir", "#f26522", "#1c2f5c", "p", "Turquie"],
+  ["Trabzonspor", "#7a1b3a", "#5bb5e8", "v", "Turquie"],
+  ["Konyaspor", "#0a8a4a", "#fff", "p", "Turquie"],
+  ["Sivasspor", "#d7141a", "#fff", "p", "Turquie"],
+  ["Akhisarspor", "#0a7a3b", "#111", "p", "Turquie"],
+  ["Osmanlıspor", "#5b2d8e", "#f2b500", "p", "Turquie"],
+  ["Samsunspor", "#d7141a", "#fff", "p", "Turquie"],
+  ["Olympiakos", "#e2001a", "#fff", "v", "Grèce"],
+  ["PAOK Salonique", "#111", "#fff", "v", "Grèce"],
+  ["AEK Athènes", "#ffd800", "#111", "p", "Grèce"],
+  ["Panathinaïkos", "#0a7a3b", "#fff", "p", "Grèce"],
+  ["Chakhtar Donetsk", "#f47b20", "#111", "p", "Ukraine"],
+  ["Dynamo Kiev", "#fff", "#0a5cab", "c", "Ukraine"],
+  ["Zorya Louhansk", "#fff", "#111", "p", "Ukraine"],
+  ["Red Bull Salzbourg", "#fff", "#d2002e", "p", "Autriche"],
+  ["Rapid Vienne", "#0a8a4a", "#fff", "p", "Autriche"],
+  ["Sturm Graz", "#fff", "#111", "p", "Autriche"],
+  ["Austria Vienne", "#5a2a82", "#fff", "p", "Autriche"],
+  ["LASK Linz", "#111", "#fff", "v", "Autriche"],
+  ["Wolfsberg", "#fff", "#111", "h", "Autriche"],
+  ["Young Boys Berne", "#ffd800", "#111", "p", "Suisse"],
+  ["FC Bâle", "#d2002e", "#0a4ea2", "e", "Suisse"],
+  ["FC Zurich", "#fff", "#0a5cab", "p", "Suisse"],
+  ["FC Lugano", "#111", "#fff", "p", "Suisse"],
+  ["Servette Genève", "#8a1230", "#fff", "p", "Suisse"],
+  ["Saint-Gall", "#0a8a4a", "#fff", "p", "Suisse"],
+  ["Zénith Saint-Pétersbourg", "#0a9ad6", "#fff", "p", "Russie"],
+  ["CSKA Moscou", "#d2002e", "#0a3d8f", "v", "Russie"],
+  ["Lokomotiv Moscou", "#d2002e", "#0a7a3b", "p", "Russie"],
+  ["Spartak Moscou", "#d2002e", "#fff", "b", "Russie"],
+  ["FK Krasnodar", "#0a4a2f", "#111", "p", "Russie"],
+  ["FK Rostov", "#ffd800", "#0a5cab", "p", "Russie"],
+  ["FC Copenhague", "#fff", "#0a4ea2", "p", "Danemark"],
+  ["FC Midtjylland", "#111", "#d2002e", "p", "Danemark"],
+  ["FC Nordsjælland", "#d2002e", "#ffd800", "p", "Danemark"],
+  ["Brøndby", "#ffd800", "#0a3d8f", "p", "Danemark"],
+  ["Malmö FF", "#8fc8ee", "#fff", "p", "Suède"],
+  ["Djurgården", "#6fb4e4", "#0a2d6b", "v", "Suède"],
+  ["IF Elfsborg", "#ffd800", "#111", "p", "Suède"],
+  ["BK Häcken", "#ffd800", "#111", "v", "Suède"],
+  ["Bodø/Glimt", "#ffd800", "#111", "p", "Norvège"],
+  ["Molde FK", "#0a4ea2", "#fff", "p", "Norvège"],
+  ["Rosenborg", "#fff", "#111", "p", "Norvège"],
+  ["HJK Helsinki", "#0a4ea2", "#fff", "v", "Finlande"],
+  ["Étoile rouge de Belgrade", "#d2002e", "#fff", "v", "Serbie"],
+  ["Partizan Belgrade", "#111", "#fff", "v", "Serbie"],
+  ["Dinamo Zagreb", "#0a4ea2", "#fff", "p", "Croatie"],
+  ["HNK Rijeka", "#fff", "#5bb5e8", "p", "Croatie"],
+  ["Olimpija Ljubljana", "#0a8a4a", "#fff", "p", "Slovénie"],
+  ["NK Maribor", "#5a2a82", "#ffd800", "p", "Slovénie"],
+  ["Slavia Prague", "#d2002e", "#fff", "e", "Tchéquie"],
+  ["Sparta Prague", "#7a1230", "#fff", "p", "Tchéquie"],
+  ["Viktoria Plzeň", "#d2002e", "#0a4ea2", "v", "Tchéquie"],
+  ["Slovan Liberec", "#0a4ea2", "#fff", "p", "Tchéquie"],
+  ["Slovan Bratislava", "#7ab8e8", "#fff", "p", "Slovaquie"],
+  ["Spartak Trnava", "#d2002e", "#111", "p", "Slovaquie"],
+  ["Ferencváros", "#0a7a3b", "#fff", "v", "Hongrie"],
+  ["Legia Varsovie", "#fff", "#0a7a3b", "b", "Pologne"],
+  ["Lech Poznań", "#0a4ea2", "#fff", "p", "Pologne"],
+  ["Jagiellonia Białystok", "#ffd800", "#d2002e", "v", "Pologne"],
+  ["FCSB (Steaua Bucarest)", "#d2002e", "#0a3d8f", "p", "Roumanie"],
+  ["CFR Cluj", "#7a1230", "#fff", "p", "Roumanie"],
+  ["Ludogorets", "#0a7a3b", "#fff", "p", "Bulgarie"],
+  ["CSKA Sofia", "#d2002e", "#fff", "p", "Bulgarie"],
+  ["APOEL Nicosie", "#ffd800", "#0a4ea2", "p", "Chypre"],
+  ["Omonia Nicosie", "#0a8a4a", "#fff", "p", "Chypre"],
+  ["Apollon Limassol", "#0a4ea2", "#fff", "p", "Chypre"],
+  ["Maccabi Tel-Aviv", "#ffd800", "#0a4ea2", "p", "Israël"],
+  ["Maccabi Haïfa", "#0a8a4a", "#fff", "p", "Israël"],
+  ["Hapoël Beer-Sheva", "#d2002e", "#fff", "p", "Israël"],
+  ["Sheriff Tiraspol", "#ffd800", "#111", "p", "Moldavie"],
+  ["Qarabağ", "#111", "#fff", "p", "Azerbaïdjan"],
+  ["FK Astana", "#ffd800", "#14a5c4", "p", "Kazakhstan"],
+  ["BATE Borisov", "#ffd800", "#0a4ea2", "p", "Biélorussie"]
+];
+const SECS = 60, ROUNDS = 10;
+// min/max : réponses possibles ; fame/need : au moins `need` réponses assez connues, pour rester trouvable
+// abroad : nombre de rounds sur 10 qui opposent des clubs de deux pays différents
+const LEVELS = [
+  {id:'facile',   name:'Facile',    txt:'16 joueurs possibles ou plus', min:16, max:999, fame:20, need:3, abroad:5},
+  {id:'moyen',    name:'Moyen',     txt:'8 à 15 joueurs possibles',     min:8,  max:15,  fame:30, need:2, abroad:8},
+  {id:'difficile',name:'Difficile', txt:'3 à 7 joueurs possibles',      min:3,  max:7,   fame:35, need:1, abroad:9},
+  {id:'hardcore', name:'Hardcore',  txt:'1 ou 2 joueurs possibles',     min:1,  max:2,   fame:20, need:1, abroad:9}];
+// orthographes françaises que la base écrit autrement
+const ALIAS = {'andriy shevchenko':'andrei chevtchenko','andrey arshavin':'andrei archavine','yuri zhirkov':'iouri jirkov','roman pavlyuchenko':'pavlioutchenko','mykhaylo mudryk':'moudryk','oleksandr zinchenko':'zintchenko','anatoliy tymoshchuk':'timochtchouk','aleksandr kerzhakov':'kerjakov','andriy yarmolenko':'iarmolenko','roman yaremchuk':'iaremtchouk','aleksandr golovin':'golovine','igor akinfeev':'akinfeiev','sergiy rebrov':'serguei rebrov','aleksandr hleb':'alexander hleb','khvicha kvaratskhelia':'kvaradona','sokratis papastathopoulos':'sokratis'};
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+const norm = s => s.replace(/[øØ]/g,'o').replace(/[łŁ]/g,'l').replace(/[đĐ]/g,'d').replace(/ı/g,'i').replace(/ß/g,'ss').replace(/æ/g,'ae').replace(/œ/g,'oe').replace(/ð/g,'d').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+const store = {get(k,d){try{return JSON.parse(localStorage.getItem('2m1j-'+k)) ?? d}catch{return d}}, set(k,v){try{localStorage.setItem('2m1j-'+k,JSON.stringify(v))}catch{}}};
+
+/* ---------- maillots ---------- */
+const SHIRT = 'M34 12 L50 6 Q60 16 70 6 L86 12 L114 34 L101 55 L88 46 L89 110 Q60 116 31 110 L32 46 L19 55 L6 34 Z';
+let uid = 0;
+function shirt(i){
+  const [, a, b, t] = CLUBS[i], id = 's' + (uid++), r = (x,y,w,h,f=b) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}"/>`;
+  const pat = {
+    v: [37,55,73].map(x=>r(x,0,9,120)).join(''),
+    h: [30,54,78,102].map(y=>r(0,y,120,12)).join(''),
+    s: `<path d="M0 0H33V120H0ZM87 0H120V120H87Z" fill="${b}"/>`,
+    d: `<path d="M20 0H56L120 90V130Z" fill="${b}"/>`,
+    c: r(47,0,26,120), b: r(0,46,120,16), e: r(60,0,60,120), e2: r(60,0,60,120),
+    p: `<path d="M4 33L8 27L30 50L20 58ZM116 33L112 27L90 50L100 58Z" fill="${b}"/>`}[t] || '';
+  return `<svg viewBox="0 0 120 122" aria-hidden="true"><defs><clipPath id="${id}"><path d="${SHIRT}"/></clipPath></defs><ellipse cx="62" cy="115" rx="34" ry="5" fill="#0003"/><g clip-path="url(#${id})">${r(0,0,120,120,a)}${pat}<path d="M89 110V46L101 55L114 34L86 12Q80 60 72 114Z" fill="#0002"/><path d="M34 12L32 46V112H37Q40 60 40 10Z" fill="#fff3"/><path d="M50 6Q60 16 70 6" fill="none" stroke="${b}" stroke-width="7"/></g><path d="${SHIRT}" fill="none" stroke="#0005" stroke-width="1.5" stroke-linejoin="round"/></svg>`;
+}
+const nested = (i,x,y,w,rot) => `<g transform="translate(${x} ${y}) rotate(${rot} ${w/2} ${w/2})">${shirt(i).replace('<svg ',`<svg width="${w}" height="${w}" `)}</g>`;
+const club = i => CLUBS.findIndex(c => c[0] === i);
+
+/* ---------- données ---------- */
+let players = [], pools = {}, partners = new Map();
+const keyOf = (a,b) => Math.min(a,b) + '-' + Math.max(a,b);
+const land = i => CLUBS[i][4];
+function parse(txt){
+  players = txt.trim().split(/\r?\n/).slice(1).map(l => {
+    const m = l.match(/^(?:"((?:[^"]|"")*)"|([^;]*));([^;]*);([^;]*);(.*)$/); if (!m) return null;
+    const name = (m[1] ?? m[2]).replace(/""/g,'"'), n = norm(name), c = {};
+    for (const x of m[5].split(' ')) { const [k,y] = x.split(':'); c[k] = y; }
+    return {name, born:m[3], fame:+m[4], c, n:' ' + n + (ALIAS[n] ? ' ' + ALIAS[n] : '')};
+  }).filter(Boolean);
+  const pairs = new Map();
+  for (const p of players) {
+    const k = Object.keys(p.c).map(Number);
+    for (let i = 0; i < k.length; i++) for (let j = i+1; j < k.length; j++) {
+      const key = Math.min(k[i],k[j]) + '-' + Math.max(k[i],k[j]);
+      (pairs.get(key) || pairs.set(key,[]).get(key)).push(p.fame);
+    }
+  }
+  for (const [key,f] of pairs) partners.set(key, f.length);
+  for (const L of LEVELS) pools[L.id] = [];
+  for (const [key,f] of pairs) {
+    const L = LEVELS.find(l => f.length >= l.min && f.length <= l.max);
+    if (f.filter(x => x >= L.fame).length >= L.need) {
+      f.sort((x,y) => y-x);
+      pools[L.id].push({key, w: 10 + f[0] + (f[1]||0) + (f[2]||0)});
+    }
+  }
+}
+const answers = (a,b) => players.filter(p => p.c[a] && p.c[b]);
+const years = s => s.split(',').map(r => r.split('-').map(y => (+y > 60 ? '19' : '20') + y).join('–')).join(', ');
+
+function draw(L){
+  const seen = store.get('vus',[]), out = [], clubs = new Set(), lands = {};
+  const bag = pools[L.id].map(p => {
+    const [a,b] = p.key.split('-').map(Number), x = [land(a),land(b)].sort();
+    return {key:p.key, a, b, abroad: x[0] !== x[1], duo: x.join(), r: Math.pow(Math.random(), 1/p.w) - (seen.includes(p.key) ? 1 : 0)};
+  }).sort((x,y) => y.r - x.r);
+  // d'abord le quota international, puis le reste ; on ne relâche les limites que s'il manque des rounds
+  const fill = (n, ok) => { for (const p of bag) { if (out.length >= n) return; if (!out.includes(p) && ok(p)) { out.push(p); clubs.add(p.a).add(p.b); lands[p.duo] = (lands[p.duo]||0) + 1; } } };
+  const fresh = p => !clubs.has(p.a) && !clubs.has(p.b);
+  fill(L.abroad, p => p.abroad && fresh(p) && (lands[p.duo]||0) < 2);
+  fill(L.abroad, p => p.abroad && fresh(p));
+  fill(ROUNDS, p => !p.abroad && fresh(p) && (lands[p.duo]||0) < 2);
+  fill(ROUNDS, fresh); fill(ROUNDS, () => true);
+  store.set('vus', [...out.map(o => o.key), ...seen].slice(0, 90));
+  return out.sort(() => Math.random() - .5).map(p => Math.random() < .5 ? {key:p.key,a:p.a,b:p.b} : {key:p.key,a:p.b,b:p.a});
+}
+
+/* ---------- partie ---------- */
+let S = {view:'home'}, tick = 0, hits = [], sel = 0;
+function show(v){ S.view = v; for (const x of ['home','net','pick','play','end']) $(x).hidden = x !== v; document.body.classList.remove('typing'); scrollTo(0,0); }
+
+function home(){
+  clearInterval(tick); S = {view:'home'}; show('home'); offerResume();
+  const best = store.get('best',{}), demo = [['Real Madrid','FC Barcelone'],['Arsenal','AC Milan'],['Benfica Lisbonne','AS Monaco'],['Celtic Glasgow','Juventus']];
+  $('levels').innerHTML = LEVELS.map((L,i) => `<button class="lv" type="button" data-l="${i}">${shirt(club(demo[i][0]))}<div><b>${L.name}</b><span>${L.txt}</span></div><i>${best[L.id] ? `<strong>${best[L.id].s}/10</strong>record` : ''}</i></button>`).join('');
+}
+function start(i){ S = {view:'play', level:i, rounds:draw(LEVELS[i]), i:0}; show('play'); round(); }
+function round(){
+  const r = S.rounds[S.i];
+  $('guess').disabled = $('next').disabled = $('skip').hidden = false;
+  r.end = Date.now() + SECS*1000; r.done = false; r.miss = [];
+  paint(); $('guess').focus({preventScroll:true});
+}
+function paint(){
+  const r = S.rounds[S.i], n = answers(r.a,r.b).length;
+  $('where').textContent = `Round ${S.i+1}/${ROUNDS}`;
+  $('dots').hidden = !!S.net; $('vs2').hidden = !S.net;
+  if (!S.net) $('dots').innerHTML = S.rounds.map((x,j) => `<i class="${x.done ? (x.found ? 'y':'n') : j === S.i ? 'now' : ''}"></i>`).join('');
+  $('ca').innerHTML = shirt(r.a) + `<h2>${esc(CLUBS[r.a][0])}</h2>`;
+  $('cb').innerHTML = shirt(r.b) + `<h2>${esc(CLUBS[r.b][0])}</h2>`;
+  $('count').innerHTML = `<b>${n}</b> ${n > 1 ? 'réponses possibles' : 'réponse possible'}`;
+  $('guess').value = ''; $('msg').textContent = ''; suggest();
+  $('ask').hidden = r.done; $('result').hidden = !r.done;
+  clearInterval(tick);
+  if (r.done) reveal(); else { tick = setInterval(clock,100); }
+  clock();
+}
+function clock(){
+  const r = S.rounds[S.i], left = r.done ? r.left : Math.max(0, r.end - Date.now());
+  $('sec').textContent = Math.ceil(left/1000);
+  $('ring').style.strokeDashoffset = 100 - left/SECS/10;
+  $('clock').classList.toggle('hot', !r.done && left <= 10000);
+  if (!r.done && left <= 0) finish(null);
+}
+function finish(p, skipped){
+  const r = S.rounds[S.i]; if (r.done) return;
+  if (S.net) return netAnswer(r, p, skipped);
+  r.left = Math.max(0, r.end - Date.now()); r.time = Math.min(SECS, Math.round((SECS*1000 - r.left)/1000));
+  r.done = true; r.found = p ? p.name : null; r.born = p?.born; r.skipped = !!skipped;
+  $('guess').blur(); document.body.classList.remove('typing'); paint(); scrollTo(0,0);
+}
+function reveal(){
+  const r = S.rounds[S.i], list = answers(r.a,r.b), me = p => p.name === r.found && p.born === r.born;
+  $('rt').textContent = r.found ? `But ! ${r.found}` : r.skipped ? 'Round passé' : 'Temps écoulé';
+  $('rs').textContent = r.found ? `Trouvé en ${r.time} s.` + (list.length > 1 ? ' Les autres réponses :' : ' C’était la seule réponse.') : list.length > 1 ? 'Il fallait citer l’un de ces joueurs :' : 'Il fallait citer ce joueur :';
+  $('next').textContent = S.i + 1 < ROUNDS ? 'Round suivant' : 'Voir mon score';
+  if (S.net) netReveal(r, list.length);
+  list.sort((x,y) => me(y) - me(x) || y.fame - x.fame);
+  const li = p => `<li class="${me(p) ? 'me' : ''}"><b>${esc(p.name)}</b>${[r.a,r.b].map(c => `<div>${esc(CLUBS[c][0])} ${years(p.c[c])}</div>`).join('')}</li>`;
+  $('answers').innerHTML = list.slice(0,8).map(li).join('');
+  $('more').hidden = list.length <= 8; $('more').textContent = `Voir les ${list.length} réponses`;
+  $('more').onclick = () => { $('answers').innerHTML = list.map(li).join(''); $('more').hidden = true; };
+}
+function next(){ if (S.net) return netReady(); if (++S.i < ROUNDS) round(); else end(); }
+function end(){
+  clearInterval(tick); show('end');
+  $('again').textContent = 'Rejouer ce niveau'; $('again').disabled = false; $('menu').textContent = 'Changer de niveau';
+  const L = LEVELS[S.level], s = S.rounds.filter(r => r.found).length, t = S.rounds.reduce((n,r) => n + (r.found ? r.time : 0), 0), best = store.get('best',{});
+  const rec = !S.saved && s > 0 && (!best[L.id] || s > best[L.id].s);
+  if (rec) { best[L.id] = {s}; store.set('best',best); }
+  S.saved = true;
+  $('fs').innerHTML = `${s}<small>/10</small>`;
+  $('ft').textContent = `Niveau ${L.name.toLowerCase()}` + (s ? `, ${Math.round(t/s)} s en moyenne par bonne réponse` : '') + (rec ? '. Nouveau record !' : '.');
+  $('recap').innerHTML = S.rounds.map(r => `<li class="${r.found ? 'y':'n'}"><b>${esc(CLUBS[r.a][0])} et ${esc(CLUBS[r.b][0])}</b><em>${r.found ? r.time + ' s' : 'Raté'}</em><span>${r.found ? esc(r.found) : 'Par exemple ' + esc(answers(r.a,r.b)[0].name)}</span></li>`).join('');
+  $('copy').textContent = 'Copier mon score';
+}
+
+/* ---------- saisie ---------- */
+function dist(a,b){ // distance d'édition, bornée à 2
+  if (Math.abs(a.length-b.length) > 2) return 3;
+  let p = [...Array(b.length+1).keys()];
+  for (let i = 1; i <= a.length; i++) { const c = [i]; for (let j = 1; j <= b.length; j++) c[j] = Math.min(p[j]+1, c[j-1]+1, p[j-1] + (a[i-1] !== b[j-1])); p = c; }
+  return p[b.length];
+}
+function search(q){
+  const t = norm(q).split(' ').filter(Boolean); if (t.join('').length < 3) return [];
+  const out = [];
+  for (const p of players) if (t.every(x => p.n.includes(' ' + x)) && !out.some(o => o.n === p.n)) { out.push(p); if (out.length === 40) break; }
+  // le nom exact passe devant les simples débuts de nom
+  out.sort((x,y) => t.every(k => (y.n+' ').includes(' '+k+' ')) - t.every(k => (x.n+' ').includes(' '+k+' ')));
+  if (!out.length && t.join('').length > 4) {
+    const near = [], had = new Set();
+    for (const p of players) { const w = p.n.trim().split(' '); let d = 0; for (const x of t) { const m = Math.min(...w.map(y => dist(x, y))); d += m > (x.length > 6 ? 2 : 1) ? 9 : m; } if (d < 4 && !had.has(p.n)) { had.add(p.n); near.push([d,p]); } }
+    near.sort((x,y) => x[0]-y[0]); return near.slice(0,5).map(x => x[1]);
+  }
+  return out.slice(0,5);
+}
+const twins = p => players.filter(x => x.n === p.n).length;
+function suggest(){
+  const q = $('guess').value; hits = search(q); sel = 0;
+  $('sug').innerHTML = hits.map((p,i) => `<li class="${i ? '' : 'on'}"><button type="button" data-i="${i}">${esc(p.name)}<span>${twins(p) > 1 ? twins(p) + ' joueurs de ce nom' : p.born ? 'né en ' + esc(p.born) : ''}</span></button></li>`).join('');
+}
+function submit(p){
+  const r = S.rounds[S.i]; if (!p || r.done || r.sent) return;
+  // homonymes : si l'un d'eux convient, c'est bon
+  p = players.find(x => x.n === p.n && x.c[r.a] && x.c[r.b]) || p;
+  const a = p.c[r.a], b = p.c[r.b];
+  if (a && b) return finish(p);
+  const A = CLUBS[r.a][0], B = CLUBS[r.b][0];
+  $('msg').textContent = a || b ? `${p.name} : ${a ? A : B} oui, ${a ? B : A} non.` : `${p.name} n’a joué dans aucun des deux.`;
+  $('guess').value = ''; suggest(); $('guess').focus({preventScroll:true});
+  $('guess').classList.remove('shake'); void $('guess').offsetWidth; $('guess').classList.add('shake');
+}
+$('guess').addEventListener('input', () => { $('msg').textContent = $('guess').value && norm($('guess').value).replace(/ /g,'').length > 4 && !search($('guess').value).length ? 'Aucun joueur de ce nom dans la base.' : ''; suggest(); });
+$('guess').addEventListener('focus', () => { if (matchMedia('(pointer:coarse)').matches) { document.body.classList.add('typing'); setTimeout(() => scrollTo(0,0), 80); } });
+$('guess').addEventListener('blur', () => setTimeout(() => { if (document.activeElement !== $('guess')) document.body.classList.remove('typing'); }, 200));
+$('guess').addEventListener('keydown', e => {
+  if (e.key === 'Enter') { e.preventDefault(); submit(hits[sel]); }
+  else if (/^Arrow(Up|Down)$/.test(e.key) && hits.length) { e.preventDefault(); sel = (sel + (e.key === 'ArrowDown' ? 1 : hits.length-1)) % hits.length; [...$('sug').children].forEach((l,i) => l.classList.toggle('on', i === sel)); }
+});
+$('sug').addEventListener('pointerdown', e => e.preventDefault());
+$('sug').addEventListener('click', e => { const b = e.target.closest('button'); if (b) submit(hits[+b.dataset.i]); });
+$('levels').addEventListener('click', e => { const b = e.target.closest('button'); if (b) start(+b.dataset.l); });
+$('skip').addEventListener('click', () => finish(null, true));
+$('next').addEventListener('click', next);
+for (const b of document.querySelectorAll('.quit')) b.addEventListener('click', () => {
+  if (!S.net || b.dataset.sure) { delete b.dataset.sure; b.textContent = 'Quitter'; return S.net ? leave() : home(); }
+  b.dataset.sure = 1; b.textContent = 'Quitter la partie ?'; setTimeout(() => { delete b.dataset.sure; b.textContent = 'Quitter'; }, 3000);
+});
+$('menu').addEventListener('click', () => S.net ? leave() : home());
+$('again').addEventListener('click', () => S.net ? netReady() : start(S.level));
+$('copy').addEventListener('click', async () => {
+  const txt = S.net ? netScoreText() : `Deux maillots, un joueur, niveau ${LEVELS[S.level].name.toLowerCase()} : ${S.rounds.filter(r => r.found).length}/10\n` + S.rounds.map(r => r.found ? '🟩' : '🟥').join('');
+  try { await navigator.clipboard.writeText(txt); $('copy').textContent = 'Copié'; } catch { $('copy').textContent = 'Copie impossible ici'; }
+});
+
+/* ---------- en ligne ----------
+   L'hôte tient l'état officiel N.s et l'envoie en entier à chaque changement.
+   L'invité renvoie sa dernière action, numérotée. Chaque message remplace le précédent :
+   une coupure se répare donc en renvoyant le dernier. */
+const ONLINE_URL = 'https://claude.ai/artifact/4uPdP8zP75bH1GxfHscMmg';
+const inClaude = !!window.claude?.use, LETTERS = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789', READY_S = 20;
+const pid = store.get('pid', null) || Math.random().toString(36).slice(2, 12); store.set('pid', pid);
+let N = null;
+const MYSTERY = `<svg viewBox="0 0 120 122" aria-hidden="true"><path d="${SHIRT}" fill="var(--deep)" stroke="#fff" stroke-width="3" stroke-dasharray="7 5" stroke-linejoin="round"/><text x="60" y="84" text-anchor="middle" fill="#fff" font-family="Barlow Condensed,sans-serif" font-weight="700" font-size="58">?</text></svg>`;
+
+const hashCode = () => (location.hash.match(/^#partie-([A-Za-z0-9]{5})$/)?.[1] || '').toUpperCase();
+const linkFor = code => (inClaude ? ONLINE_URL : location.href.split('#')[0]) + '#partie-' + code;
+const setHash = h => { try { history.replaceState(null, '', h || location.pathname + location.search); } catch {} };
+const clean = s => String(s ?? '').replace(/\s+/g,' ').trim().slice(0,14);
+
+/* deux transports, même interface : set(objet) envoie, onMsg(objet|null) reçoit, close() */
+async function openRoom(code, host, onMsg, onStat){ // dans Claude
+  const room = await Promise.race([window.claude.use('room'), new Promise(r => setTimeout(r, 20000, null))]);
+  if (!room) throw Error('ferme');
+  const r = await room.join('dm-' + code.toLowerCase()); let last = null, had = false;
+  const fail = () => { onStat('Connexion au direct perdue. Reviens à l’accueil puis reprends la partie.', true); onMsg(null); };
+  r.onPeers(({peers}) => {
+    const all = peers.filter(p => !p.sameTab && p.presence.dm && !!p.presence.dm.h !== host).sort((x,y) => y.updatedAt - x.updatedAt);
+    const p = host && N?.s.g ? all.find(x => x.presence.dm.pid === N.s.g) : all[0];
+    if (!p) { if (had) { had = false; last = null; onMsg(null); } return; }
+    if (p.presence.dm !== last) { had = true; last = p.presence.dm; onMsg(last); }
+  }, fail);
+  return {set: o => r.presence({dm: o}).catch(() => {}), close: () => r.leave().catch(() => {})};
+}
+async function openPeer(code, host, onMsg, onStat){ // page hébergée ailleurs : liaison directe entre navigateurs
+  if (!window.Peer) await new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'peerjs.min.js'; s.onload = ok; s.onerror = () => no(Error('script')); document.head.append(s); });
+  const id = 'deux-maillots-' + code; let out = null, conns = new Set(), closed = false, peer, main = null, tried = 0;
+  const send = c => { if (c.open && out) c.send(out); };
+  function wire(c){
+    c.on('open', () => { conns.add(c); send(c); });
+    c.on('data', d => {
+      if (!d || typeof d !== 'object') return; c.heard = Date.now();
+      if (host && N?.s.g && d.pid !== N.s.g) return send(c);
+      main = c; if (!d.ping) onMsg(d);
+    });
+    c.on('close', () => drop(c)); c.on('error', () => drop(c));
+  }
+  function drop(c){ conns.delete(c); if (main === c) { main = null; onMsg(null); } if (!host && !closed) setTimeout(dial, 1500); }
+  function dial(){ if (!closed && peer.open && !conns.size && Date.now() - tried > 1400) { tried = Date.now(); wire(peer.connect(id, {reliable:true})); } }
+  function open(){
+    peer = host ? new Peer(id, window.PEER_OPTS) : new Peer(window.PEER_OPTS);
+    peer.on('open', () => { if (host) onStat(''); else dial(); });
+    peer.on('connection', wire);
+    peer.on('disconnected', () => { if (!closed && !peer.destroyed) setTimeout(() => { try { peer.reconnect(); } catch {} }, 1500); });
+    peer.on('error', e => {
+      if (closed) return;
+      if (e.type === 'peer-unavailable') { onStat('Personne avec ce code pour l’instant. Vérifie-le, ou attends que ton ami ouvre la partie.', true); setTimeout(dial, 3000); }
+      else if (e.type === 'unavailable-id') { peer.destroy(); setTimeout(() => closed || open(), 3000); }
+      else if (!conns.size) onStat('Connexion difficile. Nouvel essai…', true);
+    });
+  }
+  open();
+  const beat = setInterval(() => {
+    for (const c of conns) { if (c.open) c.send({ping:1, pid}); if (c.heard && Date.now() - c.heard > 13000) { c.close(); drop(c); } }
+    if (!host && Date.now() - tried > 7000) dial();
+  }, 4000);
+  return {set: o => { out = o; conns.forEach(send); }, close: () => { closed = true; clearInterval(beat); setTimeout(() => peer.destroy(), 300); }};
+}
+
+/* ---- salon ---- */
+function stat(t, err){ $('netS').textContent = t; $('netS').classList.toggle('err', !!err); }
+function lobby(code){
+  clearInterval(tick); S = {view:'net'}; show('net');
+  $('setup').hidden = false; $('waiting').hidden = $('code').hidden = true; $('netL').hidden = false; $('netT').textContent = code ? 'Rejoins la partie' : 'Défier un ami';
+  $('nick').value = store.get('nom',''); $('jc').value = code || ''; stat('');
+  $('netH').textContent = inClaude ? 'Sur cette page Claude, ton ami a besoin d’un compte Claude et d’une invitation par e-mail (menu Partager).' : '';
+  $('create').className = code ? 'alt' : 'main'; $('join').className = code ? 'main' : 'alt'; $('join').style.width = 'auto';
+}
+async function connect(host, code, saved){
+  const name = clean($('nick').value) || saved?.name || (host ? 'Joueur 1' : 'Joueur 2'); store.set('nom', name);
+  N?.t?.close();
+  const me = N = {host, me: host ? 0 : 1, code, name, k: 0, s: saved?.s || {v:1, ph:'lobby', k:0, g:'', names:[name,''], start:0}};
+  setHash('#partie-' + code);
+  $('setup').hidden = true; $('waiting').hidden = !host; $('code').hidden = false; $('code').textContent = code; $('netL').hidden = true;
+  $('netT').textContent = host ? 'Envoie ce code à ton ami' : 'Partie'; $('link').textContent = linkFor(code); $('share').textContent = !inClaude && navigator.share ? 'Partager le lien' : 'Copier le lien';
+  stat(host ? 'En attente de ton ami…' : 'Connexion à la partie…');
+  try {
+    const t = await (inClaude ? openRoom : openPeer)(code, host, m => { if (N === me) m ? receive(m) : lost(true); }, (x,e) => { if (N === me && x) stat(x,e); });
+    if (N !== me) return t.close();
+    N.t = t; push();
+    if (host && N.s.ph !== 'lobby') changed();
+    if (!host) setTimeout(() => { if (N === me && !N.seen) stat('Personne avec ce code pour l’instant. Vérifie-le, ou attends que ton ami ouvre la partie.', true); }, 9000);
+  } catch {
+    if (N !== me) return; N = null; $('setup').hidden = false; $('waiting').hidden = $('code').hidden = true;
+    stat(inClaude ? 'Le direct n’est pas disponible ici. Il faut être connecté à Claude et invité par e-mail sur cette page.' : 'Impossible de lancer la connexion. Recharge la page et réessaie.', true);
+  }
+}
+// club 1 secret : l'invité qui choisit en second ne reçoit que le nombre de réponses par club
+const counts = s => CLUBS.map((c,i) => canPair(s, s.A, i) ? partners.get(keyOf(s.A,i)) : 0);
+const forGuest = s => s.ph === 'second' && firstOf(s) === 0 ? {...s, A:null, cnt:counts(s)} : s;
+function push(){ N.t?.set(N.host ? {h:1, pid, s:forGuest(N.s)} : {pid, n:N.name, a:N.a || null}); }
+function keep(){ store.set('net', {host:N.host, code:N.code, name:N.name, s:N.host ? N.s : null, at:Date.now()}); }
+function offerResume(){
+  const r = store.get('net', null), b = $('resume'); b.hidden = !(r && Date.now() - r.at < 72e5);
+  if (!b.hidden) { b.textContent = 'Reprendre la partie ' + r.code; b.onclick = () => { lobby(); $('nick').value = r.name; connect(r.host, r.code, r); }; }
+}
+function leave(){ lost(false); N?.t?.close(); N = null; clearTimeout(timer); store.set('net', null); setHash(''); home(); }
+function lost(yes){
+  if (N) N.away = yes; const who = N ? other() : '';
+  for (const e of document.querySelectorAll('.off')) { e.hidden = !yes || !who; e.textContent = `Connexion perdue avec ${who}. La partie reprendra à son retour.`; }
+}
+const byKey = (k,a,b) => players.find(p => p.name + '|' + p.born === k && p.c[a] && p.c[b]);
+const other = () => N.s.names?.[1 - N.me] || '';
+
+function receive(m){
+  if (N.host) {
+    const s = N.s, pidIn = String(m.pid || '');
+    if (!s.g && pidIn) { s.g = pidIn; s.names = [N.name, clean(m.n) || 'Joueur 2']; if (s.names[0] === s.names[1]) s.names[1] = s.names[1].slice(0,12) + ' 2'; fresh(0); changed(); }
+    if (pidIn !== s.g) return;
+    if (N.away) { lost(false); push(); }
+    const a = m.a; if (a && a.k > s.k) { s.k = a.k; act(1, a); changed(); }
+  } else {
+    const s = m.s; if (!s || typeof s !== 'object') return;
+    N.seen = true;
+    if (s.g && s.g !== pid) { N.t.close(); N = null; $('code').hidden = true; $('setup').hidden = false; return stat('Cette partie a déjà deux joueurs.', true); }
+    lost(false); N.k = Math.max(N.k, s.k); N.s = s;
+    if (s.ph !== 'lobby') { keep(); netView(); }
+  }
+}
+function doAct(a){ // mon action : appliquée tout de suite chez l'hôte, envoyée sinon
+  a.r = N.s.r; if (N.host) { act(0, a); changed(); } else { N.a = {...a, k: ++N.k}; push(); }
+}
+function changed(){ N.s = JSON.parse(JSON.stringify(N.s)); push(); keep(); netView(); }
+
+/* ---- règles, chez l'hôte seulement ---- */
+let timer = 0;
+const firstOf = s => (s.r + s.start) % 2;
+function fresh(starter){ Object.assign(N.s, {ph:'first', r:0, sc:[0,0], A:null, B:null, hist:[], start:starter, rd:[0,0], up:[0,0], f:[null,null]}); }
+const canPair = (s,a,b) => partners.has(keyOf(a,b)) && !s.hist.some(h => keyOf(h.a,h.b) === keyOf(a,b));
+function act(who, a){
+  const s = N.s; if (a.r !== s.r) return;
+  if (a.t === 'pick' && CLUBS[a.c]) {
+    if (s.ph === 'first' && who === firstOf(s)) { s.A = a.c; s.ph = 'second'; }
+    else if (s.ph === 'second' && who !== firstOf(s) && canPair(s, s.A, a.c)) {
+      s.B = a.c; s.ph = 'play'; s.f = [null,null]; s.up = [0,0];
+    }
+  } else if (s.ph === 'play' && a.t === 'found') {
+    if (s.f[who] || !byKey(a.p, s.A, s.B)) return;
+    s.f[who] = {p:a.p, ms:Math.min(SECS*1000, Math.max(0, +a.ms || 0))};
+    clearTimeout(timer); timer = setTimeout(settle, 700); // court délai : l'autre a pu trouver juste avant
+  } else if (s.ph === 'play' && a.t === 'up') { s.up[who] = 1; if (s.up[0] && s.up[1] && !s.f[0] && !s.f[1]) settle(true); }
+  else if (a.t === 'ok' && (s.ph === 'reveal' || s.ph === 'end')) { s.rd[who] = 1; if (s.rd[0] && s.rd[1]) go(); }
+}
+function settle(quiet){
+  if (!N?.host || N.s.ph !== 'play') return; clearTimeout(timer);
+  const s = N.s, [x,y] = s.f, w = x && y ? (y.ms < x.ms ? 1 : 0) : x ? 0 : y ? 1 : -1;
+  if (w >= 0) s.sc[w]++;
+  s.hist.push({a:s.A, b:s.B, w, p:w < 0 ? '' : s.f[w].p, ms:w < 0 ? 0 : s.f[w].ms});
+  s.ph = 'reveal'; s.rd = [0,0]; timer = setTimeout(() => { if (N?.host && N.s.ph === 'reveal') { go(); changed(); } }, READY_S*1000);
+  if (quiet !== true) changed();
+}
+function go(){
+  const s = N.s; clearTimeout(timer); s.rd = [0,0];
+  if (s.ph === 'end') return fresh(1 - s.start);
+  if (s.r + 1 >= ROUNDS) { s.ph = 'end'; return; }
+  s.r++; s.A = s.B = null; s.ph = 'first';
+}
+
+/* ---- affichage ---- */
+function vs(){ const s = N.s, h = `<span>${esc(s.names[0])}</span><b>${s.sc[0]} – ${s.sc[1]}</b><span>${esc(s.names[1])}</span>`; $('vs1').innerHTML = $('vs2').innerHTML = h; }
+function netView(){
+  const s = N.s, step = [s.start, s.r, s.ph].join(), isNew = N.step !== step; N.step = step; vs();
+  if (s.ph === 'first' || s.ph === 'second') { if (isNew) pickView(); }
+  else if (s.ph === 'play') {
+    if (isNew) {
+      if (N.host) { clearTimeout(timer); timer = setTimeout(settle, s.f.some(Boolean) ? 700 : SECS*1000 + 1500); }
+      S = {view:'play', net:true, i:s.r, rounds:[]}; S.rounds[s.r] = {a:s.A, b:s.B, end:Date.now() + SECS*1000}; show('play'); paint(); $('guess').disabled = false; $('skip').hidden = false; $('guess').focus({preventScroll:true});
+    }
+    const r = S.rounds[S.i];
+    if (!r.sent && s.up[1 - N.me]) $('msg').textContent = `${other()} passe. À toi de jouer.`;
+  } else if (s.ph === 'reveal') {
+    if (isNew) {
+      const h = s.hist[s.r], p = h.w >= 0 ? byKey(h.p, h.a, h.b) : null;
+      S = {view:'play', net:true, i:s.r, rounds:[]}; S.rounds[s.r] = {a:h.a, b:h.b, done:true, left:p ? SECS*1000 - h.ms : 0, time:Math.max(1, Math.round(h.ms/1000)), found:p?.name || null, born:p?.born, w:h.w};
+      N.until = Date.now() + READY_S*1000; $('guess').blur(); show('play'); paint();
+    } else readyLabel();
+  } else if (s.ph === 'end') { if (isNew) netEnd(); else readyLabel(); }
+}
+function pickView(){
+  const s = N.s, second = s.ph === 'second', mine = (firstOf(s) === N.me) !== second;
+  clearInterval(tick); S = {view:'pick', net:true}; show('pick');
+  $('pr').textContent = `Round ${s.r+1}/${ROUNDS}`;
+  $('pt').textContent = mine ? (second ? 'Choisis le deuxième club' : 'Choisis le premier club') : `${other()} choisit le ${second ? 'deuxième' : 'premier'} club`;
+  $('pa').innerHTML = !second ? '' : mine ? MYSTERY + `<div>${esc(other())} a choisi<b>Club secret</b></div>` : shirt(s.A) + `<div>Tu as choisi<b>${esc(CLUBS[s.A][0])}</b></div>`; $('pa').hidden = !second;
+  $('pbox').hidden = !mine; $('pwait').hidden = mine;
+  $('pwait').textContent = second ? `${other()} ne voit pas ton club, seulement le nombre de réponses possibles. Le chrono d’une minute part dès sa validation.` : 'Son club restera secret. Tu choisiras le tien d’après le nombre de réponses possibles.';
+  N.sel = null; $('okbar').hidden = true;
+  if (mine) { $('pq').value = ''; N.asc = false; pickList(); }
+}
+function choices(){ const s = N.s, second = s.ph === 'second', n = second ? s.cnt || counts(s) : []; return CLUBS.map((c,i) => ({i, n: n[i] || 0})).filter(x => !second || x.n); }
+function pickList(){
+  const second = N.s.ph === 'second', q = norm($('pq').value);
+  let l = choices().filter(x => !q || (' ' + norm(CLUBS[x.i][0] + ' ' + land(x.i))).includes(' ' + q));
+  const row = x => `<button type="button" data-c="${x.i}" aria-pressed="${x.i === N.sel}">${shirt(x.i)}<div><b>${esc(CLUBS[x.i][0])}</b>${second ? `<span>${esc(land(x.i))}</span>` : ''}</div>${second ? `<i>${x.n}</i>` : ''}</button>`;
+  $('sort').hidden = !second; $('sort').textContent = N.asc ? 'Trié du moins au plus de réponses. Inverser' : 'Trié du plus au moins de réponses. Inverser';
+  if (second) { l.sort((x,y) => (N.asc ? x.n - y.n : y.n - x.n) || CLUBS[x.i][0].localeCompare(CLUBS[y.i][0],'fr')); $('plist').innerHTML = l.map(row).join(''); }
+  else { let was = ''; $('plist').innerHTML = l.map(x => (land(x.i) !== was ? `<h2>${esc(was = land(x.i))}</h2>` : '') + row(x)).join(''); }
+  if (!l.length) $('plist').innerHTML = '<p>Aucun club ne correspond.</p>';
+}
+function selClub(c){
+  N.sel = c; for (const b of $('plist').querySelectorAll('button')) b.setAttribute('aria-pressed', +b.dataset.c === c);
+  $('okbar').hidden = false; $('okpick').textContent = `Valider ${CLUBS[c][0]}`;
+}
+function pickClub(){ if (N.sel == null) return; const c = N.sel; N.sel = null; $('plist').innerHTML = ''; $('pbox').hidden = $('okbar').hidden = true; $('pq').blur(); doAct({t:'pick', c}); }
+function netAnswer(r, p, skipped){
+  if (r.sent) return; r.sent = true; const ms = SECS*1000 - Math.max(0, r.end - Date.now());
+  $('guess').value = ''; suggest(); $('guess').blur(); $('guess').disabled = true; $('skip').hidden = true;
+  if (p) { $('msg').textContent = `${p.name}, c’est bon !`; doAct({t:'found', p:p.name + '|' + p.born, ms}); }
+  else if (skipped) { $('msg').textContent = `Tu passes. ${other()} peut encore trouver.`; doAct({t:'up'}); }
+  else $('msg').textContent = 'Temps écoulé.';
+}
+function netReveal(r, n){
+  $('rt').textContent = r.w < 0 ? 'Personne n’a trouvé' : r.w === N.me ? `But ! ${r.found}` : `${other()} marque : ${r.found}`;
+  $('rs').textContent = (r.w < 0 ? '' : `Trouvé en ${r.time} s. `) + (n > 1 ? 'Les réponses possibles :' : 'C’était la seule réponse :');
+  readyLabel(); clearInterval(tick);
+  tick = setInterval(() => { if (S.net && N?.s.ph === 'reveal') readyLabel(); }, 500);
+}
+function readyLabel(){
+  const s = N.s, end_ = s.ph === 'end', b = end_ ? $('again') : $('next'), left = Math.max(0, Math.ceil((N.until - Date.now())/1000)), mine = s.rd[N.me] || N.okd === N.step;
+  b.disabled = !!mine;
+  b.textContent = mine ? `En attente de ${other()}…` : end_ ? (s.rd[1 - N.me] ? `${other()} veut sa revanche !` : 'Revanche') : (s.r + 1 < ROUNDS ? 'Round suivant' : 'Voir le résultat') + (left ? ` (${left})` : '');
+}
+function netReady(){ if (N.okd === N.step) return; N.okd = N.step; doAct({t:'ok'}); if (N) readyLabel(); }
+function netEnd(){
+  clearInterval(tick); S = {view:'end', net:true}; show('end'); $('next').disabled = false;
+  const s = N.s, a = s.sc[N.me], b = s.sc[1 - N.me];
+  $('fs').textContent = `${a} – ${b}`; $('ft').textContent = a > b ? `Tu gagnes contre ${other()} !` : a < b ? `${other()} gagne cette fois.` : `Match nul avec ${other()}.`;
+  $('recap').innerHTML = s.hist.map(h => `<li class="${h.w === N.me ? 'y' : h.w < 0 ? '' : 'n'}"><b>${esc(CLUBS[h.a][0])} et ${esc(CLUBS[h.b][0])}</b><em>${h.w < 0 ? 'Personne' : h.w === N.me ? 'Toi' : esc(other())}</em><span>${h.w < 0 ? 'Par exemple ' + esc(answers(h.a,h.b)[0].name) : esc(h.p.split('|')[0]) + `, ${Math.max(1, Math.round(h.ms/1000))} s`}</span></li>`).join('');
+  $('menu').textContent = 'Quitter la partie'; $('copy').textContent = 'Copier le score'; readyLabel();
+}
+const netScoreText = () => `Deux maillots, un joueur : ${N.s.names[0]} ${N.s.sc[0]} – ${N.s.sc[1]} ${N.s.names[1]}`;
+
+$('goNet').addEventListener('click', () => lobby());
+$('netBack').addEventListener('click', () => { if (N) leave(); else { setHash(''); home(); } });
+$('create').addEventListener('click', () => connect(true, Array.from({length:5}, () => LETTERS[Math.floor(Math.random()*LETTERS.length)]).join('')));
+$('join').addEventListener('click', () => { const c = $('jc').value.trim().toUpperCase(); if (!/^[A-Z0-9]{5}$/.test(c)) return stat('Le code compte 5 lettres ou chiffres.', true); connect(false, c); });
+$('jc').addEventListener('keydown', e => { if (e.key === 'Enter') $('join').click(); });
+$('nick').addEventListener('keydown', e => { if (e.key === 'Enter') ($('jc').value ? $('join') : $('create')).click(); });
+$('share').addEventListener('click', async () => {
+  const url = linkFor(N.code);
+  if (!inClaude && navigator.share) { try { await navigator.share({title:'Deux maillots, un joueur', text:`Rejoins ma partie, code ${N.code}`, url}); } catch {} return; }
+  try { await navigator.clipboard.writeText(url); $('share').textContent = 'Lien copié'; } catch { $('share').textContent = 'Copie le lien ci-dessous'; }
+});
+$('pq').addEventListener('input', pickList);
+$('sort').addEventListener('click', () => { N.asc = !N.asc; pickList(); });
+$('plist').addEventListener('click', e => { const b = e.target.closest('button'); if (b) selClub(+b.dataset.c); });
+$('okpick').addEventListener('click', pickClub);
+$('rand').addEventListener('click', () => { const l = choices(); selClub(l[Math.floor(Math.random()*l.length)].i); });
+addEventListener('hashchange', () => { const c = hashCode(); if (c && c !== N?.code) { N?.t?.close(); N = null; lobby(c); } });
+
+/* ---------- démarrage ---------- */
+$('poster').innerHTML = `<g fill="none" stroke="#ffffff8c" stroke-width="4"><path d="M310 -20V270"/><circle cx="310" cy="128" r="112"/></g><circle cx="310" cy="128" r="7" fill="#fff"/>` + nested(club('Olympique de Marseille'),92,18,214,-7) + nested(club('Juventus'),314,18,214,7);
+async function boot(saved){
+  try {
+    const f = await fetch('joueurs.csv'); if (!f.ok) throw 0;
+    parse(await f.text());
+  } catch { $('load').textContent = 'Les joueurs n’ont pas pu être chargés. Recharge la page.'; return; }
+  $('load').hidden = true; $('levels').hidden = $('note').hidden = $('online').hidden = false;
+  $('note').textContent = `${players.length.toLocaleString('fr-FR')} joueurs actifs depuis 2000 et ${CLUBS.length} clubs passés par une coupe d’Europe entre 2016-17 et 2025-26. Un joueur compte s’il a joué au moins un match officiel avec l’équipe première. Pour ceux dont les matchs manquent dans la base, le passage est déduit des transferts. Données à jour à l’automne 2025, plus les principaux transferts de 2026. Données Transfermarkt, via des bases publiques.`;
+  home();
+  const code = hashCode(), old = store.get('net', null);
+  if (code && old?.code === code) return $('resume').onclick();
+  if (code) return lobby(code);
+  if (!saved?.net && (saved?.view === 'play' || saved?.view === 'end')) { S = saved; show(S.view); S.view === 'play' ? paint() : end(); }
+}
+const hot = window.claude?.hot;
+hot?.snapshot?.(() => S.net ? {view:'home'} : S);
+if (hot?.ready) hot.ready(boot); else boot(hot?.data);
+}
+</script>
+</body>
+</html>
