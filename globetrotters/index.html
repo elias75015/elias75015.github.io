@@ -9,8 +9,9 @@ body{margin:0;font:16px/1.5 system-ui,sans-serif;color:#14212b;background:#fff}
 #porte{max-width:360px;margin:18vh auto 0;padding:16px}#porte h1{font-size:32px;line-height:1.1;margin:0 0 16px}
 #porte label{display:block;font-weight:600}#porte input{box-sizing:border-box;width:100%;min-height:48px;margin:6px 0 12px;padding:8px 12px;font:inherit;border:1px solid #6b7c88;border-radius:8px}
 #porte button{width:100%;min-height:48px;font:inherit;font-weight:600;color:#fff;background:#114b63;border:0;border-radius:8px}#porte button:disabled{opacity:.6}
+#langues{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:20px}#langues button{color:#114b63;background:#fff;border:1px solid #6b7c88}#langues button[aria-pressed=true]{color:#fff;background:#114b63;border-color:#114b63}[hidden]{display:none}
 #porte p{min-height:1.5em;color:#a62814}
 </style></head><body>
-<form id="porte" hidden><h1>Globegrotters</h1><label>Mot de passe<input id="mdp" type="password" autocomplete="current-password" autocapitalize="none" required></label><button>Entrer</button><p id="etat" role="alert"></p></form>
+<form id="porte" hidden><h1>Globegrotters</h1><div id="langues" role="group" aria-label="Langue, idioma"><button type="button" data-l="fr" lang="fr">Français</button><button type="button" data-l="es" lang="es">Español</button></div><div id="acces"><label><span id="lib">Mot de passe</span><input id="mdp" type="password" autocomplete="current-password" autocapitalize="none" required></label><button id="entrer">Entrer</button></div><p id="etat" role="alert"></p></form>
 <noscript>Ce jeu a besoin de JavaScript.</noscript>
 <script src="entree.js"></script></body></html>
