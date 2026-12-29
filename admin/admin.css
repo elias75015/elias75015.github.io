@@ -95,3 +95,8 @@ ol a, main a[target=_blank]:not(.bouton) { color: var(--jade); font-weight: 600;
 .plan .pied .bouton { margin: 0; }
 .plan .bascule { flex: 1 1 100%; }
 .plan .leaflet-bar a { width: 44px; height: 44px; line-height: 44px; }
+.champ .bascule { margin-top: 0; font-weight: 600; }
+.passage { display: grid; gap: 10px; }
+.lien { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 4px 2px; border: 0; background: none; color: var(--jade); font-weight: 600; text-align: left; }
+.lien svg { flex: none; width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.passage .boite { padding: 0; }

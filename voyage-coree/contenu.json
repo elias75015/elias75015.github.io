@@ -10,6 +10,10 @@
    "titre": "Invadaejon",
    "lieu": "Daejeon",
    "date": "2027-01-02",
+   "auteur": "",
+   "lat": 36.351,
+   "lon": 127.385,
+   "lieux": [],
    "vignette": "./photos/p261230gilujhso.jpg"
   },
   {
@@ -17,6 +21,10 @@
    "titre": "Seoul",
    "lieu": "Séoul",
    "date": "2026-12-29",
+   "auteur": "",
+   "lat": 37.566,
+   "lon": 126.978,
+   "lieux": [],
    "vignette": "./photos/p261229zs1xwii1.jpg"
   }
  ],
@@ -32,25 +40,8 @@
  ],
  "etapes": [
   {
-   "id": "e-a2612300bis",
-   "de": "a2612300bis",
-   "lieu": "Daejeon",
-   "date": "2027-01-02",
-   "lat": 36.351,
-   "lon": 127.385,
-   "note": ""
-  },
-  {
-   "id": "e-a261229il3f",
-   "de": "a261229il3f",
-   "lieu": "Séoul",
-   "date": "2026-12-29",
-   "lat": 37.566,
-   "lon": 126.978,
-   "note": ""
-  },
-  {
    "id": "e26123026x3",
+   "genre": "principal",
    "nom": "De Séoul station à Daejeon",
    "date": "2027-01-01",
    "note": "",

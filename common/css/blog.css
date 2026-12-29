@@ -172,3 +172,7 @@ tbody tr:hover { background: var(--vide); }
 .carton span:only-child { grid-column: 1 / -1; padding-left: 8px; }
 .carton small { display: block; font: 400 14px/1.5 Lato, Arial, sans-serif; opacity: .85; }
 .auto { text-align: center; font: italic 400 15px/1.5 Lato, Arial, sans-serif; opacity: .85; }
+.signature { margin-top: 1.6em !important; text-align: right; font: 700 24px/1.3 var(--titre); }
+.surcarte { margin-top: -.6em !important; font: 400 16px/1.4 Lato, Arial, sans-serif; }
+.surcarte a { display: inline-flex; align-items: center; min-height: 44px; text-underline-offset: 4px; }
+.vise { scroll-margin-top: 16px; border-radius: 4px; background: #f2a35e55; box-shadow: 0 0 0 8px #f2a35e55; }

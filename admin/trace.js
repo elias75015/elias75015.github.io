@@ -39,8 +39,8 @@ const TRACE = (() => {
   /* itinéraire guidé : à pied, à vélo et par la route avec OpenStreetMap (serveur FOSSGIS) ; train par les grandes gares ; avion et bateau en ligne directe */
   const GARES = {seo: [37.5547, 126.9707], gwm: [37.4165, 126.8849], cho: [36.7945, 127.1045], oso: [36.6201, 127.3273], dae: [36.3322, 127.4341], gim: [36.1136, 128.1809], tae: [35.8797, 128.6285], gye: [35.7983, 129.139], uls: [35.5514, 129.1386], bus: [35.1152, 129.0415],
     iks: [35.9404, 126.9463], jeu: [35.5765, 126.8421], gwj: [35.1378, 126.791], mok: [34.7911, 126.3868], jje: [35.8497, 127.1617], nam: [35.4113, 127.3611], sun: [34.9457, 127.5035], yeo: [34.7531, 127.7489],
-    ilg: [37.5801, 127.047], yan: [37.4926, 127.4918], pye: [37.5626, 128.4297], jin: [37.6427, 128.5747], gan: [37.7643, 128.8994], and: [36.5762, 128.6783], won: [37.3157, 127.9203]};
-  const VOIES = 'seo-gwm gwm-cho cho-oso oso-dae dae-gim gim-tae tae-gye gye-uls uls-bus oso-iks iks-jeu jeu-gwj gwj-mok iks-jje jje-nam nam-sun sun-yeo seo-ilg ilg-yan yan-pye pye-jin jin-gan yan-won won-and and-gye'.split(' ').map(x => x.split('-'));
+    ilg: [37.5801, 127.047], yan: [37.4926, 127.4918], pye: [37.5626, 128.4297], jin: [37.6427, 128.5747], gan: [37.7643, 128.8994], and: [36.5762, 128.6783], won: [37.3157, 127.9203], jec: [37.1271, 128.206], chj: [36.9759, 127.909]};
+  const VOIES = 'seo-gwm gwm-cho cho-oso oso-dae dae-gim gim-tae tae-gye gye-uls uls-bus oso-iks iks-jeu jeu-gwj gwj-mok iks-jje jje-nam nam-sun sun-yeo seo-ilg ilg-yan yan-pye pye-jin jin-gan yan-won won-jec jec-and and-gye jec-chj chj-oso'.split(' ').map(x => x.split('-'));
   function rail(p, q) {
     const proche = x => Object.entries(GARES).map(([k, g]) => [dist(x, g), k]).sort((a, b) => a[0] - b[0])[0], [da, a] = proche(p), [db, b] = proche(q); if (a === b || da > 25 || db > 25) return [p, q];
     const cout = {[a]: 0}, avant = {}, reste = new Set(Object.keys(GARES));

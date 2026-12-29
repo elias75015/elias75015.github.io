@@ -1,0 +1,41 @@
+/* Carte du blog Corée */
+#mainContent.carte { font: 400 16px/1.45 Lato, Arial, sans-serif; background: #cfdcd5; z-index: 0; }
+#mainContent.carte p { margin: 0; }
+.leaflet-container a { color: inherit; }
+.leaflet-container .leaflet-bar a { width: 44px; height: 44px; font-size: 24px; line-height: 44px; color: #17332d; }
+.leaflet-container .leaflet-control-attribution { font-size: 11px; }
+.repere { display: grid; justify-items: center; }
+.repere span { position: relative; display: grid; place-items: center; width: 34px; height: 34px; border: 3px solid #fff; border-radius: 50% 50% 50% 0; background: #c4500f; box-shadow: 0 2px 5px #0006; transform: rotate(-45deg); }
+.repere span:empty::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: #fff; }
+.repere b { color: #fff; font-size: 16px; line-height: 1; transform: rotate(45deg); }
+.repere.petit { place-items: center; }
+.repere.petit span { width: 18px; height: 18px; border-radius: 50%; background: #0c6f80; transform: none; }
+.repere.petit span::before { content: none; }
+.leaflet-popup-content-wrapper { border-radius: 10px; }
+.leaflet-container .leaflet-popup-content { margin: 14px 18px; font: 400 16px/1.45 Lato, Arial, sans-serif; color: #17332d; }
+.bulle { display: grid; gap: 4px; max-height: 40vh; overflow-y: auto; padding-right: 14px; }
+.bulle b { font-size: 17px; }
+.bulle a { display: flex; align-items: center; min-height: 44px; font-weight: 700; color: #17453d; text-underline-offset: 3px; }
+.bulle a + b { padding-top: 8px; border-top: 1px solid #17332d33; }
+.leaflet-container a.leaflet-popup-close-button { width: 40px; height: 40px; font-size: 24px; line-height: 40px; color: #17332d; }
+
+.couche .rang { display: flex; align-items: stretch; border-top: 1px solid var(--liste-trait); }
+.couche .rang .groupe { border-top: 0; flex: 1; min-width: 0; }
+.couche .groupe { min-height: 54px; justify-content: flex-start; }
+.couche .groupe span { flex: 1; }
+.couche i { flex: none; width: 24px; height: 6px; border-radius: 3px; box-shadow: 0 0 0 2px #fff; }
+.legende-rouge { background: #d3261c; }
+.legende-violet { background: #6d28a8; }
+.couche i.legende-repere { width: 16px; height: 16px; margin: 0 4px; border-radius: 50% 50% 50% 0; background: #c4500f; transform: rotate(-45deg); }
+.liste .couche li > a { padding-left: 56px; }
+.liste .couche li > a.passage { padding-left: 76px; position: relative; }
+.liste .couche li > a.passage::before { content: ""; position: absolute; left: 56px; top: 50%; width: 10px; height: 10px; margin-top: -6px; border: 2px solid #fff; border-radius: 50%; background: #0c6f80; }
+.couche li small { display: block; font-size: 14px; opacity: .85; font-weight: 400; }
+.couche .vide { padding: 10px 20px 14px 56px; opacity: .85; }
+.inter { display: grid; place-items: center; width: 72px; cursor: pointer; }
+.inter input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.inter span { position: relative; width: 46px; height: 26px; border: 2px solid var(--liste-texte); border-radius: 13px; }
+.inter span::after { content: ""; position: absolute; left: 3px; top: 3px; width: 16px; height: 16px; border-radius: 50%; background: var(--liste-texte); transition: transform .15s; }
+.inter input:checked + span { background: var(--accent); border-color: var(--accent); }
+.inter input:checked + span::after { transform: translateX(20px); background: var(--accent-texte); }
+.inter input:focus-visible + span { outline: 3px solid var(--accent); outline-offset: 3px; }

@@ -6,16 +6,20 @@ l'empreinte du français d'origine (« esAuto », « titreEsAuto », « legendeE
   traduire.py traduire OUT   traduit et écrit les résultats dans OUT
   traduire.py poser OUT      range les résultats dans les articles, seulement là où le français n'a pas bougé
   traduire.py essai          traduit un petit texte et l'affiche"""
-import glob, hashlib, json, os, re, sys, time, urllib.request
+import glob, hashlib, json, os, re, sys, time, unicodedata, urllib.request
 
 MODELE = os.environ.get('MODELE', 'translategemma:12b')
-CONSIGNE = """You are a professional French (fr) to Spanish (es) translator. Your goal is to accurately convey the meaning and nuances of the original French text while adhering to Spanish grammar, vocabulary, and cultural sensitivities.
-The text comes from the travel blog of a couple visiting South Korea, written in the first person plural: French "on" means "we" (nosotros), and sentences without a subject are about them. Use the Spanish of Spain, informal and lively, and keep proper nouns.
-Produce only the Spanish translation, without any additional explanations or commentary. Please translate the following French text into Spanish:
+TETE = """You are a professional French (fr) to Spanish (es) translator. Your goal is to accurately convey the meaning and nuances of the original French text while adhering to Spanish grammar, vocabulary, and cultural sensitivities.
+"""
+RECIT = """The text comes from the travel blog of a couple visiting South Korea: French "on" means "we" (nosotros). Use the Spanish of Spain and keep proper nouns. Translate faithfully, sentence by sentence: never add greetings, comments, exclamations or information that are not in the French text, even if it is short, unclear or meaningless.
+"""
+COURT = """The text is only a short title or photo caption from a travel blog. Translate just these few words, on one line, keeping proper nouns. Never turn them into a sentence and never add anything.
+"""
+FIN = """Produce only the Spanish translation, without any additional explanations or commentary. Please translate the following French text into Spanish:
 
 
 """
-empreinte = lambda s: hashlib.sha256(s.strip().encode()).hexdigest()[:10]
+empreinte = lambda s: hashlib.sha256(('v2 ' + s.strip()).encode()).hexdigest()[:10]  # changer « v2 » fait refaire toutes les traductions automatiques
 
 
 def lire(f):
@@ -41,8 +45,8 @@ def articles():
     for f in sorted(glob.glob('voyage-coree/articles/*.json')): yield f, lire(f)
 
 
-def demander(t, essai=0):
-    corps = {'model': MODELE, 'stream': False, 'keep_alive': '30m', 'messages': [{'role': 'user', 'content': CONSIGNE + t}],
+def demander(t, essai=0, court=False):
+    corps = {'model': MODELE, 'stream': False, 'keep_alive': '30m', 'messages': [{'role': 'user', 'content': TETE + (COURT if court else RECIT) + FIN + t}],
              'options': {'temperature': 0 if not essai else .4, 'seed': essai, 'num_ctx': 4096, 'num_predict': 2000}}
     r = urllib.request.Request('http://127.0.0.1:11434/api/chat', json.dumps(corps).encode(), {'Content-Type': 'application/json'})
     with urllib.request.urlopen(r, timeout=900) as x: s = json.load(x)['message']['content'].strip()
@@ -52,11 +56,26 @@ def demander(t, essai=0):
     return s
 
 
-def morceau(t):
-    for k in range(3):
-        s = demander(t, k)
-        if s and (len(t) < 40 or .5 < len(s) / len(t) < 1.9): return s
+def fidele(t, s):  # une traduction a à peu près la longueur de l'original : au-delà, le modèle a brodé
+    return bool(s) and s.count('\n') <= t.count('\n') + 2 and .45 * len(t) - 6 < len(s) < 1.45 * len(t) + 14
+
+
+def morceau(t, court=False):
+    if court and len(t.split()) == 1 and t[0].isupper() and plat(t) in NOMS: return NOMS[plat(t)]
+    for k in range(4):
+        s = demander(t, k, court)
+        if fidele(t, s): return s
     raise ValueError('traduction inutilisable : ' + t[:60])
+
+
+plat = lambda t: ''.join(c for c in unicodedata.normalize('NFKD', t.lower()) if c.isalnum())
+NOMS = {'seoul': 'Seúl', 'coree': 'Corea', 'coreedusud': 'Corea del Sur'}  # un titre d'un seul mot laisse le modèle sans repère
+
+
+def titre(t):  # titres et légendes : quelques mots, rien de plus ; faute de mieux, on garde le français
+    t = t.strip()
+    try: return morceau(t, True)
+    except ValueError: return t
 
 
 def texte(t):  # paragraphe par paragraphe, en gardant les retours à la ligne
@@ -74,7 +93,7 @@ def traduire(sortie):
         for o, fr, es in champs(a):
             if not a_faire(o, fr, es): continue
             s = o[fr].strip(); debut = time.time()
-            try: faits.append({'f': f, 'fr': fr, 'e': empreinte(s), 'es': texte(s)}); print(f'{f} {fr} : {len(s)} signes en {time.time() - debut:.0f} s', flush=True)
+            try: faits.append({'f': f, 'fr': fr, 'e': empreinte(s), 'es': texte(s) if fr == 'v' else titre(s)}); print(f'{f} {fr} : {len(s)} signes en {time.time() - debut:.0f} s', flush=True)
             except Exception as x: rates += 1; print(f'::warning::{f} {fr} : {x}', flush=True)
     with open(sortie, 'w', encoding='utf-8') as x: json.dump(faits, x, ensure_ascii=False)
     if rates and not faits: sys.exit(1)
@@ -105,4 +124,4 @@ if __name__ == '__main__':
     elif c == 'traduire': traduire(sys.argv[2])
     elif c == 'poser': poser(sys.argv[2])
     elif c == 'essai':
-        t = time.time(); print(texte('Premiers pas à Séoul') + '\n\n' + texte(ESSAI) + '\n\n' + texte('La cour du palais, au lever du jour')); print(f'({time.time() - t:.0f} s)')
+        t = time.time(); [print(repr(x), '->', repr(titre(x))) for x in ('Premiers pas à Séoul', 'Seoul', 'Invadaejon', 'Test perso je suis disponible', 'Où en est', 'Sapin', 'La cour du palais, au lever du jour', 'Marché')]; print(texte(ESSAI) + '\n\n' + texte('Très bon état de santé de mon côté je vais essayer de passer')); print(f'({time.time() - t:.0f} s)')
