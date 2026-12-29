@@ -1,0 +1,51 @@
+{
+ "titre": "Invadaejon",
+ "lieu": "Daejeon",
+ "date": "2027-01-02",
+ "lat": 36.351,
+ "lon": 127.385,
+ "iti": true,
+ "diapo": "",
+ "blocs": [
+  {
+   "t": "texte",
+   "v": "Invader s'est bien passé avec les souvenirs liés à la maison pour tous les documents demandés de Mayra ça va être compliqué mais ça a bien été prise en charge de travail cet aprem"
+  },
+  {
+   "t": "photo",
+   "url": "./photos/p261230gilujhso.jpg",
+   "w": 806,
+   "h": 1599,
+   "o": 133892,
+   "legende": "Où en est "
+  },
+  {
+   "t": "photo",
+   "url": "./photos/p26123045gnk3c6.jpg",
+   "w": 900,
+   "h": 1600,
+   "o": 272626,
+   "legende": "Jeux de société "
+  },
+  {
+   "t": "photo",
+   "url": "./photos/p2612302icwb3b6.jpg",
+   "w": 900,
+   "h": 1600,
+   "o": 166143,
+   "legende": "Sapin"
+  },
+  {
+   "t": "texte",
+   "v": "Tout le monde ai trouvé une annonce qui devrait vous intéresser sur le site de la zone de notification rendez-vous sur le site de la zone de notification rendez-vous sur le site de la zone de notification de facture"
+  },
+  {
+   "t": "texte",
+   "v": "Points extrêmes et de la zone de notification rendez-vous sur le"
+  },
+  {
+   "t": "texte",
+   "v": "Gare du Nord jai pris en compte courant et je vous embrasse fort et je lui ai dit que je ne sais pas si tu veux que je ne sais pas si tu veux que je ne sais si je n'ai pas le destinataire ait"
+  }
+ ]
+}
