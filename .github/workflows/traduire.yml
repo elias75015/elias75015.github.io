@@ -32,18 +32,21 @@ jobs:
         if: steps.reste.outputs.n != '0' || github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, 'Traduction')
         env:
           VERSION: v0.40.26
+          SOMME: af4d3fd9162092b20626fcf1c28903d45fffe4b32a58a10343121467122a802d
         run: |
           mkdir -p "$HOME/ollama"
           curl -fsSL --retry 3 -o /tmp/o.tar.zst "https://github.com/ollama/ollama/releases/download/$VERSION/ollama-linux-amd64.tar.zst"
-          sha256sum /tmp/o.tar.zst; ls -la /tmp/o.tar.zst
+          echo "$SOMME  /tmp/o.tar.zst" | sha256sum -c
           tar --zstd -x -C "$HOME/ollama" --exclude='*cuda*' --exclude='*vulkan*' --exclude='*mlx*' -f /tmp/o.tar.zst; rm /tmp/o.tar.zst
           nohup "$HOME/ollama/bin/ollama" serve > /tmp/ollama.log 2>&1 &
           for k in $(seq 30); do curl -fs http://127.0.0.1:11434/api/version && break; sleep 1; done
-          for k in 1 2 3; do "$HOME/ollama/bin/ollama" pull translategemma:4b > /tmp/pull.log 2>&1 && break; sleep 10; done
+          for k in 1 2 3; do "$HOME/ollama/bin/ollama" pull translategemma:12b > /tmp/pull.log 2>&1 && break; sleep 10; done
           "$HOME/ollama/bin/ollama" list
       - name: Essai
         if: steps.reste.outputs.n == '0' && (github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, 'Traduction'))
-        run: python3 .github/traduire/traduire.py essai
+        run: |
+          python3 .github/traduire/traduire.py essai
+          free -g | head -2
       - name: Traduire
         id: faits
         if: steps.reste.outputs.n != '0'

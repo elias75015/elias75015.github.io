@@ -6,10 +6,11 @@ l'empreinte du français d'origine (« esAuto », « titreEsAuto », « legendeE
   traduire.py traduire OUT   traduit et écrit les résultats dans OUT
   traduire.py poser OUT      range les résultats dans les articles, seulement là où le français n'a pas bougé
   traduire.py essai          traduit un petit texte et l'affiche"""
-import glob, hashlib, json, re, sys, time, urllib.request
+import glob, hashlib, json, os, re, sys, time, urllib.request
 
-MODELE = 'translategemma:4b'
+MODELE = os.environ.get('MODELE', 'translategemma:12b')
 CONSIGNE = """You are a professional French (fr) to Spanish (es) translator. Your goal is to accurately convey the meaning and nuances of the original French text while adhering to Spanish grammar, vocabulary, and cultural sensitivities.
+The text comes from the travel blog of a couple visiting South Korea, written in the first person plural: French "on" means "we" (nosotros), and sentences without a subject are about them. Use the Spanish of Spain, informal and lively, and keep proper nouns.
 Produce only the Spanish translation, without any additional explanations or commentary. Please translate the following French text into Spanish:
 
 
@@ -92,7 +93,9 @@ def poser(entree):
 ESSAI = """Réveil à cinq heures, encore dans le brouillard du décalage horaire. On descend prendre un café au coin de la rue, et la patronne nous offre deux gâteaux de riz sans dire un mot.
 
 Le Gyeongbokgung ouvre à neuf heures. On a loué des hanboks : Clara est superbe, moi j'ai l'air d'un rideau.
-Demain, cap sur Busan en KTX !"""
+Demain, cap sur Busan en KTX !
+
+Montée au Seoraksan sous la pluie : 800 marches, zéro vue, mais une mamie de 75 ans nous a doublés en claquettes. Du coup on s'est offert un jeon et du makgeolli en bas, histoire de se remettre. Franchement, ça valait le coup."""
 
 if __name__ == '__main__':
     c = sys.argv[1]
