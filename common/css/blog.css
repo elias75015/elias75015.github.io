@@ -171,3 +171,4 @@ tbody tr:hover { background: var(--vide); }
 .carton img { width: 84px; height: 68px; object-fit: cover; border-radius: 4px; }
 .carton span:only-child { grid-column: 1 / -1; padding-left: 8px; }
 .carton small { display: block; font: 400 14px/1.5 Lato, Arial, sans-serif; opacity: .85; }
+.auto { text-align: center; font: italic 400 15px/1.5 Lato, Arial, sans-serif; opacity: .85; }

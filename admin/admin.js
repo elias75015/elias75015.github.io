@@ -17,26 +17,35 @@
   const ouvrir = () => base ??= new Promise((ok, no) => { const r = indexedDB.open('coree', 1); r.onupgradeneeded = () => ['fiches', 'photos', 'divers'].forEach(s => r.result.createObjectStore(s)); r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); });
   const db = async (store, mode, f) => { const t = (await ouvrir()).transaction(store, mode), r = f(t.objectStore(store)); return new Promise((ok, no) => { t.oncomplete = () => ok(r?.result); t.onerror = t.onabort = () => no(t.error || Error('mémoire')); }); };
   const lit = (s, k) => db(s, 'readonly', o => o.get(k)), ecrit = (s, k, v) => db(s, 'readwrite', o => o.put(v, k)), ote = (s, k) => db(s, 'readwrite', o => o.delete(k)), tout = s => db(s, 'readonly', o => o.getAll()), cles = s => db(s, 'readonly', o => o.getAllKeys());
-  const VIDE = {titre: 'Voyage en Corée', intro: '', couverture: '', visible: false, poids: 0, articles: [], diaporamas: [], etapes: [], randos: []};
+  const VIDE = {titre: 'Voyage en Corée', intro: '', couverture: '', visible: false, poids: 0, articles: [], diaporamas: [], etapes: []};
   let contenu = VIDE;
 
   /* ---------- types de fiches ---------- */
   const TYPES = {
     article: {nom: 'Article', liste: 'articles', titre: 'Carnet', neuf: 'Nouvel article', vide: 'Aucun article.', photos: f => f.blocs.filter(b => b.t === 'photo'), fichier: f => `articles/${f.id}.json`, label: f => f.titre || f.lieu || 'Sans titre', date: f => f.date},
     diapo: {nom: 'Diaporama', liste: 'diaporamas', titre: 'Photos', neuf: 'Nouveau diaporama', vide: 'Aucun diaporama.', photos: f => f.photos, fichier: f => `diaporamas/${f.id}.json`, label: f => f.titre || 'Sans titre', date: f => f.datedebut},
-    etape: {nom: 'Étape', liste: 'etapes', titre: 'Itinéraire', neuf: 'Nouvelle étape', vide: 'Aucune étape.', photos: () => [], label: f => f.lieu || 'Sans nom', date: f => f.date},
-    rando: {nom: 'Rando', liste: 'randos', titre: 'Balades et randos', neuf: 'Nouvelle rando', vide: 'Aucune rando.', photos: () => [], fichier: f => `map-data/${f.id}.gpx`, label: f => f.titre || 'Sans nom', date: f => f.date}
+    etape: {nom: 'Étape', liste: 'etapes', titre: 'Itinéraire', neuf: 'Nouvelle étape', vide: 'Aucune étape.', photos: () => [], label: f => f.nom?.trim() || nomAuto(f) || f.lieu || 'Sans nom', date: f => f.date}
   };
-  const neuve = type => ({id: {article: 'a', diapo: 'd', etape: 'e', rando: 'r'}[type] + jour().replace(/-/g, '').slice(2) + alea(4), type, sale: false, enLigne: false, maj: Date.now(),
-    ...(type === 'article' ? {titre: '', titreEs: '', lieu: '', date: jour(), lat: null, lon: null, iti: true, diapo: '', blocs: [{k: alea(6), t: 'texte', v: '', es: ''}]} : type === 'diapo' ? {titre: '', datedebut: jour(), datefin: jour(), photos: []} : type === 'etape' ? {lieu: '', date: jour(), lat: null, lon: null, note: ''} : {titre: '', date: jour(), gpx: ''})});
+  const TRANSPORTS = {pied: 'À pied', velo: 'À vélo', voiture: 'En voiture', bus: 'En bus', train: 'En train', bateau: 'En bateau', avion: 'En avion'}, FACONS = {guide: 'Guidé', dessin: 'Dessin', fichier: 'Fichier'};
+  const point = () => ({lieu: '', lat: null, lon: null}), poses = f => f.points.filter(p => p.lat != null), kms = x => (x < 10 ? x.toFixed(1).replace('.', ',') : Math.round(x)) + ' km';
+  const nomAuto = f => { if (f.facon !== 'guide' || !f.points) return ''; const l = poses(f), a = l[0]?.lieu.trim(), b = l[l.length - 1]?.lieu.trim(); return l.length > 1 && a && b ? a === b ? `Boucle à ${a}` : `${/^[aeiouyéèêh]/i.test(a) ? 'D’' : 'De '}${a} à ${b}` : ''; };
+  const distance = x => [x.km ? kms(x.km) : '', x.transport ? TRANSPORTS[x.transport].toLowerCase() : ''].filter(Boolean).join(' ');
+  const neuve = type => ({id: {article: 'a', diapo: 'd', etape: 'e'}[type] + jour().replace(/-/g, '').slice(2) + alea(4), type, sale: false, enLigne: false, maj: Date.now(),
+    ...(type === 'article' ? {titre: '', titreEs: '', lieu: '', date: jour(), lat: null, lon: null, iti: true, diapo: '', blocs: [{k: alea(6), t: 'texte', v: '', es: ''}]} : type === 'diapo' ? {titre: '', datedebut: jour(), datefin: jour(), photos: []} : {nom: '', date: jour(), note: '', transport: 'pied', facon: 'guide', points: [suite(), point()], traces: {}})});
+  const derniere = () => contenu.etapes.filter(x => x.trace && !x.approx).sort((a, b) => a.date.localeCompare(b.date)).pop();
+  const suite = () => { const x = derniere(); if (!x) return point(); const l = TRACE.decoder(x.trace[x.trace.length - 1]), [lat, lon] = l[l.length - 1]; return {lieu: x.points?.[x.points.length - 1]?.lieu || '', lat, lon}; }; // on repart d'où l'on s'est arrêté
+  function moderniser(f) { // brouillons d'avant les itinéraires
+    if (f.type === 'rando') { const g = f.gpx && TRACE.lireFichier(f.gpx); return {id: f.id.replace(/^r/, 'e'), type: 'etape', sale: true, enLigne: false, maj: f.maj, nom: f.titre, date: f.date, note: '', transport: 'pied', facon: 'fichier', points: [suite(), point()], traces: g ? {fichier: {lignes: g.lignes, km: g.km, approx: ''}} : {}}; }
+    if (f.type === 'etape' && !f.traces) return {id: f.id, type: 'etape', sale: f.sale, enLigne: f.enLigne, maj: f.maj, nom: '', date: f.date, note: f.note || '', transport: 'pied', facon: 'guide', points: [suite(), {lieu: f.lieu || '', lat: f.lat ?? null, lon: f.lon ?? null}], traces: {}};
+    return f;
+  }
 
   // rend la fiche à modifier : brouillon du téléphone, sinon version en ligne
   async function charger(type, id) {
     const local = await lit('fiches', id); if (local?.sale) return local;
     const e = contenu[TYPES[type].liste].find(x => x.id === id); let f = null;
     if (e) try {
-      if (type === 'etape') f = {note: '', ...e};
-      else if (type === 'rando') f = {...e, gpx: ''};
+      if (type === 'etape') f = e.trace ? {nom: e.nom, date: e.date, note: e.note || '', transport: e.transport, facon: e.facon, points: e.points?.length > 1 ? e.points.map(p => ({...p})) : [suite(), point()], traces: {[e.facon]: {lignes: e.trace.map(TRACE.decoder), km: e.km, approx: e.approx || ''}}} : moderniser({...e, type: 'etape'});
       else { const d = await (GH.cle() && navigator.onLine ? GH.lire(TYPES[type].fichier({id})) : fetch('../voyage-coree/' + TYPES[type].fichier({id}), {cache: 'no-cache'}).then(r => r.ok ? r.json() : null)); if (d) f = type === 'article' ? {...d, blocs: d.blocs.map(b => ({...b, k: alea(6)}))} : {titre: d.titre, datedebut: d.datedebut, datefin: d.datefin, photos: d.images.map(p => ({k: alea(6), url: p.url, w: p.w, h: p.h, o: p.o, legende: p.description}))}; }
     } catch (x) { if (!local) throw x; }
     if (!f) return local || null;
@@ -80,31 +89,37 @@
   /* ---------- publication ---------- */
   const esc = s => String(s).replace(/[<>&"']/g, c => `&#${c.charCodeAt(0)};`);
   const REPERE = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACIAAAAsCAMAAAA3k5qAAAAAYFBMVEX87eLhr6/00KwAAADHQh7+/f3IRSL+/v7FORTz1s7OWTn++/v+/Pz66+j9+vrhmYb76ej89/b+/v7lqJf54t3TbFDps6T46+vdinTuxLnwzsXw4dLQX0DXdlzfkn3/zMzoPsc3AAAAIHRSTlMWBQgA/vz+A/78/o6w/nD8Ek3R/P/7/ij8/f0R/fv/BZG/lC8AAAHqSURBVHjafZSJlusgCIbtGNwSs6fT2d//LQeQqHF6r6enOYEviPCj0mVZXPVTlqoA+r99qFt5uyJompd+XQFg7ZeZDVfE6rkn9+79jg/obQ6kzk0WtG+HcbjMsUWA8QykhOgBJvR3nTFdh9SUAp2IvekBfHDoRn/HDxc8DOlkjGAMb1zyp2XwFRktCOVBxOmUJzEjMQoTmQGCy1vk7VwAoK0Q0SNMQlCilLQwE/ToVhzEsNG47ttH8FPaFY0R8FSKMtmSiU7Baw9i2CgbRcc5yII/IQAihzXuoEMhsoIYviGvLX1kYOV0YZewviBR0t9hRuQDvHwSC5KqYNw7vF6QioDPGlH/28jTRlW6U0HuOfCPrg9t9jaV89BV6YSJR1O6WSpFzd0QivdQGoBFUayW0kYTAvYxt5EUQ2KwlRg66nMRg2IxsBqypIyoJUmqT5IiZoD3LLtKdEm8Kg0oy7vWLgljLfIW5oq8YYwyJDxTIzwKY9wjj9E5sDxsZQqw8kMzsMS8wFtG3B3mfDdUN8MCX2fNjjRBf+4XPcROGuHXF/sMsa8iWSz8op9cQWm0P2nUggzzE8QqKg6VZLbPEc744dxXnWuDcLOMi+uP/TeCGd+vubYIZ3zN9S9C8rpezC1C8hqbIC1C7obQvy/OIp+awZ0LAAAAAElFTkSuQmCC';
-  function kml(c) {
-    const s = [...c.etapes].sort((a, b) => a.date.localeCompare(b.date));
-    const pt = x => { const lien = x.de ? `<br><a href="articles.html#${x.de}">Lire l’article</a>` : '', d = `<b>${esc(x.lieu)}</b><br>${esc(lisible(x.date))}${x.note ? '<br>' + esc(x.note) : ''}${lien}`; return `<Placemark><description>${esc(d)}</description><Style><IconStyle><Icon><href>${REPERE}</href></Icon><hotSpot x="0.5" y="0" xunits="fraction" yunits="fraction"/></IconStyle></Style><Point><coordinates>${x.lon},${x.lat}</coordinates></Point></Placemark>`; };
-    return `<?xml version="1.0" encoding="UTF-8"?>\n<kml xmlns="http://www.opengis.net/kml/2.2"><Document><name>Itinéraire</name>\n` + (s.length > 1 ? `<Placemark><name>Itinéraire</name><Style><LineStyle><color>ff1b00e3</color><width>4</width></LineStyle></Style><LineString><coordinates>${s.map(x => `${x.lon},${x.lat}`).join(' ')}</coordinates></LineString></Placemark>\n` : '') + s.map(pt).join('\n') + '\n</Document></kml>\n';
+  const ROND = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAB+0lEQVR42qWTP0tbYRSHn3Neb61yrUhDbZMbiyAori3i0KFjaaBDA/0YfgLddfGDROxQsNStg4NIXSVDoeSPf7ER03o1uXnf0yFSi9ApP3i28xsOzznCbSrgPoAHOGJq3hFee2wewCEHHv2ap35wf/ZvGaDK5PQZSeWE5KpFYhe3tEjshOTqjKRSZXL6344YqED4zrMXj3CfR5EnFwTMaRARAzAzER90AiXFztr4tzMc7xuoGMgPnk6N4r4NIbkUy0Q1svAbowuA8ADRGAshG0WiHnae4l9Oc1IfErAauj6G5n4SMlGJQmjzcPEVI+/eAHD96Qs3uzuojkVpsOwxmutg6wJlmuRnm+Q7hxR8Q4uhxrhdLq/a/Vwur1qNcWtoMRxS8E3ynSb5WRoUllok1nDFXp0JO10o9Rvem3WzPt6bmdnpQsnqTFjDFXstEmtQWFKDOQEQwegwUi6BGXgP0VAf78GMkXIJowMiCGAwpwwYFajeukIY5npzC0TAOch6fZwDEa43txCGwQwDBKoq2HZK6KoPIhrbzd4O7ZU1UL1bQZX2yho3ezuIxqY+SEroCrYtADXymznc+zuNv/6nEetrjM7xH59zVB74kAY+ZRUIFXAzHO+3yBZTbCNC0tibxr3g4l5wsTeNkDTFNlpkizMc71fACQQZ9J3/AJtMVwkW5+yIAAAAAElFTkSuQmCC';
+  function kml(c) { // toutes les étapes, puis les lieux des articles
+    const s = [...c.etapes].sort((a, b) => a.date.localeCompare(b.date)), marque = (html, geo, style) => `<Placemark><description>${esc(html)}</description><Style>${style}</Style>${geo}</Placemark>`, co = l => l.map(p => `${+p[1].toFixed(5)},${+p[0].toFixed(5)}`).join(' ');
+    const epingle = ([lat, lon], html, img, bas) => marque(html, `<Point><coordinates>${lon},${lat}</coordinates></Point>`, `<IconStyle><Icon><href>${img}</href></Icon><hotSpot x="0.5" y="${bas ? 0 : .5}" xunits="fraction" yunits="fraction"/></IconStyle>`), traits = [], bouts = [];
+    const lieux = s.filter(x => !x.trace && x.lat != null).map(x => epingle([x.lat, x.lon], `<b>${esc(x.lieu)}</b><br>${esc(lisible(x.date))}${x.de ? `<br><a href="articles.html#${x.de}">Lire l’article</a>` : ''}`, REPERE, true));
+    for (const x of s) if (x.trace) { const html = `<b>${esc(x.nom)}</b><br>${esc([lisible(x.date), distance(x)].filter(Boolean).join(', '))}${x.note ? '<br>' + esc(x.note) : ''}`, l = x.trace.map(TRACE.decoder); for (const t of l) traits.push(marque(html, `<LineString><coordinates>${co(t)}</coordinates></LineString>`, '<LineStyle><color>ff1b00e3</color><width>4</width></LineStyle>')); bouts.push(epingle(l[0][0], html, ROND), epingle(l[l.length - 1].slice(-1)[0], html, ROND)); }
+    return `<?xml version="1.0" encoding="UTF-8"?>\n<kml xmlns="http://www.opengis.net/kml/2.2"><Document><name>Itinéraire</name>\n${[...traits, ...bouts, ...lieux].join('\n')}\n</Document></kml>\n`;
   }
   function manque(f) { // ce qui empêche de publier
     if (f.type === 'article') return !f.titre.trim() ? 'Il manque le titre de l’article.' : !f.blocs.some(b => b.t === 'photo' || b.v.trim()) ? 'L’article est vide.' : '';
     if (f.type === 'diapo') return !f.titre.trim() ? 'Il manque le titre du diaporama.' : !f.photos.length ? 'Ajoute au moins une photo.' : f.datefin < f.datedebut ? 'La date de fin est avant la date de début.' : '';
-    if (f.type === 'etape') return !f.lieu.trim() ? 'Il manque le nom du lieu.' : f.lat == null ? 'Il manque la position du lieu.' : '';
-    return !f.titre.trim() ? 'Il manque le nom de la rando.' : !f.gpx && !f.enLigne ? 'Ajoute le fichier GPX de la rando.' : '';
+    if (!f.traces[f.facon]) return f.facon === 'fichier' ? 'Choisis le fichier du tracé.' : f.facon === 'dessin' ? 'Dessine le tracé sur la carte.' : 'Il manque le départ ou l’arrivée.';
+    return TYPES.etape.label(f) === 'Sans nom' ? 'Il manque le nom de l’étape.' : '';
   }
   const retirer = (c, f) => { const t = TYPES[f.type]; c[t.liste] = c[t.liste].filter(x => x.id !== f.id); if (f.type === 'article') c.etapes = c.etapes.filter(x => x.de !== f.id); };
   function poser(c, f, fichiers) {
+    // l'espagnol, avec la marque de la traduction automatique tant qu'il n'a pas été corrigé à la main
+    const trad = (o, k) => o[k]?.trim() ? {[k]: o[k].trim(), ...(o[k + 'Auto'] ? {[k + 'Auto']: o[k + 'Auto']} : {})} : {};
     retirer(c, f); const mini = p => p ? p.url : '';
     if (f.type === 'article') {
-      const blocs = f.blocs.filter(b => b.t === 'photo' || b.v.trim() || b.es?.trim()).map(b => b.t === 'photo' ? {t: 'photo', url: b.url, w: b.w, h: b.h, o: b.o, legende: b.legende || '', ...(b.legendeEs ? {legendeEs: b.legendeEs} : {})} : {t: 'texte', v: b.v.trim(), ...(b.es?.trim() ? {es: b.es.trim()} : {})});
+      const blocs = f.blocs.filter(b => b.t === 'photo' || b.v.trim() || b.es?.trim()).map(b => b.t === 'photo' ? {t: 'photo', url: b.url, w: b.w, h: b.h, o: b.o, legende: b.legende || '', ...trad(b, 'legendeEs')} : {t: 'texte', v: b.v.trim(), ...trad(b, 'es')});
       const iti = !!(f.iti && f.lat != null && f.lieu.trim());
-      fichiers[TYPES.article.fichier(f)] = JSON.stringify({titre: f.titre.trim(), titreEs: f.titreEs.trim(), lieu: f.lieu.trim(), date: f.date, lat: f.lat, lon: f.lon, iti, diapo: f.diapo || '', blocs}, null, 1) + '\n';
+      fichiers[TYPES.article.fichier(f)] = JSON.stringify({titre: f.titre.trim(), ...trad(f, 'titreEs'), lieu: f.lieu.trim(), date: f.date, lat: f.lat, lon: f.lon, iti, diapo: f.diapo || '', blocs}, null, 1) + '\n';
       c.articles.push({id: f.id, titre: f.titre.trim(), lieu: f.lieu.trim(), date: f.date, vignette: mini(blocs.find(b => b.t === 'photo'))});
       if (iti) c.etapes.push({id: 'e-' + f.id, de: f.id, lieu: f.lieu.trim(), date: f.date, lat: f.lat, lon: f.lon, note: ''});
     } else if (f.type === 'diapo') {
       fichiers[TYPES.diapo.fichier(f)] = JSON.stringify({titre: f.titre.trim(), datedebut: f.datedebut, datefin: f.datefin, images: f.photos.map(p => ({url: p.url, w: p.w, h: p.h, o: p.o, description: (p.legende || '').trim()}))}, null, 1) + '\n';
       c.diaporamas.push({id: f.id, titre: f.titre.trim(), datedebut: f.datedebut, datefin: f.datefin, n: f.photos.length, vignette: mini(f.photos[0])});
-    } else if (f.type === 'etape') c.etapes.push({id: f.id, lieu: f.lieu.trim(), date: f.date, lat: f.lat, lon: f.lon, note: (f.note || '').trim()});
-    else { if (f.gpx) fichiers[TYPES.rando.fichier(f)] = f.gpx; c.randos.push({id: f.id, titre: f.titre.trim(), date: f.date}); }
+    } else {
+      const t = f.traces[f.facon], n = x => +x.toFixed(5); c.etapes.push({id: f.id, nom: TYPES.etape.label(f), date: f.date, note: f.note.trim(), transport: f.transport, facon: f.facon, km: +t.km.toFixed(1), ...(t.approx ? {approx: t.approx} : {}), cadre: TRACE.cadre(t.lignes), trace: t.lignes.map(TRACE.coder), ...(f.facon === 'guide' ? {points: poses(f).map(p => ({lieu: p.lieu.trim(), lat: n(p.lat), lon: n(p.lon)}))} : {})});
+    }
   }
   async function envoyerPhotos(fiches, v, refaire) {
     const todo = fiches.flatMap(f => TYPES[f.type].photos(f)).filter(p => p.key && !p.url); let k = 0;
@@ -118,6 +133,8 @@
   let occupe = false;
   async function publier(fiches, efface = []) {
     if (occupe) return false; if (!GH.cle()) { location.hash = '#cle'; return false; }
+    const flous = fiches.filter(f => f.type === 'etape' && f.facon === 'guide' && poses(f).length > 1 && (!f.traces.guide || f.traces.guide.approx === 'reseau'));
+    if (flous.length) { occupe = true; avis('Calcul de l’itinéraire…'); try { for (const f of flous) { f.traces.guide = await TRACE.itineraire(poses(f).map(p => [p.lat, p.lon]), f.transport); await ecrit('fiches', f.id, f); } } finally { occupe = false; } }
     for (const f of fiches) { const m = manque(f); if (m) { avis(`${TYPES[f.type].label(f)} : ${m}`); return false; } }
     occupe = true; const v = voile('Publication'); let veille; try { veille = await navigator.wakeLock?.request('screen'); } catch {}
     try {
@@ -159,19 +176,19 @@
   async function accueil() {
     titreHaut('Blog Corée', '', el('a', {href: '#reglages', textContent: 'Réglages'})); bas();
     const fiches = await tout('fiches'), sales = fiches.filter(f => f.sale).sort((a, b) => b.maj - a.maj);
-    const ligne = (type, f, sale) => { const t = TYPES[type]; return el('li', {}, el('a', {href: `#${type}/${f.id}`}, el('b', {textContent: t.label(f)}), el('small', {textContent: [sale && !f.enLigne ? t.nom : '', lisible(t.date(f)), type === 'diapo' ? `${f.n ?? f.photos.length} photos` : ''].filter(Boolean).join(', ')}), sale && el('em', {textContent: f.enLigne ? 'Modifié' : 'Brouillon'}))); };
+    const ligne = (type, f, sale) => { const t = TYPES[type]; return el('li', {}, el('a', {href: `#${type}/${f.id}`}, el('b', {textContent: t.label(f)}), el('small', {textContent: [sale && !f.enLigne ? t.nom : '', lisible(t.date(f)), type === 'etape' ? distance({...f, km: f.km ?? f.traces?.[f.facon]?.km}) : '', type === 'diapo' ? `${f.n ?? f.photos.length} photos` : ''].filter(Boolean).join(', ')}), sale && el('em', {textContent: f.enLigne ? 'Modifié' : 'Brouillon'}))); };
     page.replaceChildren(
       !GH.cle() && el('div', {className: 'boite'}, el('h2', {textContent: 'Relier le blog'}), el('p', {textContent: 'Tu peux déjà écrire : tout reste sur ce téléphone. Pour publier, il faut une clé GitHub, à créer une seule fois.'}), el('a', {href: '#cle', className: 'bouton fort', textContent: 'Relier maintenant'})) || '',
       !navigator.onLine ? el('p', {className: 'note', textContent: 'Hors connexion. Tu peux écrire et ajouter des photos, tu publieras plus tard.'}) : '',
       el('nav', {className: 'creer'}, el('a', {href: '#article/neuf'}, svg(ICO.plume), 'Article'), el('a', {href: '#diapo/neuf'}, svg(ICO.photo), 'Diaporama'), el('a', {href: '#etape/neuf'}, svg(ICO.lieu), 'Étape')),
       ...(sales.length ? [el('h2', {textContent: 'À publier'}), el('ul', {className: 'fiches'}, ...sales.map(f => ligne(f.type, f, true))), bouton(sales.length > 1 ? `Tout publier (${sales.length})` : 'Publier', async () => { if (await publier(sales)) accueil(); }, 'fort')] : []),
-      ...['article', 'diapo', 'etape', 'rando'].flatMap(type => { const t = TYPES[type], l = contenu[t.liste].filter(x => !sales.some(s => s.id === x.id)).sort((a, b) => t.date(b).localeCompare(t.date(a))); return [el('h2', {textContent: t.titre}), el('ul', {className: 'fiches'}, ...(l.length ? l.map(x => x.de ? el('li', {}, el('a', {href: `#article/${x.de}`}, el('b', {textContent: x.lieu}), el('small', {textContent: `${lisible(x.date)}, depuis l’article`}))) : ligne(type, x, false)) : [el('li', {className: 'vide', textContent: t.vide})]))]; }),
-      el('div', {className: 'rangee'}, el('a', {href: '#rando/neuf', className: 'bouton', textContent: 'Ajouter une rando'}), el('a', {href: '../voyage-coree/index.html', target: '_blank', className: 'bouton', textContent: 'Voir le blog'}))
+      ...['article', 'diapo', 'etape'].flatMap(type => { const t = TYPES[type], l = contenu[t.liste].filter(x => !sales.some(s => s.id === x.id)).sort((a, b) => t.date(b).localeCompare(t.date(a))); return [el('h2', {textContent: t.titre}), el('ul', {className: 'fiches'}, ...(l.length ? l.map(x => x.de ? el('li', {}, el('a', {href: `#article/${x.de}`}, el('b', {textContent: x.lieu}), el('small', {textContent: `${lisible(x.date)}, lieu d’un article`}))) : ligne(type, x, false)) : [el('li', {className: 'vide', textContent: t.vide})]))]; }),
+      el('a', {href: '../voyage-coree/index.html', target: '_blank', className: 'bouton', textContent: 'Voir le blog'})
     );
   }
 
   /* position d'un lieu : liste intégrée, recherche en ligne, téléphone, photo ou coordonnées collées */
-  function position(f, change, photos = () => []) {
+  function position(f, change, nom = 'Lieu') {
     const boite = el('div', {className: 'boite'}), etat = el('p', {}), choix = el('ul', {className: 'choix', hidden: true}); let clic = 0;
     const poserLieu = (lat, lon, nom) => { f.lat = +lat.toFixed(5); f.lon = +lon.toFixed(5); if (nom && !f.lieu.trim()) { f.lieu = nom; nomE.value = nom; } choix.hidden = true; dire(); change(); };
     const dire = () => { etat.replaceChildren(...(f.lat == null ? [el('span', {className: 'note', textContent: 'Position : pas encore choisie.'})] : [`Position : ${f.lat}, ${f.lon} `, el('a', {href: `https://www.openstreetmap.org/?mlat=${f.lat}&mlon=${f.lon}#map=13/${f.lat}/${f.lon}`, target: '_blank', rel: 'noopener', textContent: 'Vérifier'})])); };
@@ -183,7 +200,7 @@
       try { const l = await trouver(q); l.length ? montrer(l) : avis('Lieu introuvable. Essaie le nom coréen, ou colle des coordonnées.'); } catch { avis('La recherche ne répond pas. Choisis dans la liste ou utilise « Ma position ».'); } finally { chercher.disabled = false; }
     });
     const moi = bouton('Ma position', () => { moi.disabled = true; navigator.geolocation.getCurrentPosition(p => { moi.disabled = false; poserLieu(Math.round(p.coords.latitude * 100) / 100, Math.round(p.coords.longitude * 100) / 100); avis('Position arrondie à 1 km environ, pour ne pas publier ton adresse exacte.'); }, () => { moi.disabled = false; avis('Position refusée ou introuvable.'); }, {timeout: 15000, maximumAge: 3e5}); });
-    boite.append(champ('Lieu', nomE), choix, el('div', {className: 'rangee'}, chercher, moi), etat); dire();
+    boite.append(champ(nom, nomE), choix, el('div', {className: 'rangee'}, chercher, moi), etat); dire();
     boite.proposer = i => { if (i?.lat != null && f.lat == null) { const lat = Math.round(i.lat * 100) / 100, lon = Math.round(i.lon * 100) / 100; boite.querySelector('.depuis')?.remove(); boite.append(el('div', {className: 'depuis'}, bouton('Utiliser la position de la photo', e => { poserLieu(lat, lon); e.target.parentElement.remove(); }))); } };
     return boite;
   }
@@ -221,10 +238,10 @@
       const inserer = (apres, x) => { const k = apres ? f.blocs.indexOf(apres) + 1 : f.blocs.length; f.blocs.splice(k, 0, x); return x; };
       const ajout = apres => el('div', {className: 'rangee'}, bouton('Texte', () => { const x = inserer(apres, {k: alea(6), t: 'texte', v: '', es: ''}); ouvert = null; dessiner(x.k, true); change(); }), choisirPhotos('Photos', async l => { let der = apres; const i = await ajouterPhotos(l, p => { der = inserer(der, p); }); lieu.proposer(i.find(x => x.lat != null)); ouvert = null; dessiner(der?.k); change(); }));
       const dessiner = (vers, saisir) => {
-        const T = es ? 'titreEs' : 'titre'; titre.replaceChildren(champ(es ? 'Título en español' : 'Titre', texte(f[T], v => { f[T] = v; change(); }, {lang: es ? 'es' : 'fr'}), es && f.titre ? f.titre : null));
+        const T = es ? 'titreEs' : 'titre'; titre.replaceChildren(champ(es ? 'Título en español' : 'Titre', texte(f[T], v => { f[T] = v; if (es) delete f.titreEsAuto; change(); }, {lang: es ? 'es' : 'fr'}), es && f.titre ? f.titre : null));
         zoneBlocs.replaceChildren(...f.blocs.flatMap(b => {
           const L = es ? 'legendeEs' : 'legende', V = es ? 'es' : 'v';
-          const e = el('div', {className: 'bloc', data: {k: b.k}}, b.t === 'photo' ? image(b) : es && b.v ? el('p', {className: 'original', textContent: b.v}) : '', b.t === 'photo' ? texte(b[L], v => { b[L] = v; change(); }, {placeholder: es ? 'Leyenda (opcional)' : 'Légende (facultative)', lang: es ? 'es' : 'fr'}) : zone(b[V], v => { b[V] = v; change(); }, {placeholder: es ? 'Escribe aquí…' : 'Raconte…', lang: es ? 'es' : 'fr'}),
+          const e = el('div', {className: 'bloc', data: {k: b.k}}, b.t === 'photo' ? image(b) : es && b.v ? el('p', {className: 'original', textContent: b.v}) : '', b.t === 'photo' ? texte(b[L], v => { b[L] = v; if (es) delete b.legendeEsAuto; change(); }, {placeholder: es ? 'Leyenda (opcional)' : 'Légende (facultative)', lang: es ? 'es' : 'fr'}) : zone(b[V], v => { b[V] = v; if (es) delete b.esAuto; change(); }, {placeholder: es ? contenu.traduire === false ? 'Escribe aquí…' : 'Se rellenará solo tras publicar' : 'Raconte…', lang: es ? 'es' : 'fr'}),
             es ? '' : outils(f.blocs, b, k => { dessiner(k); change(); }, x => { ouvert = ouvert === x.k ? null : x.k; dessiner(x.k); }));
           e.querySelector('input, textarea').setAttribute('aria-label', b.t === 'photo' ? 'Légende' : 'Texte');
           return ouvert === b.k ? [e, ajout(b)] : [e];
@@ -232,7 +249,7 @@
         if (vers) { const e = zoneBlocs.querySelector(`[data-k="${vers}"]`); e?.scrollIntoView({block: 'nearest'}); if (saisir) e?.querySelector('textarea')?.focus(); }
       };
       const langue = el('div', {className: 'bascule'}, ...['Français', 'Español'].map((n, k) => { const b = el('button', {type: 'button', textContent: n, on: {click: () => { es = !!k; [...langue.children].forEach((x, j) => x.setAttribute('aria-pressed', j === k)); fin.hidden = es; aide.hidden = !es; dessiner(); }}}); b.setAttribute('aria-pressed', !k); return b; }));
-      const aide = el('p', {className: 'note', hidden: true, textContent: 'Facultatif. Un paragraphe non traduit restera en français.'}), fin = ajout(null);
+      const aide = el('p', {className: 'note', hidden: true, textContent: contenu.traduire === false ? 'Facultatif. Un paragraphe non traduit restera en français.' : 'Laisse vide : la traduction se fait toute seule, environ 5 minutes après la publication. Tes corrections sont gardées. Efface un texte pour le faire retraduire.'}), fin = ajout(null);
       const diapos = el('select', {on: {change: e => { f.diapo = e.target.value; change(); }}}, el('option', {value: '', textContent: 'Aucun'}), ...contenu.diaporamas.map(d => el('option', {value: d.id, textContent: d.titre, selected: d.id === f.diapo})));
       dessiner();
       return [langue, aide, titre, champ('Date', el('input', {type: 'date', value: f.date, on: {change: e => { if (e.target.value) { f.date = e.target.value; change(); } }}})), lieu,
@@ -254,33 +271,58 @@
         choisirPhotos('Ajouter des photos', async l => { const vides = !f.photos.length, i = await ajouterPhotos(l, p => f.photos.push(p)), ds = i.map(x => x.date).filter(Boolean).sort(); if (vides && ds.length) { f.datedebut = d1.value = ds[0]; f.datefin = d2.value = ds[ds.length - 1]; } dessiner(); change(); }, 'plein')];
     });
   }
-  function editEtape(f) { editeur(f, change => [position(f, change), champ('Date', el('input', {type: 'date', value: f.date, on: {change: e => { if (e.target.value) { f.date = e.target.value; change(); } }}})), champ('Note', texte(f.note, v => { f.note = v; change(); }), 'Facultative, affichée sur la carte.')]); }
-  function editRando(f) {
-    editeur(f, change => { const etat = el('p', {className: 'note', textContent: f.gpx ? 'Tracé prêt.' : f.enLigne ? 'Tracé déjà en ligne.' : 'Exporte le GPX depuis Strava, Komoot, ta montre…'}), nom = texte(f.titre, v => { f.titre = v; change(); }, {placeholder: 'Hallasan, sentier Seongpanak'});
-      return [champ('Nom', nom), champ('Date', el('input', {type: 'date', value: f.date, on: {change: e => { if (e.target.value) { f.date = e.target.value; change(); } }}})), etat,
-        el('label', {className: 'bouton plein'}, 'Choisir le fichier GPX', el('input', {type: 'file', accept: '.gpx,application/gpx+xml,application/xml,text/xml,application/octet-stream', on: {change: async e => { const x = e.target.files[0]; e.target.value = ''; if (!x) return; const g = trace(await x.text()); if (!g) return avis('Ce fichier ne contient pas de tracé GPX.'); f.gpx = g.gpx; etat.textContent = `Tracé prêt : ${g.km.toFixed(1).replace('.', ',')} km.`; change(); }}}))]; });
-  }
-  function trace(txt) { // ne garde que les points : ni heures, ni fréquence cardiaque, ni nom d'appareil
-    const d = new DOMParser().parseFromString(txt, 'text/xml'), all = n => [...d.getElementsByTagNameNS('*', n)]; let pts = all('trkpt'); if (pts.length < 2) pts = all('rtept');
-    pts = pts.map(p => [+p.getAttribute('lat'), +p.getAttribute('lon')]).filter(([a, b]) => Number.isFinite(a) && Number.isFinite(b) && Math.abs(a) <= 90 && Math.abs(b) <= 180 && (a || b)); if (pts.length < 2) return null;
-    const pas = Math.ceil(pts.length / 2500), l = pts.filter((p, k) => k % pas === 0 || k === pts.length - 1), rad = x => x * Math.PI / 180; let km = 0;
-    pts.forEach((p, k) => { if (k) { const q = pts[k - 1], a = Math.sin(rad(p[0] - q[0]) / 2) ** 2 + Math.cos(rad(p[0])) * Math.cos(rad(q[0])) * Math.sin(rad(p[1] - q[1]) / 2) ** 2; km += 12742 * Math.asin(Math.sqrt(a)); } });
-    return {km, gpx: `<?xml version="1.0" encoding="UTF-8"?>\n<gpx version="1.1" creator="blog" xmlns="http://www.topografix.com/GPX/1/1"><trk><trkseg>\n${l.map(([a, b]) => `<trkpt lat="${a.toFixed(5)}" lon="${b.toFixed(5)}"/>`).join('\n')}\n</trkseg></trk></gpx>\n`};
+  function editEtape(f) {
+    let vue, n = 0, tempo;
+    editeur(f, change => {
+      const zonePts = el('div', {className: 'boites'}), info = el('p', {}), carte = el('div', {className: 'carte'}), corps = el('div', {className: 'boites'}), actions = el('div', {className: 'rangee'}), aide = el('p', {className: 'note'}); info.setAttribute('role', 'status');
+      const nom = texte(f.nom, v => { f.nom = v; change(); }), trace = () => f.traces[f.facon];
+      const montrer = () => {
+        const t = trace(), l = f.facon === 'guide' ? poses(f).map(p => [p.lat, p.lon]) : []; nom.placeholder = nomAuto(f) || 'Rando du Seoraksan'; carte.hidden = !t && !l.length; if (!carte.hidden) { vue ??= CARTE.vignette(carte); vue.montrer(t?.lignes || [], l); }
+        info.textContent = t ? `${kms(t.km)}. ` + (t.approx === 'reseau' ? 'Ligne droite en attendant : l’itinéraire se calculera avec le réseau.' : t.approx ? 'Aucun chemin trouvé, le tracé est une ligne droite. Ajoute un passage ou dessine-le.' : f.facon === 'guide' && f.transport === 'train' ? 'Tracé approché, de gare en gare.' : '') : ''; info.hidden = !t;
+      };
+      const calculer = () => { // refait l'itinéraire guidé dès qu'un point ou le transport change
+        clearTimeout(tempo); const moi = ++n, l = poses(f).map(p => [p.lat, p.lon]); delete f.traces.guide; montrer(); if (l.length < 2) return; info.hidden = false; info.textContent = 'Calcul de l’itinéraire…';
+        tempo = setTimeout(async () => { const r = await TRACE.itineraire(l, f.transport); if (moi !== n) return; f.traces.guide = r; change(); montrer(); }, 500);
+      };
+      const dessinerPts = () => zonePts.replaceChildren(...f.points.map((p, k) => { const der = k === f.points.length - 1, b = position(p, () => { change(); const c = `${p.lat},${p.lon}`; if (b.dernier !== c) { b.dernier = c; calculer(); } else montrer(); }, !k ? 'Départ' : der ? 'Arrivée' : `Passage ${k}`); b.dernier = `${p.lat},${p.lon}`; if (!der && k) b.append(bouton('Retirer ce passage', () => { f.points.splice(k, 1); change(); dessinerPts(); calculer(); })); return b; }));
+      const surCarte = async () => {
+        const guide = f.facon === 'guide', x = derniere(), l = x && TRACE.decoder(x.trace[x.trace.length - 1]);
+        const r = await CARTE.editer({genre: f.facon, titre: guide ? 'Itinéraire guidé' : 'Dessin', points: guide ? poses(f).map(p => ({i: f.points.indexOf(p), ll: [p.lat, p.lon]})) : trace()?.lignes.flat() || [], vers: l?.[l.length - 1], calculer: p => TRACE.itineraire(p, f.transport)}); if (!r) return;
+        if (guide) { f.points = r.map(({i, ll}) => i != null ? f.points[i] : {lieu: '', lat: ll[0], lon: ll[1]}); while (f.points.length < 2) f.points.push(point()); dessinerPts(); calculer(); }
+        else { if (r.length > 1) f.traces.dessin = {lignes: TRACE.alleger([r]), km: TRACE.longueur([r]), approx: ''}; else delete f.traces.dessin; montrer(); }
+        change();
+      };
+      carte.onclick = () => { if (f.facon !== 'fichier') surCarte(); };
+      const fichier = el('label', {className: 'bouton plein'}, 'Choisir le fichier', el('input', {type: 'file', on: {change: async e => { // pas de filtre d'extension : l'iPhone grise les .geojson
+        const x = e.target.files[0]; e.target.value = ''; if (!x) return; if (x.size > 4e7) return avis('Ce fichier est trop lourd (40 Mo maximum).'); let g = null; try { g = TRACE.lireFichier(await x.text()); } catch {} if (!g) return avis('Ce fichier ne contient pas de tracé GPX, GeoJSON ou KML.');
+        f.traces.fichier = {lignes: g.lignes, km: g.km, approx: ''}; if (!f.nom.trim() && g.nom) { f.nom = g.nom; nom.value = g.nom; } change(); montrer(); }}}));
+      const facon = () => {
+        [...bascule.children].forEach((b, k) => b.setAttribute('aria-pressed', Object.keys(FACONS)[k] === f.facon)); zonePts.hidden = f.facon !== 'guide';
+        aide.textContent = f.facon === 'guide' ? 'Donne le départ et l’arrivée : le chemin se calcule tout seul.' : f.facon === 'dessin' ? 'Trace la route au doigt ou point par point.' : 'GPX, GeoJSON ou KML, depuis Strava, Komoot, ta montre… Seul le tracé est gardé, sans les heures.';
+        actions.replaceChildren(...(f.facon === 'guide' ? [bouton('Ajouter un passage', () => { f.points.splice(-1, 0, point()); change(); dessinerPts(); zonePts.children[f.points.length - 2].querySelector('input').focus(); }), bouton('Placer sur la carte', surCarte, 'plein')] : f.facon === 'dessin' ? [bouton('Dessiner sur la carte', surCarte, 'plein')] : [fichier])); montrer();
+      };
+      const bascule = el('div', {className: 'bascule trois'}, ...Object.entries(FACONS).map(([k, t]) => el('button', {type: 'button', textContent: t, on: {click: () => { if (f.facon === k) return; f.facon = k; change(); facon(); }}})));
+      const transport = el('select', {on: {change: e => { f.transport = e.target.value; change(); calculer(); }}}, ...Object.entries(TRANSPORTS).map(([k, t]) => el('option', {value: k, textContent: t, selected: k === f.transport})));
+      dessinerPts(); corps.append(bascule, aide, zonePts, actions); setTimeout(() => { facon(); if (f.facon === 'guide' && poses(f).length > 1 && (!trace() || trace().approx === 'reseau' && navigator.onLine)) calculer(); });
+      return [el('div', {className: 'deux'}, champ('Date', el('input', {type: 'date', value: f.date, on: {change: e => { if (e.target.value) { f.date = e.target.value; change(); } }}})), champ('Transport', transport)), el('h2', {textContent: 'Tracé'}), corps, info, carte, champ('Nom', nom), champ('Note', texte(f.note, v => { f.note = v; change(); }), 'Facultative, affichée sur la carte.')];
+    });
+    const q = quitter; quitter = pause => { if (pause) return q(); clearTimeout(tempo); n++; vue?.fermer(); vue = null; return q(); };
   }
 
   async function reglages() {
-    titreHaut('Réglages', '#'); const r = {titre: contenu.titre, intro: contenu.intro, visible: contenu.visible, couverture: contenu.couverture, neuve: null}, vue = el('div'), PLACE = 190e6;
+    titreHaut('Réglages', '#'); const r = {titre: contenu.titre, intro: contenu.intro, visible: contenu.visible, traduire: contenu.traduire !== false, couverture: contenu.couverture, neuve: null}, vue = el('div'), PLACE = 190e6;
     const montrer = () => vue.replaceChildren(r.neuve ? image(r.neuve) : r.couverture ? image({url: r.couverture}) : el('p', {className: 'note', textContent: 'Le dessin du blog, tant que tu n’as pas choisi de photo.'})); montrer(); vue.className = 'bloc';
     bas(el('p', {textContent: 'Ces réglages changent le blog pour tout le monde.'}), bouton('Enregistrer', async () => {
       if (occupe) return; if (!GH.cle()) { location.hash = '#cle'; return; } occupe = true; const v = voile('Enregistrement');
       try { const p = r.neuve; if (p) { v.dire('Envoi de la photo', .4); p.sha = await GH.envoyer((await lit('photos', p.key)).blob); }
-        contenu = await GH.publier(c => { const vieux = c.couverture; c.titre = r.titre.trim() || c.titre; c.intro = r.intro.trim(); c.visible = r.visible; const fichiers = {}, effacer = []; if (p) { fichiers[`photos/${p.key}.jpg`] = {sha: p.sha}; c.couverture = `./photos/${p.key}.jpg`; c.poids = (c.poids || 0) + p.o; if (vieux) effacer.push(vieux.replace(/^\.\//, '')); } return {fichiers, effacer, message: 'Corée : réglages du blog'}; });
+        contenu = await GH.publier(c => { const vieux = c.couverture; c.titre = r.titre.trim() || c.titre; c.intro = r.intro.trim(); c.visible = r.visible; c.traduire = r.traduire; const fichiers = {}, effacer = []; if (p) { fichiers[`photos/${p.key}.jpg`] = {sha: p.sha}; c.couverture = `./photos/${p.key}.jpg`; c.poids = (c.poids || 0) + p.o; if (vieux) effacer.push(vieux.replace(/^\.\//, '')); } return {fichiers, effacer, message: 'Corée : réglages du blog'}; });
         await ecrit('divers', 'contenu', contenu); avis('C’est envoyé. Visible sur le blog dans 2 à 3 minutes.'); location.hash = '';
       } catch (e) { avis(e instanceof GH.Souci ? e.message : 'L’enregistrement a échoué, réessaie.'); } finally { occupe = false; v.fermer(); }
     }, 'fort'));
     page.replaceChildren(champ('Titre du blog', texte(r.titre, v => { r.titre = v; })), champ('Introduction', zone(r.intro, v => { r.intro = v; }), 'Un retour à la ligne fait un nouveau paragraphe.'),
       el('h2', {textContent: 'Photo d’accueil'}), vue, choisirPhotos('Choisir une photo', async l => { await ajouterPhotos(l.slice(0, 1), p => { r.neuve = p; }); montrer(); }),
       el('label', {className: 'coche'}, el('input', {type: 'checkbox', checked: r.visible, on: {change: e => { r.visible = e.target.checked; }}}), el('span', {}, 'Afficher le voyage sur l’accueil du site', el('small', {textContent: 'Sinon, seules les personnes qui ont le lien le trouvent facilement.'}))),
+      el('label', {className: 'coche'}, el('input', {type: 'checkbox', checked: r.traduire, on: {change: e => { r.traduire = e.target.checked; }}}), el('span', {}, 'Traduire les articles en espagnol', el('small', {textContent: 'Automatique après chaque publication. Tes corrections sont gardées.'}))),
       el('h2', {textContent: 'Place'}), el('p', {textContent: `Photos de Corée : ${mo(contenu.poids || 0)} sur environ ${mo(PLACE)} disponibles.`}), el('progress', {max: PLACE, value: contenu.poids || 0}),
       el('h2', {textContent: 'Clé GitHub'}), el('p', {textContent: GH.cle() ? 'Ce téléphone est relié au blog.' : 'Ce téléphone n’est pas encore relié.'}), el('div', {className: 'rangee'}, el('a', {href: '#cle', className: 'bouton', textContent: GH.cle() ? 'Changer la clé' : 'Relier le blog'}), GH.cle() && bouton('Oublier la clé ici', async () => { if (await demander('Oublier la clé sur ce téléphone ? Tes brouillons restent.', 'Oublier', true)) { GH.oublier(); reglages(); } }, 'danger')));
   }
@@ -300,7 +342,7 @@
     if (vue === 'reglages') return reglages(); if (vue === 'cle') return ecranCle(); if (!TYPES[vue]) return accueil();
     let f; try { f = id === 'neuf' ? neuve(vue) : await charger(vue, id); } catch (e) { avis(e.message || 'Cette fiche ne se charge pas sans réseau.'); }
     if (moi !== tour) return; if (!f) { if (id !== 'neuf') avis('Cette fiche ne se charge pas pour l’instant.'); location.hash = ''; return; }
-    ({article: editArticle, diapo: editDiapo, etape: editEtape, rando: editRando})[vue](f);
+    ({article: editArticle, diapo: editDiapo, etape: editEtape})[vue](f);
   }
   async function synchro() {
     if (!navigator.onLine) return;
@@ -312,6 +354,6 @@
   }
   $('#avis').onclick = () => { $('#avis').hidden = true; };
   addEventListener('hashchange', route); addEventListener('online', () => { synchro(); avis('Le réseau est revenu.'); }); addEventListener('offline', () => { if (!location.hash.slice(1)) accueil(); });
-  document.addEventListener('visibilitychange', () => { if (document.hidden) quitter?.(); });
-  (async () => { try { contenu = await lit('divers', 'contenu') || VIDE; } catch { page.replaceChildren(el('p', {className: 'souci', textContent: 'Ce navigateur ne permet pas d’enregistrer. Quitte la navigation privée.'})); return; } navigator.storage?.persist?.(); await route(); synchro(); if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(() => {}); })();
+  document.addEventListener('visibilitychange', () => { if (document.hidden) quitter?.(true); });
+  (async () => { try { contenu = await lit('divers', 'contenu') || VIDE; } catch { page.replaceChildren(el('p', {className: 'souci', textContent: 'Ce navigateur ne permet pas d’enregistrer. Quitte la navigation privée.'})); return; } navigator.storage?.persist?.(); for (const f of await tout('fiches')) { const m = moderniser(f); if (m !== f) { if (m.id !== f.id) await ote('fiches', f.id); await ecrit('fiches', m.id, m); } } await route(); synchro(); if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(() => {}); })();
 })();

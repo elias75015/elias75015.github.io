@@ -73,6 +73,7 @@ const Blog = (() => {
     const pick = (o, k) => (es && o[k + 'Es']) || o[k] || '', box = document.createElement('body');
     if (has) box.append(el('img', {className: 'articleTranslate'}));
     box.append(el('p', {id: 'date', textContent: `${es ? 'El' : 'Le'} ${x.date}` + (x.lieu ? `, ${es ? 'en' : 'à'} ${x.lieu}` : '')}), el('h2', {id: 'title', textContent: pick(x, 'titre') || 'Sans titre'}));
+    if (es && (x.titreEsAuto || x.blocs.some(b => b.esAuto || b.legendeEsAuto))) box.append(el('p', {className: 'auto', textContent: 'Traducción automática del francés'}));
     const links = [x.diapo && [`photos.html#${x.diapo}`, es ? 'Ver las fotos' : 'Voir le diaporama'], x.iti && [`itineraire.html#e-${id}`, es ? 'Ver en el mapa' : 'Voir sur la carte']].filter(Boolean);
     if (links.length && id !== 'apercu') box.append(el('p', {className: 'renvois'}, ...links.map(([href, t]) => el('a', {href, textContent: t}))));
     for (const b of x.blocs) {
@@ -188,7 +189,7 @@ const Blog = (() => {
     buildMenu('Itinéraires et randonnées');
     for (const li of $$('li.etape', menu)) {
       const a = $(':scope > a', li); a.setAttribute('role', 'button');
-      li.addEventListener('click', e => { e.preventDefault(); clearInterval(wait); map.getLibMap().getView().animate({center: metres(+li.dataset.lon, +li.dataset.lat), zoom: 13, duration: 500}); mark(li); close(); });
+      li.addEventListener('click', e => { e.preventDefault(); clearInterval(wait); const v = map.getLibMap().getView(), c = li.dataset.cadre?.split(',').map(Number); if (c) v.fit([...metres(c[0], c[1]), ...metres(c[2], c[3])], {padding: [60, 40, 40, 40], maxZoom: 16, duration: 500}); else v.animate({center: metres(+li.dataset.lon, +li.dataset.lat), zoom: 13, duration: 500}); mark(li); close(); });
     }
     const leaves = $$('li.itineraire, li.kmlLayer, li.gpxLayer, li.baseLayer', menu), on = (li, v) => $(':scope > a', li).setAttribute('aria-pressed', v);
     for (const li of leaves) {
@@ -253,9 +254,9 @@ const Blog = (() => {
     if (page === 'articles') ul.append(...[...data.articles].sort(byDate).map(x => item(x.id, 'articleEntry', `${short(x.date)} - ${x.lieu || x.titre}`)));
     if (page === 'photos') ul.append(...[...data.diaporamas].sort(byDate).map(x => item(x.id, 'diapoEntry', x.titre)));
     if (page === 'carte') {
-      const steps = [...data.etapes].sort(byDate).map(x => item(x.id, 'etape', `${short(x.date)} - ${x.lieu}`, {lat: x.lat, lon: x.lon}));
-      if (steps.length) ul.append(group('Étapes', steps, el('li', {id: 'itineraire', className: 'itiLayer'})));
-      if (data.randos.length) ul.append(group('Balades et randos', [...data.randos].sort(byDate).map(x => item(x.id, 'gpxLayer', `${short(x.date)} - ${x.titre}`))));
+      const all = [...data.etapes].sort(byDate), routes = all.filter(x => x.trace).map(x => item(x.id, 'etape', `${short(x.date)} - ${x.nom}`, {cadre: x.cadre.join()})), places = all.filter(x => !x.trace).map(x => item(x.id, 'etape', `${short(x.date)} - ${x.lieu}`, {lat: x.lat, lon: x.lon}));
+      const groups = [['Étapes', routes], ['Lieux du carnet', places]].filter(g => g[1].length); // le premier groupe porte aussi « Itinéraire complet »
+      groups.forEach(([t, l], k) => ul.append(group(t, l, k ? el('li') : el('li', {id: 'itineraire', className: 'itiLayer'}))));
       ul.append(group('Fonds de carte', [item('OSM', 'baseLayer', 'OpenStreetMap'), item('NAT_GEO', 'baseLayer', 'National Geographic')]));
     }
     if (ul && !ul.children.length) menu.hidden = true;
@@ -267,9 +268,9 @@ const Blog = (() => {
     const d = await remplir('accueil').catch(() => null); if (!d) return;
     $('#titre').textContent = d.titre; $('#intro').replaceChildren(...d.intro.split(/\n+/).filter(t => t.trim()).map(t => el('p', {textContent: t.trim()})));
     if (d.couverture) $('#background1').style.backgroundImage = `url("${encodeURI(d.couverture)}")`;
-    const last = [...d.articles].sort(byDate).reverse().slice(0, 4), shots = [...d.diaporamas].sort(byDate).reverse().slice(0, 2), step = [...d.etapes].sort(byDate).pop();
+    const last = [...d.articles].sort(byDate).reverse().slice(0, 4), shots = [...d.diaporamas].sort(byDate).reverse().slice(0, 2), step = [...d.etapes].sort(byDate).pop(), how = {pied: 'à pied', velo: 'à vélo', voiture: 'en voiture', bus: 'en bus', train: 'en train', bateau: 'en bateau', avion: 'en avion'};
     const card = (href, small, text, img) => el('a', {href, className: 'carton'}, ...(img ? [el('img', {src: img, alt: '', loading: 'lazy'})] : []), el('span', {}, el('small', {textContent: small}), text));
-    const cards = [...(step ? [card(`itineraire.html#${step.id}`, 'Dernière étape, ' + day(step.date), step.lieu)] : []), ...last.map(x => card(`articles.html#${x.id}`, 'Carnet, ' + day(x.date), x.titre, x.vignette)), ...shots.map(x => card(`photos.html#${x.id}`, `Diaporama, ${x.n} photo${x.n > 1 ? 's' : ''}`, x.titre, x.vignette))];
+    const cards = [...(step ? [card(`itineraire.html#${step.id}`, `Dernière étape, ${day(step.date)}${step.trace ? `, ${step.km < 10 ? String(step.km).replace('.', ',') : Math.round(step.km)} km ${how[step.transport] || ''}` : ''}`, step.nom || step.lieu)] : []), ...last.map(x => card(`articles.html#${x.id}`, 'Carnet, ' + day(x.date), x.titre, x.vignette)), ...shots.map(x => card(`photos.html#${x.id}`, `Diaporama, ${x.n} photo${x.n > 1 ? 's' : ''}`, x.titre, x.vignette))];
     $('#nouvelles').hidden = !cards.length; $('#nouvelles div').replaceChildren(...cards);
   }
 

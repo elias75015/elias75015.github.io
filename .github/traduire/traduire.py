@@ -47,6 +47,8 @@ def demander(t, essai=0):
     r = urllib.request.Request('http://127.0.0.1:11434/api/chat', json.dumps(corps).encode(), {'Content-Type': 'application/json'})
     with urllib.request.urlopen(r, timeout=900) as x: s = json.load(x)['message']['content'].strip()
     if len(s) > 2 and s[0] + s[-1] in ('""', '«»', '“”', '**') and t[0] != s[0]: s = s[1:-1].strip()
+    if '*' not in t: s = re.sub(r'\*+', '', s)
+    if t.rstrip()[-1].isalnum() and s.endswith('.') and not s.endswith('..'): s = s[:-1]  # titres et légendes : pas de point ajouté
     return s
 
 

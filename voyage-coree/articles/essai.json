@@ -1,0 +1,23 @@
+{
+ "titre": "Le marché de Gwangjang",
+ "lieu": "Séoul",
+ "date": "2027-04-02",
+ "lat": null,
+ "lon": null,
+ "iti": false,
+ "diapo": "",
+ "blocs": [
+  {
+   "t": "texte",
+   "v": "On a passé la soirée au marché de Gwangjang.\nBruit, vapeur, et des dizaines de comptoirs côte à côte.\n\nOn s'est assis au hasard, serrés entre deux habitués. La dame nous a servi des galettes de haricots mungo, brûlantes, et elle a ri en nous voyant souffler dessus."
+  },
+  {
+   "t": "photo",
+   "url": "",
+   "w": 1,
+   "h": 1,
+   "o": 0,
+   "legende": "Notre voisine de comptoir"
+  }
+ ]
+}
