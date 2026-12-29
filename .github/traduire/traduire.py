@@ -6,12 +6,12 @@ l'empreinte du français d'origine (« esAuto », « titreEsAuto », « legendeE
   traduire.py traduire OUT   traduit et écrit les résultats dans OUT
   traduire.py poser OUT      range les résultats dans les articles, seulement là où le français n'a pas bougé
   traduire.py essai          traduit un petit texte et l'affiche"""
-import glob, hashlib, json, os, re, sys, time, unicodedata, urllib.request
+import difflib, glob, hashlib, json, os, re, sys, time, unicodedata, urllib.request
 
 MODELE = os.environ.get('MODELE', 'translategemma:12b')
 TETE = """You are a professional French (fr) to Spanish (es) translator. Your goal is to accurately convey the meaning and nuances of the original French text while adhering to Spanish grammar, vocabulary, and cultural sensitivities.
 """
-RECIT = """The text comes from the travel blog of a couple visiting South Korea: French "on" means "we" (nosotros). Use the Spanish of Spain and keep proper nouns. Translate faithfully, sentence by sentence: never add greetings, comments, exclamations or information that are not in the French text, even if it is short, unclear or meaningless.
+RECIT = """The text comes from the travel blog of a couple visiting South Korea: French "on" means "we" (nosotros). Use the Spanish of Spain, address readers as "vosotros", and keep proper nouns. Translate faithfully, sentence by sentence: never add greetings, comments, exclamations or information that are not in the French text, even if it is short, unclear or meaningless.
 """
 COURT = """The text is only a short title or photo caption from a travel blog. Translate just these few words, on one line, keeping proper nouns. Never turn them into a sentence and never add anything.
 """
@@ -19,7 +19,7 @@ FIN = """Produce only the Spanish translation, without any additional explanatio
 
 
 """
-empreinte = lambda s: hashlib.sha256(('v2 ' + s.strip()).encode()).hexdigest()[:10]  # changer « v2 » fait refaire toutes les traductions automatiques
+empreinte = lambda s: hashlib.sha256(('v3 ' + s.strip()).encode()).hexdigest()[:10]  # changer « v3 » fait refaire toutes les traductions automatiques
 
 
 def lire(f):
@@ -45,8 +45,15 @@ def articles():
     for f in sorted(glob.glob('voyage-coree/articles/*.json')): yield f, lire(f)
 
 
-def demander(t, essai=0, court=False):
-    corps = {'model': MODELE, 'stream': False, 'keep_alive': '30m', 'messages': [{'role': 'user', 'content': TETE + (COURT if court else RECIT) + FIN + t}],
+RETOUR = """You are a professional Spanish (es) to French (fr) translator.
+Produce only the French translation, without any additional explanations or commentary. Please translate the following Spanish text into French:
+
+
+"""
+
+
+def demander(t, essai=0, court=False, retour=False):
+    corps = {'model': MODELE, 'stream': False, 'keep_alive': '30m', 'messages': [{'role': 'user', 'content': (RETOUR if retour else TETE + (COURT if court else RECIT) + FIN) + t}],
              'options': {'temperature': 0 if not essai else .4, 'seed': essai, 'num_ctx': 4096, 'num_predict': 2000}}
     r = urllib.request.Request('http://127.0.0.1:11434/api/chat', json.dumps(corps).encode(), {'Content-Type': 'application/json'})
     with urllib.request.urlopen(r, timeout=900) as x: s = json.load(x)['message']['content'].strip()
@@ -60,11 +67,15 @@ def fidele(t, s):  # une traduction a à peu près la longueur de l'original : a
     return bool(s) and s.count('\n') <= t.count('\n') + 2 and .45 * len(t) - 6 < len(s) < 1.45 * len(t) + 14
 
 
+def revient(t, s):  # un ou deux mots : on retraduit vers le français, et on doit retomber sur l'original
+    r = plat(demander(s, retour=True)); o = plat(t); return o in r or difflib.SequenceMatcher(None, o, re.sub('^(le|la|les|un|une)(?=...)', '', r)).ratio() > .6
+
+
 def morceau(t, court=False):
     if court and len(t.split()) == 1 and t[0].isupper() and plat(t) in NOMS: return NOMS[plat(t)]
     for k in range(4):
         s = demander(t, k, court)
-        if fidele(t, s): return s
+        if fidele(t, s) and (len(t.split()) > 2 or plat(s) == plat(t) or revient(t, s)): return s
     raise ValueError('traduction inutilisable : ' + t[:60])
 
 
