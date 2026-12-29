@@ -1,0 +1,11 @@
+/* Voyage 2018 : tons parchemin */
+:root {
+  --fond: #ffe7c5; --texte: #553d27; --trait: #694d3366; --vide: #694d331a;
+  --barre: #694d33; --barre-texte: #ffe7c5; --barre-survol: #7d5d40; --accent: #ffcf7a; --accent-texte: #3b2917;
+  --liste: #694d33; --liste-texte: #fff; --liste-trait: #ffffff2e; --liste-survol: #7d5d40;
+  --titre: 'Gloria Hallelujah', cursive; --corps: 'Source Serif Pro', Georgia, serif;
+}
+#background1 { background-image: url("../img/backgroundIndex.jpg"); }
+#background2 { background-image: url("../img/backgroundIndex2.jpg"); }
+#background3 { background-image: url("../img/backgroundIndex3.jpg"); }
+.liste { background-image: url("../img/americaSite.jpg"); }

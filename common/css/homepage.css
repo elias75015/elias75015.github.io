@@ -1,62 +1,15 @@
-@import url('https://fonts.googleapis.com/css?family=Road+Rage');
-* {
-    margin: 0;
-    padding: 0;
-}
-
-.screenSplit {
-    height:50vh;
-    width:100vw;
-    display:flex;
-    margin: auto;
-    -webkit-background-size: cover; /* For WebKit*/
-    -moz-background-size: cover;    /* Mozilla*/
-    -o-background-size: cover;      /* Opera*/
-    background-size: cover;
-    filter: opacity(50%);   
-}
-
-.screenSplit:hover {
-    filter: opacity(100%);
-}
-
-p {
-    color: white;
-    font-family: 'Road Rage', cursive;
-    text-decoration: none;
-    margin: auto;
-    text-align: center;
-    visibility: hidden;
-}
-
-a {
-    text-decoration: none;
-}
-
-a:hover p, a:active p {
-    transition: all 0.3s ease-in;
-    font-size: 5rem;
-    visibility: visible;
-    opacity: 1;
-}
-
-@media only screen and (hover: none) and (pointer: coarse){
-    .screenSplit {
-        filter: opacity(80%);
-    }
-
-    p {
-        font-size: 5rem;
-        visibility: visible;
-        opacity: 1;
-    }
-    
-}
-
-#top_div {
-    background-image: url("../img/voyage2018.jpg");
-}
-
-#bottom_div {
-    background-image: url("../img/voyage2022.jpg");
-}
+/* Accueil général : un volet par voyage */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: #111; }
+h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+main { display: grid; grid-template-rows: 1fr 1fr; gap: 4px; min-height: 100vh; min-height: 100dvh; }
+a { display: grid; place-content: center; justify-items: center; gap: 6px; min-height: 240px; padding: 24px; text-align: center; text-decoration: none; color: #fff; background-position: center; background-size: cover; position: relative; isolation: isolate; }
+a::before { content: ""; position: absolute; inset: 0; z-index: -1; background: #0000006b; transition: background .3s; }
+a:hover::before, a:focus-visible::before { background: #0000002e; }
+a:focus-visible { outline: 4px solid #ffd166; outline-offset: -8px; }
+strong { font: 400 clamp(3.6rem, 13vw, 7rem)/1 'Road Rage', 'Arial Narrow', sans-serif; text-shadow: 0 2px 16px #000a; }
+span { font: 700 clamp(1.05rem, 2.6vw, 1.35rem)/1.3 Lato, Arial, sans-serif; text-shadow: 0 1px 8px #000d; }
+#v2018 { background-image: url("../img/voyage2018.jpg"); }
+#v2022 { background-image: url("../img/voyage2022.jpg"); }
+@media (orientation: landscape) and (max-height: 560px) { main { grid-template: 1fr / 1fr 1fr; } }
+@media (prefers-reduced-motion: reduce) { a::before { transition: none; } }

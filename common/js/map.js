@@ -1,7 +1,7 @@
 /**
  * Function to create the map
  */
-function createMap () {
+function createMap (onReady) {
     return Gp.Map.load(
     "mainContent",   // identifiant du conteneur HTML
     // options d'affichage de la carte (Gp.MapOptions)
@@ -16,6 +16,9 @@ function createMap () {
         },
         // niveau de zoom de la carte (de 1 à 21)
         zoom : 4,
+        mapEventsOptions : {
+            mapLoaded : function () { if (onReady) { onReady(); } }
+        },
         // Couches à afficher
         layersOptions : {
             // Couche national geo
@@ -32,7 +35,7 @@ function createMap () {
         controlsOptions : {
             "layerswitcher" : {
                 div : "mainContent",
-                maximised : true
+                maximised : window.innerWidth > 860
             },
             "graticule" : {
             },

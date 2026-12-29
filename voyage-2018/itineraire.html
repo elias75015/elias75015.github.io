@@ -1,46 +1,46 @@
 <!DOCTYPE html>
-<html lang="fr" class="no-js">
+<html lang="fr">
 
 <head>
-    <meta charset="UTF-8" />
-    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Blog de voyage - Carte</title>
-    <meta name="description" content="Blog de voyage de Clara et Elias" />
-    <!-- FAVICON.ICO -->
-    <link rel="apple-touch-icon" sizes="180x180" href="./../common/img/favicon/apple-touch-icon.png">
-    <link rel="icon" type="image/png" sizes="32x32" href="./../common/img/favicon/favicon-32x32.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="./../common/img/favicon/favicon-16x16.png">
-    <link rel="manifest" href="./../common/img/favicon/site.webmanifest">
-    <!-- CSS -->
-    <link rel="stylesheet" type="text/css" href="../common/css/main.css" />
-    <link rel="stylesheet" type="text/css" href="./css/menu.css" />
-    <link rel="stylesheet" type="text/css" href="../common/css/commonstyle.css" />
-    <link rel="stylesheet" type="text/css" href="./css/specificstyle.css" />
-    <link rel="stylesheet" type="text/css" href="../common/css/fontello.css" />
-    <link rel="stylesheet" type="text/css" href="../common/sdk-ol/GpSDK2D-src.css" />
-    <link rel="stylesheet" type="text/css" href="../common/css/mapNav/default.css" />
-    <link rel="stylesheet" type="text/css" href="../common/css/mapNav/component.css" />
-    <script src="../common/js/modernizr-2.6.2.min.js"></script>
-    <script src="../common/sdk-ol/GpSDK2D-src.js"></script>
-    <script src="../common/js/modernizr.custom.js"></script>
-
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+	<title>Carte - Voyage 2018</title>
+	<meta name="description" content="Blog de voyage de Clara et Elias" />
+	<!-- FAVICON.ICO -->
+	<link rel="apple-touch-icon" sizes="180x180" href="../common/img/favicon/apple-touch-icon.png">
+	<link rel="icon" type="image/png" sizes="32x32" href="../common/img/favicon/favicon-32x32.png">
+	<link rel="icon" type="image/png" sizes="16x16" href="../common/img/favicon/favicon-16x16.png">
+	<link rel="manifest" href="../common/img/favicon/site.webmanifest">
+	<!-- CSS -->
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloria+Hallelujah&family=Lato:wght@400;700&family=Source+Serif+Pro:wght@400;600;700&display=swap" />
+	<link rel="stylesheet" href="../common/sdk-ol/GpSDK2D-src.css" />
+	<link rel="stylesheet" href="../common/css/fontello.css" />
+	<link rel="stylesheet" href="./css/theme.css" />
+	<link rel="stylesheet" href="../common/css/blog.css" />
 </head>
 
 <body>
-    <div class="container">
-
-        <nav id>
-
-            <div id="dl-menu" class="dl-menuwrapper">
-                <button class="dl-trigger">Open Menu</button>
-                <ul class="dl-menu">
+	<header class="haut">
+		<a class="marque" href="./index.html">Voyage 2018</a>
+		<nav class="rubriques" aria-label="Rubriques">
+			<a href="./index.html"><span class="icon-flight" aria-hidden="true"></span>Accueil</a>
+			<a href="./itineraire.html" aria-current="page"><span class="icon-map-signs" aria-hidden="true"></span>Carte</a>
+			<a href="./articles.html"><span class="icon-newspaper" aria-hidden="true"></span>Carnet</a>
+			<a href="./photos.html"><span class="icon-camera-outline" aria-hidden="true"></span>Photos</a>
+			<a href="./infos.html"><span class="icon-info-circled" aria-hidden="true"></span>Infos</a>
+		</nav>
+		<a class="retour" href="../index.html">Tous les voyages</a>
+	</header>
+	<div class="page">
+		<nav class="liste" aria-label="Tracés">
+			<ul>
                     <li id="Itineraire_Bresil" class="itiLayer BRLayer">
                         <a href="#">Amérique du Sud</a>
-                        <ul class="dl-submenu">
+                        <ul>
                             <li>
-                                <a href="#">Evenements & Points d'intérêts</a>
-                                <ul class="dl-submenu">
+                                <a href="#">Évènements &amp; Points d’intérêt</a>
+                                <ul>
                                     <li id="BR_fete" class="kmlLayer BRLayer">
                                         <a href="#">Fêtes et Festivals</a>
                                     </li>
@@ -56,8 +56,8 @@
                                 </ul>
                             </li>
                             <li>
-                                <a href="#">Balades & randos </a>
-                                <ul class="dl-submenu">
+                                <a href="#">Balades &amp; randos </a>
+                                <ul>
                                     <li id="BR_rando_morretes_1" class="kmlLayer BRLayer">
                                         <a href="#">Morretes - Jour 1</a>
                                     </li>
@@ -71,29 +71,29 @@
                                         <a href="#">Chapada Diamantina - Jour 2</a>
                                     </li>
                                     <li id="BR_rando_lencois" class="kmlLayer BRLayer">
-                                        <a href="#">Lencois Maranhenses</a>
+                                        <a href="#">Lençóis Maranhenses</a>
                                     </li>
                                 </ul>
                             </li>
                             <li>
                                 <a href="#">Fonds de carte</a>
-                                <ul class="dl-submenu">
+                                <ul>
                                     <li id="NAT_GEO" class="baseLayer BRLayer">
                                         <a href="#">National Geographic</a>
                                     </li>
                                     <li id="OSM" class="baseLayer BRLayer">
-                                        <a href="#">Open Street Map</a>
+                                        <a href="#">OpenStreetMap</a>
                                     </li>
                                 </ul>
                             </li>
                         </ul>
                     </li>
                     <li id="Itineraire_US" class="itiLayer USLayer">
-                        <a href="#">US</a>
-                        <ul class="dl-submenu">
+                        <a href="#">États-Unis</a>
+                        <ul>
                             <li>
-                                <a href="#">Evenements & Points d'intérêts</a>
-                                <ul class="dl-submenu">
+                                <a href="#">Évènements &amp; Points d’intérêt</a>
+                                <ul>
                                     <li id="US_fete" class="kmlLayer USLayer">
                                         <a href="#">Fêtes et Festivals</a>
                                     </li>
@@ -108,7 +108,7 @@
                                     </li>
                                     <li>
                                         <a href="#">Sport</a>
-                                        <ul class="dl-submenu">
+                                        <ul>
                                             <li id="US_soccer" class="kmlLayer USLayer">
                                                 <a href="#">Matchs de soccer</a>
                                             </li>
@@ -123,10 +123,10 @@
                                 </ul>
                             </li>
                             <li>
-                                <a href="#">Balades & randos </a>
-                                <ul class="dl-submenu">
+                                <a href="#">Balades &amp; randos </a>
+                                <ul>
                                     <li id="US_rando_velo_austin" class="kmlLayer USLayer">
-                                        <a href="#">Austin - velo</a>
+                                        <a href="#">Austin - vélo</a>
                                     </li>
                                     <li id="US_rando_grand_canyon" class="kmlLayer USLayer">
                                         <a href="#">Grand Canyon - Bright Angel Trail</a>
@@ -159,103 +159,32 @@
                             </li>
                             <li>
                                 <a href="#">Fonds de carte</a>
-                                <ul class="dl-submenu">
+                                <ul>
                                     <li id="US_ORTHO" class="baseLayer USLayer">
-                                        <a href="#">Orthos USA</a>
+                                        <a href="#">Photos aériennes (États-Unis)</a>
                                     </li>
                                     <li id="NAT_GEO" class="baseLayer BRLayer">
                                         <a href="#">National Geographic</a>
                                     </li>
                                     <li id="OSM" class="baseLayer USLayer">
-                                        <a href="#">Open Street Map</a>
+                                        <a href="#">OpenStreetMap</a>
                                     </li>
                                 </ul>
                             </li>
                         </ul>
                     </li>
                 </ul>
-            </div>
-            <!-- /dl-menuwrapper -->
-        </nav>
-
-        <div id="mainContent">
-        </div>
-        <div class="component">
-            <!-- Start Nav Structure -->
-            <button class="cn-button" id="cn-button">+</button>
-            <div class="cn-wrapper" id="cn-wrapper">
-                <ul>
-                    <li>
-                        <a href="./index.html">
-                            <span class="icon-flight"></span>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="./itineraire.html">
-                            <span class="icon-map-signs"></span>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="./articles.html">
-                            <span class="icon-newspaper"></span>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="./photos.html">
-                            <span class="icon-camera-outline"></span>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="./infos.html">
-                            <span class="icon-info-circled"></span>
-                        </a>
-                    </li>
-                </ul>
-            </div>
-            <div id="cn-overlay" class="cn-overlay"></div>
-            <!-- End Nav Structure -->
-        </div>
-    </div>
-    <!-- /container -->
-    <script src="../common/js/polyfills.js"></script>
-    <script src="../common/js/menu.js"></script>
-    <script src="../common/js/map.js"></script>
-    <!-- jquery à importer en local -->
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.9.1/jquery.min.js"></script>
-    <script src="../common/js/jquery.dlmenu.js"></script>
-    <script>
-        var map = createMap();
-        $(function () {
-            $('#dl-menu').dlmenu({
-                forMap: true,
-                animationClasses: {
-                    classin: 'dl-animate-in-4',
-                    classout: 'dl-animate-out-4'
-                }
-            });
-            smallScreens();
-
-            // FIXME : dégueu : on ouvre/ferme/ouvre le menu au chargement de la page
-            // pour contourner un probleme de css et de redimensionnement de la page
-            // qui introduit une scrollbar sur la fenêtre de la carte
-            // $('button.dl-trigger').click();
-            // $('button.dl-trigger').click();
-            $('button.dl-trigger').click();
-        });
-
-        $(".kmlLayer").click(function (e) {
-			smallScreens();
-        });
-
-        // affiche la page mainCOntent en plein ecran
-		function smallScreens() {
-			if (window.screen.width <= 480) {
-				$( '#mainContent' ).css("display", "block");
-				$( '#mainContent' ).css("gridColumn", "1");
-				$('button.dl-trigger').click();
-			}
-		}
-    </script>
+		</nav>
+		<main id="mainContent">
+			
+		</main>
+	</div>
+	<script src="../common/sdk-ol/GpSDK2D-src.js"></script>
+	<script src="../common/js/map.js"></script>
+	<script src="../common/js/blog.js"></script>
+	<script>
+		var map = createMap(Blog.carte());
+	</script>
 </body>
 
 </html>

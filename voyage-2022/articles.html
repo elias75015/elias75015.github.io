@@ -1,42 +1,45 @@
 <!DOCTYPE html>
-<html lang="fr" class="no-js">
+<html lang="fr">
 
 <head>
 	<meta charset="UTF-8" />
-	<meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
-	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<title>Blog de voyage - Journal</title>
+	<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+	<title>Carnet - Voyage 2022</title>
 	<meta name="description" content="Blog de voyage de Clara et Elias" />
 	<!-- FAVICON.ICO -->
-	<link rel="apple-touch-icon" sizes="180x180" href="./../common/img/favicon/apple-touch-icon.png">
-	<link rel="icon" type="image/png" sizes="32x32" href="./../common/img/favicon/favicon-32x32.png">
-	<link rel="icon" type="image/png" sizes="16x16" href="./../common/img/favicon/favicon-16x16.png">
-	<link rel="manifest" href="./../common/img/favicon/site.webmanifest">
+	<link rel="apple-touch-icon" sizes="180x180" href="../common/img/favicon/apple-touch-icon.png">
+	<link rel="icon" type="image/png" sizes="32x32" href="../common/img/favicon/favicon-32x32.png">
+	<link rel="icon" type="image/png" sizes="16x16" href="../common/img/favicon/favicon-16x16.png">
+	<link rel="manifest" href="../common/img/favicon/site.webmanifest">
 	<!-- CSS -->
-	<link rel="stylesheet" type="text/css" href="../common/css/main.css" />
-	<link rel="stylesheet" type="text/css" href="./css/menu.css" />
-	<link rel="stylesheet" type="text/css" href="../common/css/commonstyle.css" />
-	<link rel="stylesheet" type="text/css" href="./css/specificstyle.css" />
-	<link rel="stylesheet" type="text/css" href="../common/css/fontello.css" />
-	<link rel="stylesheet" type="text/css" href="../common/css/mapNav/default.css" />
-	<link rel="stylesheet" type="text/css" href="../common/css/mapNav/component.css" />
-	<link rel="stylesheet" type="text/css" href="../common/css/articles.css" />
-	<script src="../common/js/modernizr-2.6.2.min.js"></script>
-
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chivo:wght@400;700&family=Courier+Prime:wght@400;700&family=Lato:wght@400;700&display=swap" />
+	<link rel="stylesheet" href="../common/css/fontello.css" />
+	<link rel="stylesheet" href="./css/theme.css" />
+	<link rel="stylesheet" href="../common/css/blog.css" />
 </head>
 
 <body>
-	<div class="container">
-		<nav>
-			<div id="dl-menu" class="dl-menuwrapper">
-				<button class="dl-trigger">Open Menu</button>
-				<ul class="dl-menu">
+	<header class="haut">
+		<a class="marque" href="./index.html">Voyage 2022</a>
+		<nav class="rubriques" aria-label="Rubriques">
+			<a href="./index.html"><span class="icon-flight" aria-hidden="true"></span>Accueil</a>
+			<a href="./itineraire.html"><span class="icon-map-signs" aria-hidden="true"></span>Carte</a>
+			<a href="./articles.html" aria-current="page"><span class="icon-newspaper" aria-hidden="true"></span>Carnet</a>
+			<a href="./photos.html"><span class="icon-camera-outline" aria-hidden="true"></span>Photos</a>
+			<a href="./medias.html"><span class="icon-note" aria-hidden="true"></span>Médias</a>
+		</nav>
+		<a class="retour" href="../index.html">Tous les voyages</a>
+	</header>
+	<div class="page">
+		<nav class="liste" aria-label="Articles">
+			<ul>
 					<li>
-						<a href="#">Brésil, Paraguay & Argentine</a>
-						<ul class="dl-submenu">
+						<a href="#">Brésil, Paraguay &amp; Argentine</a>
+						<ul>
 							<li class="articleEntry" id="article1"><a href="#"> 15/10 - Rio de Janeiro </a></li>
-							<li class="articleEntry" id="article2"><a href="#"> 20/10 - Sao Paulo & Guaruja </a></li>
-							<li class="articleEntry" id="article3"><a href="#"> 22/10 - Piraju & Marilia </a></li>
+							<li class="articleEntry" id="article2"><a href="#"> 20/10 - São Paulo &amp; Guarujá </a></li>
+							<li class="articleEntry" id="article3"><a href="#"> 22/10 - Piraju &amp; Marilia </a></li>
 							<li class="articleEntry" id="article4"><a href="#"> 24/10 - Presidente Prudente </a></li>
 							<li class="articleEntry" id="article5"><a href="#"> 27/10 - Pantanal </a></li>
 							<li class="articleEntry" id="article6"><a href="#"> 28/10 - Campo Grande </a></li>
@@ -51,13 +54,13 @@
 						</ul>
 					</li>
 					<li>
-						<a href="#">Chili, Argentine & Uruguay</a>
-						<ul class="dl-submenu">
+						<a href="#">Chili, Argentine &amp; Uruguay</a>
+						<ul>
 							<li class="articleEntry" id="article15"><a href="#"> 15/11 - San Pedro de Atacama (1) </a></li>
 							<li class="articleEntry" id="article16"><a href="#"> 18/11 - San Pedro de Atacama (2) </a></li>
 							<li class="articleEntry" id="article17"><a href="#"> 21/11 - Pichidangui </a></li>
 							<li class="articleEntry" id="article18"><a href="#"> 24/11 - Santiago du Chili (1) </a></li>
-							<li class="articleEntry" id="article19"><a href="#"> 24/11 - Valparaiso </a></li>
+							<li class="articleEntry" id="article19"><a href="#"> 24/11 - Valparaíso </a></li>
 							<li class="articleEntry" id="article20"><a href="#"> 28/11 - Santiago du Chili (2) </a></li>
 							<li class="articleEntry" id="article21"><a href="#"> 30/11 - Uspallata </a></li>
 							<li class="articleEntry" id="article22"><a href="#"> 01/12 - Mendoza </a></li>
@@ -67,59 +70,16 @@
 						</ul>
 					</li>
 				</ul>
-			</div><!-- /dl-menuwrapper -->
 		</nav>
-		<article id="mainContent">
-			<h2> Carnet de voyage </h2>
-			<br>
-			<p> Vous trouverez ici sous forme "d'articles", classés par lieu et date,
-				la narration des épisodes et des rencontres de notre voyage qui nous ont marqué.
-				Naviguez avec le menu hamburger de gauche pour consulter les textes. </p>
-			<br>
-			<p> Bonne lecture ! </p>
-			<br><br>
-			<p> Clara & Elias </p>
-		</article>
-		<aside>
-		</aside>
-		<div class="component">
-			<!-- Start Nav Structure -->
-			<button class="cn-button" id="cn-button">+</button>
-			<div class="cn-wrapper" id="cn-wrapper">
-				<ul>
-					<li><a href="./index.html"><span class="icon-flight"></span></a></li>
-					<li><a href="./itineraire.html"><span class="icon-map-signs"></span></a></li>
-					<li><a href="./articles.html"><span class="icon-newspaper"></span></a></li>
-					<li><a href="./photos.html"><span class="icon-camera-outline"></span></a></li>
-					<li><a href="./medias.html"><span class="icon-note"></span></a></li>
-				</ul>
-			</div>
-			<div id="cn-overlay" class="cn-overlay"></div>
-			<!-- End Nav Structure -->
-		</div>
-	</div><!-- /container -->
-	<script src="../common/js/polyfills.js"></script>
-	<script src="../common/js/menu.js"></script>
-	<script src="https://ajax.googleapis.com/ajax/libs/jquery/1.9.1/jquery.min.js"></script>
-	<script src="../common/js/jquery.dlmenu.js"></script>
-	<script>
-		var map;
-		$(function () {
-			$('#dl-menu').dlmenu({
-				animationClasses: {
-					classin: 'dl-animate-in-4',
-					classout: 'dl-animate-out-4'
-				}
-			});
-			// on ouvre le menu au chargement de la page
-			$('button.dl-trigger').click();
-		});
-
-		$(".articleEntry").click(function (e) {
-			$('#mainContent').empty();
-			$('#mainContent').load('articles/' + this.id + '.html');
-		});
-	</script>
+		<main id="mainContent">
+			<h2>Carnet de voyage</h2>
+			<p>Vous trouverez ici sous forme « d'articles », classés par lieu et date, la narration des épisodes et des rencontres de notre voyage qui nous ont marqués. Choisissez un article dans la liste pour le lire.</p>
+			<p>Bonne lecture !</p>
+			<p>Clara &amp; Elias</p>
+		</main>
+	</div>
+	<script src="../common/js/blog.js"></script>
+	<script>Blog.articles();</script>
 </body>
 
 </html>

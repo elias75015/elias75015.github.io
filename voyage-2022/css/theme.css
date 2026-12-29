@@ -1,0 +1,12 @@
+/* Voyage 2022 : tons océan */
+:root {
+  --fond: #04244d; --texte: #fff; --trait: #7babd880; --vide: #7babd826;
+  --barre: #165c90; --barre-texte: #fff; --barre-survol: #2370a8; --accent: #ffd166; --accent-texte: #04244d;
+  --liste: #04244d; --liste-texte: #fff; --liste-trait: #7babd84d; --liste-survol: #0d3a72;
+  --titre: 'Courier Prime', 'Courier New', monospace; --corps: 'Chivo', Arial, sans-serif;
+}
+#background1 { background-image: url("../img/backgroundIndex.jpg"); }
+#background2 { background-image: url("../img/backgroundIndex2.jpg"); }
+#background3 { background-image: url("../img/backgroundIndex3.jpg"); }
+.recit { background: #04244d; }
+.liste { background-image: url("../img/americaSite.jpg"); }

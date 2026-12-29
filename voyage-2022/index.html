@@ -1,97 +1,72 @@
-﻿<!DOCTYPE html>
-<html lang="fr" class="no-js">
+<!DOCTYPE html>
+<html lang="fr">
 
 <head>
 	<meta charset="UTF-8" />
-	<meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
-	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<title>Blog de voyage - Accueil</title>
+	<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+	<title>Voyage 2022</title>
 	<meta name="description" content="Blog de voyage de Clara et Elias" />
 	<!-- FAVICON.ICO -->
-	<link rel="apple-touch-icon" sizes="180x180" href="./../common/img/favicon/apple-touch-icon.png">
-	<link rel="icon" type="image/png" sizes="32x32" href="./../common/img/favicon/favicon-32x32.png">
-	<link rel="icon" type="image/png" sizes="16x16" href="./../common/img/favicon/favicon-16x16.png">
-	<link rel="manifest" href="./../common/img/favicon/site.webmanifest">
+	<link rel="apple-touch-icon" sizes="180x180" href="../common/img/favicon/apple-touch-icon.png">
+	<link rel="icon" type="image/png" sizes="32x32" href="../common/img/favicon/favicon-32x32.png">
+	<link rel="icon" type="image/png" sizes="16x16" href="../common/img/favicon/favicon-16x16.png">
+	<link rel="manifest" href="../common/img/favicon/site.webmanifest">
 	<!-- CSS -->
-	<link rel="stylesheet" type="text/css" href="../common/css/main.css" />
-	<link rel="stylesheet" type="text/css" href="../common/css/index.css" />
-	<link rel="stylesheet" type="text/css" href="./css/specificstyle.css" />
-	<link rel="stylesheet" type="text/css" href="./css/menu.css" />
-	<link rel="stylesheet" type="text/css" href="../common/css/fontello.css" />
-	<script src="../common/js/modernizr-2.6.2.min.js"></script>
-
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chivo:wght@400;700&family=Courier+Prime:wght@400;700&family=Lato:wght@400;700&display=swap" />
+	<link rel="stylesheet" href="../common/css/fontello.css" />
+	<link rel="stylesheet" href="./css/theme.css" />
+	<link rel="stylesheet" href="../common/css/blog.css" />
 </head>
 
 <body>
-	<div class="container">
-		<nav>
+	<header class="haut">
+		<a class="marque" href="./index.html">Voyage 2022</a>
+		<nav class="rubriques" aria-label="Rubriques">
+			<a href="./index.html" aria-current="page"><span class="icon-flight" aria-hidden="true"></span>Accueil</a>
+			<a href="./itineraire.html"><span class="icon-map-signs" aria-hidden="true"></span>Carte</a>
+			<a href="./articles.html"><span class="icon-newspaper" aria-hidden="true"></span>Carnet</a>
+			<a href="./photos.html"><span class="icon-camera-outline" aria-hidden="true"></span>Photos</a>
+			<a href="./medias.html"><span class="icon-note" aria-hidden="true"></span>Médias</a>
 		</nav>
-		<div id="background1" class="parallax">
-			<div class="grandTitre">
-				<span class="titreSpan"> BLOG DE VOYAGE </span>
-			</div>
+		<a class="retour" href="../index.html">Tous les voyages</a>
+	</header>
+	<main>
+		<div id="background1" class="bandeau">
+			<h1>Blog de voyage</h1>
 		</div>
-		<article id="firstPart" class="mainContent">
+		<article id="firstPart" class="recit">
 			<h2> Back To Brasil </h2>
-			<br>
 			<p>
 				Amerique, round 2 ! Nous repartons pour deux mois en Amérique du Sud, en commençant par le Brésil et les
 				incroyables villes de Rio et Sao Paulo.
 				Nous essayerons de profiter de nos géniaux amis locaux pour découvrir les atouts cachés de ces
 				mégalopoles, puis partirons vers l'intérieur des terres.
 			</p>
-			<br>
 			<p>
 				Direction Presidente Prudente pour passer quelques soirées avec de vieilles connaissances,
 				puis toujours plus au coeur du continent nous découvrirons le Pantanal. Nous espérons y observer
 				une nature florissante et débordante par sa faune et sa flore.
-			<p>
+			</p>
 		</article>
-		<div id="background2" class="parallax"></div>
-		<article id="secondPart" class="mainContent">
+		<div id="background2" class="bandeau"></div>
+		<article id="secondPart" class="recit">
 			<h2> Paraguay, Argentine, et Chili </h2>
-			<br>
-			<br>
 			<p>
 				Après un passage par le méconnu Paraguay, nous sillonnerons le nord de l'Argentine et sa Pampa, puis
 				réaliserons une percée à travers les Andes pour atteindre l'Océan Pacifique par le Chili.
 			</p>
-			<br>
 			<p>
 				Nous reviendrons alors vers Buenos Aires pour y explorer de nouveaux quartiers, et terminerons notre
 				périple à Montevideo, ville d'été par excellence avec ses vastes plages.
 				Evidemment, ce programme est destiné à être changé au fil des péripéties, c'est ce qui fait le sel du
 				voyage !
 			</p>
-			<br>
 			<p> Nous essayerons de raconter tout cela au mieux ! </p>
-			<br>
-			<p> Clara & Elias </p>
+			<p> Clara &amp; Elias </p>
 		</article>
-		<div id="background3" class="parallax"></div>
-
-
-	</div>
-	<aside>
-	</aside>
-	<div class="component">
-		<!-- Start Nav Structure -->
-		<button class="cn-button" id="cn-button">+</button>
-		<div class="cn-wrapper" id="cn-wrapper">
-			<ul>
-				<li><a href="./index.html"><span class="icon-flight"></span></a></li>
-				<li><a href="./itineraire.html"><span class="icon-map-signs"></span></a></li>
-				<li><a href="./articles.html"><span class="icon-newspaper"></span></a></li>
-				<li><a href="./photos.html"><span class="icon-camera-outline"></span></a></li>
-				<li><a href="./medias.html"><span class="icon-note"></span></a></li>
-			</ul>
-		</div>
-		<div id="cn-overlay" class="cn-overlay"></div>
-		<!-- End Nav Structure -->
-	</div>
-	</div><!-- /container -->
-	<script src="../common/js/polyfills.js"></script>
-	<script src="../common/js/menu.js"></script>
+		<div id="background3" class="bandeau fin"></div>
+	</main>
 </body>
 
 </html>
