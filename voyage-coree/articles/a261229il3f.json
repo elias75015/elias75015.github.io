@@ -9,11 +9,15 @@
  "blocs": [
   {
    "t": "texte",
-   "v": "Corée République de Guinée Bissau top mais ça va être compliqué pour moi ce que vous allez surmonter les obstacles qui a trouvé le moyen est formellement interdite sauf autorisations supplémentaires sur la carte grise de la semaine prochaine c'est un peu à l'arrache"
+   "v": "Corée République de Guinée Bissau top mais ça va être compliqué pour moi ce que vous allez surmonter les obstacles qui a trouvé le moyen est formellement interdite sauf autorisations supplémentaires sur la carte grise de la semaine prochaine c'est un peu à l'arrache",
+   "es": "Corea, República de Guinea-Bissau... ¡qué top! Pero esto va a ser complicado para nosotros. Veremos cómo superamos los obstáculos. Parece que hay cosas que están formalmente prohibidas, a menos que tengas permisos adicionales. En la tarjeta de circulación de la semana que viene... ¡esto es un poco improvisado!",
+   "esAuto": "653fa6d6f6"
   },
   {
    "t": "texte",
-   "v": "Très bon état de santé de mon côté je vais essayer de passer à il a été vérifiée par le yoga et de ton côté tu peux passer demain à la maison pour tous les deux clubs"
+   "v": "Très bon état de santé de mon côté je vais essayer de passer à il a été vérifiée par le yoga et de ton côté tu peux passer demain à la maison pour tous les deux clubs",
+   "es": "Estoy muy bien de salud, así que voy a intentar empezar a hacer yoga. Y tú, ¿puedes venir mañana a casa? Tenemos que hablar de los dos clubes",
+   "esAuto": "f426d4b3ed"
   },
   {
    "t": "photo",
@@ -21,11 +25,17 @@
    "w": 720,
    "h": 1600,
    "o": 81040,
-   "legende": "Test perso je suis disponible "
+   "legende": "Test perso je suis disponible ",
+   "legendeEs": "¡Hola! Aquí tenéis un test personal, ¡y estoy disponible para responder a vuestras preguntas!",
+   "legendeEsAuto": "817219b253"
   },
   {
    "t": "texte",
-   "v": "Paragraphe de la zone de notification rendez-vous sur le site de la zone de notification rendez-vous sur le site de la sieste et après"
+   "v": "Paragraphe de la zone de notification rendez-vous sur le site de la zone de notification rendez-vous sur le site de la sieste et après",
+   "es": "Aquí tenéis información sobre la zona de espera para citas en el centro de atención al cliente, así como sobre el área de descanso. ¡Espero que os sirva!",
+   "esAuto": "dc009a2012"
   }
- ]
+ ],
+ "titreEs": "Test",
+ "titreEsAuto": "532eaabd95"
 }
