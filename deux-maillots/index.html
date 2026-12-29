@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Deux maillots, un joueur</title>
-<meta name="claude:search" content="Jeu de quiz football en français : deux clubs européens s'affichent, il faut trouver un joueur passé par les deux. Parties de 10 rounds d'une minute, quatre niveaux de facile à hardcore, nombre de réponses possibles affiché. Un mode en ligne à deux, avec code ou lien, où les joueurs choisissent les clubs à tour de rôle. Terrain vert, maillots dessinés, chrono dans le rond central. Du même genre que les grilles de foot quotidiennes.">
+<meta name="claude:search" content="Jeu de quiz football en français : deux clubs européens s'affichent, il faut trouver un joueur passé par les deux. Parties de 10 rounds d'une minute, quatre niveaux de facile à hardcore, nombre de réponses possibles affiché. En ligne avec code ou lien : un mode duel à deux et un mode salon de 2 à 5 joueurs, où les joueurs choisissent les clubs à tour de rôle. Terrain vert, maillots dessinés, chrono dans le rond central. Du même genre que les grilles de foot quotidiennes.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
 <style>
 :root{color-scheme:light;--grass:#13803f;--grass2:#107339;--deep:#07331b;--panel:#fff;--ink:#0b2114;--soft:#51655a;--line:#d5dfd8;--card:#ffe11a;--red:#d8222f;--ok:#0c7a39;--tint:#eef5f0}
@@ -43,6 +43,11 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:tra
 .note{color:var(--soft);font-size:14px;margin:0;padding-bottom:32px;max-width:62ch}
 #load{padding-block:20px;color:var(--soft)}
 #online{display:grid;gap:10px;padding-top:20px}
+#online h2,#solo{font-size:26px}
+#solo{padding-top:24px}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.modes .main{padding:12px 8px;line-height:1.1}
+.modes span{display:block;font:500 15px Barlow,sans-serif}
 </style>
 <main id="home">
   <div class="pitch"><div class="wrap">
@@ -52,7 +57,8 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:tra
   </div></div>
   <div class="wrap">
     <p id="load">Chargement des joueurs…</p>
-    <div id="online" hidden><button class="main" id="goNet" type="button">Défier un ami en ligne</button><button class="alt" id="resume" type="button" hidden></button></div>
+    <div id="online" hidden><h2>Jouer en ligne</h2><div class="modes"><button class="main" id="goNet" type="button">Mode duel<span>2 joueurs</span></button><button class="main" id="goSalon" type="button">Mode salon<span>2 à 5 joueurs</span></button></div><button class="alt" id="resume" type="button" hidden></button></div>
+    <h2 id="solo" hidden>Jouer seul</h2>
     <div class="levels" id="levels" hidden></div>
     <p class="note" id="note" hidden></p>
   </div>
@@ -72,6 +78,16 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:tra
 #jc{text-transform:uppercase;letter-spacing:.12em}
 #code{font:700 clamp(72px,23vw,130px)/1 "Barlow Condensed",sans-serif;letter-spacing:.06em;margin:4px 0 0;user-select:all}
 #link{overflow-wrap:anywhere;font-size:15px;color:var(--soft);user-select:all;margin:0}
+#opts summary{min-height:44px;display:flex;align-items:center;gap:8px;font-weight:600;cursor:pointer;list-style:none}
+#opts summary::-webkit-details-marker{display:none}
+#opts summary::after{content:"";width:8px;height:8px;border:solid var(--ink);border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-2px,-2px)}
+#opts[open] summary::after{transform:rotate(225deg) translate(-3px,-3px)}
+#opts label{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center;min-height:52px;padding:6px 0;border-top:1px solid var(--line);cursor:pointer}
+#opts input{width:24px;height:24px;margin:0;accent-color:var(--ok)}
+#opts small{display:block;color:var(--soft);font-weight:500;font-size:14px}
+#plys{list-style:none;margin:0;padding:0}
+#plys li{border-bottom:1px solid var(--line);padding:11px 0;font-weight:600;font-size:18px;display:flex;justify-content:space-between}
+#plys li span,#plys .free{color:var(--soft);font-weight:500;font-size:15px}
 .stat{font-weight:600;margin:0;min-height:26px}
 .stat.err{color:var(--red)}
 .hint{color:var(--soft);font-size:15px;margin:0;max-width:60ch}
@@ -87,11 +103,18 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:tra
     <div class="form" id="setup">
       <label for="nick">Ton prénom<input class="field" id="nick" type="text" maxlength="14" autocomplete="given-name"></label>
       <button class="main" id="create" type="button">Créer une partie</button>
+      <details id="opts" hidden><summary>Options avancées</summary>
+        <label for="oUni"><input id="oUni" type="checkbox" checked><span>Bonus réponse unique<small>+1 si personne d’autre n’a donné la même réponse</small></span></label>
+        <label for="oTop"><input id="oTop" type="checkbox" checked><span>Bonus premier à trouver<small>+1 pour la bonne réponse la plus rapide</small></span></label>
+      </details>
       <div class="join"><label for="jc">Code reçu<input class="field" id="jc" type="text" maxlength="5" autocomplete="off" autocapitalize="characters" spellcheck="false"></label><button class="alt" id="join" type="button">Rejoindre</button></div>
     </div>
     <div class="form" id="waiting" hidden>
       <button class="main" id="share" type="button">Copier le lien</button>
       <p id="link"></p>
+      <ul id="plys"></ul>
+      <p class="hint" id="bon"></p>
+      <button class="main" id="go" type="button" hidden></button>
     </div>
     <p class="stat" id="netS" role="status"></p>
     <p class="hint" id="netH"></p>
@@ -122,6 +145,12 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:tra
 #plist button[aria-pressed=true]{background:var(--card);color:#1a1a00}#plist button[aria-pressed=true] span{color:#4a4400}
 #okbar{position:fixed;inset:auto 0 0;z-index:2;background:var(--panel);border-top:1px solid var(--line);padding-block:12px}
 #sort{border:0;background:none;color:var(--ink);text-decoration:underline;text-underline-offset:3px;min-height:44px;padding:0;font-weight:600}
+#plim{margin:10px 0 0;font-weight:600;color:var(--card)}
+#msg.good{color:var(--ok)}#msg.calm{color:var(--ink)}
+.vs.many{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:6px}
+.vs .chip{display:inline-flex;align-items:center;gap:6px;background:#0003;border-radius:6px;padding:3px 9px;font-size:15px;text-align:left}
+.vs .chip b{font-size:20px}.vs .chip em{font-style:normal;font-size:13px}
+.vs .chip.ok{background:var(--card);color:#1a1a00}.vs .chip.up{background:var(--deep)}.vs .chip.gone{background:none;outline:1px dashed #ffffff80;outline-offset:-1px}
 #pwait{padding-block:28px;font-size:18px;max-width:46ch}
 </style>
 <main id="pick" hidden>
@@ -130,6 +159,7 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:tra
     <div class="vs" id="vs1"></div>
     <h1 id="pt"></h1>
     <div class="chosen" id="pa"></div>
+    <p id="plim" hidden></p>
   </div></div>
   <p class="off" hidden></p>
   <div class="wrap">
@@ -231,6 +261,40 @@ body.typing .bar{padding-block:0}body.typing .vs{padding-bottom:0}body.typing .v
 .recap b{font-weight:600}.recap span{color:var(--soft);font-size:15px}
 .recap em{font-style:normal;font-weight:600;text-align:right}.recap .y em{color:var(--ok)}.recap .n em{color:var(--red)}
 </style>
+<style>
+#rank .pitch{padding-bottom:18px}
+#rank h1{font-size:clamp(38px,10vw,60px)}
+#kc{margin:4px 0 0;font-size:17px}
+#kn{margin:0;padding:10px 0;background:var(--deep);color:#fff;text-align:center;font-size:17px}
+#kn b{font:700 26px/1 "Barlow Condensed",sans-serif;color:var(--card);margin-right:4px;font-variant-numeric:tabular-nums}
+#kl{list-style:none;margin:0;padding:8px 0 0}
+#kl li{display:grid;grid-template-columns:30px 1fr auto auto;gap:12px;align-items:center;border-bottom:1px solid var(--line);padding:11px 8px}
+#kl li.me{background:var(--tint)}
+#kl i,#kl strong,#kl q{font:700 26px/1 "Barlow Condensed",sans-serif;font-variant-numeric:tabular-nums}
+#kl i{color:var(--soft)}#kl strong{font-size:38px;min-width:1.3em;text-align:right}#kl q{quotes:none;color:var(--ok)}
+#kl b{display:block;font-weight:600;font-size:18px}
+#kl span{color:var(--soft);font-size:15px}
+#kl em{display:flex;flex-wrap:wrap;gap:5px;font-style:normal}#kl em:empty{display:none}
+#kl u{text-decoration:none;background:var(--card);color:#1a1a00;border-radius:5px;padding:1px 7px;font-size:13px;font-weight:600;margin-top:3px}
+#ko{color:var(--soft);font-size:15px;max-width:62ch}
+#kh span{grid-column:1/-1}
+</style>
+<main id="rank" hidden>
+  <div class="pitch"><div class="wrap">
+    <div class="bar"><button class="back quit" type="button">Quitter</button><span id="kr"></span></div>
+    <h1 id="kt"></h1><p id="kc"></p>
+  </div></div>
+  <p id="kn" role="timer"></p>
+  <div class="wrap">
+    <ol id="kl"></ol>
+    <p id="ko"></p>
+    <div id="ka" hidden>
+      <div class="acts"><button class="main" id="kagain" type="button">Rejouer</button><button class="alt" id="kquit" type="button">Quitter le salon</button><button class="alt" id="kcopy" type="button">Copier le score</button></div>
+      <ol class="recap" id="kh"></ol>
+    </div>
+  </div>
+</main>
+
 <main id="end" hidden>
   <p class="off" hidden></p>
   <div class="pitch"><div class="wrap"><div class="score" id="fs"></div><p id="ft"></p></div></div>
@@ -502,7 +566,7 @@ function draw(L){
 
 /* ---------- partie ---------- */
 let S = {view:'home'}, tick = 0, hits = [], sel = 0;
-function show(v){ S.view = v; for (const x of ['home','net','pick','play','end']) $(x).hidden = x !== v; document.body.classList.remove('typing'); scrollTo(0,0); }
+function show(v){ S.view = v; for (const x of ['home','net','pick','play','rank','end']) $(x).hidden = x !== v; document.body.classList.remove('typing'); scrollTo(0,0); }
 
 function home(){
   clearInterval(tick); S = {view:'home'}; show('home'); offerResume();
@@ -518,13 +582,13 @@ function round(){
 }
 function paint(){
   const r = S.rounds[S.i], n = answers(r.a,r.b).length;
-  $('where').textContent = `Round ${S.i+1}/${ROUNDS}`;
+  $('where').textContent = `Round ${S.i+1}/${S.total || ROUNDS}`;
   $('dots').hidden = !!S.net; $('vs2').hidden = !S.net;
   if (!S.net) $('dots').innerHTML = S.rounds.map((x,j) => `<i class="${x.done ? (x.found ? 'y':'n') : j === S.i ? 'now' : ''}"></i>`).join('');
   $('ca').innerHTML = shirt(r.a) + `<h2>${esc(CLUBS[r.a][0])}</h2>`;
   $('cb').innerHTML = shirt(r.b) + `<h2>${esc(CLUBS[r.b][0])}</h2>`;
   $('count').innerHTML = `<b>${n}</b> ${n > 1 ? 'réponses possibles' : 'réponse possible'}`;
-  $('guess').value = ''; $('msg').textContent = ''; suggest();
+  $('guess').value = ''; $('msg').textContent = $('msg').className = ''; suggest();
   $('ask').hidden = r.done; $('result').hidden = !r.done;
   clearInterval(tick);
   if (r.done) reveal(); else { tick = setInterval(clock,100); }
@@ -539,7 +603,7 @@ function clock(){
 }
 function finish(p, skipped){
   const r = S.rounds[S.i]; if (r.done) return;
-  if (S.net) return netAnswer(r, p, skipped);
+  if (S.net) return S.net.answer(r, p, skipped);
   r.left = Math.max(0, r.end - Date.now()); r.time = Math.min(SECS, Math.round((SECS*1000 - r.left)/1000));
   r.done = true; r.found = p ? p.name : null; r.born = p?.born; r.skipped = !!skipped;
   $('guess').blur(); document.body.classList.remove('typing'); paint(); scrollTo(0,0);
@@ -549,14 +613,14 @@ function reveal(){
   $('rt').textContent = r.found ? `But ! ${r.found}` : r.skipped ? 'Round passé' : 'Temps écoulé';
   $('rs').textContent = r.found ? `Trouvé en ${r.time} s.` + (list.length > 1 ? ' Les autres réponses :' : ' C’était la seule réponse.') : list.length > 1 ? 'Il fallait citer l’un de ces joueurs :' : 'Il fallait citer ce joueur :';
   $('next').textContent = S.i + 1 < ROUNDS ? 'Round suivant' : 'Voir mon score';
-  if (S.net) netReveal(r, list.length);
+  if (S.net) S.net.reveal(r, list.length);
   list.sort((x,y) => me(y) - me(x) || y.fame - x.fame);
   const li = p => `<li class="${me(p) ? 'me' : ''}"><b>${esc(p.name)}</b>${[r.a,r.b].map(c => `<div>${esc(CLUBS[c][0])} ${years(p.c[c])}</div>`).join('')}</li>`;
   $('answers').innerHTML = list.slice(0,8).map(li).join('');
   $('more').hidden = list.length <= 8; $('more').textContent = `Voir les ${list.length} réponses`;
   $('more').onclick = () => { $('answers').innerHTML = list.map(li).join(''); $('more').hidden = true; };
 }
-function next(){ if (S.net) return netReady(); if (++S.i < ROUNDS) round(); else end(); }
+function next(){ if (S.net) return S.net.ready(); if (++S.i < ROUNDS) round(); else end(); }
 function end(){
   clearInterval(tick); show('end');
   $('again').textContent = 'Rejouer ce niveau'; $('again').disabled = false; $('menu').textContent = 'Changer de niveau';
@@ -619,17 +683,17 @@ $('levels').addEventListener('click', e => { const b = e.target.closest('button'
 $('skip').addEventListener('click', () => finish(null, true));
 $('next').addEventListener('click', next);
 for (const b of document.querySelectorAll('.quit')) b.addEventListener('click', () => {
-  if (!S.net || b.dataset.sure) { delete b.dataset.sure; b.textContent = 'Quitter'; return S.net ? leave() : home(); }
+  if (!S.net || b.dataset.sure) { delete b.dataset.sure; b.textContent = 'Quitter'; return S.net ? S.net.leave() : home(); }
   b.dataset.sure = 1; b.textContent = 'Quitter la partie ?'; setTimeout(() => { delete b.dataset.sure; b.textContent = 'Quitter'; }, 3000);
 });
-$('menu').addEventListener('click', () => S.net ? leave() : home());
-$('again').addEventListener('click', () => S.net ? netReady() : start(S.level));
+$('menu').addEventListener('click', () => S.net ? S.net.leave() : home());
+$('again').addEventListener('click', () => S.net ? S.net.ready() : start(S.level));
 $('copy').addEventListener('click', async () => {
-  const txt = S.net ? netScoreText() : `Deux maillots, un joueur, niveau ${LEVELS[S.level].name.toLowerCase()} : ${S.rounds.filter(r => r.found).length}/10\n` + S.rounds.map(r => r.found ? '🟩' : '🟥').join('');
+  const txt = S.net ? S.net.score() : `Deux maillots, un joueur, niveau ${LEVELS[S.level].name.toLowerCase()} : ${S.rounds.filter(r => r.found).length}/10\n` + S.rounds.map(r => r.found ? '🟩' : '🟥').join('');
   try { await navigator.clipboard.writeText(txt); $('copy').textContent = 'Copié'; } catch { $('copy').textContent = 'Copie impossible ici'; }
 });
 
-/* ---------- en ligne ----------
+/* ---------- mode duel : 2 joueurs ----------
    L'hôte tient l'état officiel N.s et l'envoie en entier à chaque changement.
    L'invité renvoie sa dernière action, numérotée. Chaque message remplace le précédent :
    une coupure se répare donc en renvoyant le dernier. */
@@ -639,8 +703,10 @@ const pid = store.get('pid', null) || Math.random().toString(36).slice(2, 12); s
 let N = null;
 const MYSTERY = `<svg viewBox="0 0 120 122" aria-hidden="true"><path d="${SHIRT}" fill="var(--deep)" stroke="#fff" stroke-width="3" stroke-dasharray="7 5" stroke-linejoin="round"/><text x="60" y="84" text-anchor="middle" fill="#fff" font-family="Barlow Condensed,sans-serif" font-weight="700" font-size="58">?</text></svg>`;
 
-const hashCode = () => (location.hash.match(/^#partie-([A-Za-z0-9]{5})$/)?.[1] || '').toUpperCase();
-const linkFor = code => (inClaude ? ONLINE_URL : location.href.split('#')[0]) + '#partie-' + code;
+const hashCode = () => (location.hash.match(/^#(?:partie|salon)-([A-Za-z0-9]{5})$/)?.[1] || '').toUpperCase();
+const isSalon = code => code[0] === 'S'; // les codes de salon commencent par S, ceux de duel jamais
+const newCode = salon => (salon ? 'S' : LETTERS.replace('S','')[Math.floor(Math.random()*(LETTERS.length-1))]) + Array.from({length:4}, () => LETTERS[Math.floor(Math.random()*LETTERS.length)]).join('');
+const linkFor = code => (inClaude ? ONLINE_URL : location.href.split('#')[0]) + (isSalon(code) ? '#salon-' : '#partie-') + code;
 const setHash = h => { try { history.replaceState(null, '', h || location.pathname + location.search); } catch {} };
 const clean = s => String(s ?? '').replace(/\s+/g,' ').trim().slice(0,14);
 
@@ -660,8 +726,11 @@ async function openRoom(code, host, onMsg, onStat){ // dans Claude
 }
 // page hébergée ailleurs : relais MQTT publics, en WebSocket chiffré. On parle à tous à la fois : un seul suffit.
 const RELAYS = window.RELAYS || ['wss://broker.emqx.io:8084/mqtt', 'wss://broker.hivemq.com:8884/mqtt', 'wss://mqtt.eclipseprojects.io:443/mqtt'];
-async function openRelay(code, host, onMsg, onStat){
+async function loadMqtt(){
   if (!window.mqtt) await new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'mqtt.min.js'; s.onload = ok; s.onerror = () => no(Error('script')); document.head.append(s); });
+}
+async function openRelay(code, host, onMsg, onStat){
+  await loadMqtt();
   const base = 'deux-maillots/1/' + code + '/', mine = base + (host ? 'h' : 'g'), theirs = base + (host ? 'g' : 'h');
   const sid = Math.random().toString(36).slice(2, 10); let out = null, n = 0, heard = 0, from = '', seen = 0, last = '', up = false;
   const send = () => { if (!out) return; const t = JSON.stringify({sid, n: ++n, o: out}); for (const c of links) if (c.connected) c.publish(mine, t); };
@@ -699,20 +768,24 @@ function sane(s){
 
 /* ---- salon ---- */
 function stat(t, err){ $('netS').textContent = t; $('netS').classList.toggle('err', !!err); }
-function lobby(code){
+let salonMode = false;
+function lobby(code, salon){
+  salonMode = code ? isSalon(code) : !!salon;
   clearInterval(tick); S = {view:'net'}; show('net');
-  $('setup').hidden = false; $('waiting').hidden = $('code').hidden = true; $('netL').hidden = false; $('netT').textContent = code ? 'Rejoins la partie' : 'Défier un ami';
+  $('setup').hidden = false; $('waiting').hidden = $('code').hidden = true; $('netL').hidden = false; $('netT').textContent = code ? (salonMode ? 'Rejoins le salon' : 'Rejoins le duel') : salonMode ? 'Mode salon' : 'Mode duel';
+  $('netL').textContent = salonMode ? 'De 2 à 5 joueurs. À chaque round, deux joueurs choisissent les clubs et tout le monde cherche. Une bonne réponse vaut un point, avec un bonus si elle est unique et un autre pour le plus rapide.' : 'À deux. À chaque round, l’un choisit un club, l’autre choisit le deuxième sans connaître le premier. Le premier qui trouve un joueur marque le point.';
+  $('create').textContent = salonMode ? 'Créer un salon' : 'Créer un duel'; $('opts').hidden = !salonMode || !!code; $('oUni').checked = store.get('bonus',3) & 1; $('oTop').checked = store.get('bonus',3) & 2; $('plys').innerHTML = $('bon').textContent = ''; $('go').hidden = true;
   $('nick').value = store.get('nom',''); $('jc').value = code || ''; stat('');
-  $('netH').textContent = inClaude ? 'Sur cette page Claude, ton ami a besoin d’un compte Claude et d’une invitation par e-mail (menu Partager).' : '';
+  $('netH').textContent = inClaude ? 'Sur cette page Claude, tes amis ont besoin d’un compte Claude et d’une invitation par e-mail (menu Partager).' : '';
   $('create').className = code ? 'alt' : 'main'; $('join').className = code ? 'main' : 'alt'; $('join').style.width = 'auto';
 }
 async function connect(host, code, saved){
   const name = clean($('nick').value) || saved?.name || (host ? 'Joueur 1' : 'Joueur 2'); store.set('nom', name);
-  N?.t?.close();
+  closeSalon(); N?.t?.close();
   const me = N = {host, me: host ? 0 : 1, code, name, k: 0, s: saved?.s || {v:1, ph:'lobby', k:0, g:'', names:[name,''], start:0}};
   setHash('#partie-' + code);
-  $('setup').hidden = true; $('waiting').hidden = !host; $('code').hidden = false; $('code').textContent = code; $('netL').hidden = true;
-  $('netT').textContent = host ? 'Envoie ce code à ton ami' : 'Partie'; $('link').textContent = linkFor(code); $('share').textContent = !inClaude && navigator.share ? 'Partager le lien' : 'Copier le lien';
+  $('setup').hidden = true; $('waiting').hidden = !host; $('plys').innerHTML = $('bon').textContent = ''; $('go').hidden = true; $('code').hidden = false; $('code').textContent = code; $('netL').hidden = true;
+  $('netT').textContent = host ? 'Envoie ce code à ton ami' : 'Duel'; $('link').textContent = linkFor(code); $('share').textContent = !inClaude && navigator.share ? 'Partager le lien' : 'Copier le lien';
   stat(host ? 'En attente de ton ami…' : 'Connexion à la partie…');
   try {
     const t = await (inClaude ? openRoom : openRelay)(code, host, m => { if (N === me) m ? receive(m) : lost(true); }, (x,e) => { if (N === me && x) stat(x,e); });
@@ -732,7 +805,7 @@ function push(){ N.t?.set(N.host ? {h:1, pid, s:forGuest(N.s)} : {pid, n:N.name,
 function keep(){ store.set('net', {host:N.host, code:N.code, name:N.name, s:N.host ? N.s : null, at:Date.now()}); }
 function offerResume(){
   const r = store.get('net', null), b = $('resume'); b.hidden = !(r && Date.now() - r.at < 72e5);
-  if (!b.hidden) { b.textContent = 'Reprendre la partie ' + r.code; b.onclick = () => { lobby(); $('nick').value = r.name; connect(r.host, r.code, r); }; }
+  if (!b.hidden) { b.textContent = (r.mode === 'salon' ? 'Reprendre le salon ' : 'Reprendre le duel ') + r.code; b.onclick = () => { lobby(r.code); $('nick').value = r.name; r.mode === 'salon' ? openSalon(r.code, false, r) : connect(r.host, r.code, r); }; }
 }
 function leave(){ lost(false); N?.t?.close(); N = null; clearTimeout(timer); store.set('net', null); setHash(''); home(); }
 function lost(yes){
@@ -797,51 +870,52 @@ function go(){
 }
 
 /* ---- affichage ---- */
-function vs(){ const s = N.s, h = `<span>${esc(s.names[0])}</span><b>${s.sc[0]} – ${s.sc[1]}</b><span>${esc(s.names[1])}</span>`; $('vs1').innerHTML = $('vs2').innerHTML = h; }
+function vs(){ $('vs1').className = $('vs2').className = 'vs'; const s = N.s, h = `<span>${esc(s.names[0])}</span><b>${s.sc[0]} – ${s.sc[1]}</b><span>${esc(s.names[1])}</span>`; $('vs1').innerHTML = $('vs2').innerHTML = h; }
 function netView(){
   const s = N.s, step = [s.start, s.r, s.ph].join(), isNew = N.step !== step; N.step = step; vs();
   if (s.ph === 'first' || s.ph === 'second') { if (isNew) pickView(); }
   else if (s.ph === 'play') {
     if (isNew) {
       if (N.host) { clearTimeout(timer); timer = setTimeout(settle, s.f.some(Boolean) ? 700 : SECS*1000 + 1500); }
-      S = {view:'play', net:true, i:s.r, rounds:[]}; S.rounds[s.r] = {a:s.A, b:s.B, end:Date.now() + SECS*1000}; show('play'); paint(); $('guess').disabled = false; $('skip').hidden = false; $('guess').focus({preventScroll:true});
+      S = {view:'play', net:DUEL, i:s.r, rounds:[]}; S.rounds[s.r] = {a:s.A, b:s.B, end:Date.now() + SECS*1000}; show('play'); paint(); $('guess').disabled = false; $('skip').hidden = false; $('guess').focus({preventScroll:true});
     }
     const r = S.rounds[S.i];
     if (!r.sent && s.up[1 - N.me]) $('msg').textContent = `${other()} passe. À toi de jouer.`;
   } else if (s.ph === 'reveal') {
     if (isNew) {
       const h = s.hist[s.r], p = h.w >= 0 ? byKey(h.p, h.a, h.b) : null;
-      S = {view:'play', net:true, i:s.r, rounds:[]}; S.rounds[s.r] = {a:h.a, b:h.b, done:true, left:p ? SECS*1000 - h.ms : 0, time:Math.max(1, Math.round(h.ms/1000)), found:p?.name || null, born:p?.born, w:h.w};
+      S = {view:'play', net:DUEL, i:s.r, rounds:[]}; S.rounds[s.r] = {a:h.a, b:h.b, done:true, left:p ? SECS*1000 - h.ms : 0, time:Math.max(1, Math.round(h.ms/1000)), found:p?.name || null, born:p?.born, w:h.w};
       N.until = Date.now() + READY_S*1000; $('guess').blur(); show('play'); paint();
     } else readyLabel();
   } else if (s.ph === 'end') { if (isNew) netEnd(); else readyLabel(); }
 }
 function pickView(){
   const s = N.s, second = s.ph === 'second', mine = (firstOf(s) === N.me) !== second;
-  clearInterval(tick); S = {view:'pick', net:true}; show('pick');
+  clearInterval(tick); S = {view:'pick', net:DUEL}; show('pick');
   $('pr').textContent = `Round ${s.r+1}/${ROUNDS}`;
   $('pt').textContent = mine ? (second ? 'Choisis le deuxième club' : 'Choisis le premier club') : `${other()} choisit le ${second ? 'deuxième' : 'premier'} club`;
   $('pa').innerHTML = !second ? '' : mine ? MYSTERY + `<div>${esc(other())} a choisi<b>Club secret</b></div>` : shirt(s.A) + `<div>Tu as choisi<b>${esc(CLUBS[s.A][0])}</b></div>`; $('pa').hidden = !second;
   $('pbox').hidden = !mine; $('pwait').hidden = mine;
   $('pwait').textContent = second ? `${other()} ne voit pas ton club, seulement le nombre de réponses possibles. Le chrono d’une minute part dès sa validation.` : 'Son club restera secret. Tu choisiras le tien d’après le nombre de réponses possibles.';
-  N.sel = null; $('okbar').hidden = true;
-  if (mine) { $('pq').value = ''; N.asc = false; pickList(); }
+  $('okbar').hidden = $('plim').hidden = true;
+  if (mine) { K = {second, asc:false, sel:null, list:choices, send:c => doAct({t:'pick', c})}; $('pq').value = ''; pickList(); }
 }
 function choices(){ const s = N.s, second = s.ph === 'second', n = second ? s.cnt || counts(s) : []; return CLUBS.map((c,i) => ({i, n: n[i] || 0})).filter(x => !second || x.n); }
+let K = null; // choix en cours, commun aux modes duel et salon : {second, asc, sel, list(), send(club)}
 function pickList(){
-  const second = N.s.ph === 'second', q = norm($('pq').value);
-  let l = choices().filter(x => !q || (' ' + norm(CLUBS[x.i][0] + ' ' + land(x.i))).includes(' ' + q));
-  const row = x => `<button type="button" data-c="${x.i}" aria-pressed="${x.i === N.sel}">${shirt(x.i)}<div><b>${esc(CLUBS[x.i][0])}</b>${second ? `<span>${esc(land(x.i))}</span>` : ''}</div>${second ? `<i>${x.n}</i>` : ''}</button>`;
-  $('sort').hidden = !second; $('sort').textContent = N.asc ? 'Trié du moins au plus de réponses. Inverser' : 'Trié du plus au moins de réponses. Inverser';
-  if (second) { l.sort((x,y) => (N.asc ? x.n - y.n : y.n - x.n) || CLUBS[x.i][0].localeCompare(CLUBS[y.i][0],'fr')); $('plist').innerHTML = l.map(row).join(''); }
+  const second = K.second, q = norm($('pq').value);
+  let l = K.list().filter(x => !q || (' ' + norm(CLUBS[x.i][0] + ' ' + land(x.i))).includes(' ' + q));
+  const row = x => `<button type="button" data-c="${x.i}" aria-pressed="${x.i === K.sel}">${shirt(x.i)}<div><b>${esc(CLUBS[x.i][0])}</b>${second ? `<span>${esc(land(x.i))}</span>` : ''}</div>${second ? `<i>${x.n}</i>` : ''}</button>`;
+  $('sort').hidden = !second; $('sort').textContent = K.asc ? 'Trié du moins au plus de réponses. Inverser' : 'Trié du plus au moins de réponses. Inverser';
+  if (second) { l.sort((x,y) => (K.asc ? x.n - y.n : y.n - x.n) || CLUBS[x.i][0].localeCompare(CLUBS[y.i][0],'fr')); $('plist').innerHTML = l.map(row).join(''); }
   else { let was = ''; $('plist').innerHTML = l.map(x => (land(x.i) !== was ? `<h2>${esc(was = land(x.i))}</h2>` : '') + row(x)).join(''); }
   if (!l.length) $('plist').innerHTML = '<p>Aucun club ne correspond.</p>';
 }
 function selClub(c){
-  N.sel = c; for (const b of $('plist').querySelectorAll('button')) b.setAttribute('aria-pressed', +b.dataset.c === c);
+  K.sel = c; for (const b of $('plist').querySelectorAll('button')) b.setAttribute('aria-pressed', +b.dataset.c === c);
   $('okbar').hidden = false; $('okpick').textContent = `Valider ${CLUBS[c][0]}`;
 }
-function pickClub(){ if (N.sel == null) return; const c = N.sel; N.sel = null; $('plist').innerHTML = ''; $('pbox').hidden = $('okbar').hidden = true; $('pq').blur(); doAct({t:'pick', c}); }
+function pickClub(){ if (K.sel == null) return; const c = K.sel; K.sel = null; $('plist').innerHTML = ''; $('pbox').hidden = $('okbar').hidden = true; $('pq').blur(); K.send(c); }
 function netAnswer(r, p, skipped){
   if (r.sent) return; r.sent = true; const ms = SECS*1000 - Math.max(0, r.end - Date.now());
   $('guess').value = ''; suggest(); $('guess').blur(); $('guess').disabled = true; $('skip').hidden = true;
@@ -853,7 +927,7 @@ function netReveal(r, n){
   $('rt').textContent = r.w < 0 ? 'Personne n’a trouvé' : r.w === N.me ? `But ! ${r.found}` : `${other()} marque : ${r.found}`;
   $('rs').textContent = (r.w < 0 ? '' : `Trouvé en ${r.time} s. `) + (n > 1 ? 'Les réponses possibles :' : 'C’était la seule réponse :');
   readyLabel(); clearInterval(tick);
-  tick = setInterval(() => { if (S.net && N?.s.ph === 'reveal') readyLabel(); }, 500);
+  tick = setInterval(() => { if (S.net === DUEL && N?.s.ph === 'reveal') readyLabel(); }, 500);
 }
 function readyLabel(){
   const s = N.s, end_ = s.ph === 'end', b = end_ ? $('again') : $('next'), left = Math.max(0, Math.ceil((N.until - Date.now())/1000)), mine = s.rd[N.me] || N.okd === N.step;
@@ -862,31 +936,295 @@ function readyLabel(){
 }
 function netReady(){ if (N.okd === N.step) return; N.okd = N.step; doAct({t:'ok'}); if (N) readyLabel(); }
 function netEnd(){
-  clearInterval(tick); S = {view:'end', net:true}; show('end'); $('next').disabled = false;
+  clearInterval(tick); S = {view:'end', net:DUEL}; show('end'); $('next').disabled = false;
   const s = N.s, a = s.sc[N.me], b = s.sc[1 - N.me];
   $('fs').textContent = `${a} – ${b}`; $('ft').textContent = a > b ? `Tu gagnes contre ${other()} !` : a < b ? `${other()} gagne cette fois.` : `Match nul avec ${other()}.`;
   $('recap').innerHTML = s.hist.map(h => `<li class="${h.w === N.me ? 'y' : h.w < 0 ? '' : 'n'}"><b>${esc(CLUBS[h.a][0])} et ${esc(CLUBS[h.b][0])}</b><em>${h.w < 0 ? 'Personne' : h.w === N.me ? 'Toi' : esc(other())}</em><span>${h.w < 0 ? 'Par exemple ' + esc(answers(h.a,h.b)[0].name) : esc(h.p.split('|')[0]) + `, ${Math.max(1, Math.round(h.ms/1000))} s`}</span></li>`).join('');
   $('menu').textContent = 'Quitter la partie'; $('copy').textContent = 'Copier le score'; readyLabel();
 }
+const DUEL = {answer:netAnswer, reveal:netReveal, ready:netReady, leave, score:() => netScoreText()};
 const netScoreText = () => `Deux maillots, un joueur : ${N.s.names[0]} ${N.s.sc[0]} – ${N.s.sc[1]} ${N.s.names[1]}`;
 
 $('goNet').addEventListener('click', () => lobby());
-$('netBack').addEventListener('click', () => { if (N) leave(); else { setHash(''); home(); } });
-$('create').addEventListener('click', () => connect(true, Array.from({length:5}, () => LETTERS[Math.floor(Math.random()*LETTERS.length)]).join('')));
-$('join').addEventListener('click', () => { const c = $('jc').value.trim().toUpperCase(); if (!/^[A-Z0-9]{5}$/.test(c)) return stat('Le code compte 5 lettres ou chiffres.', true); connect(false, c); });
+$('netBack').addEventListener('click', () => { if (M) leaveSalon(); else if (N) leave(); else { setHash(''); home(); } });
+$('create').addEventListener('click', () => { const c = newCode(salonMode); salonMode ? openSalon(c, true) : connect(true, c); });
+$('join').addEventListener('click', () => { const c = $('jc').value.trim().toUpperCase(); if (!/^[A-Z0-9]{5}$/.test(c)) return stat('Le code compte 5 lettres ou chiffres.', true); isSalon(c) ? openSalon(c, false) : connect(false, c); });
 $('jc').addEventListener('keydown', e => { if (e.key === 'Enter') $('join').click(); });
 $('nick').addEventListener('keydown', e => { if (e.key === 'Enter') ($('jc').value ? $('join') : $('create')).click(); });
 $('share').addEventListener('click', async () => {
-  const url = linkFor(N.code);
-  if (!inClaude && navigator.share) { try { await navigator.share({title:'Deux maillots, un joueur', text:`Rejoins ma partie, code ${N.code}`, url}); } catch {} return; }
+  const code = (M || N).code, url = linkFor(code);
+  if (!inClaude && navigator.share) { try { await navigator.share({title:'Deux maillots, un joueur', text:`Rejoins ma partie, code ${code}`, url}); } catch {} return; }
   try { await navigator.clipboard.writeText(url); $('share').textContent = 'Lien copié'; } catch { $('share').textContent = 'Copie le lien ci-dessous'; }
 });
 $('pq').addEventListener('input', pickList);
-$('sort').addEventListener('click', () => { N.asc = !N.asc; pickList(); });
+$('sort').addEventListener('click', () => { K.asc = !K.asc; pickList(); });
 $('plist').addEventListener('click', e => { const b = e.target.closest('button'); if (b) selClub(+b.dataset.c); });
 $('okpick').addEventListener('click', pickClub);
-$('rand').addEventListener('click', () => { const l = choices(); selClub(l[Math.floor(Math.random()*l.length)].i); });
-addEventListener('hashchange', () => { const c = hashCode(); if (c && c !== N?.code) { N?.t?.close(); N = null; lobby(c); } });
+$('rand').addEventListener('click', () => { const l = K.list(); selClub(l[Math.floor(Math.random()*l.length)].i); });
+addEventListener('hashchange', () => { const c = hashCode(); if (c && c !== (M || N)?.code) { closeSalon(true); N?.t?.close(); N = null; lobby(c); } });
+
+/* ---------- mode salon : 2 à 5 joueurs ----------
+   Tout le monde parle sur un même canal. Un joueur, l'hôte, tient l'état officiel M.s ;
+   chacun diffuse aussi ses propres actions du round (M.a), de sorte que si l'hôte part,
+   le joueur suivant reprend la partie là où elle en est. */
+const TOURS = {2:10, 3:9, 4:8, 5:10}, MAXP = 5, PICK_S = 60, RANK_S = 5, GONE = 14000;
+const rid = () => Math.random().toString(36).slice(2, 10);
+const tab = {get(){ try { return JSON.parse(sessionStorage.getItem('2m1j-salon')); } catch { return null; } }, set(v){ try { v ? sessionStorage.setItem('2m1j-salon', JSON.stringify(v)) : sessionStorage.removeItem('2m1j-salon'); } catch {} }};
+let M = null;
+
+/* canal commun : set(objet) diffuse, on(objet) reçoit, alive() dit si notre propre connexion marche */
+async function busRoom(code, on, onStat){
+  const room = await Promise.race([window.claude.use('room'), new Promise(r => setTimeout(r, 20000, null))]);
+  if (!room) throw Error('ferme');
+  const r = await room.join('dm-' + code.toLowerCase());
+  const read = () => { for (const p of r.peers()) if (!p.sameTab && p.presence.dm) on(p.presence.dm); };
+  r.onPeers(read, () => onStat('Connexion au direct perdue. Reviens à l’accueil puis reprends la partie.', true));
+  const t = setInterval(read, 2000);
+  return {set: o => r.presence({dm: o}).catch(() => {}), alive: () => r.connected(), close: () => { clearInterval(t); r.leave().catch(() => {}); }};
+}
+async function busRelay(code, on, onStat){
+  await loadMqtt();
+  const topic = 'deux-maillots/1/' + code, sid = rid(), top = new Map(); let out = null, n = 0, echo = 0;
+  const send = () => { if (!out) return; const t = JSON.stringify({sid, n: ++n, o: out}); for (const c of links) if (c.connected) c.publish(topic, t); };
+  const links = RELAYS.map(url => {
+    const c = window.mqtt.connect(url, {clientId: 'dm-' + sid + rid().slice(0,4), clean: true, keepalive: 30, connectTimeout: 8000, reconnectPeriod: 2500});
+    c.on('connect', () => c.subscribe(topic, send)); c.on('error', () => {});
+    c.on('message', (_, raw) => {
+      let m; try { m = JSON.parse(raw.toString()); } catch { return; }
+      if (!m || typeof m !== 'object') return;
+      if (m.sid === sid) { echo = Date.now(); return; }
+      if (m.n <= (top.get(m.sid) || 0)) return;  // déjà reçu par un autre relais
+      top.set(m.sid, m.n); on(m.o);
+    });
+    return c;
+  });
+  const beat = setInterval(send, 3000), slow = setTimeout(() => { if (!echo) onStat('Connexion difficile. Vérifie ton réseau, l’essai continue…', true); }, 9000);
+  const wake = () => { if (!document.hidden) { for (const c of links) if (!c.connected) c.reconnect(); send(); } };
+  document.addEventListener('visibilitychange', wake);
+  return {set: o => { out = o; send(); }, alive: () => Date.now() - echo < 8000, close: () => { clearInterval(beat); clearTimeout(slow); document.removeEventListener('visibilitychange', wake); links.forEach(c => c.end(true)); }};
+}
+
+/* ---- état ---- */
+const packCnt = l => l ? l.map(n => Math.min(n, 1295).toString(36).padStart(2, '0')).join('') : null;
+function saneSalon(s){ // l'état vient du réseau : on ne garde que des valeurs attendues
+  if (!s || !['lobby','first','second','play','reveal','end'].includes(s.ph) || !Array.isArray(s.P)) return null;
+  const int = (x, max) => { x = Math.floor(+x); return x >= 0 && x <= max ? x : 0; }, club = x => x == null || !CLUBS[x] ? null : int(x, CLUBS.length-1), arr = x => Array.isArray(x) ? x : [];
+  const P = s.P.slice(0, MAXP).map(p => ({id:String(p?.id ?? '').slice(0,20), n:clean(p?.n) || 'Joueur'})), n = P.length; if (!n) return null;
+  const o = {id:String(s.id).slice(0,12), ep:int(s.ep,1e6), ver:int(s.ver,1e9), host:String(s.host).slice(0,20), ph:s.ph, P, r:int(s.r,9), auto:s.auto ? 1 : 0, opt:s.opt == null ? 3 : int(s.opt,3), A:club(s.A), B:club(s.B),
+    plan: arr(s.plan).slice(0,10).map(x => [int(x?.[0],n-1), int(x?.[1],n-1)]), sc: P.map((_,i) => int(arr(s.sc)[i],99)), d: P.map((_,i) => int(arr(s.d)[i],2)),
+    hist: arr(s.hist).slice(0,10).map(h => ({a:club(h?.a) ?? 0, b:club(h?.b) ?? 0, e:P.map((_,i) => { const e = arr(h?.e)[i]; return Array.isArray(e) ? [String(e[0]).slice(0,60), int(e[1],SECS*10), int(e[2],3)] : 0; })})), cnt:null};
+  if (typeof s.cnt === 'string' && s.cnt.length === CLUBS.length*2) o.cnt = CLUBS.map((_,i) => parseInt(s.cnt.substr(i*2,2),36) || 0);
+  if (s.ph !== 'lobby' && !o.plan[o.r] || s.ph === 'play' && (o.A == null || o.B == null) || ['reveal','end'].includes(s.ph) && !o.hist.length || s.ph === 'second' && !o.cnt) return null;
+  return o;
+}
+const isHost = () => M.s?.host === M.pid, myI = () => M.s ? M.s.P.findIndex(p => p.id === M.pid) : -1;
+const seenAt = id => { if (!M.seen.has(id)) M.seen.set(id, Date.now()); return M.seen.get(id); };
+const online = id => id === M.pid || Date.now() - seenAt(id) < GONE;
+const mine = () => { const s = M.s; if (!M.a || M.a.id !== s.id || M.a.r !== s.r) M.a = {id:s.id, r:s.r}; return M.a; };
+const packet = () => ({pid:M.pid, n:M.name, a:M.a, s:isHost() ? {...M.s, cnt:packCnt(M.s.cnt)} : undefined});
+function tell(){ M.bus?.set(packet()); }
+function publish(){ M.s = JSON.parse(JSON.stringify(M.s)); M.s.ver++; mine(); tell(); keepSalon(); salonView(); }
+function keepSalon(){
+  const v = {mode:'salon', code:M.code, name:M.name, pid:M.pid, s:M.s, a:M.a, x:isHost() ? M.x : null, at:Date.now()};
+  tab.set(v); if (M.s && M.s.ph !== 'lobby' && myI() >= 0) store.set('net', v);
+}
+
+async function openSalon(code, creating, saved){
+  const name = clean($('nick').value) || saved?.name || 'Joueur'; store.set('nom', name);
+  N?.t?.close(); N = null; closeSalon();
+  const me = M = {code, name, pid:saved?.pid || rid(), s:saved?.s || null, a:saved?.a || null, x:saved?.x || {A:null, f:[]}, seen:new Map(), last:new Map(), at:Date.now(), since:0, born:Date.now(), lostAt:0, step:''};
+  if (creating) M.s = {id:rid(), ep:1, ver:1, host:M.pid, ph:'lobby', P:[{id:M.pid, n:name}], r:0, plan:[], sc:[0], d:[0], hist:[], A:null, B:null, cnt:null, auto:0, opt:($('oUni').checked ? 1 : 0) + ($('oTop').checked ? 2 : 0)};
+  if (creating) store.set('bonus', M.s.opt);
+  setHash('#salon-' + code); S = {view:'net', net:SALON}; show('net');
+  $('setup').hidden = true; $('code').hidden = false; $('code').textContent = code; $('netL').hidden = true; $('waiting').hidden = false; $('netT').textContent = 'Salon';
+  $('link').textContent = linkFor(code); $('share').textContent = !inClaude && navigator.share ? 'Partager le lien' : 'Copier le lien'; $('plys').innerHTML = $('bon').textContent = ''; $('go').hidden = true;
+  stat(creating ? '' : 'Connexion au salon…');
+  try {
+    const bus = await (inClaude ? busRoom : busRelay)(code, o => { if (M === me) hear(o); }, (x,e) => { if (M === me) stat(x,e); });
+    if (M !== me) return bus.close();
+    M.bus = bus; tell(); M.loop = setInterval(() => { if (M === me) beatSalon(); }, 400);
+    if (isHost()) salonView();
+  } catch {
+    if (M !== me) return; M = null; lobby(code, true);
+    stat(inClaude ? 'Le direct n’est pas disponible ici. Il faut être connecté à Claude et invité par e-mail sur cette page.' : 'Impossible de lancer la connexion. Recharge la page et réessaie.', true);
+  }
+}
+function closeSalon(bye){ if (!M) return; const m = M; M = null; clearInterval(m.loop); if (bye) m.bus?.set({pid:m.pid, bye:1}); setTimeout(() => m.bus?.close(), bye ? 500 : 0); }
+function leaveSalon(){ closeSalon(true); tab.set(null); store.set('net', null); setHash(''); home(); }
+
+/* ---- messages ---- */
+function newer(s){
+  const c = M.s; if (!c || s.ep !== c.ep) return !c || s.ep > c.ep;
+  return s.host === c.host ? s.ver > c.ver : c.P.findIndex(p => p.id === s.host) < c.P.findIndex(p => p.id === c.host);
+}
+function hear(o){
+  if (!o || typeof o.pid !== 'string' || o.pid === M.pid) return;
+  if (o.bye) { M.seen.set(o.pid, 1); return beatSalon(); }
+  M.seen.set(o.pid, Date.now()); M.last.set(o.pid, {n:o.n, a:o.a});
+  if (o.s && o.s.host === o.pid) { const s = saneSalon(o.s); if (s && (newer(s) || !M.heard && s.ep === M.s.ep && s.host === M.s.host && s.ver === M.s.ver)) { M.s = s; mine(); M.lostAt = 0; M.heard = true; keepSalon(); salonView(); } }
+  if (!isHost()) return;
+  const s = M.s, i = s.P.findIndex(p => p.id === o.pid);
+  if (i >= 0) absorb(i, o.a);
+  else if (s.ph === 'lobby' && s.P.length < MAXP) {
+    let n = clean(o.n) || 'Joueur', k = 2; const base = n; while (s.P.some(p => p.n === n)) n = base.slice(0,12) + ' ' + k++;
+    s.P.push({id:o.pid.slice(0,20), n}); s.sc.push(0); s.d.push(0); publish();
+  }
+}
+function doSalon(x){ Object.assign(mine(), x); if (isHost()) absorb(myI(), M.a); tell(); keepSalon(); }
+
+/* ---- règles, chez l'hôte ---- */
+// chacun choisit autant de fois en premier qu'en deuxième ; les décalages 1 et 2 donnent le plus de duos différents
+function makePlan(n){
+  const sh = l => l.map(x => [Math.random(), x]).sort((a,b) => a[0]-b[0]).map(x => x[1]), who = sh([...Array(n).keys()]);
+  let plan = [];
+  for (let t = 0; t < 400; t++) {
+    plan = [];
+    for (let b = 0; b < TOURS[n]/n; b++) { const l = who.map((_,i) => [who[i], who[(i + (n > 2 && b % 2 ? 2 : 1)) % n]]); plan.push(...(n > 2 ? sh(l) : l)); }
+    if (n === 2 || plan.every((p,i) => !i || p[0] !== plan[i-1][0] && [...p].sort().join() !== [...plan[i-1]].sort().join())) break;
+  }
+  return plan;
+}
+function startSalon(){
+  const s = M.s, n = s.P.length; if (!isHost() || s.ph !== 'lobby' || n < 2) return;
+  Object.assign(s, {id:rid(), ph:'first', r:0, plan:makePlan(n), sc:s.P.map(() => 0), d:s.P.map(() => 0), hist:[], A:null, B:null, cnt:null, auto:0}); M.x = {A:null, f:[]}; publish();
+}
+function setFirst(c, auto){ const s = M.s; M.x.A = c; s.cnt = counts({...s, A:c}); s.ph = 'second'; s.auto = auto ? 1 : 0; publish(); }
+function setSecond(c, auto){ const s = M.s; Object.assign(s, {A:M.x.A, B:c, cnt:null, ph:'play', auto:auto ? 1 : 0, d:s.P.map(() => 0)}); M.x.f = []; publish(); }
+function absorb(i, a){ // action d'un joueur pour le round en cours ; la relire deux fois ne change rien
+  const s = M.s; if (!a || a.id !== s.id || a.r !== s.r || !s.plan[s.r]) return;
+  const [f,g] = s.plan[s.r], c = a.pick;
+  if (Number.isInteger(c) && CLUBS[c]) {
+    if (i === f && (s.ph === 'first' || s.ph === 'second' && M.x.A == null)) return setFirst(c);
+    if (i === g && s.ph === 'second' && M.x.A != null && canPair(s, M.x.A, c)) return setSecond(c);
+  }
+  if (s.ph !== 'play') return;
+  if (a.ans && !M.x.f[i] && byKey(a.ans.p, s.A, s.B)) { M.x.f[i] = {p:a.ans.p, ms:Math.min(SECS*1000, Math.max(0, +a.ans.ms || 0))}; s.d[i] = 1; publish(); }
+  else if (a.up && !s.d[i]) { s.d[i] = 2; publish(); }
+}
+function settleSalon(){
+  const s = M.s, f = s.P.map((_,i) => M.x.f[i] || null), best = Math.min(...f.filter(Boolean).map(x => x.ms));
+  const e = f.map(x => x ? [x.p.split('|')[0], Math.round(x.ms/100), ((f.filter(y => y?.p === x.p).length === 1 ? 1 : 0) + (x.ms === best ? 2 : 0)) & s.opt] : 0);
+  e.forEach((x,i) => { s.sc[i] += gain(x); });
+  s.hist.push({a:s.A, b:s.B, e}); s.ph = 'reveal'; publish();
+}
+const gain = e => e ? 1 + (e[2] & 1) + (e[2] >> 1) : 0;
+function hostStep(){
+  const s = M.s, age = Date.now() - M.at, any = l => l[Math.floor(Math.random()*l.length)];
+  if (s.ph === 'lobby') { const P = s.P.filter(p => online(p.id)); if (P.length < s.P.length) { s.P = P; s.sc = P.map(() => 0); s.d = P.map(() => 0); publish(); } }
+  else if (s.ph === 'first' || s.ph === 'second') {
+    const id = s.P[s.plan[s.r][s.ph === 'first' ? 0 : 1]].id, off = id !== M.pid && Date.now() - seenAt(id) > GONE + 8000;
+    if (!(off && age > 2500) && age < PICK_S*1000 + 1500) return;
+    if (s.ph === 'first') setFirst(any([...CLUBS.keys()]), true);
+    else setSecond(any([...CLUBS.keys()].filter(c => canPair(s, M.x.A, c))), true);
+  }
+  else if (s.ph === 'play') { if (age > SECS*1000 + 1500 || age > 400 && s.P.every((p,i) => s.d[i] || !online(p.id))) settleSalon(); }
+  else if (s.ph === 'reveal' && age > RANK_S*1000) {
+    if (s.r + 1 >= s.plan.length) s.ph = 'end'; else { s.r++; s.ph = 'first'; s.A = s.B = null; s.auto = 0; s.d = s.P.map(() => 0); M.x = {A:null, f:[]}; }
+    publish();
+  }
+}
+function takeOver(){ // l'hôte est parti : je continue avec ce que chacun a diffusé
+  const s = M.s; s.ep++; s.host = M.pid; M.x = {A:null, f:[]}; M.lostAt = 0; publish();
+  const order = s.plan[s.r] ? [s.plan[s.r][0], ...s.P.keys()] : [];
+  for (const i of order) absorb(i, M.s.P[i].id === M.pid ? M.a : M.last.get(M.s.P[i].id)?.a);
+  if (M.s.ph === 'second' && M.x.A == null) setFirst(Math.floor(Math.random()*CLUBS.length), true);
+}
+function beatSalon(){
+  const now = Date.now(), s = M.s; if (!M.bus?.alive()) M.since = 0; else if (!M.since) M.since = now;
+  const live = M.since ? now - M.since : 0;
+  if (!s) { if (now - M.born > 9000) stat('Personne dans ce salon pour l’instant. Vérifie le code, ou attends que ton ami l’ouvre.', true); return; }
+  salonTick();
+  if (isHost()) { if (live > 4000 || s.ph !== 'lobby' && live > 0 && s.P.every(p => online(p.id))) hostStep(); return; }
+  if (myI() < 0 || online(s.host)) { M.lostAt = 0; return; }
+  if (live < 7000) return;
+  if (!M.lostAt) M.lostAt = now;
+  const before = s.P.filter((p,j) => j < myI() && p.id !== s.host && online(p.id)).length;
+  if (now - M.lostAt >= before*4000) takeOver();
+}
+
+/* ---- affichage ---- */
+const nameOf = i => i === myI() ? 'toi' : M.s.P[i].n;
+function chips(){
+  const s = M.s, h = s.P.map((p,i) => { const on = online(p.id), st = s.ph === 'play' ? ['','ok','up'][s.d[i]] : ''; return `<span class="chip ${on ? st : 'gone'}">${esc(p.n)} <b>${s.sc[i]}</b>${on ? (st === 'ok' ? '<em>trouvé</em>' : st === 'up' ? '<em>passe</em>' : '') : '<em>absent</em>'}</span>`; }).join('');
+  if (h !== M.chips || S.view !== M.chipsOn) { M.chips = h; M.chipsOn = S.view; for (const x of ['vs1','vs2']) { $(x).className = 'vs many'; $(x).innerHTML = h; } }
+}
+function salonView(){
+  const s = M.s, step = [s.id, s.r, s.ph].join(), isNew = step !== M.step; if (isNew) { M.step = step; M.at = Date.now(); }
+  if (s.ph === 'lobby') return lobbySalon();
+  if (myI() < 0) { $('waiting').hidden = true; return stat('Une partie est en cours dans ce salon. Tu entreras dès qu’elle sera finie.'); }
+  if (s.ph === 'first' || s.ph === 'second') { if (isNew) pickSalon(); }
+  else if (s.ph === 'play') { if (isNew) playSalon(); progress(); }
+  else if (isNew) rankSalon();
+  chips();
+}
+function lobbySalon(){
+  const s = M.s, n = s.P.length, inside = myI() >= 0;
+  if (S.view !== 'net') { S = {view:'net', net:SALON}; show('net'); }
+  $('setup').hidden = $('netL').hidden = true; $('code').hidden = $('waiting').hidden = false; $('netT').textContent = 'Salon'; $('code').textContent = M.code;
+  $('plys').innerHTML = s.P.map(p => `<li>${esc(p.n)}${p.id === M.pid ? ' <span>toi</span>' : p.id === s.host ? ' <span>hôte</span>' : ''}</li>`).join('') + (n < MAXP ? `<li class="free">${MAXP - n > 1 ? `Encore ${MAXP - n} places` : 'Encore une place'}</li>` : '');
+  $('bon').textContent = ['Sans point bonus.', 'Bonus : réponse unique +1.', 'Bonus : premier à trouver +1.', 'Bonus : réponse unique +1, premier à trouver +1.'][s.opt];
+  $('go').hidden = !isHost(); $('go').disabled = n < 2; $('go').textContent = n < 2 ? 'En attente d’un autre joueur…' : `Lancer à ${n} joueurs, ${TOURS[n]} rounds`;
+  stat(isHost() ? '' : inside ? `${s.P.find(p => p.id === s.host)?.n || 'L’hôte'} va lancer la partie.` : n >= MAXP ? 'Ce salon est complet (5 joueurs).' : 'Connexion au salon…', !inside && n >= MAXP);
+}
+function pickSalon(){
+  const s = M.s, [f,g] = s.plan[s.r], second = s.ph === 'second', me = myI(), my = me === (second ? g : f), who = nameOf(second ? g : f);
+  clearInterval(tick); S = {view:'pick', net:SALON}; show('pick'); $('pr').textContent = `Round ${s.r+1}/${s.plan.length}`;
+  $('pt').textContent = my ? (second ? 'Choisis le deuxième club' : 'Choisis le premier club') : `${who} choisit le ${second ? 'deuxième' : 'premier'} club`;
+  const own = second && f === me && !s.auto && CLUBS[M.a?.pick] ? M.a.pick : null;
+  $('pa').hidden = !second; $('pa').innerHTML = !second ? '' : own != null ? shirt(own) + `<div>Tu as choisi<b>${esc(CLUBS[own][0])}</b></div>` : MYSTERY + `<div>${s.auto ? 'Tiré au hasard' : esc(nameOf(f)) + ' a choisi'}<b>Club secret</b></div>`;
+  $('pbox').hidden = !my; $('pwait').hidden = my; $('okbar').hidden = true;
+  $('pwait').textContent = !second && g === me ? 'Ensuite, tu choisiras le deuxième club sans connaître le premier.' : 'Les deux clubs s’affichent dès que le chrono démarre.';
+  if (my) { K = {second, asc:false, sel:null, list:() => second ? M.s.cnt.map((n,i) => ({i, n})).filter(x => x.n) : CLUBS.map((c,i) => ({i, n:0})), send:c => doSalon({pick:c})}; $('pq').value = ''; pickList(); }
+}
+function playSalon(){
+  const s = M.s; S = {view:'play', net:SALON, i:s.r, total:s.plan.length, rounds:[]}; S.rounds[s.r] = {a:s.A, b:s.B, end:Date.now() + SECS*1000};
+  show('play'); paint(); $('guess').disabled = false; $('skip').hidden = false; $('guess').focus({preventScroll:true});
+  if (M.a?.ans || M.a?.up) locked(S.rounds[s.r]);
+}
+function locked(r){ r.sent = true; $('guess').value = ''; suggest(); $('guess').blur(); $('guess').disabled = true; $('skip').hidden = true; }
+function answerSalon(r, p, skipped){
+  if (r.sent) return; const ms = SECS*1000 - Math.max(0, r.end - Date.now()); locked(r);
+  if (p) doSalon({ans:{p:p.name + '|' + p.born, ms}}); else if (skipped) doSalon({up:1}); else r.late = true;
+  progress();
+}
+function progress(){
+  const s = M.s, r = S.rounds?.[S.i]; if (S.view !== 'play' || !r?.sent) return;
+  const left = s.P.filter((p,i) => i !== myI() && !s.d[i] && online(p.id)).map(p => p.n);
+  $('msg').className = M.a?.ans ? 'good' : 'calm';
+  $('msg').textContent = (M.a?.ans ? `${M.a.ans.p.split('|')[0]}, c’est bon ! ` : r.late ? 'Temps écoulé. ' : 'Tu passes. ') + (left.length && !r.late ? `On attend ${left.length > 2 ? `${left.length} joueurs` : left.join(' et ')}.` : '');
+}
+function rankSalon(){
+  const s = M.s, end_ = s.ph === 'end', h = s.hist[s.hist.length-1], me = myI(), ord = s.P.map((_,i) => i).sort((x,y) => s.sc[y] - s.sc[x] || gain(h.e[y]) - gain(h.e[x]));
+  clearInterval(tick); S = {view:'rank', net:SALON}; show('rank');
+  const top = ord.filter(i => s.sc[i] === s.sc[ord[0]]), list = answers(h.a, h.b);
+  $('kr').textContent = end_ ? 'Partie terminée' : `Round ${s.r+1}/${s.plan.length}`;
+  $('kt').textContent = !end_ ? 'Classement' : top.length > 1 ? `Égalité : ${top.map(i => s.P[i].n).join(' et ')}` : top[0] === me ? 'Tu gagnes !' : `${s.P[top[0]].n} gagne !`;
+  $('kc').textContent = end_ ? '' : `${CLUBS[h.a][0]} et ${CLUBS[h.b][0]}`; $('kn').hidden = end_;
+  $('kl').innerHTML = ord.map(i => { const e = h.e[i], pl = 1 + s.P.filter((_,j) => s.sc[j] > s.sc[i]).length;
+    const nb = s.hist.filter(x => x.e[i]).length;
+    return `<li class="${i === me ? 'me' : ''}"><i>${pl}</i><div><b>${esc(s.P[i].n)}</b><span>${end_ ? `${nb} bonne${nb > 1 ? 's' : ''} réponse${nb > 1 ? 's' : ''} sur ${s.hist.length}` : e ? `${esc(e[0])}, ${(e[1]/10).toFixed(1).replace('.',',')} s` : 'Pas de réponse'}</span>${end_ || !e ? '' : `<em>${[e[2] & 1 ? 'Réponse unique' : '', e[2] & 2 ? 'Premier' : ''].filter(Boolean).map(x => `<u>${x} +1</u>`).join('')}</em>`}</div>${end_ ? '' : `<q>+${gain(e)}</q>`}<strong>${s.sc[i]}</strong></li>`; }).join('');
+  const given = new Set(h.e.filter(Boolean).map(e => e[0])), rest = list.filter(p => !given.has(p.name));
+  $('ko').textContent = end_ || !rest.length ? '' : `${given.size ? 'Il y avait aussi' : 'Il fallait trouver'} : ${rest.slice(0,6).map(p => p.name).join(', ')}${rest.length > 6 ? ` et ${rest.length-6} autres` : ''}.`;
+  $('ka').hidden = !end_; $('kh').innerHTML = !end_ ? '' : s.hist.map(x => `<li><b>${esc(CLUBS[x.a][0])} et ${esc(CLUBS[x.b][0])}</b><span>${x.e.map((e,i) => e ? `${esc(s.P[i].n)} : ${esc(e[0])} (+${gain(e)})` : '').filter(Boolean).join(', ') || 'Personne n’a trouvé, par exemple ' + esc(answers(x.a,x.b)[0].name)}</span></li>`).join('');
+  $('kcopy').textContent = 'Copier le score'; salonTick();
+}
+function salonTick(){
+  const s = M.s, age = Date.now() - M.at;
+  if (s.ph === 'lobby') return;
+  if (myI() >= 0) chips();
+  if (S.view === 'rank' && s.ph === 'reveal') { const l = Math.max(0, Math.ceil(RANK_S - age/1000)); $('kn').innerHTML = `<b>${l}</b> ${s.r + 1 < s.plan.length ? 'avant le prochain round' : 'avant le classement final'}`; }
+  if (S.view === 'rank' && s.ph === 'end') { const on = isHost(); $('kagain').disabled = !on; $('kagain').textContent = on ? 'Rejouer' : `${s.P.find(p => p.id === s.host)?.n || 'L’hôte'} peut relancer`; }
+  if (S.view === 'pick') { const l = Math.ceil(PICK_S - age/1000); $('plim').hidden = l > 20; $('plim').textContent = `Tirage au hasard dans ${Math.max(0,l)} s`; }
+  if (S.view === 'play') progress();
+}
+function againSalon(){ if (!isHost() || M.s.ph !== 'end') return; const s = M.s; s.P = s.P.filter(p => online(p.id)); Object.assign(s, {ph:'lobby', sc:s.P.map(() => 0), d:s.P.map(() => 0), hist:[], plan:[], r:0, A:null, B:null}); publish(); }
+const SALON = {answer:answerSalon, leave:leaveSalon, reveal(){}, ready(){}, score:() => { const s = M.s; return 'Deux maillots, un joueur, mode salon :\n' + s.P.map((p,i) => [s.sc[i], p.n]).sort((a,b) => b[0]-a[0]).map(x => `${x[1]} ${x[0]}`).join('\n'); }};
+
+$('goSalon').addEventListener('click', () => lobby('', true));
+$('go').addEventListener('click', startSalon);
+$('kagain').addEventListener('click', againSalon);
+$('kquit').addEventListener('click', leaveSalon);
+$('kcopy').addEventListener('click', async () => { try { await navigator.clipboard.writeText(SALON.score()); $('kcopy').textContent = 'Copié'; } catch { $('kcopy').textContent = 'Copie impossible ici'; } });
 
 /* ---------- démarrage ---------- */
 $('poster').innerHTML = `<g fill="none" stroke="#ffffff8c" stroke-width="4"><path d="M310 -20V270"/><circle cx="310" cy="128" r="112"/></g><circle cx="310" cy="128" r="7" fill="#fff"/>` + nested(club('Olympique de Marseille'),92,18,214,-7) + nested(club('Juventus'),314,18,214,7);
@@ -895,10 +1233,11 @@ async function boot(saved){
     const f = await fetch('joueurs.csv'); if (!f.ok) throw 0;
     parse(await f.text());
   } catch { $('load').textContent = 'Les joueurs n’ont pas pu être chargés. Recharge la page.'; return; }
-  $('load').hidden = true; $('levels').hidden = $('note').hidden = $('online').hidden = false;
+  $('load').hidden = true; $('levels').hidden = $('solo').hidden = $('note').hidden = $('online').hidden = false;
   $('note').textContent = `${players.length.toLocaleString('fr-FR')} joueurs actifs depuis 2000 et ${CLUBS.length} clubs passés par une coupe d’Europe entre 2016-17 et 2025-26. Un joueur compte s’il a joué au moins un match officiel avec l’équipe première. Pour ceux dont les matchs manquent dans la base, le passage est déduit des transferts. Données à jour à l’automne 2025, plus les principaux transferts de 2026. Données Transfermarkt, via des bases publiques.`;
   home();
-  const code = hashCode(), old = store.get('net', null);
+  const code = hashCode(), here = tab.get(), old = store.get('net', null);
+  if (code && here?.code === code) return openSalon(code, false, here);
   if (code && old?.code === code) return $('resume').onclick();
   if (code) return lobby(code);
   if (!saved?.net && (saved?.view === 'play' || saved?.view === 'end')) { S = saved; show(S.view); S.view === 'play' ? paint() : end(); }
