@@ -1,11 +1,13 @@
 {
- "titre": "Test",
+ "titre": "Seoul",
+ "titreEs": "Test",
+ "titreEsAuto": "532eaabd95",
  "lieu": "Séoul",
  "date": "2026-12-29",
  "lat": 37.566,
  "lon": 126.978,
  "iti": true,
- "diapo": "",
+ "diapo": "d261230k0pk",
  "blocs": [
   {
    "t": "texte",
@@ -35,7 +37,5 @@
    "es": "Aquí tenéis información sobre la zona de espera para citas en el centro de atención al cliente, así como sobre el área de descanso. ¡Espero que os sirva!",
    "esAuto": "dc009a2012"
   }
- ],
- "titreEs": "Test",
- "titreEsAuto": "532eaabd95"
+ ]
 }

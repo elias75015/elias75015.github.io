@@ -6,18 +6,18 @@
  "poids": 1188841,
  "articles": [
   {
-   "id": "a261229il3f",
-   "titre": "Test",
-   "lieu": "Séoul",
-   "date": "2026-12-29",
-   "vignette": "./photos/p261229zs1xwii1.jpg"
-  },
-  {
    "id": "a2612300bis",
    "titre": "Invadaejon",
    "lieu": "Daejeon",
    "date": "2027-01-02",
    "vignette": "./photos/p261230gilujhso.jpg"
+  },
+  {
+   "id": "a261229il3f",
+   "titre": "Seoul",
+   "lieu": "Séoul",
+   "date": "2026-12-29",
+   "vignette": "./photos/p261229zs1xwii1.jpg"
   }
  ],
  "diaporamas": [
@@ -32,21 +32,21 @@
  ],
  "etapes": [
   {
-   "id": "e-a261229il3f",
-   "de": "a261229il3f",
-   "lieu": "Séoul",
-   "date": "2026-12-29",
-   "lat": 37.566,
-   "lon": 126.978,
-   "note": ""
-  },
-  {
    "id": "e-a2612300bis",
    "de": "a2612300bis",
    "lieu": "Daejeon",
    "date": "2027-01-02",
    "lat": 36.351,
    "lon": 127.385,
+   "note": ""
+  },
+  {
+   "id": "e-a261229il3f",
+   "de": "a261229il3f",
+   "lieu": "Séoul",
+   "date": "2026-12-29",
+   "lat": 37.566,
+   "lon": 126.978,
    "note": ""
   }
  ],
