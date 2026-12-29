@@ -658,8 +658,8 @@ async function openRoom(code, host, onMsg, onStat){ // dans Claude
   }, fail);
   return {set: o => r.presence({dm: o}).catch(() => {}), close: () => r.leave().catch(() => {})};
 }
-// page hébergée ailleurs : relais MQTT publics, en WebSocket chiffré. On parle aux deux à la fois : un seul suffit.
-const RELAYS = window.RELAYS || ['wss://broker.emqx.io:8084/mqtt', 'wss://broker.hivemq.com:8884/mqtt'];
+// page hébergée ailleurs : relais MQTT publics, en WebSocket chiffré. On parle à tous à la fois : un seul suffit.
+const RELAYS = window.RELAYS || ['wss://broker.emqx.io:8084/mqtt', 'wss://broker.hivemq.com:8884/mqtt', 'wss://mqtt.eclipseprojects.io:443/mqtt'];
 async function openRelay(code, host, onMsg, onStat){
   if (!window.mqtt) await new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'mqtt.min.js'; s.onload = ok; s.onerror = () => no(Error('script')); document.head.append(s); });
   const base = 'deux-maillots/1/' + code + '/', mine = base + (host ? 'h' : 'g'), theirs = base + (host ? 'g' : 'h');
