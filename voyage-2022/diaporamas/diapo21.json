@@ -1,27 +1,27 @@
 {
   "images": {
     "img1": {
-      "url": "./img/diaporama/Chili/diapo21/d211.jpg",
+      "url": "./img/diaporama/Chili/diapo21/d211.jpg", "w": 1600, "h": 1200,
       "description": "Ville de poussieres"
     },
     "img2": {
-      "url": "./img/diaporama/Chili/diapo21/d212.jpg",
+      "url": "./img/diaporama/Chili/diapo21/d212.jpg", "w": 1600, "h": 1200,
       "description": "La place centrale"
     },
     "img3": {
-      "url": "./img/diaporama/Chili/diapo21/d213.jpg",
+      "url": "./img/diaporama/Chili/diapo21/d213.jpg", "w": 1600, "h": 1200,
       "description": "Calle Caracoles"
     },
     "img4": {
-      "url": "./img/diaporama/Chili/diapo21/d214.jpg",
+      "url": "./img/diaporama/Chili/diapo21/d214.jpg", "w": 1600, "h": 1200,
       "description": ""
     },
     "img5": {
-      "url": "./img/diaporama/Chili/diapo21/d215.jpg",
+      "url": "./img/diaporama/Chili/diapo21/d215.jpg", "w": 1600, "h": 1200,
       "description": ""
     },
     "img6": {
-      "url": "./img/diaporama/Chili/diapo21/d216.jpg",
+      "url": "./img/diaporama/Chili/diapo21/d216.jpg", "w": 1600, "h": 1200,
       "description": "Clara sauvage prise dans les phares"
     }
   },

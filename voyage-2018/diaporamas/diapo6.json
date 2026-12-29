@@ -4,67 +4,67 @@
       "images": {
             "img1": {
                   "description": "Vol stationnaire.",
-                  "url": "./img/diaporama/AmSud/diapo6/d61.JPG"
+                  "url": "./img/diaporama/AmSud/diapo6/d61.JPG", "w": 2000, "h": 1500
             },
             "img10": {
                   "description": "Vue sur la jungle Atlantique",
-                  "url": "./img/diaporama/AmSud/diapo6/d610.jpg"
+                  "url": "./img/diaporama/AmSud/diapo6/d610.jpg", "w": 2000, "h": 1125
             },
             "img11": {
                   "description": "La bouche pleine...",
-                  "url": "./img/diaporama/AmSud/diapo6/d611.JPG"
+                  "url": "./img/diaporama/AmSud/diapo6/d611.JPG", "w": 2000, "h": 1500
             },
             "img12": {
                   "description": "Chemin de fer à flanc de montagne",
-                  "url": "./img/diaporama/AmSud/diapo6/d612.JPG"
+                  "url": "./img/diaporama/AmSud/diapo6/d612.JPG", "w": 2000, "h": 1500
             },
             "img13": {
                   "description": "Clara Croft",
-                  "url": "./img/diaporama/AmSud/diapo6/d613.jpg"
+                  "url": "./img/diaporama/AmSud/diapo6/d613.jpg", "w": 1125, "h": 2000
             },
             "img14": {
                   "description": "Centre de Morretes",
-                  "url": "./img/diaporama/AmSud/diapo6/d614.JPG"
+                  "url": "./img/diaporama/AmSud/diapo6/d614.JPG", "w": 2000, "h": 1500
             },
             "img15": {
                   "description": "Le train fou",
-                  "url": "./img/diaporama/AmSud/diapo6/d615.JPG"
+                  "url": "./img/diaporama/AmSud/diapo6/d615.JPG", "w": 1500, "h": 2000
             },
             "img16": {
                   "description": "CloudPiercer",
-                  "url": "./img/diaporama/AmSud/diapo6/d616.JPG"
+                  "url": "./img/diaporama/AmSud/diapo6/d616.JPG", "w": 2000, "h": 1500
             },
             "img2": {
                   "description": "Première randonnée",
-                  "url": "./img/diaporama/AmSud/diapo6/d62.JPG"
+                  "url": "./img/diaporama/AmSud/diapo6/d62.JPG", "w": 2000, "h": 1500
             },
             "img3": {
                   "description": "Dans les nuages...",
-                  "url": "./img/diaporama/AmSud/diapo6/d63.JPG"
+                  "url": "./img/diaporama/AmSud/diapo6/d63.JPG", "w": 2000, "h": 1500
             },
             "img4": {
                   "description": "Selfie sur pont suspendu",
-                  "url": "./img/diaporama/AmSud/diapo6/d64.jpg"
+                  "url": "./img/diaporama/AmSud/diapo6/d64.jpg", "w": 1125, "h": 2000
             },
             "img5": {
                   "description": "Chemin de fer dans la brume",
-                  "url": "./img/diaporama/AmSud/diapo6/d65.JPG"
+                  "url": "./img/diaporama/AmSud/diapo6/d65.JPG", "w": 1500, "h": 2000
             },
             "img6": {
                   "description": "Sanctuaire de la vierge du Candeado",
-                  "url": "./img/diaporama/AmSud/diapo6/d66.JPG"
+                  "url": "./img/diaporama/AmSud/diapo6/d66.JPG", "w": 1500, "h": 2000
             },
             "img7": {
                   "description": "Tic ou tac ?",
-                  "url": "./img/diaporama/AmSud/diapo6/d67.JPG"
+                  "url": "./img/diaporama/AmSud/diapo6/d67.JPG", "w": 1500, "h": 2000
             },
             "img8": {
                   "description": "Randonnée jour 2",
-                  "url": "./img/diaporama/AmSud/diapo6/d68.JPG"
+                  "url": "./img/diaporama/AmSud/diapo6/d68.JPG", "w": 2000, "h": 1500
             },
             "img9": {
                   "description": "Au top",
-                  "url": "./img/diaporama/AmSud/diapo6/d69.JPG"
+                  "url": "./img/diaporama/AmSud/diapo6/d69.JPG", "w": 2000, "h": 1500
             }
       },
       "titre": "Morretes"

@@ -4,55 +4,55 @@
       "images": {
             "img1": {
                   "description": "Retour à la maison !",
-                  "url": "./img/diaporama/US/diapo24/d241.jpg"
+                  "url": "./img/diaporama/US/diapo24/d241.jpg", "w": 1125, "h": 2000
             },
             "img10": {
                   "description": "",
-                  "url": "./img/diaporama/US/diapo24/d2410.jpg"
+                  "url": "./img/diaporama/US/diapo24/d2410.jpg", "w": 2000, "h": 1500
             },
             "img11": {
                   "description": "Dans les bayous",
-                  "url": "./img/diaporama/US/diapo24/d2411.jpg"
+                  "url": "./img/diaporama/US/diapo24/d2411.jpg", "w": 2000, "h": 1500
             },
             "img12": {
                   "description": "Polo Lacoste",
-                  "url": "./img/diaporama/US/diapo24/d2412.jpg"
+                  "url": "./img/diaporama/US/diapo24/d2412.jpg", "w": 2000, "h": 1500
             },
             "img13": {
                   "description": "",
-                  "url": "./img/diaporama/US/diapo24/d2413.jpg"
+                  "url": "./img/diaporama/US/diapo24/d2413.jpg", "w": 2000, "h": 1500
             },
             "img2": {
                   "description": "",
-                  "url": "./img/diaporama/US/diapo24/d242.jpg"
+                  "url": "./img/diaporama/US/diapo24/d242.jpg", "w": 2000, "h": 1500
             },
             "img3": {
                   "description": "",
-                  "url": "./img/diaporama/US/diapo24/d243.jpg"
+                  "url": "./img/diaporama/US/diapo24/d243.jpg", "w": 2000, "h": 1125
             },
             "img4": {
                   "description": "",
-                  "url": "./img/diaporama/US/diapo24/d244.jpg"
+                  "url": "./img/diaporama/US/diapo24/d244.jpg", "w": 2000, "h": 1500
             },
             "img5": {
                   "description": "",
-                  "url": "./img/diaporama/US/diapo24/d245.jpg"
+                  "url": "./img/diaporama/US/diapo24/d245.jpg", "w": 2000, "h": 1500
             },
             "img6": {
                   "description": "Jeanne d'arc",
-                  "url": "./img/diaporama/US/diapo24/d246.jpg"
+                  "url": "./img/diaporama/US/diapo24/d246.jpg", "w": 2000, "h": 1500
             },
             "img7": {
                   "description": "Au city park",
-                  "url": "./img/diaporama/US/diapo24/d247.jpg"
+                  "url": "./img/diaporama/US/diapo24/d247.jpg", "w": 2000, "h": 1125
             },
             "img8": {
                   "description": "",
-                  "url": "./img/diaporama/US/diapo24/d248.jpg"
+                  "url": "./img/diaporama/US/diapo24/d248.jpg", "w": 2000, "h": 1500
             },
             "img9": {
                   "description": "",
-                  "url": "./img/diaporama/US/diapo24/d249.jpg"
+                  "url": "./img/diaporama/US/diapo24/d249.jpg", "w": 2000, "h": 1500
             }
       },
       "titre": "Nouvelle Orléans"

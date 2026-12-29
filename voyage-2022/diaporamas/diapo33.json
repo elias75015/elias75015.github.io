@@ -1,111 +1,111 @@
 {
   "images": {
     "img1": {
-      "url": "./img/diaporama/Argentine/diapo33/d331.jpg",
+      "url": "./img/diaporama/Argentine/diapo33/d331.jpg", "w": 1600, "h": 1200,
       "description": "Ici, on ski"
     },
     "img2": {
-      "url": "./img/diaporama/Argentine/diapo33/d332.jpg",
+      "url": "./img/diaporama/Argentine/diapo33/d332.jpg", "w": 1600, "h": 1200,
       "description": "C'est parti pour quelques kms"
     },
     "img3": {
-      "url": "./img/diaporama/Argentine/diapo33/d333.jpg",
+      "url": "./img/diaporama/Argentine/diapo33/d333.jpg", "w": 1600, "h": 1200,
       "description": "Objectif en ligne de fond"
     },
     "img4": {
-      "url": "./img/diaporama/Argentine/diapo33/d334.jpg",
+      "url": "./img/diaporama/Argentine/diapo33/d334.jpg", "w": 1200, "h": 1600,
       "description": ""
     },
     "img5": {
-      "url": "./img/diaporama/Argentine/diapo33/d335.jpg",
+      "url": "./img/diaporama/Argentine/diapo33/d335.jpg", "w": 1600, "h": 1200,
       "description": ""
     },
     "img6": {
-      "url": "./img/diaporama/Argentine/diapo33/d336.jpg",
+      "url": "./img/diaporama/Argentine/diapo33/d336.jpg", "w": 2048, "h": 1536,
       "description": ""
     },
     "img7": {
-      "url": "./img/diaporama/Argentine/diapo33/d337.jpg",
+      "url": "./img/diaporama/Argentine/diapo33/d337.jpg", "w": 2048, "h": 1536,
       "description": ""
     },
     "img8": {
-      "url": "./img/diaporama/Argentine/diapo33/d338.jpg",
+      "url": "./img/diaporama/Argentine/diapo33/d338.jpg", "w": 2048, "h": 1536,
       "description": ""
     },
     "img9": {
-      "url": "./img/diaporama/Argentine/diapo33/d339.jpg",
+      "url": "./img/diaporama/Argentine/diapo33/d339.jpg", "w": 2048, "h": 1536,
       "description": ""
     },
     "img10": {
-      "url": "./img/diaporama/Argentine/diapo33/d3310.jpg",
+      "url": "./img/diaporama/Argentine/diapo33/d3310.jpg", "w": 1600, "h": 1200,
       "description": "Clara on the rock's"
     },
     "img11": {
-      "url": "./img/diaporama/Argentine/diapo33/d3311.jpg",
+      "url": "./img/diaporama/Argentine/diapo33/d3311.jpg", "w": 2048, "h": 1536,
       "description": ""
     },
     "img12": {
-      "url": "./img/diaporama/Argentine/diapo33/d3312.jpg",
+      "url": "./img/diaporama/Argentine/diapo33/d3312.jpg", "w": 2048, "h": 1536,
       "description": "Helico de secours"
     },
     "img13": {
-      "url": "./img/diaporama/Argentine/diapo33/d3313.jpg",
+      "url": "./img/diaporama/Argentine/diapo33/d3313.jpg", "w": 2048, "h": 1536,
       "description": ""
     },
     "img14": {
-      "url": "./img/diaporama/Argentine/diapo33/d3314.jpg",
+      "url": "./img/diaporama/Argentine/diapo33/d3314.jpg", "w": 1600, "h": 1200,
       "description": "Le pré camp de base"
     },
     "img15": {
-      "url": "./img/diaporama/Argentine/diapo33/d3315.jpg",
+      "url": "./img/diaporama/Argentine/diapo33/d3315.jpg", "w": 1600, "h": 1200,
       "description": ""
     },
     "img16": {
-      "url": "./img/diaporama/Argentine/diapo33/d3316.jpg",
+      "url": "./img/diaporama/Argentine/diapo33/d3316.jpg", "w": 1600, "h": 1200,
       "description": ""
     },
     "img17": {
-      "url": "./img/diaporama/Argentine/diapo33/d3317.jpg",
+      "url": "./img/diaporama/Argentine/diapo33/d3317.jpg", "w": 1600, "h": 1200,
       "description": ""
     },
     "img18": {
-      "url": "./img/diaporama/Argentine/diapo33/d3318.jpg",
+      "url": "./img/diaporama/Argentine/diapo33/d3318.jpg", "w": 1600, "h": 1200,
       "description": ""
     },
     "img19": {
-      "url": "./img/diaporama/Argentine/diapo33/d3319.jpg",
+      "url": "./img/diaporama/Argentine/diapo33/d3319.jpg", "w": 1600, "h": 1200,
       "description": "Redescente"
     },
     "img20": {
-      "url": "./img/diaporama/Argentine/diapo33/d3320.jpg",
+      "url": "./img/diaporama/Argentine/diapo33/d3320.jpg", "w": 2048, "h": 1536,
       "description": "Caravane..."
     },
     "img21": {
-      "url": "./img/diaporama/Argentine/diapo33/d3321.jpg",
+      "url": "./img/diaporama/Argentine/diapo33/d3321.jpg", "w": 2048, "h": 1536,
       "description": "Chargées comme de mules"
     },
     "img22": {
-      "url": "./img/diaporama/Argentine/diapo33/d3322.jpg",
+      "url": "./img/diaporama/Argentine/diapo33/d3322.jpg", "w": 2048, "h": 1536,
       "description": "P'eaux d'anes"
     },
     "img23": {
-      "url": "./img/diaporama/Argentine/diapo33/d3323.jpg",
+      "url": "./img/diaporama/Argentine/diapo33/d3323.jpg", "w": 2048, "h": 1536,
       "description": ""
     },
     "img24": {
-      "url": "./img/diaporama/Argentine/diapo33/d3324.jpg",
+      "url": "./img/diaporama/Argentine/diapo33/d3324.jpg", "w": 1600, "h": 1200,
       "description": ""
     },
     "img25": {
-      "url": "./img/diaporama/Argentine/diapo33/d3325.jpg",
+      "url": "./img/diaporama/Argentine/diapo33/d3325.jpg", "w": 2048, "h": 1536,
       "description": ""
     },
     "img26": {
-      "url": "./img/diaporama/Argentine/diapo33/d3326.jpg",
+      "url": "./img/diaporama/Argentine/diapo33/d3326.jpg", "w": 2048, "h": 1536,
       "description": ""
     },
     "img27": {
-      "url": "./img/diaporama/Argentine/diapo33/d3327.jpg",
+      "url": "./img/diaporama/Argentine/diapo33/d3327.jpg", "w": 1600, "h": 1200,
       "description": "Skiège"
     }
   },

@@ -1,35 +1,35 @@
 {
   "images": {
     "img1": {
-      "url": "./img/diaporama/Chili/diapo23/d231.jpg",
+      "url": "./img/diaporama/Chili/diapo23/d231.jpg", "w": 1600, "h": 1200,
       "description": "Laguna escondida 1/7"
     },
     "img2": {
-      "url": "./img/diaporama/Chili/diapo23/d232.jpg",
+      "url": "./img/diaporama/Chili/diapo23/d232.jpg", "w": 1600, "h": 1066,
       "description": "Lagunas escondidas 2,3,4/7"
     },
     "img3": {
-      "url": "./img/diaporama/Chili/diapo23/d233.jpg",
+      "url": "./img/diaporama/Chili/diapo23/d233.jpg", "w": 1599, "h": 1200,
       "description": "Pret pour le petit bain ?"
     },
     "img4": {
-      "url": "./img/diaporama/Chili/diapo23/d234.jpg",
+      "url": "./img/diaporama/Chili/diapo23/d234.jpg", "w": 1200, "h": 1600,
       "description": "Et oui ça flotte !"
     },
     "img5": {
-      "url": "./img/diaporama/Chili/diapo23/d235.jpg",
+      "url": "./img/diaporama/Chili/diapo23/d235.jpg", "w": 2028, "h": 1352,
       "description": "Lagune 7/7 : ça flotte toujours."
     },
     "img6": {
-      "url": "./img/diaporama/Chili/diapo23/d236.jpg",
+      "url": "./img/diaporama/Chili/diapo23/d236.jpg", "w": 1066, "h": 1600,
       "description": "La note est salée"
     },
     "img7": {
-      "url": "./img/diaporama/Chili/diapo23/d237.jpg",
+      "url": "./img/diaporama/Chili/diapo23/d237.jpg", "w": 1600, "h": 1066,
       "description": "Presque autant de sel que sur LoL"
     },
     "img8": {
-      "url": "./img/diaporama/Chili/diapo23/d238.jpg",
+      "url": "./img/diaporama/Chili/diapo23/d238.jpg", "w": 1599, "h": 1200,
       "description": ""
     }
   },

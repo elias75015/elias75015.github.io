@@ -1,183 +1,183 @@
 {
   "images": {
     "img1": {
-      "url": "./img/diaporama/Argentine/diapo36/d361.jpg",
+      "url": "./img/diaporama/Argentine/diapo36/d361.jpg", "w": 2000, "h": 1500,
       "description": "Broadway ?"
     },
     "img2": {
-      "url": "./img/diaporama/Argentine/diapo36/d362.jpg",
+      "url": "./img/diaporama/Argentine/diapo36/d362.jpg", "w": 2000, "h": 1500,
       "description": "Dibu chez nous !"
     },
     "img3": {
-      "url": "./img/diaporama/Argentine/diapo36/d363.jpg",
+      "url": "./img/diaporama/Argentine/diapo36/d363.jpg", "w": 1500, "h": 2000,
       "description": "Arbre à chiens"
     },
     "img4": {
-      "url": "./img/diaporama/Argentine/diapo36/d364.jpg",
+      "url": "./img/diaporama/Argentine/diapo36/d364.jpg", "w": 2000, "h": 1500,
       "description": "EcoPark"
     },
     "img5": {
-      "url": "./img/diaporama/Argentine/diapo36/d365.jpg",
+      "url": "./img/diaporama/Argentine/diapo36/d365.jpg", "w": 2028, "h": 1352,
       "description": "Mara"
     },
     "img6": {
-      "url": "./img/diaporama/Argentine/diapo36/d366.jpg",
+      "url": "./img/diaporama/Argentine/diapo36/d366.jpg", "w": 2000, "h": 1500,
       "description": ""
     },
     "img7": {
-      "url": "./img/diaporama/Argentine/diapo36/d367.jpg",
+      "url": "./img/diaporama/Argentine/diapo36/d367.jpg", "w": 2028, "h": 1352,
       "description": ""
     },
     "img8": {
-      "url": "./img/diaporama/Argentine/diapo36/d368.jpg",
+      "url": "./img/diaporama/Argentine/diapo36/d368.jpg", "w": 1352, "h": 2028,
       "description": "Que Bansky paye la dette"
     },
     "img9": {
-      "url": "./img/diaporama/Argentine/diapo36/d369.jpg",
+      "url": "./img/diaporama/Argentine/diapo36/d369.jpg", "w": 1352, "h": 2028,
       "description": ""
     },
     "img10": {
-      "url": "./img/diaporama/Argentine/diapo36/d3610.jpg",
+      "url": "./img/diaporama/Argentine/diapo36/d3610.jpg", "w": 2000, "h": 1500,
       "description": ""
     },
     "img11": {
-      "url": "./img/diaporama/Argentine/diapo36/d3611.jpg",
+      "url": "./img/diaporama/Argentine/diapo36/d3611.jpg", "w": 2028, "h": 1352,
       "description": ""
     },
     "img12": {
-      "url": "./img/diaporama/Argentine/diapo36/d3612.jpg",
+      "url": "./img/diaporama/Argentine/diapo36/d3612.jpg", "w": 1352, "h": 2028,
       "description": "Universidad"
     },
     "img13": {
-      "url": "./img/diaporama/Argentine/diapo36/d3613.jpg",
+      "url": "./img/diaporama/Argentine/diapo36/d3613.jpg", "w": 2028, "h": 1352,
       "description": ""
     },
     "img14": {
-      "url": "./img/diaporama/Argentine/diapo36/d3614.jpg",
+      "url": "./img/diaporama/Argentine/diapo36/d3614.jpg", "w": 2028, "h": 1352,
       "description": "Retour en cours"
     },
     "img15": {
-      "url": "./img/diaporama/Argentine/diapo36/d3615.jpg",
+      "url": "./img/diaporama/Argentine/diapo36/d3615.jpg", "w": 2028, "h": 1352,
       "description": "Libraire étudiant"
     },
     "img16": {
-      "url": "./img/diaporama/Argentine/diapo36/d3616.jpg",
+      "url": "./img/diaporama/Argentine/diapo36/d3616.jpg", "w": 1352, "h": 2028,
       "description": "Atomium"
     },
     "img17": {
-      "url": "./img/diaporama/Argentine/diapo36/d3617.jpg",
+      "url": "./img/diaporama/Argentine/diapo36/d3617.jpg", "w": 2028, "h": 1352,
       "description": ""
     },
     "img18": {
-      "url": "./img/diaporama/Argentine/diapo36/d3618.jpg",
+      "url": "./img/diaporama/Argentine/diapo36/d3618.jpg", "w": 2028, "h": 1352,
       "description": "Le train des études"
     },
     "img19": {
-      "url": "./img/diaporama/Argentine/diapo36/d3619.jpg",
+      "url": "./img/diaporama/Argentine/diapo36/d3619.jpg", "w": 2028, "h": 1352,
       "description": "Parc naturel"
     },
     "img20": {
-      "url": "./img/diaporama/Argentine/diapo36/d3620.jpg",
+      "url": "./img/diaporama/Argentine/diapo36/d3620.jpg", "w": 2028, "h": 1352,
       "description": "Rio Lujan"
     },
     "img21": {
-      "url": "./img/diaporama/Argentine/diapo36/d3621.jpg",
+      "url": "./img/diaporama/Argentine/diapo36/d3621.jpg", "w": 1352, "h": 2028,
       "description": ""
     },
     "img22": {
-      "url": "./img/diaporama/Argentine/diapo36/d3622.jpg",
+      "url": "./img/diaporama/Argentine/diapo36/d3622.jpg", "w": 2028, "h": 1352,
       "description": "San Telmo"
     },
     "img23": {
-      "url": "./img/diaporama/Argentine/diapo36/d3623.jpg",
+      "url": "./img/diaporama/Argentine/diapo36/d3623.jpg", "w": 1352, "h": 2028,
       "description": "Entrée du resto"
     },
     "img24": {
-      "url": "./img/diaporama/Argentine/diapo36/d3624.jpg",
+      "url": "./img/diaporama/Argentine/diapo36/d3624.jpg", "w": 2028, "h": 1352,
       "description": ""
     },
     "img25": {
-      "url": "./img/diaporama/Argentine/diapo36/d3625.jpg",
+      "url": "./img/diaporama/Argentine/diapo36/d3625.jpg", "w": 2048, "h": 1365,
       "description": "Les pilotes"
     },
     "img26": {
-      "url": "./img/diaporama/Argentine/diapo36/d3626.jpg",
+      "url": "./img/diaporama/Argentine/diapo36/d3626.jpg", "w": 1352, "h": 2028,
       "description": ""
     },
     "img27": {
-      "url": "./img/diaporama/Argentine/diapo36/d3627.jpg",
+      "url": "./img/diaporama/Argentine/diapo36/d3627.jpg", "w": 1352, "h": 2028,
       "description": ""
     },
     "img28": {
-      "url": "./img/diaporama/Argentine/diapo36/d3628.jpg",
+      "url": "./img/diaporama/Argentine/diapo36/d3628.jpg", "w": 2028, "h": 1352,
       "description": "Maison résistante sur les toits !"
     },
     "img29": {
-      "url": "./img/diaporama/Argentine/diapo36/d3629.jpg",
+      "url": "./img/diaporama/Argentine/diapo36/d3629.jpg", "w": 1352, "h": 2028,
       "description": ""
     },
     "img30": {
-      "url": "./img/diaporama/Argentine/diapo36/d3630.jpg",
+      "url": "./img/diaporama/Argentine/diapo36/d3630.jpg", "w": 2000, "h": 1500,
       "description": "Casa Rosada"
     },
     "img31": {
-      "url": "./img/diaporama/Argentine/diapo36/d3631.jpg",
+      "url": "./img/diaporama/Argentine/diapo36/d3631.jpg", "w": 2000, "h": 1500,
       "description": "Recto"
     },
     "img32": {
-      "url": "./img/diaporama/Argentine/diapo36/d3632.jpg",
+      "url": "./img/diaporama/Argentine/diapo36/d3632.jpg", "w": 2000, "h": 1500,
       "description": "Verso"
     },
     "img33": {
-      "url": "./img/diaporama/Argentine/diapo36/d3633.jpg",
+      "url": "./img/diaporama/Argentine/diapo36/d3633.jpg", "w": 2000, "h": 1500,
       "description": "Héliport présidentiel"
     },
     "img34": {
-      "url": "./img/diaporama/Argentine/diapo36/d3634.jpg",
+      "url": "./img/diaporama/Argentine/diapo36/d3634.jpg", "w": 2028, "h": 1352,
       "description": "Puerto Madero"
     },
     "img35": {
-      "url": "./img/diaporama/Argentine/diapo36/d3635.jpg",
+      "url": "./img/diaporama/Argentine/diapo36/d3635.jpg", "w": 2000, "h": 1500,
       "description": "Puerto Madero"
     },
     "img36": {
-      "url": "./img/diaporama/Argentine/diapo36/d3636.jpg",
+      "url": "./img/diaporama/Argentine/diapo36/d3636.jpg", "w": 2000, "h": 1500,
       "description": "Le pied marin"
     },
     "img37": {
-      "url": "./img/diaporama/Argentine/diapo36/d3637.jpg",
+      "url": "./img/diaporama/Argentine/diapo36/d3637.jpg", "w": 2028, "h": 1352,
       "description": "Puente de la mujer"
     },
     "img38": {
-      "url": "./img/diaporama/Argentine/diapo36/d3638.jpg",
+      "url": "./img/diaporama/Argentine/diapo36/d3638.jpg", "w": 2000, "h": 1500,
       "description": "Fin de journée sur Buenos Aires"
     },
     "img39": {
-      "url": "./img/diaporama/Argentine/diapo36/d3639.jpg",
+      "url": "./img/diaporama/Argentine/diapo36/d3639.jpg", "w": 2000, "h": 1500,
       "description": ""
     },
     "img40": {
-      "url": "./img/diaporama/Argentine/diapo36/d3640.jpg",
+      "url": "./img/diaporama/Argentine/diapo36/d3640.jpg", "w": 2000, "h": 1500,
       "description": ""
     },
     "img41": {
-      "url": "./img/diaporama/Argentine/diapo36/d3641.jpg",
+      "url": "./img/diaporama/Argentine/diapo36/d3641.jpg", "w": 2000, "h": 1500,
       "description": ""
     },
     "img42": {
-      "url": "./img/diaporama/Argentine/diapo36/d3642.jpg",
+      "url": "./img/diaporama/Argentine/diapo36/d3642.jpg", "w": 2000, "h": 1500,
       "description": "Buenos Aires by night"
     },
     "img43": {
-      "url": "./img/diaporama/Argentine/diapo36/d3643.jpg",
+      "url": "./img/diaporama/Argentine/diapo36/d3643.jpg", "w": 2000, "h": 1500,
       "description": "Attente du bus"
     },
     "img44": {
-      "url": "./img/diaporama/Argentine/diapo36/d3644.jpg",
+      "url": "./img/diaporama/Argentine/diapo36/d3644.jpg", "w": 2000, "h": 1500,
       "description": "Fan Zone"
     },
     "img45": {
-      "url": "./img/diaporama/Argentine/diapo36/d3645.jpg",
+      "url": "./img/diaporama/Argentine/diapo36/d3645.jpg", "w": 1600, "h": 1200,
       "description": "Buquebus vs Colonia Express"
     }
   },

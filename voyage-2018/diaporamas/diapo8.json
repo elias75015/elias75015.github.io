@@ -4,43 +4,43 @@
       "images": {
             "img1": {
                   "description": "Ranch",
-                  "url": "./img/diaporama/AmSud/diapo8/d81.JPG"
+                  "url": "./img/diaporama/AmSud/diapo8/d81.JPG", "w": 2000, "h": 1500
             },
             "img10": {
                   "description": "Safari",
-                  "url": "./img/diaporama/AmSud/diapo8/d810.jpg"
+                  "url": "./img/diaporama/AmSud/diapo8/d810.jpg", "w": 2000, "h": 1125
             },
             "img2": {
                   "description": "",
-                  "url": "./img/diaporama/AmSud/diapo8/d82.JPG"
+                  "url": "./img/diaporama/AmSud/diapo8/d82.JPG", "w": 2000, "h": 1500
             },
             "img3": {
                   "description": "La rivière Paranapanema",
-                  "url": "./img/diaporama/AmSud/diapo8/d83.JPG"
+                  "url": "./img/diaporama/AmSud/diapo8/d83.JPG", "w": 2000, "h": 1500
             },
             "img4": {
                   "description": "Jongleur au citron",
-                  "url": "./img/diaporama/AmSud/diapo8/d84.JPG"
+                  "url": "./img/diaporama/AmSud/diapo8/d84.JPG", "w": 2000, "h": 1500
             },
             "img5": {
                   "description": "Une des cascades",
-                  "url": "./img/diaporama/AmSud/diapo8/d85.JPG"
+                  "url": "./img/diaporama/AmSud/diapo8/d85.JPG", "w": 2000, "h": 1500
             },
             "img6": {
                   "description": "Eriksen et Clara",
-                  "url": "./img/diaporama/AmSud/diapo8/d86.JPG"
+                  "url": "./img/diaporama/AmSud/diapo8/d86.JPG", "w": 2000, "h": 1500
             },
             "img7": {
                   "description": "",
-                  "url": "./img/diaporama/AmSud/diapo8/d87.jpg"
+                  "url": "./img/diaporama/AmSud/diapo8/d87.jpg", "w": 2000, "h": 1125
             },
             "img8": {
                   "description": "",
-                  "url": "./img/diaporama/AmSud/diapo8/d88.JPG"
+                  "url": "./img/diaporama/AmSud/diapo8/d88.JPG", "w": 2000, "h": 1500
             },
             "img9": {
                   "description": "Le petit troupeau de vaches",
-                  "url": "./img/diaporama/AmSud/diapo8/d89.JPG"
+                  "url": "./img/diaporama/AmSud/diapo8/d89.JPG", "w": 2000, "h": 1500
             }
       },
       "titre": "Piraju"

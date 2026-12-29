@@ -1,55 +1,55 @@
 {
   "images": {
     "img1": {
-      "url": "./img/diaporama/Paraguay/diapo12/d121.jpg",
+      "url": "./img/diaporama/Paraguay/diapo12/d121.jpg", "w": 2028, "h": 1352,
       "description": "Dans les rues d'Encarnación"
     },
     "img2": {
-      "url": "./img/diaporama/Paraguay/diapo12/d122.jpg",
+      "url": "./img/diaporama/Paraguay/diapo12/d122.jpg", "w": 1600, "h": 1200,
       "description": "Cathedrale de Encarnación"
     },
     "img3": {
-      "url": "./img/diaporama/Paraguay/diapo12/d123.jpg",
+      "url": "./img/diaporama/Paraguay/diapo12/d123.jpg", "w": 2028, "h": 1352,
       "description": "EncarNippon"
     },
     "img4": {
-      "url": "./img/diaporama/Paraguay/diapo12/d124.jpg",
+      "url": "./img/diaporama/Paraguay/diapo12/d124.jpg", "w": 1600, "h": 1200,
       "description": "Sambodrome sur le rio"
     },
     "img5": {
-      "url": "./img/diaporama/Paraguay/diapo12/d125.jpg",
+      "url": "./img/diaporama/Paraguay/diapo12/d125.jpg", "w": 1600, "h": 1200,
       "description": "Notre hôtel"
     },
     "img6": {
-      "url": "./img/diaporama/Paraguay/diapo12/d126.jpg",
+      "url": "./img/diaporama/Paraguay/diapo12/d126.jpg", "w": 2028, "h": 1352,
       "description": "C'est toujours l'heure du Tereré "
     },
     "img7": {
-      "url": "./img/diaporama/Paraguay/diapo12/d127.jpg",
+      "url": "./img/diaporama/Paraguay/diapo12/d127.jpg", "w": 1600, "h": 1200,
       "description": "Skyline by day"
     },
     "img8": {
-      "url": "./img/diaporama/Paraguay/diapo12/d128.jpg",
+      "url": "./img/diaporama/Paraguay/diapo12/d128.jpg", "w": 1200, "h": 1600,
       "description": "Ça ressemble a des figues !"
     },
     "img9": {
-      "url": "./img/diaporama/Paraguay/diapo12/d129.jpg",
+      "url": "./img/diaporama/Paraguay/diapo12/d129.jpg", "w": 1797, "h": 1231,
       "description": "Recto..."
     },
     "img10": {
-      "url": "./img/diaporama/Paraguay/diapo12/d1210.jpg",
+      "url": "./img/diaporama/Paraguay/diapo12/d1210.jpg", "w": 1600, "h": 1200,
       "description": "Verso ?!"
     },
     "img11": {
-      "url": "./img/diaporama/Paraguay/diapo12/d1211.jpg",
+      "url": "./img/diaporama/Paraguay/diapo12/d1211.jpg", "w": 1200, "h": 1600,
       "description": "Milanaise napolitaine"
     },
     "img12": {
-      "url": "./img/diaporama/Paraguay/diapo12/d1212.jpg",
+      "url": "./img/diaporama/Paraguay/diapo12/d1212.jpg", "w": 1600, "h": 1200,
       "description": "Skyline by night"
     },
     "img13": {
-      "url": "./img/diaporama/Paraguay/diapo12/d1213.jpg",
+      "url": "./img/diaporama/Paraguay/diapo12/d1213.jpg", "w": 1600, "h": 1200,
       "description": ""
     }
   },

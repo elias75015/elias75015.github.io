@@ -1,35 +1,35 @@
 {
   "images": {
     "img1": {
-      "url": "./img/diaporama/Argentine/diapo32/d321.jpg",
+      "url": "./img/diaporama/Argentine/diapo32/d321.jpg", "w": 1600, "h": 1200,
       "description": ""
     },
     "img2": {
-      "url": "./img/diaporama/Argentine/diapo32/d322.jpg",
+      "url": "./img/diaporama/Argentine/diapo32/d322.jpg", "w": 1600, "h": 1200,
       "description": ""
     },
     "img3": {
-      "url": "./img/diaporama/Argentine/diapo32/d323.jpg",
+      "url": "./img/diaporama/Argentine/diapo32/d323.jpg", "w": 1600, "h": 1200,
       "description": ""
     },
     "img4": {
-      "url": "./img/diaporama/Argentine/diapo32/d324.jpg",
+      "url": "./img/diaporama/Argentine/diapo32/d324.jpg", "w": 1600, "h": 1200,
       "description": "Ambiance studieuse devant Messi"
     },
     "img5": {
-      "url": "./img/diaporama/Argentine/diapo32/d325.jpg",
+      "url": "./img/diaporama/Argentine/diapo32/d325.jpg", "w": 2048, "h": 1536,
       "description": "On the road, again..."
     },
     "img6": {
-      "url": "./img/diaporama/Argentine/diapo32/d326.jpg",
+      "url": "./img/diaporama/Argentine/diapo32/d326.jpg", "w": 1536, "h": 2048,
       "description": "Grêlons "
     },
     "img7": {
-      "url": "./img/diaporama/Argentine/diapo32/d327.jpg",
+      "url": "./img/diaporama/Argentine/diapo32/d327.jpg", "w": 2048, "h": 1536,
       "description": "Des œufs d'autruche géants ?"
     },
     "img8": {
-      "url": "./img/diaporama/Argentine/diapo32/d328.jpg",
+      "url": "./img/diaporama/Argentine/diapo32/d328.jpg", "w": 2048, "h": 1536,
       "description": "Non ! Des fours jésuites !"
     }
   },

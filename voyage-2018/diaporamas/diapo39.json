@@ -4,59 +4,59 @@
       "images": {
             "img1": {
                   "description": "Tuolomne Meadows",
-                  "url": "./img/diaporama/US/diapo39/d391-min.jpg"
+                  "url": "./img/diaporama/US/diapo39/d391-min.jpg", "w": 2000, "h": 1500
             },
             "img10": {
                   "description": "La maman, le petit, le papa",
-                  "url": "./img/diaporama/US/diapo39/d3910-min.jpg"
+                  "url": "./img/diaporama/US/diapo39/d3910-min.jpg", "w": 2000, "h": 1500
             },
             "img11": {
                   "description": "El Capitan, fameux spot d'escalade",
-                  "url": "./img/diaporama/US/diapo39/d3911-min.jpg"
+                  "url": "./img/diaporama/US/diapo39/d3911-min.jpg", "w": 2000, "h": 1500
             },
             "img12": {
                   "description": "Yosemite Valley",
-                  "url": "./img/diaporama/US/diapo39/d3912-min.jpg"
+                  "url": "./img/diaporama/US/diapo39/d3912-min.jpg", "w": 2000, "h": 1500
             },
             "img13": {
                   "description": "Half Dome",
-                  "url": "./img/diaporama/US/diapo39/d3913-min.jpg"
+                  "url": "./img/diaporama/US/diapo39/d3913-min.jpg", "w": 2000, "h": 1500
             },
             "img14": {
                   "description": "",
-                  "url": "./img/diaporama/US/diapo39/d3914-min.jpg"
+                  "url": "./img/diaporama/US/diapo39/d3914-min.jpg", "w": 2000, "h": 1500
             },
             "img2": {
                   "description": "",
-                  "url": "./img/diaporama/US/diapo39/d392-min.jpg"
+                  "url": "./img/diaporama/US/diapo39/d392-min.jpg", "w": 2000, "h": 1125
             },
             "img3": {
                   "description": "",
-                  "url": "./img/diaporama/US/diapo39/d393-min.jpg"
+                  "url": "./img/diaporama/US/diapo39/d393-min.jpg", "w": 2000, "h": 1500
             },
             "img4": {
                   "description": "",
-                  "url": "./img/diaporama/US/diapo39/d394-min.jpg"
+                  "url": "./img/diaporama/US/diapo39/d394-min.jpg", "w": 2000, "h": 1500
             },
             "img5": {
                   "description": "",
-                  "url": "./img/diaporama/US/diapo39/d395-min.jpg"
+                  "url": "./img/diaporama/US/diapo39/d395-min.jpg", "w": 1125, "h": 2000
             },
             "img6": {
                   "description": "Vers Elisabeth Lake",
-                  "url": "./img/diaporama/US/diapo39/d396-min.jpg"
+                  "url": "./img/diaporama/US/diapo39/d396-min.jpg", "w": 2000, "h": 1500
             },
             "img7": {
                   "description": "",
-                  "url": "./img/diaporama/US/diapo39/d397-min.jpg"
+                  "url": "./img/diaporama/US/diapo39/d397-min.jpg", "w": 2000, "h": 1500
             },
             "img8": {
                   "description": "Glen Aulin Trail",
-                  "url": "./img/diaporama/US/diapo39/d398-min.jpg"
+                  "url": "./img/diaporama/US/diapo39/d398-min.jpg", "w": 2000, "h": 1500
             },
             "img9": {
                   "description": "Lembert Dome",
-                  "url": "./img/diaporama/US/diapo39/d399-min.jpg"
+                  "url": "./img/diaporama/US/diapo39/d399-min.jpg", "w": 2000, "h": 1500
             }
       },
       "titre": "Yosemite"

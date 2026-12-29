@@ -4,63 +4,63 @@
       "images": {
             "img1": {
                   "description": "",
-                  "url": "./img/diaporama/AmSud/diapo20/d201.jpg"
+                  "url": "./img/diaporama/AmSud/diapo20/d201.jpg", "w": 2000, "h": 1125
             },
             "img10": {
                   "description": "Junior, je plus jeune des deux guides",
-                  "url": "./img/diaporama/AmSud/diapo20/d2010.jpg"
+                  "url": "./img/diaporama/AmSud/diapo20/d2010.jpg", "w": 1500, "h": 2000
             },
             "img11": {
                   "description": "",
-                  "url": "./img/diaporama/AmSud/diapo20/d2011.jpg"
+                  "url": "./img/diaporama/AmSud/diapo20/d2011.jpg", "w": 2000, "h": 1500
             },
             "img12": {
                   "description": "",
-                  "url": "./img/diaporama/AmSud/diapo20/d2012.jpg"
+                  "url": "./img/diaporama/AmSud/diapo20/d2012.jpg", "w": 2000, "h": 1500
             },
             "img13": {
                   "description": "",
-                  "url": "./img/diaporama/AmSud/diapo20/d2013.jpg"
+                  "url": "./img/diaporama/AmSud/diapo20/d2013.jpg", "w": 2000, "h": 1500
             },
             "img14": {
                   "description": "",
-                  "url": "./img/diaporama/AmSud/diapo20/d2014.jpg"
+                  "url": "./img/diaporama/AmSud/diapo20/d2014.jpg", "w": 2000, "h": 1500
             },
             "img15": {
                   "description": "",
-                  "url": "./img/diaporama/AmSud/diapo20/d2015.jpg"
+                  "url": "./img/diaporama/AmSud/diapo20/d2015.jpg", "w": 2000, "h": 1500
             },
             "img2": {
                   "description": "",
-                  "url": "./img/diaporama/AmSud/diapo20/d202.jpg"
+                  "url": "./img/diaporama/AmSud/diapo20/d202.jpg", "w": 2000, "h": 1500
             },
             "img3": {
                   "description": "Pêche aux piranhas",
-                  "url": "./img/diaporama/AmSud/diapo20/d203.jpg"
+                  "url": "./img/diaporama/AmSud/diapo20/d203.jpg", "w": 2000, "h": 1500
             },
             "img4": {
                   "description": "",
-                  "url": "./img/diaporama/AmSud/diapo20/d204.jpg"
+                  "url": "./img/diaporama/AmSud/diapo20/d204.jpg", "w": 2000, "h": 1500
             },
             "img5": {
                   "description": "",
-                  "url": "./img/diaporama/AmSud/diapo20/d205.jpg"
+                  "url": "./img/diaporama/AmSud/diapo20/d205.jpg", "w": 2000, "h": 1125
             },
             "img6": {
                   "description": "Le fruit de la pêche",
-                  "url": "./img/diaporama/AmSud/diapo20/d206.jpg"
+                  "url": "./img/diaporama/AmSud/diapo20/d206.jpg", "w": 2000, "h": 1125
             },
             "img7": {
                   "description": "",
-                  "url": "./img/diaporama/AmSud/diapo20/d207.jpg"
+                  "url": "./img/diaporama/AmSud/diapo20/d207.jpg", "w": 2000, "h": 1500
             },
             "img8": {
                   "description": "",
-                  "url": "./img/diaporama/AmSud/diapo20/d208.jpg"
+                  "url": "./img/diaporama/AmSud/diapo20/d208.jpg", "w": 1125, "h": 2000
             },
             "img9": {
                   "description": "",
-                  "url": "./img/diaporama/AmSud/diapo20/d209.jpg"
+                  "url": "./img/diaporama/AmSud/diapo20/d209.jpg", "w": 2000, "h": 1500
             }
       },
       "titre": "Amazonie"

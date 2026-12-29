@@ -4,27 +4,27 @@
       "images": {
             "img1": {
                   "description": "Festa junina",
-                  "url": "./img/diaporama/AmSud/diapo9/d91.jpg"
+                  "url": "./img/diaporama/AmSud/diapo9/d91.jpg", "w": 2000, "h": 1125
             },
             "img2": {
                   "description": "Préparation de sushis et makis",
-                  "url": "./img/diaporama/AmSud/diapo9/d92.jpg"
+                  "url": "./img/diaporama/AmSud/diapo9/d92.jpg", "w": 1125, "h": 2000
             },
             "img3": {
                   "description": "Miam !",
-                  "url": "./img/diaporama/AmSud/diapo9/d93.jpeg"
+                  "url": "./img/diaporama/AmSud/diapo9/d93.jpeg", "w": 1280, "h": 960
             },
             "img4": {
                   "description": "Festa junina de la famille de Fernanda",
-                  "url": "./img/diaporama/AmSud/diapo9/d94.jpeg"
+                  "url": "./img/diaporama/AmSud/diapo9/d94.jpeg", "w": 1280, "h": 960
             },
             "img5": {
                   "description": "Festa junina",
-                  "url": "./img/diaporama/AmSud/diapo9/d95.jpeg"
+                  "url": "./img/diaporama/AmSud/diapo9/d95.jpeg", "w": 1280, "h": 960
             },
             "img6": {
                   "description": "Chez Fernanda",
-                  "url": "./img/diaporama/AmSud/diapo9/d96.jpeg"
+                  "url": "./img/diaporama/AmSud/diapo9/d96.jpeg", "w": 1280, "h": 960
             }
       },
       "titre": "Sao Roque"

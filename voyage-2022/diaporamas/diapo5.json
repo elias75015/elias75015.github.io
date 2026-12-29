@@ -1,39 +1,39 @@
 {
   "images": {
     "img1": {
-      "url": "./img/diaporama/Bresil/diapo5/d51.jpg",
+      "url": "./img/diaporama/Bresil/diapo5/d51.jpg", "w": 1600, "h": 1200,
       "description": "BolsonaBar"
     },
     "img2": {
-      "url": "./img/diaporama/Bresil/diapo5/d52.jpg",
+      "url": "./img/diaporama/Bresil/diapo5/d52.jpg", "w": 1600, "h": 1200,
       "description": "Le marché de PP"
     },
     "img3": {
-      "url": "./img/diaporama/Bresil/diapo5/d53.jpg",
+      "url": "./img/diaporama/Bresil/diapo5/d53.jpg", "w": 1600, "h": 1066,
       "description": "Gab et Italo se racontent des salades"
     },
     "img4": {
-      "url": "./img/diaporama/Bresil/diapo5/d54.jpg",
+      "url": "./img/diaporama/Bresil/diapo5/d54.jpg", "w": 1600, "h": 1200,
       "description": "Le monde est Prudente"
     },
     "img5": {
-      "url": "./img/diaporama/Bresil/diapo5/d55.jpg",
+      "url": "./img/diaporama/Bresil/diapo5/d55.jpg", "w": 1352, "h": 2028,
       "description": "Privé de Feijoada"
     },
     "img6": {
-      "url": "./img/diaporama/Bresil/diapo5/d56.jpg",
+      "url": "./img/diaporama/Bresil/diapo5/d56.jpg", "w": 908, "h": 2016,
       "description": "Fejoiada Vegane"
     },
     "img7": {
-      "url": "./img/diaporama/Bresil/diapo5/d57.jpg",
+      "url": "./img/diaporama/Bresil/diapo5/d57.jpg", "w": 1600, "h": 1200,
       "description": "Dodo-minos"
     },
     "img8": {
-      "url": "./img/diaporama/Bresil/diapo5/d58.jpg",
+      "url": "./img/diaporama/Bresil/diapo5/d58.jpg", "w": 2028, "h": 1352,
       "description": "Os Daltoes"
     },
     "img9": {
-      "url": "./img/diaporama/Bresil/diapo5/d59.jpg",
+      "url": "./img/diaporama/Bresil/diapo5/d59.jpg", "w": 1600, "h": 1066,
       "description": "Cafe da Manha"
     }
   },

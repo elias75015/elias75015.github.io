@@ -4,39 +4,39 @@
       "images": {
             "img1": {
                   "description": "Eglise Sao Francisco",
-                  "url": "./img/diaporama/AmSud/diapo14/d141.jpg"
+                  "url": "./img/diaporama/AmSud/diapo14/d141.jpg", "w": 1125, "h": 2000
             },
             "img2": {
                   "description": "Ouro Preto, tout en collines",
-                  "url": "./img/diaporama/AmSud/diapo14/d142.jpg"
+                  "url": "./img/diaporama/AmSud/diapo14/d142.jpg", "w": 2000, "h": 1125
             },
             "img3": {
                   "description": "",
-                  "url": "./img/diaporama/AmSud/diapo14/d143.jpg"
+                  "url": "./img/diaporama/AmSud/diapo14/d143.jpg", "w": 2000, "h": 1125
             },
             "img4": {
                   "description": "",
-                  "url": "./img/diaporama/AmSud/diapo14/d144.JPG"
+                  "url": "./img/diaporama/AmSud/diapo14/d144.JPG", "w": 2000, "h": 1500
             },
             "img5": {
                   "description": "Balade matinale",
-                  "url": "./img/diaporama/AmSud/diapo14/d145.JPG"
+                  "url": "./img/diaporama/AmSud/diapo14/d145.JPG", "w": 2000, "h": 1500
             },
             "img6": {
                   "description": "",
-                  "url": "./img/diaporama/AmSud/diapo14/d146.JPG"
+                  "url": "./img/diaporama/AmSud/diapo14/d146.JPG", "w": 2000, "h": 1500
             },
             "img7": {
                   "description": "De jolies couleurs",
-                  "url": "./img/diaporama/AmSud/diapo14/d147.JPG"
+                  "url": "./img/diaporama/AmSud/diapo14/d147.JPG", "w": 2000, "h": 1500
             },
             "img8": {
                   "description": "",
-                  "url": "./img/diaporama/AmSud/diapo14/d148.JPG"
+                  "url": "./img/diaporama/AmSud/diapo14/d148.JPG", "w": 2000, "h": 1500
             },
             "img9": {
                   "description": "",
-                  "url": "./img/diaporama/AmSud/diapo14/d149.JPG"
+                  "url": "./img/diaporama/AmSud/diapo14/d149.JPG", "w": 2000, "h": 1500
             }
       },
       "titre": "Ouro Preto"
