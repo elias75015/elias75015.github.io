@@ -24,7 +24,10 @@ jobs:
           git clone -q --depth 1 --filter=blob:none --sparse "$DEPOT" . 
           git sparse-checkout set --no-cone /voyage-coree/articles/ /voyage-coree/contenu.json /.github/traduire/
       - id: reste
-        run: n=$(python3 .github/traduire/traduire.py reste); echo "Textes à traduire : $n"; echo "n=$n" >> "$GITHUB_OUTPUT"
+        run: |
+          n=$(python3 .github/traduire/traduire.py reste)
+          echo "Textes à traduire : $n"
+          echo "n=$n" >> "$GITHUB_OUTPUT"
       - name: Installer le traducteur
         if: steps.reste.outputs.n != '0' || github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, 'Traduction')
         env:
