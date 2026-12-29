@@ -1,0 +1,42 @@
+{
+ "titre": "Séoul",
+ "datedebut": "2026-12-30",
+ "datefin": "2026-12-30",
+ "images": [
+  {
+   "url": "./photos/p261230dyw21gc9.jpg",
+   "w": 720,
+   "h": 1600,
+   "o": 81040,
+   "description": "Juju"
+  },
+  {
+   "url": "./photos/p261230qk7a93nb.jpg",
+   "w": 720,
+   "h": 1600,
+   "o": 76711,
+   "description": "Zaza"
+  },
+  {
+   "url": "./photos/p261230vzpd47mi.jpg",
+   "w": 720,
+   "h": 1600,
+   "o": 79450,
+   "description": "Lolo"
+  },
+  {
+   "url": "./photos/p261230ht2d5oyc.jpg",
+   "w": 720,
+   "h": 1600,
+   "o": 136668,
+   "description": "Points"
+  },
+  {
+   "url": "./photos/p261230z4au2dbx.jpg",
+   "w": 720,
+   "h": 1600,
+   "o": 161271,
+   "description": "Test"
+  }
+ ]
+}
