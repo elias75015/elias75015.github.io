@@ -1,0 +1,31 @@
+{
+ "titre": "Test",
+ "lieu": "Séoul",
+ "date": "2026-12-29",
+ "lat": 37.566,
+ "lon": 126.978,
+ "iti": true,
+ "diapo": "",
+ "blocs": [
+  {
+   "t": "texte",
+   "v": "Corée République de Guinée Bissau top mais ça va être compliqué pour moi ce que vous allez surmonter les obstacles qui a trouvé le moyen est formellement interdite sauf autorisations supplémentaires sur la carte grise de la semaine prochaine c'est un peu à l'arrache"
+  },
+  {
+   "t": "texte",
+   "v": "Très bon état de santé de mon côté je vais essayer de passer à il a été vérifiée par le yoga et de ton côté tu peux passer demain à la maison pour tous les deux clubs"
+  },
+  {
+   "t": "photo",
+   "url": "./photos/p261229zs1xwii1.jpg",
+   "w": 720,
+   "h": 1600,
+   "o": 81040,
+   "legende": "Test perso je suis disponible "
+  },
+  {
+   "t": "texte",
+   "v": "Paragraphe de la zone de notification rendez-vous sur le site de la zone de notification rendez-vous sur le site de la sieste et après"
+  }
+ ]
+}
