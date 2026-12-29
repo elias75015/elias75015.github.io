@@ -658,39 +658,43 @@ async function openRoom(code, host, onMsg, onStat){ // dans Claude
   }, fail);
   return {set: o => r.presence({dm: o}).catch(() => {}), close: () => r.leave().catch(() => {})};
 }
-async function openPeer(code, host, onMsg, onStat){ // page hébergée ailleurs : liaison directe entre navigateurs
-  if (!window.Peer) await new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'peerjs.min.js'; s.onload = ok; s.onerror = () => no(Error('script')); document.head.append(s); });
-  const id = 'deux-maillots-' + code; let out = null, conns = new Set(), closed = false, peer, main = null, tried = 0;
-  const send = c => { if (c.open && out) c.send(out); };
-  function wire(c){
-    c.on('open', () => { conns.add(c); send(c); });
-    c.on('data', d => {
-      if (!d || typeof d !== 'object') return; c.heard = Date.now();
-      if (host && N?.s.g && d.pid !== N.s.g) return send(c);
-      main = c; if (!d.ping) onMsg(d);
+// page hébergée ailleurs : relais MQTT publics, en WebSocket chiffré. On parle aux deux à la fois : un seul suffit.
+const RELAYS = window.RELAYS || ['wss://broker.emqx.io:8084/mqtt', 'wss://broker.hivemq.com:8884/mqtt'];
+async function openRelay(code, host, onMsg, onStat){
+  if (!window.mqtt) await new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'mqtt.min.js'; s.onload = ok; s.onerror = () => no(Error('script')); document.head.append(s); });
+  const base = 'deux-maillots/1/' + code + '/', mine = base + (host ? 'h' : 'g'), theirs = base + (host ? 'g' : 'h');
+  const sid = Math.random().toString(36).slice(2, 10); let out = null, n = 0, heard = 0, from = '', seen = 0, last = '', up = false;
+  const send = () => { if (!out) return; const t = JSON.stringify({sid, n: ++n, o: out}); for (const c of links) if (c.connected) c.publish(mine, t); };
+  const links = RELAYS.map(url => {
+    const c = window.mqtt.connect(url, {clientId: 'dm-' + sid + Math.random().toString(36).slice(2, 6), clean: true, keepalive: 30, connectTimeout: 8000, reconnectPeriod: 2500});
+    c.on('connect', () => { up = true; onStat(host ? 'En attente de ton ami…' : 'Connexion à la partie…'); c.subscribe(theirs, send); });
+    c.on('error', () => {});
+    c.on('message', (_, raw) => {
+      let m; try { m = JSON.parse(raw.toString()); } catch { return; }
+      if (!m || typeof m.o !== 'object' || !m.o) return;
+      if (host && N?.s.g && m.o.pid !== N.s.g) return;            // un troisième joueur : ignoré
+      if (m.sid === from && m.n <= seen) return;                   // même message reçu par l'autre relais
+      const back = m.sid !== from || !heard; from = m.sid; seen = m.n; heard = Date.now();
+      const t = JSON.stringify(m.o); if (back) send();
+      if (back || t !== last) { last = t; onMsg(m.o); }
     });
-    c.on('close', () => drop(c)); c.on('error', () => drop(c));
-  }
-  function drop(c){ conns.delete(c); if (main === c) { main = null; onMsg(null); } if (!host && !closed) setTimeout(dial, 1500); }
-  function dial(){ if (!closed && peer.open && !conns.size && Date.now() - tried > 1400) { tried = Date.now(); wire(peer.connect(id, {reliable:true})); } }
-  function open(){
-    peer = host ? new Peer(id, window.PEER_OPTS) : new Peer(window.PEER_OPTS);
-    peer.on('open', () => { if (host) onStat(''); else dial(); });
-    peer.on('connection', wire);
-    peer.on('disconnected', () => { if (!closed && !peer.destroyed) setTimeout(() => { try { peer.reconnect(); } catch {} }, 1500); });
-    peer.on('error', e => {
-      if (closed) return;
-      if (e.type === 'peer-unavailable') { onStat('Personne avec ce code pour l’instant. Vérifie-le, ou attends que ton ami ouvre la partie.', true); setTimeout(dial, 3000); }
-      else if (e.type === 'unavailable-id') { peer.destroy(); setTimeout(() => closed || open(), 3000); }
-      else if (!conns.size) onStat('Connexion difficile. Nouvel essai…', true);
-    });
-  }
-  open();
-  const beat = setInterval(() => {
-    for (const c of conns) { if (c.open) c.send({ping:1, pid}); if (c.heard && Date.now() - c.heard > 13000) { c.close(); drop(c); } }
-    if (!host && Date.now() - tried > 7000) dial();
-  }, 4000);
-  return {set: o => { out = o; conns.forEach(send); }, close: () => { closed = true; clearInterval(beat); setTimeout(() => peer.destroy(), 300); }};
+    return c;
+  });
+  const beat = setInterval(() => { send(); if (heard && Date.now() - heard > 14000) { heard = 0; onMsg(null); } }, 4000);
+  const slow = setTimeout(() => { if (!up) onStat('Connexion difficile. Vérifie ton réseau, l’essai continue…', true); }, 9000);
+  const wake = () => { if (!document.hidden) { for (const c of links) if (!c.connected) c.reconnect(); send(); } };
+  document.addEventListener('visibilitychange', wake);
+  return {set: o => { out = o; send(); }, close: () => { clearInterval(beat); clearTimeout(slow); document.removeEventListener('visibilitychange', wake); links.forEach(c => c.end(true)); }};
+}
+// l'état reçu vient du réseau : on ne garde que des valeurs attendues
+function sane(s){
+  const int = (x, max) => { x = Math.floor(+x); return x >= 0 && x <= max ? x : 0; }, club = x => x == null || !CLUBS[x] ? null : int(x, CLUBS.length - 1), pair = (l, f) => [f(l?.[0]), f(l?.[1])];
+  if (!s || !['lobby','first','second','play','reveal','end'].includes(s.ph)) return null;
+  const hist = (Array.isArray(s.hist) ? s.hist : []).slice(0, ROUNDS).map(h => ({a: club(h?.a) ?? 0, b: club(h?.b) ?? 0, w: h?.w === 0 || h?.w === 1 ? h.w : -1, p: String(h?.p ?? '').slice(0, 80), ms: int(h?.ms, SECS*1000)}));
+  const o = {v:1, ph:s.ph, k:int(s.k, 1e9), g:String(s.g ?? '').slice(0, 20), names:pair(s.names, clean), start:int(s.start, 1), r:int(s.r, ROUNDS-1), sc:pair(s.sc, x => int(x, ROUNDS)), rd:pair(s.rd, x => int(x, 1)), up:pair(s.up, x => int(x, 1)), f:pair(s.f, x => x ? 1 : null), A:club(s.A), B:club(s.B), hist};
+  if (Array.isArray(s.cnt)) o.cnt = CLUBS.map((_, i) => int(s.cnt[i], 999));
+  if ((s.ph === 'play' && (o.A == null || o.B == null)) || (['reveal','end'].includes(s.ph) && !hist.length)) return null;
+  return o;
 }
 
 /* ---- salon ---- */
@@ -711,7 +715,7 @@ async function connect(host, code, saved){
   $('netT').textContent = host ? 'Envoie ce code à ton ami' : 'Partie'; $('link').textContent = linkFor(code); $('share').textContent = !inClaude && navigator.share ? 'Partager le lien' : 'Copier le lien';
   stat(host ? 'En attente de ton ami…' : 'Connexion à la partie…');
   try {
-    const t = await (inClaude ? openRoom : openPeer)(code, host, m => { if (N === me) m ? receive(m) : lost(true); }, (x,e) => { if (N === me && x) stat(x,e); });
+    const t = await (inClaude ? openRoom : openRelay)(code, host, m => { if (N === me) m ? receive(m) : lost(true); }, (x,e) => { if (N === me && x) stat(x,e); });
     if (N !== me) return t.close();
     N.t = t; push();
     if (host && N.s.ph !== 'lobby') changed();
@@ -746,7 +750,7 @@ function receive(m){
     if (N.away) { lost(false); push(); }
     const a = m.a; if (a && a.k > s.k) { s.k = a.k; act(1, a); changed(); }
   } else {
-    const s = m.s; if (!s || typeof s !== 'object') return;
+    const s = sane(m.s); if (!s) return;
     N.seen = true;
     if (s.g && s.g !== pid) { N.t.close(); N = null; $('code').hidden = true; $('setup').hidden = false; return stat('Cette partie a déjà deux joueurs.', true); }
     lost(false); N.k = Math.max(N.k, s.k); N.s = s;
