@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Deux maillots, un joueur</title>
-<meta name="claude:search" content="Jeu de quiz football en français : deux clubs s'affichent, il faut trouver un joueur passé par les deux. Parties de 10 rounds de 30 secondes, quatre niveaux de facile à hardcore, un mode solo autour d'un seul club, nombre de réponses possibles affiché. En ligne avec code ou lien : un mode duel à deux et un mode salon de 2 à 5 joueurs, où les joueurs choisissent les clubs à tour de rôle. Terrain vert, maillots dessinés, chrono dans le rond central. Du même genre que les grilles de foot quotidiennes.">
+<meta name="claude:search" content="Jeu de quiz football en français : deux clubs s'affichent, il faut trouver un joueur passé par les deux. Parties de 10 rounds de 30 secondes, quatre niveaux de facile à hardcore, un mode solo autour d'un seul club, un type de partie nationalité et club, nombre de réponses possibles affiché. En ligne avec code ou lien : un mode duel à deux et un mode salon de 2 à 5 joueurs, où les joueurs choisissent les clubs à tour de rôle. Terrain vert, maillots dessinés, chrono dans le rond central. Du même genre que les grilles de foot quotidiennes.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
 <style>
 :root{color-scheme:light;--grass:#13803f;--grass2:#107339;--deep:#07331b;--panel:#fff;--ink:#0b2114;--soft:#51655a;--line:#d5dfd8;--card:#ffe11a;--red:#d8222f;--ok:#0c7a39;--tint:#eef5f0}
@@ -32,6 +32,12 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:tra
 #home h1{font-size:clamp(42px,11vw,72px);max-width:9em}
 #home .lead{margin:10px 0 0;max-width:34em;font-size:17px}
 .poster{display:block;width:100%;max-width:620px;margin:6px auto 0}
+.kind{display:grid;grid-template-columns:1fr 1fr;gap:10px;border:0;margin:0;padding:0}
+.kind button{display:grid;justify-items:center;gap:2px;border:2px solid var(--line);background:none;border-radius:12px;padding:10px 6px 12px;font:700 21px/1.1 "Barlow Condensed",sans-serif;color:var(--soft)}
+.kind button svg{width:52px;height:52px;opacity:.55}
+.kind button[aria-pressed=true]{border-color:var(--ok);background:var(--tint);color:var(--ink);box-shadow:inset 0 0 0 1px var(--ok)}
+.kind button[aria-pressed=true] svg{opacity:1}
+#kindT{font-size:26px;padding:20px 0 10px}#online+h2{padding-top:24px}
 .levels{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:10px;padding-block:20px}
 .lv{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;text-align:left;background:var(--tint);border:0;border-radius:12px;padding:12px 14px;min-height:76px}
 .lv:hover{background:var(--line)}
@@ -53,10 +59,11 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:tra
 <main id="home">
   <div class="pitch"><div class="wrap">
     <h1>Deux maillots, un joueur</h1>
-    <p class="lead">Dix rounds de 30 secondes. Trouve un footballeur qui a joué dans les deux clubs.</p>
-    <svg class="poster" id="poster" viewBox="0 0 620 250" role="img" aria-label="Deux maillots face à face dans le rond central"></svg>
+    <p class="lead" id="homeL">Dix rounds de 30 secondes. Trouve un footballeur qui a joué dans les deux clubs.</p>
+    <svg class="poster" id="poster" viewBox="0 0 620 250" aria-hidden="true"></svg>
   </div></div>
   <div class="wrap">
+    <div id="kindBox" hidden><h2 id="kindT">Type de partie</h2><div class="kind" role="group" aria-labelledby="kindT"></div></div>
     <p id="load">Chargement des joueurs…</p>
     <div id="online" hidden><h2>Jouer en ligne</h2><div class="modes"><button class="main" id="goNet" type="button">Mode duel<span>2 joueurs</span></button><button class="main" id="goSalon" type="button">Mode salon<span>2 à 5 joueurs</span></button></div><button class="alt" id="resume" type="button" hidden></button></div>
     <h2 id="solo" hidden>Jouer seul</h2>
@@ -72,6 +79,7 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:tra
 #net h1{font-size:clamp(36px,9.5vw,56px)}
 #net .lead{margin:8px 0 0;max-width:36em}
 .form{display:grid;gap:12px;padding-block:20px 8px;max-width:520px}
+#kindNet>b{display:block;font-weight:600;margin-bottom:6px}
 .form label{font-weight:600;display:grid;gap:6px}
 .field{width:100%;height:54px;border:2px solid var(--ink);border-radius:10px;background:var(--panel);color:var(--ink);font:600 19px Barlow,sans-serif;padding:0 14px}
 .join{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:end;border-top:1px solid var(--line);padding-top:18px;margin-top:8px}
@@ -116,14 +124,16 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:tra
   <div class="wrap">
     <div class="form" id="setup">
       <label for="nick">Ton prénom<input class="field" id="nick" type="text" maxlength="14" autocomplete="given-name"></label>
+      <div id="kindNet"><b>Type de partie</b><div class="kind" role="group" aria-label="Type de partie"></div></div>
       <details id="opts" hidden><summary><span>Options avancées<small id="oSum"></small></span></summary>
         <div id="oBon">
           <label class="sw" for="oUni"><input id="oUni" type="checkbox" checked><span>Bonus réponse unique<small>+1 si personne d’autre n’a donné la même réponse</small></span></label>
           <label class="sw" for="oTop"><input id="oTop" type="checkbox" checked><span>Bonus premier à trouver<small>+1 pour la bonne réponse la plus rapide</small></span></label>
         </div>
         <label class="mini" for="oMin"><span>Joueurs en commun, au minimum<small>Seuls les clubs qui atteignent ce nombre sont proposés</small></span><select class="field" id="oMin"></select></label>
+        <label class="sw" id="oHomeRow" for="oHome" hidden><input id="oHome" type="checkbox"><span>Clubs du pays de la nationalité<small>Par exemple la France avec Lens. Beaucoup de réponses, donc exclus au départ</small></span></label>
         <h3>Divisions</h3><div class="togs" id="oDiv"></div>
-        <h3>Pays</h3><div id="oLand"></div>
+        <h3>Pays des clubs</h3><div id="oLand"></div>
         <p id="oNb" role="status"></p>
         <button id="oReset" type="button">Revenir aux réglages par défaut</button>
       </details>
@@ -779,6 +789,199 @@ const CLUBS = [
   ["Al-Nasr Dubaï", "#0a4ea2", "#fff", "p", "Émirats arabes unis"],
   ["Sharjah", "#fff", "#d7141a", "v", "Émirats arabes unis"]
 ];
+const NC = CLUBS.length; // au-delà de NC, les entrées sont des nationalités : nom, drapeau, région
+CLUBS.push(...[
+  ["Albanie", "al", "Europe"],
+  ["Allemagne", "de", "Europe"],
+  ["Andorre", "ad", "Europe"],
+  ["Angleterre", "gb-eng", "Europe"],
+  ["Arménie", "am", "Europe"],
+  ["Autriche", "at", "Europe"],
+  ["Azerbaïdjan", "az", "Europe"],
+  ["Belgique", "be", "Europe"],
+  ["Biélorussie", "by", "Europe"],
+  ["Bosnie-Herzégovine", "ba", "Europe"],
+  ["Bulgarie", "bg", "Europe"],
+  ["Chypre", "cy", "Europe"],
+  ["Croatie", "hr", "Europe"],
+  ["Danemark", "dk", "Europe"],
+  ["Écosse", "gb-sct", "Europe"],
+  ["Espagne", "es", "Europe"],
+  ["Estonie", "ee", "Europe"],
+  ["Finlande", "fi", "Europe"],
+  ["France", "fr", "Europe"],
+  ["Géorgie", "ge", "Europe"],
+  ["Gibraltar", "gi", "Europe"],
+  ["Grèce", "gr", "Europe"],
+  ["Hongrie", "hu", "Europe"],
+  ["Îles Féroé", "fo", "Europe"],
+  ["Irlande", "ie", "Europe"],
+  ["Irlande du Nord", "gb-nir", "Europe"],
+  ["Islande", "is", "Europe"],
+  ["Israël", "il", "Europe"],
+  ["Italie", "it", "Europe"],
+  ["Kazakhstan", "kz", "Europe"],
+  ["Kosovo", "xk", "Europe"],
+  ["Lettonie", "lv", "Europe"],
+  ["Liechtenstein", "li", "Europe"],
+  ["Lituanie", "lt", "Europe"],
+  ["Luxembourg", "lu", "Europe"],
+  ["Macédoine du Nord", "mk", "Europe"],
+  ["Malte", "mt", "Europe"],
+  ["Moldavie", "md", "Europe"],
+  ["Monaco", "mc", "Europe"],
+  ["Monténégro", "me", "Europe"],
+  ["Norvège", "no", "Europe"],
+  ["Pays de Galles", "gb-wls", "Europe"],
+  ["Pays-Bas", "nl", "Europe"],
+  ["Pologne", "pl", "Europe"],
+  ["Portugal", "pt", "Europe"],
+  ["Roumanie", "ro", "Europe"],
+  ["Russie", "ru", "Europe"],
+  ["Saint-Marin", "sm", "Europe"],
+  ["Serbie", "rs", "Europe"],
+  ["Slovaquie", "sk", "Europe"],
+  ["Slovénie", "si", "Europe"],
+  ["Suède", "se", "Europe"],
+  ["Suisse", "ch", "Europe"],
+  ["Tchéquie", "cz", "Europe"],
+  ["Turquie", "tr", "Europe"],
+  ["Ukraine", "ua", "Europe"],
+  ["Argentine", "ar", "Amérique du Sud"],
+  ["Bolivie", "bo", "Amérique du Sud"],
+  ["Brésil", "br", "Amérique du Sud"],
+  ["Chili", "cl", "Amérique du Sud"],
+  ["Colombie", "co", "Amérique du Sud"],
+  ["Équateur", "ec", "Amérique du Sud"],
+  ["Guyana", "gy", "Amérique du Sud"],
+  ["Guyane", "gf", "Amérique du Sud"],
+  ["Paraguay", "py", "Amérique du Sud"],
+  ["Pérou", "pe", "Amérique du Sud"],
+  ["Suriname", "sr", "Amérique du Sud"],
+  ["Uruguay", "uy", "Amérique du Sud"],
+  ["Venezuela", "ve", "Amérique du Sud"],
+  ["Antigua-et-Barbuda", "ag", "Amérique du Nord, centrale et Caraïbes"],
+  ["Aruba", "aw", "Amérique du Nord, centrale et Caraïbes"],
+  ["Barbade", "bb", "Amérique du Nord, centrale et Caraïbes"],
+  ["Belize", "bz", "Amérique du Nord, centrale et Caraïbes"],
+  ["Bermudes", "bm", "Amérique du Nord, centrale et Caraïbes"],
+  ["Canada", "ca", "Amérique du Nord, centrale et Caraïbes"],
+  ["Costa Rica", "cr", "Amérique du Nord, centrale et Caraïbes"],
+  ["Cuba", "cu", "Amérique du Nord, centrale et Caraïbes"],
+  ["Curaçao", "cw", "Amérique du Nord, centrale et Caraïbes"],
+  ["Dominique", "dm", "Amérique du Nord, centrale et Caraïbes"],
+  ["États-Unis", "us", "Amérique du Nord, centrale et Caraïbes"],
+  ["Grenade", "gd", "Amérique du Nord, centrale et Caraïbes"],
+  ["Guadeloupe", "gp", "Amérique du Nord, centrale et Caraïbes"],
+  ["Guatemala", "gt", "Amérique du Nord, centrale et Caraïbes"],
+  ["Haïti", "ht", "Amérique du Nord, centrale et Caraïbes"],
+  ["Honduras", "hn", "Amérique du Nord, centrale et Caraïbes"],
+  ["Jamaïque", "jm", "Amérique du Nord, centrale et Caraïbes"],
+  ["Martinique", "mq", "Amérique du Nord, centrale et Caraïbes"],
+  ["Mexique", "mx", "Amérique du Nord, centrale et Caraïbes"],
+  ["Montserrat", "ms", "Amérique du Nord, centrale et Caraïbes"],
+  ["Nicaragua", "ni", "Amérique du Nord, centrale et Caraïbes"],
+  ["Panama", "pa", "Amérique du Nord, centrale et Caraïbes"],
+  ["Porto Rico", "pr", "Amérique du Nord, centrale et Caraïbes"],
+  ["République dominicaine", "do", "Amérique du Nord, centrale et Caraïbes"],
+  ["Saint-Kitts-et-Nevis", "kn", "Amérique du Nord, centrale et Caraïbes"],
+  ["Saint-Martin", "mf", "Amérique du Nord, centrale et Caraïbes"],
+  ["Saint-Vincent-et-les Grenadines", "vc", "Amérique du Nord, centrale et Caraïbes"],
+  ["Sainte-Lucie", "lc", "Amérique du Nord, centrale et Caraïbes"],
+  ["Salvador", "sv", "Amérique du Nord, centrale et Caraïbes"],
+  ["Trinité-et-Tobago", "tt", "Amérique du Nord, centrale et Caraïbes"],
+  ["Afrique du Sud", "za", "Afrique"],
+  ["Algérie", "dz", "Afrique"],
+  ["Angola", "ao", "Afrique"],
+  ["Bénin", "bj", "Afrique"],
+  ["Botswana", "bw", "Afrique"],
+  ["Burkina Faso", "bf", "Afrique"],
+  ["Burundi", "bi", "Afrique"],
+  ["Cameroun", "cm", "Afrique"],
+  ["Cap-Vert", "cv", "Afrique"],
+  ["Centrafrique", "cf", "Afrique"],
+  ["Comores", "km", "Afrique"],
+  ["Congo", "cg", "Afrique"],
+  ["Côte d’Ivoire", "ci", "Afrique"],
+  ["Égypte", "eg", "Afrique"],
+  ["Érythrée", "er", "Afrique"],
+  ["Éthiopie", "et", "Afrique"],
+  ["Gabon", "ga", "Afrique"],
+  ["Gambie", "gm", "Afrique"],
+  ["Ghana", "gh", "Afrique"],
+  ["Guinée", "gn", "Afrique"],
+  ["Guinée équatoriale", "gq", "Afrique"],
+  ["Guinée-Bissau", "gw", "Afrique"],
+  ["Kenya", "ke", "Afrique"],
+  ["La Réunion", "re", "Afrique"],
+  ["Liberia", "lr", "Afrique"],
+  ["Libye", "ly", "Afrique"],
+  ["Madagascar", "mg", "Afrique"],
+  ["Malawi", "mw", "Afrique"],
+  ["Mali", "ml", "Afrique"],
+  ["Maroc", "ma", "Afrique"],
+  ["Maurice", "mu", "Afrique"],
+  ["Mauritanie", "mr", "Afrique"],
+  ["Mozambique", "mz", "Afrique"],
+  ["Namibie", "na", "Afrique"],
+  ["Niger", "ne", "Afrique"],
+  ["Nigeria", "ng", "Afrique"],
+  ["Ouganda", "ug", "Afrique"],
+  ["RD Congo", "cd", "Afrique"],
+  ["Rwanda", "rw", "Afrique"],
+  ["Sao Tomé-et-Principe", "st", "Afrique"],
+  ["Sénégal", "sn", "Afrique"],
+  ["Seychelles", "sc", "Afrique"],
+  ["Sierra Leone", "sl", "Afrique"],
+  ["Somalie", "so", "Afrique"],
+  ["Soudan", "sd", "Afrique"],
+  ["Soudan du Sud", "ss", "Afrique"],
+  ["Tanzanie", "tz", "Afrique"],
+  ["Tchad", "td", "Afrique"],
+  ["Togo", "tg", "Afrique"],
+  ["Tunisie", "tn", "Afrique"],
+  ["Zambie", "zm", "Afrique"],
+  ["Zimbabwe", "zw", "Afrique"],
+  ["Afghanistan", "af", "Asie et Océanie"],
+  ["Arabie saoudite", "sa", "Asie et Océanie"],
+  ["Australie", "au", "Asie et Océanie"],
+  ["Bahreïn", "bh", "Asie et Océanie"],
+  ["Bangladesh", "bd", "Asie et Océanie"],
+  ["Chine", "cn", "Asie et Océanie"],
+  ["Corée du Nord", "kp", "Asie et Océanie"],
+  ["Corée du Sud", "kr", "Asie et Océanie"],
+  ["Émirats arabes unis", "ae", "Asie et Océanie"],
+  ["Guam", "gu", "Asie et Océanie"],
+  ["Hong Kong", "hk", "Asie et Océanie"],
+  ["Inde", "in", "Asie et Océanie"],
+  ["Indonésie", "id", "Asie et Océanie"],
+  ["Irak", "iq", "Asie et Océanie"],
+  ["Iran", "ir", "Asie et Océanie"],
+  ["Japon", "jp", "Asie et Océanie"],
+  ["Jordanie", "jo", "Asie et Océanie"],
+  ["Kirghizstan", "kg", "Asie et Océanie"],
+  ["Koweït", "kw", "Asie et Océanie"],
+  ["Laos", "la", "Asie et Océanie"],
+  ["Liban", "lb", "Asie et Océanie"],
+  ["Malaisie", "my", "Asie et Océanie"],
+  ["Nouvelle-Calédonie", "nc", "Asie et Océanie"],
+  ["Nouvelle-Zélande", "nz", "Asie et Océanie"],
+  ["Oman", "om", "Asie et Océanie"],
+  ["Ouzbékistan", "uz", "Asie et Océanie"],
+  ["Pakistan", "pk", "Asie et Océanie"],
+  ["Palestine", "ps", "Asie et Océanie"],
+  ["Philippines", "ph", "Asie et Océanie"],
+  ["Qatar", "qa", "Asie et Océanie"],
+  ["Syrie", "sy", "Asie et Océanie"],
+  ["Tadjikistan", "tj", "Asie et Océanie"],
+  ["Tahiti", "pf", "Asie et Océanie"],
+  ["Thaïlande", "th", "Asie et Océanie"],
+  ["Timor oriental", "tl", "Asie et Océanie"],
+  ["Turkménistan", "tm", "Asie et Océanie"],
+  ["Viêt Nam", "vn", "Asie et Océanie"],
+  ["Yémen", "ye", "Asie et Océanie"]
+].map(([n,f,r]) => [n, f, '', 'nat', r]));
+const isNat = i => i >= NC, CLUB_IDS = [...Array(NC).keys()], NAT_IDS = [...CLUBS.keys()].slice(NC);
 const SECS = 30, ROUNDS = 10, TRIES = 5; // TRIES : essais par round, en ligne seulement
 // min/max : réponses possibles ; fame/need : au moins `need` réponses assez connues, pour rester trouvable
 // abroad : nombre de rounds sur 10 qui opposent des clubs de deux pays différents
@@ -798,7 +1001,10 @@ const store = {get(k,d){try{return JSON.parse(localStorage.getItem('2m1j-'+k)) ?
 /* ---------- maillots ---------- */
 const SHIRT = 'M34 12 L50 6 Q60 16 70 6 L86 12 L114 34 L101 55 L88 46 L89 110 Q60 116 31 110 L32 46 L19 55 L6 34 Z';
 let uid = 0;
+let FLAGS = {}; // dessins de drapeaux, chargés avec les joueurs
+const flag = i => `<svg viewBox="0 0 120 122" aria-hidden="true"><ellipse cx="62" cy="108" rx="42" ry="5" fill="#0003"/><g transform="translate(6 20) scale(3) translate(0 -5)">${FLAGS[CLUBS[i][1]] || '<path fill="#ccd6d0" d="M32 5H4a4 4 0 0 0-4 4v18a4 4 0 0 0 4 4h28a4 4 0 0 0 4-4V9a4 4 0 0 0-4-4z"/>'}</g><rect x="6" y="20" width="108" height="78" rx="12" fill="none" stroke="#0005" stroke-width="1.5"/></svg>`;
 function shirt(i){
+  if (isNat(i)) return flag(i);
   const [, a, b, t] = CLUBS[i], id = 's' + (uid++), r = (x,y,w,h,f=b) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}"/>`;
   const pat = {
     v: [37,55,73].map(x=>r(x,0,9,120)).join(''),
@@ -810,25 +1016,31 @@ function shirt(i){
   return `<svg viewBox="0 0 120 122" aria-hidden="true"><defs><clipPath id="${id}"><path d="${SHIRT}"/></clipPath></defs><ellipse cx="62" cy="115" rx="34" ry="5" fill="#0003"/><g clip-path="url(#${id})">${r(0,0,120,120,a)}${pat}<path d="M89 110V46L101 55L114 34L86 12Q80 60 72 114Z" fill="#0002"/><path d="M34 12L32 46V112H37Q40 60 40 10Z" fill="#fff3"/><path d="M50 6Q60 16 70 6" fill="none" stroke="${b}" stroke-width="7"/></g><path d="${SHIRT}" fill="none" stroke="#0005" stroke-width="1.5" stroke-linejoin="round"/></svg>`;
 }
 const nested = (i,x,y,w,rot) => `<g transform="translate(${x} ${y}) rotate(${rot} ${w/2} ${w/2})">${shirt(i).replace('<svg ',`<svg width="${w}" height="${w}" `)}</g>`;
-const club = i => CLUBS.findIndex(c => c[0] === i);
+const club = i => CLUBS.findIndex(c => c[0] === i), natOf = n => NAT_IDS.find(i => CLUBS[i][0] === n);
 
 /* ---------- données ---------- */
+// type de partie : 0 = deux clubs, 1 = une nationalité et un club
+let type = store.get('type', 0) ? 1 : 0;
+const WALES = ['Cardiff','Swansea','Wrexham'];
+// club du pays même de la nationalité : trop de réponses, écarté sauf réglage contraire
+const isHome = (n,c) => land(c) === 'MLS' ? ['États-Unis','Canada'].includes(CLUBS[n][0]) : CLUBS[n][0] === land(c) || CLUBS[n][0] === 'Pays de Galles' && WALES.includes(CLUBS[c][0]);
 let players = [], pools = {}, partners = new Map(), ADJ = CLUBS.map(() => []); // ADJ[club] = [club, réponses, notoriété du plus connu, poids]
 const keyOf = (a,b) => Math.min(a,b) + '-' + Math.max(a,b);
 const land = i => CLUBS[i][4], divOf = i => CLUBS[i][5] || 1;
-const LANDS = [...new Set(CLUBS.map(c => c[4]))], LI = CLUBS.map(c => LANDS.indexOf(c[4]));
+const LANDS = [...new Set(CLUB_IDS.map(land))], LI = CLUBS.map(c => LANDS.indexOf(c[4]));
 const ZONES = [['Amérique du Sud', ['Brésil','Argentine','Uruguay','Chili','Colombie','Équateur','Pérou','Paraguay','Bolivie','Venezuela']], ['MLS', ['MLS']], ['Mexique', ['Mexique']], ['Péninsule arabique', ['Arabie saoudite','Qatar','Émirats arabes unis']]];
 ZONES.unshift(['Europe', LANDS.filter(l => !ZONES.some(z => z[1].includes(l)))]);
 const zoneOf = l => ZONES.find(z => z[1].includes(l))[0];
 // niveaux solo : Europe, première division, plus les habitués des coupes d'Europe descendus depuis
 const REGULARS = ["West Ham", "Wolverhampton", "Southampton", "Leicester", "Grenade CF", "Gérone", "VfL Wolfsburg", "Hertha Berlin", "Heidenheim", "AS Saint-Étienne", "FC Nantes", "Girondins de Bordeaux", "Vitesse Arnhem", "Sivasspor", "Akhisarspor", "Osmanlıspor"];
-const inSolo = CLUBS.map((c,i) => zoneOf(c[4]) === 'Europe' && (divOf(i) === 1 || REGULARS.includes(c[0])));
+const inSolo = CLUBS.map((c,i) => !isNat(i) && zoneOf(c[4]) === 'Europe' && (divOf(i) === 1 || REGULARS.includes(c[0])));
 function parse(txt){
   players = txt.trim().split(/\r?\n/).slice(1).map(l => {
-    const m = l.match(/^(?:"((?:[^"]|"")*)"|([^;]*));([^;]*);([^;]*);(.*)$/); if (!m) return null;
+    const m = l.match(/^(?:"((?:[^"]|"")*)"|([^;]*));([^;]*);([^;]*);([^;]*);(.*)$/); if (!m) return null;
     const name = (m[1] ?? m[2]).replace(/""/g,'"'), n = norm(name), c = {};
-    for (const x of m[5].split(' ')) { const [k,y] = x.split(':'); c[k] = y; }
-    return {name, born:m[3], fame:+m[4], c, n:' ' + n + (ALIAS[n] ? ' ' + ALIAS[n] : '')};
+    for (const x of m[6].split(' ')) { const [k,y] = x.split(':'); c[k] = y; }
+    if (m[5]) c[NC + +m[5]] = '*';
+    return {name, born:m[3], fame:+m[4], nat: m[5] ? NC + +m[5] : null, c, n:' ' + n + (ALIAS[n] ? ' ' + ALIAS[n] : '')};
   }).filter(Boolean);
   const pairs = new Map();
   for (const p of players) {
@@ -843,21 +1055,22 @@ function parse(txt){
     const [a,b] = key.split('-').map(Number), w = 10 + f[0] + (f[1]||0) + (f[2]||0);
     ADJ[a].push([b, f.length, f[0], w]); ADJ[b].push([a, f.length, f[0], w]);
   }
-  for (const L of LEVELS) pools[L.id] = [];
+  for (const L of LEVELS) pools[L.id] = [[], []];
   for (const [key,f] of pairs) {
-    if (!key.split('-').every(i => inSolo[i])) continue;
+    const [a,b] = key.split('-').map(Number), t = isNat(b) ? 1 : 0;
+    if (!inSolo[a] || (t ? isHome(b,a) : !inSolo[b])) continue;
     const L = LEVELS.find(l => f.length >= l.min && f.length <= l.max);
     if (f.filter(x => x >= L.fame).length >= L.need) {
-      pools[L.id].push({key, w: 10 + f[0] + (f[1]||0) + (f[2]||0)});
+      pools[L.id][t].push({key, w: 10 + f[0] + (f[1]||0) + (f[2]||0)});
     }
   }
 }
 const answers = (a,b) => players.filter(p => p.c[a] && p.c[b]);
-const years = s => s.split(',').map(r => r.split('-').map(y => (+y > 60 ? '19' : '20') + y).join('–')).join(', ');
+const years = s => s === '*' ? '' : s.split(',').map(r => r.split('-').map(y => (+y > 60 ? '19' : '20') + y).join('–')).join(', ');
 
 function draw(L){
   const seen = store.get('vus2',[]), out = [], clubs = new Set(), lands = {};
-  const bag = pools[L.id].map(p => {
+  const bag = pools[L.id][type].map(p => {
     const [a,b] = p.key.split('-').map(Number), x = [land(a),land(b)].sort();
     return {key:p.key, a, b, abroad: x[0] !== x[1], duo: x.join(), r: Math.pow(Math.random(), 1/p.w) - (seen.includes(p.key) ? 1 : 0)};
   }).sort((x,y) => y.r - x.r);
@@ -868,35 +1081,52 @@ function draw(L){
   fill(L.abroad, p => p.abroad && fresh(p));
   fill(ROUNDS, p => !p.abroad && fresh(p) && (lands[p.duo]||0) < 2);
   fill(ROUNDS, fresh); fill(ROUNDS, () => true);
-  store.set('vus2', [...out.map(o => o.key), ...seen].slice(0, 90));
-  return out.sort(() => Math.random() - .5).map(p => Math.random() < .5 ? {key:p.key,a:p.a,b:p.b} : {key:p.key,a:p.b,b:p.a});
+  store.set('vus2', [...out.map(o => o.key), ...seen].slice(0, 160));
+  return out.sort(() => Math.random() - .5).map(p => !isNat(p.b) && Math.random() < .5 ? {key:p.key,a:p.a,b:p.b} : {key:p.key,a:p.b,b:p.a});
 }
 
 // mode « Par club » : un club fixe, dix adversaires différents, du plus grand nombre de réponses au plus petit
+const rivals = (c,t) => ADJ[c].filter(([b]) => !t ? !isNat(b) : isNat(c) ? !isHome(c,b) : isNat(b) && !isHome(b,c));
 function drawTheme(c){
-  const all = store.get('vusclub',{}), name = CLUBS[c][0], seen = all[name] || [], home_ = zoneOf(land(c)), out = [];
-  const bag = ADJ[c].map(([b,n,top,w]) => ({b, n, top, near: inSolo[b] || divOf(b) === 1 && zoneOf(land(b)) === home_, r: Math.pow(Math.random(), 1/w) - (seen.includes(CLUBS[b][0]) ? 1 : 0)})).sort((x,y) => y.r - x.r);
+  const all = store.get('vusclub',{}), name = CLUBS[c][0] + (type ? '*' : ''), seen = all[name] || [], home_ = isNat(c) ? '' : zoneOf(land(c)), out = [];
+  const bag = rivals(c,type).map(([b,n,top,w]) => ({b, n, top, near: isNat(b) || inSolo[b] || divOf(b) === 1 && zoneOf(land(b)) === home_, r: Math.pow(Math.random(), 1/w) - (seen.includes(CLUBS[b][0]) ? 1 : 0)})).sort((x,y) => y.r - x.r);
   const take = (n, ok) => { for (const x of bag) { if (out.length >= n) return; if (!out.includes(x) && ok(x)) out.push(x); } };
   const abroad = x => land(x.b) !== land(c);
   take(6, x => x.near && x.top >= 20 && abroad(x)); take(ROUNDS, x => x.near && x.top >= 20); take(ROUNDS, x => x.near && x.top >= 8); take(ROUNDS, x => x.near); take(ROUNDS, () => true);
   all[name] = [...out.map(x => CLUBS[x.b][0]), ...seen].slice(0, 30); store.set('vusclub', all);
-  return out.sort((x,y) => y.n - x.n).map(x => ({key:keyOf(c,x.b), a:c, b:x.b}));
+  return out.sort((x,y) => y.n - x.n).map(x => ({key:keyOf(c,x.b), a:isNat(x.b) ? x.b : c, b:isNat(x.b) ? c : x.b}));
 }
 
 /* ---------- partie ---------- */
 let S = {view:'home'}, tick = 0, hits = [], sel = 0;
 function show(v){ S.view = v; for (const x of ['home','net','pick','play','rank','end']) $(x).hidden = x !== v; document.body.classList.remove('typing'); scrollTo(0,0); }
 
-function home(){
-  clearInterval(tick); S = {view:'home'}; show('home'); offerResume();
-  const best = store.get('best30',{}), bc = Object.entries(store.get('bestclub',{})).sort((x,y) => y[1]-x[1])[0], demo = [['Real Madrid','FC Barcelone'],['Arsenal','AC Milan'],['Benfica Lisbonne','AS Monaco'],['Celtic Glasgow','Juventus']];
-  $('levels').innerHTML = LEVELS.map((L,i) => `<button class="lv" type="button" data-l="${i}">${shirt(club(demo[i][0]))}<div><b>${L.name}</b><span>${L.txt}</span></div><i>${best[L.id] ? `<strong>${best[L.id].s}/10</strong>record` : ''}</i></button>`).join('') + `<button class="lv club1" type="button" data-l="club">${shirt(Math.max(0, club(bc ? bc[0] : 'Olympique de Marseille')))}<div><b>Par club</b><span>10 rounds avec le club de ton choix</span></div><i>${bc ? `<strong>${bc[1]}/10</strong>${esc(bc[0])}` : ''}</i></button>`;
+const KINDS = [['Deux clubs', () => shirt(club('Real Madrid')) + shirt(club('Arsenal'))], ['Nationalité', () => flag(natOf('Brésil')) + shirt(club('AC Milan'))]];
+function setType(t){
+  type = t ? 1 : 0; store.set('type', type);
+  for (const e of document.querySelectorAll('.kind')) e.innerHTML = KINDS.map(([n,f],i) => `<button type="button" data-t="${i}" aria-pressed="${i === type}"><span>${f()}</span>${n}</button>`).join('');
+  $('homeL').textContent = 'Dix rounds de 30 secondes. ' + (type ? 'Trouve un footballeur de la nationalité donnée qui a joué dans le club.' : 'Trouve un footballeur qui a joué dans les deux clubs.');
+  $('poster').innerHTML = `<g fill="none" stroke="#ffffff8c" stroke-width="4"><path d="M310 -20V270"/><circle cx="310" cy="128" r="112"/></g><circle cx="310" cy="128" r="7" fill="#fff"/>` + nested(type ? natOf('Brésil') : club('Olympique de Marseille'),92,18,214,-7) + nested(club(type ? 'AC Milan' : 'Juventus'),314,18,214,7);
 }
-function pickTheme(){
-  S = {view:'pick'}; show('pick'); $('vs1').innerHTML = $('pr').textContent = ''; $('pt').textContent = 'Choisis ton club'; $('pcfg').textContent = 'Il sera là aux dix rounds, face à dix clubs différents.';
+function home(){
+  clearInterval(tick); S = {view:'home'}; show('home'); offerResume(); setType(type); levelsView();
+}
+const recs = k => ['best30', 'bestclub'].includes(k) && type ? k + 'n' : k; // records tenus à part pour chaque type
+function levelsView(){
+  const best = store.get(recs('best30'),{}), demo = type ? ['Brésil','Argentine','Croatie','Gabon'].map(n => [n]) : [['Real Madrid','FC Barcelone'],['Arsenal','AC Milan'],['Benfica Lisbonne','AS Monaco'],['Celtic Glasgow','Juventus']];
+  $('levels').innerHTML = LEVELS.map((L,i) => `<button class="lv" type="button" data-l="${i}">${shirt(type ? natOf(demo[i][0]) : club(demo[i][0]))}<div><b>${L.name}</b><span>${L.txt}</span></div><i>${best[L.id] ? `<strong>${best[L.id].s}/10</strong>record` : ''}</i></button>`).join('') + (type ? ['nat','club'] : ['club']).map(k => {
+    const rec = Object.entries(store.get(k === 'nat' ? 'bestnat' : recs('bestclub'),{})).sort((x,y) => y[1]-x[1])[0], find = k === 'nat' ? natOf : club;
+    const i = (rec && find(rec[0])) ?? find(k === 'nat' ? 'Portugal' : 'Olympique de Marseille');
+    return `<button class="lv ${type ? '' : 'club1'}" type="button" data-l="${k}">${shirt(Math.max(0, i))}<div><b>${k === 'nat' ? 'Par nationalité' : 'Par club'}</b><span>${k === 'nat' ? 'Une nationalité, 10 clubs' : type ? 'Un club, 10 nationalités' : '10 rounds avec le club de ton choix'}</span></div><i>${rec ? `<strong>${rec[1]}/10</strong>${esc(rec[0])}` : ''}</i></button>`;
+  }).join('');
+}
+function anyOf(l){ let w = l.map(i => isNat(i) ? ADJ[i].length : 1), x = Math.random() * w.reduce((a,b) => a+b, 0); return l.find((_,k) => (x -= w[k]) < 0) ?? l[l.length-1]; }
+function pickTheme(k){
+  const nat = k === 'nat';
+  S = {view:'pick'}; show('pick'); $('vs1').innerHTML = $('pr').textContent = ''; $('pt').textContent = nat ? 'Choisis une nationalité' : 'Choisis ton club'; $('pcfg').textContent = nat ? 'Elle sera là aux dix rounds, avec dix clubs différents.' : `Il sera là aux dix rounds, ${type ? 'avec dix nationalités différentes' : 'face à dix clubs différents'}.`; hintPq(nat);
   $('pa').hidden = $('pwait').hidden = $('plim').hidden = $('okbar').hidden = true; $('pbox').hidden = false; $('pq').value = '';
-  const best = store.get('bestclub',{});
-  K = {second:false, sel:null, list:() => CLUBS.map((c,i) => ({i, n: best[c[0]] ? best[c[0]] + '/10' : ''})).filter(x => ADJ[x.i].length >= ROUNDS), send:startTheme}; pickList();
+  const best = store.get(nat ? 'bestnat' : recs('bestclub'),{});
+  K = {second:false, sel:null, list:() => (nat ? NAT_IDS : CLUB_IDS).map(i => ({i, n: best[CLUBS[i][0]] ? best[CLUBS[i][0]] + '/10' : ''})).filter(x => rivals(x.i, type).length >= ROUNDS), send:startTheme}; pickList();
 }
 function startTheme(c){ S = {view:'play', theme:c, rounds:drawTheme(c), i:0}; show('play'); round(); }
 function start(i){ S = {view:'play', level:i, rounds:draw(LEVELS[i]), i:0}; show('play'); round(); }
@@ -939,7 +1169,7 @@ function finish(p, skipped){
   $('guess').blur(); document.body.classList.remove('typing'); paint(); scrollTo(0,0);
 }
 const eg = (a,b) => answers(a,b).slice(0,3).map(p => p.name).join(', ');
-const ansLi = (p,a,b,me) => `<li class="${me ? 'me' : ''}"><b>${esc(p.name)}</b>${[a,b].map(c => `<div>${esc(CLUBS[c][0])}<span>${years(p.c[c])}</span></div>`).join('')}</li>`;
+const ansLi = (p,a,b,me) => `<li class="${me ? 'me' : ''}"><b>${esc(p.name)}</b>${[a,b].filter(c => !isNat(c)).map(c => `<div>${esc(CLUBS[c][0])}<span>${years(p.c[c])}</span></div>`).join('')}</li>`;
 function reveal(){
   const r = S.rounds[S.i], list = answers(r.a,r.b), me = p => p.name === r.found && p.born === r.born;
   $('rt').textContent = r.found ? `But ! ${r.found}` : r.skipped ? 'Round passé' : 'Temps écoulé';
@@ -955,14 +1185,14 @@ function reveal(){
 function next(){ if (S.net) return S.net.ready(); if (++S.i < ROUNDS) round(); else end(); }
 function end(){
   clearInterval(tick); show('end');
-  const th = S.theme != null, L = th ? {id:CLUBS[S.theme][0]} : LEVELS[S.level], bk = th ? 'bestclub' : 'best30';
-  $('again').textContent = th ? `Rejouer avec ${L.id}` : 'Rejouer ce niveau'; $('again').disabled = false; $('menu').textContent = th ? 'Changer de club' : 'Changer de niveau';
+  const th = S.theme != null, L = th ? {id:CLUBS[S.theme][0]} : LEVELS[S.level], bk = th && isNat(S.theme) ? 'bestnat' : recs(th ? 'bestclub' : 'best30');
+  $('again').textContent = th ? `Rejouer avec ${L.id}` : 'Rejouer ce niveau'; $('again').disabled = false; $('menu').textContent = th ? (isNat(S.theme) ? 'Changer de nationalité' : 'Changer de club') : 'Changer de niveau';
   const s = S.rounds.filter(r => r.found).length, t = S.rounds.reduce((n,r) => n + (r.found ? r.time : 0), 0), best = store.get(bk,{}), prev = th ? best[L.id] : best[L.id]?.s;
   const rec = !S.saved && s > 0 && (!prev || s > prev);
   if (rec) { best[L.id] = th ? s : {s}; store.set(bk,best); }
   S.saved = true;
   $('fs').innerHTML = `${s}<small>/10</small>`;
-  $('ft').textContent = (th ? `Spécial ${L.id}` : `Niveau ${L.name.toLowerCase()}`) + (s ? `, ${Math.round(t/s)} s en moyenne par bonne réponse` : '') + (rec ? '. Nouveau record !' : '.');
+  $('ft').textContent = (th ? `Spécial ${L.id}` : `Niveau ${L.name.toLowerCase()}`) + (type ? ', mode nationalité' : '') + (s ? `, ${Math.round(t/s)} s en moyenne par bonne réponse` : '') + (rec ? '. Nouveau record !' : '.');
   $('recap').innerHTML = S.rounds.map(r => `<li class="${r.found ? 'y':'n'}"><b>${esc(CLUBS[r.a][0])} et ${esc(CLUBS[r.b][0])}</b><em>${r.found ? r.time + ' s' : 'Raté'}</em><span>${r.found ? esc(r.found) : 'Par exemple ' + esc(eg(r.a,r.b))}</span></li>`).join('');
   $('copy').textContent = 'Copier mon score';
 }
@@ -976,10 +1206,10 @@ function dist(a,b){ // distance d'édition, bornée à 2
 }
 function search(q){
   const t = norm(q).split(' ').filter(Boolean); if (t.join('').length < 3) return [];
-  const out = [];
-  for (const p of players) if (t.every(x => p.n.includes(' ' + x)) && !out.some(o => o.n === p.n)) { out.push(p); if (out.length === 40) break; }
+  const out = [], names = new Set(), full = ' ' + t.join(' ');
+  for (const p of players) if (t.every(x => p.n.includes(' ' + x)) && !names.has(p.n)) { names.add(p.n); out.push(p); }
   // le nom exact passe devant les simples débuts de nom
-  out.sort((x,y) => t.every(k => (y.n+' ').includes(' '+k+' ')) - t.every(k => (x.n+' ').includes(' '+k+' ')));
+  out.sort((x,y) => (y.n === full) - (x.n === full) || t.every(k => (y.n+' ').includes(' '+k+' ')) - t.every(k => (x.n+' ').includes(' '+k+' ')));
   if (!out.length && t.join('').length > 4) {
     const near = [], had = new Set();
     for (const p of players) { const w = p.n.trim().split(' '); let d = 0; for (const x of t) { const m = Math.min(...w.map(y => dist(x, y))); d += m > (x.length > 6 ? 2 : 1) ? 9 : m; } if (d < 4 && !had.has(p.n)) { had.add(p.n); near.push([d,p]); } }
@@ -999,8 +1229,9 @@ function submit(p){
   const a = p.c[r.a], b = p.c[r.b];
   if (a && b) return finish(p);
   const A = CLUBS[r.a][0], B = CLUBS[r.b][0];
-  const twice = S.net && r.miss.includes(p.n);
-  $('msg').textContent = twice ? `${p.name} : déjà essayé.` : a || b ? `${p.name} : ${a ? A : B} oui, ${a ? B : A} non.` : `${p.name} n’a joué dans aucun des deux.`;
+  const twice = S.net && r.miss.includes(p.n), nat = isNat(r.a);
+  if (nat && b && p.nat == null) { $('msg').textContent = `${p.name} : sa nationalité manque dans la base.` + (S.net ? ' Essai non compté.' : ''); $('guess').value = ''; return suggest(); }
+  $('msg').textContent = twice ? `${p.name} : déjà essayé.` : nat && !a && p.nat != null ? `${p.name} : ${b ? `${B} oui, mais nationalité ${CLUBS[p.nat][0]}` : `nationalité ${CLUBS[p.nat][0]}, et jamais à ce club`}.` : nat && a ? `${p.name} : ${A} oui, ${B} non.` : a || b ? `${p.name} : ${a ? A : B} oui, ${a ? B : A} non.` : nat ? `${p.name} : ni ${A}, ni ${B}.` : `${p.name} n’a joué dans aucun des deux.`;
   if (S.net && !twice) { r.miss.push(p.n); memo.set(r.mk, r.miss); triesLeft(r); if (spent(r)) return finish(null, true); }
   $('guess').value = ''; suggest(); $('guess').focus({preventScroll:true});
   $('guess').classList.remove('shake'); void $('guess').offsetWidth; $('guess').classList.add('shake');
@@ -1014,17 +1245,17 @@ $('guess').addEventListener('keydown', e => {
 });
 $('sug').addEventListener('pointerdown', e => e.preventDefault());
 $('sug').addEventListener('click', e => { const b = e.target.closest('button'); if (b) submit(hits[+b.dataset.i]); });
-$('levels').addEventListener('click', e => { const b = e.target.closest('button'); if (b) b.dataset.l === 'club' ? pickTheme() : start(+b.dataset.l); });
+$('levels').addEventListener('click', e => { const b = e.target.closest('button'); if (b) /^(club|nat)$/.test(b.dataset.l) ? pickTheme(b.dataset.l) : start(+b.dataset.l); });
 $('skip').addEventListener('click', () => finish(null, true));
 $('next').addEventListener('click', next);
 for (const b of document.querySelectorAll('.quit')) b.addEventListener('click', () => {
   if (!S.net || b.dataset.sure) { delete b.dataset.sure; b.textContent = 'Quitter'; return S.net ? S.net.leave() : home(); }
   b.dataset.sure = 1; b.textContent = 'Quitter la partie ?'; setTimeout(() => { delete b.dataset.sure; b.textContent = 'Quitter'; }, 3000);
 });
-$('menu').addEventListener('click', () => S.net ? S.net.leave() : S.theme != null ? pickTheme() : home());
+$('menu').addEventListener('click', () => S.net ? S.net.leave() : S.theme != null ? pickTheme(isNat(S.theme) ? 'nat' : 'club') : home());
 $('again').addEventListener('click', () => S.net ? S.net.ready() : S.theme != null ? startTheme(S.theme) : start(S.level));
 $('copy').addEventListener('click', async () => {
-  const txt = S.net ? S.net.score() : `Deux maillots, un joueur, ${S.theme != null ? 'spécial ' + CLUBS[S.theme][0] : 'niveau ' + LEVELS[S.level].name.toLowerCase()} : ${S.rounds.filter(r => r.found).length}/10\n` + S.rounds.map(r => r.found ? '🟩' : '🟥').join('');
+  const txt = S.net ? S.net.score() : `Deux maillots, un joueur, ${S.theme != null ? 'spécial ' + CLUBS[S.theme][0] : 'niveau ' + LEVELS[S.level].name.toLowerCase()}${type ? ', mode nationalité' : ''} : ${S.rounds.filter(r => r.found).length}/10\n` + S.rounds.map(r => r.found ? '🟩' : '🟥').join('');
   try { await navigator.clipboard.writeText(txt); $('copy').textContent = 'Copié'; } catch { $('copy').textContent = 'Copie impossible ici'; }
 });
 
@@ -1036,7 +1267,11 @@ const ONLINE_URL = 'https://claude.ai/artifact/4uPdP8zP75bH1GxfHscMmg';
 const inClaude = !!window.claude?.use, LETTERS = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789', READY_S = 30;
 const pid = store.get('pid', null) || Math.random().toString(36).slice(2, 12); store.set('pid', pid);
 let N = null;
-const MYSTERY = `<svg viewBox="0 0 120 122" aria-hidden="true"><path d="${SHIRT}" fill="var(--deep)" stroke="#fff" stroke-width="3" stroke-dasharray="7 5" stroke-linejoin="round"/><text x="60" y="84" text-anchor="middle" fill="#fff" font-family="Barlow Condensed,sans-serif" font-weight="700" font-size="58">?</text></svg>`;
+const SECRET = `<svg viewBox="0 0 120 122" aria-hidden="true"><path d="${SHIRT}" fill="var(--deep)" stroke="#fff" stroke-width="3" stroke-dasharray="7 5" stroke-linejoin="round"/><text x="60" y="84" text-anchor="middle" fill="#fff" font-family="Barlow Condensed,sans-serif" font-weight="700" font-size="58">?</text></svg>`;
+const MYSTERY = t => !t ? SECRET : `<svg viewBox="0 0 120 122" aria-hidden="true"><rect x="7" y="21" width="106" height="78" rx="12" fill="var(--deep)" stroke="#fff" stroke-width="3" stroke-dasharray="7 5"/><text x="60" y="80" text-anchor="middle" fill="#fff" font-family="Barlow Condensed,sans-serif" font-weight="700" font-size="58">?</text></svg>`;
+const secretName = t => t ? 'Nationalité secrète' : 'Club secret';
+const pickTitle = (t, second, who) => who ? `${who} choisit ${second ? (t ? 'le club' : 'le deuxième club') : t ? 'la nationalité' : 'le premier club'}` : second ? (t ? 'Choisis le club' : 'Choisis le deuxième club') : t ? 'Choisis une nationalité' : 'Choisis le premier club';
+function hintPq(nat){ $('pq').placeholder = nat ? 'Pays ou région' : 'Club ou pays'; $('pq').setAttribute('aria-label', nat ? 'Chercher un pays' : 'Chercher un club ou un pays'); }
 
 const hashCode = () => (location.hash.match(/^#(?:partie|salon)-([A-Za-z0-9]{5})$/)?.[1] || '').toUpperCase();
 const isSalon = code => code[0] === 'S'; // les codes de salon commencent par S, ceux de duel jamais
@@ -1066,7 +1301,7 @@ async function loadMqtt(){
 }
 async function openRelay(code, host, onMsg, onStat){
   await loadMqtt();
-  const base = 'deux-maillots/2/' + code + '/', mine = base + (host ? 'h' : 'g'), theirs = base + (host ? 'g' : 'h');
+  const base = 'deux-maillots/3/' + code + '/', mine = base + (host ? 'h' : 'g'), theirs = base + (host ? 'g' : 'h');
   const sid = Math.random().toString(36).slice(2, 10); let out = null, n = 0, heard = 0, from = '', seen = 0, last = '', up = false;
   const send = () => { if (!out) return; const t = JSON.stringify({sid, n: ++n, o: out}); for (const c of links) if (c.connected) c.publish(mine, t); };
   const links = RELAYS.map(url => {
@@ -1092,21 +1327,22 @@ async function openRelay(code, host, onMsg, onStat){
 }
 // l'état reçu vient du réseau : on ne garde que des valeurs attendues
 const MINS = [0,2,3,4,5,6,8,10,12,15,20], DIVS = ['Première division', 'Deuxième division', 'Divisions inférieures'];
-const CFG0 = {m:0, d:1, l:LANDS.map(l => zoneOf(l) === 'Europe' ? 1 : 0).join('')}; // m : réponses au minimum, d : divisions (1, 2, 4), l : un 0 ou un 1 par pays
-const saneCfg = c => ({m: MINS.includes(+c?.m) ? +c.m : 0, d: (c?.d & 7) || 1, l: typeof c?.l === 'string' && c.l.length === LANDS.length && /^[01]*1[01]*$/.test(c.l) ? c.l : CFG0.l});
+const CFG0 = {t:0, h:0, m:0, d:1, l:LANDS.map(l => zoneOf(l) === 'Europe' ? 1 : 0).join('')}; // t : type de partie, h : clubs du pays de la nationalité admis, m : réponses au minimum, d : divisions (1, 2, 4), l : un 0 ou un 1 par pays
+const saneCfg = c => ({t: c?.t ? 1 : 0, h: c?.h ? 1 : 0, m: MINS.includes(+c?.m) ? +c.m : 0, d: (c?.d & 7) || 1, l: typeof c?.l === 'string' && c.l.length === LANDS.length && /^[01]*1[01]*$/.test(c.l) ? c.l : CFG0.l});
 const inCfg = (g,i) => g.l[LI[i]] === '1' && !!(g.d >> divOf(i)-1 & 1);
-function cfgText(g){
+const fits = (g,a,b) => !isNat(b) && inCfg(g,b) && (g.t ? isNat(a) && (!!g.h || !isHome(a,b)) : !isNat(a) && inCfg(g,a)); // a : premier choix, b : club choisi en deuxième
+function cfgText(g, short){
   const z = ZONES.map(([n,l]) => { const on = l.filter(x => g.l[LANDS.indexOf(x)] === '1'); return !on.length ? '' : on.length === l.length ? n : on.length < 4 ? on.join(', ') : `${n} (${on.length} pays)`; }).filter(Boolean).join(', ');
   const d = ['', '1re division', '2e division', '1re et 2e divisions', 'divisions inférieures', '1re division et divisions inférieures', '2e division et moins', 'toutes les divisions'][g.d];
-  return `${z}, ${d}` + (g.m ? `, au moins ${g.m} joueurs en commun` : '') + '.';
+  return (short ? '' : KINDS[g.t][0] + '. ') + `${z}, ${d}` + (g.t && g.h ? ', clubs du pays compris' : '') + (g.m ? `, au moins ${g.m} joueurs en commun` : '') + '.';
 }
-function cfgStats(g){ let c = 0, p = 0; ADJ.forEach((l,a) => { if (!inCfg(g,a)) return; let k = 0; for (const [b,n] of l) if (n >= g.m && inCfg(g,b)) k++; p += k; if (k) c++; }); return {c, p: p/2}; }
+function cfgStats(g){ const on = new Set(); let p = 0; ADJ.forEach((l,a) => { for (const [b,n] of l) if (n >= g.m && (g.t || a < b) && fits(g,a,b)) { p++; on.add(a).add(b); } }); const n = [...on].filter(isNat).length; return {c: on.size - n, n, p}; }
 function sane(s){
   const int = (x, max) => { x = Math.floor(+x); return x >= 0 && x <= max ? x : 0; }, club = x => x == null || !CLUBS[x] ? null : int(x, CLUBS.length - 1), pair = (l, f) => [f(l?.[0]), f(l?.[1])];
   if (!s || !['lobby','first','second','play','reveal','end'].includes(s.ph)) return null;
   const hist = (Array.isArray(s.hist) ? s.hist : []).slice(0, ROUNDS).map(h => ({a: club(h?.a) ?? 0, b: club(h?.b) ?? 0, w: h?.w === 0 || h?.w === 1 ? h.w : -1, p: String(h?.p ?? '').slice(0, 80), ms: int(h?.ms, SECS*1000)}));
   const o = {v:1, ph:s.ph, k:int(s.k, 1e9), g:String(s.g ?? '').slice(0, 20), names:pair(s.names, clean), start:int(s.start, 1), r:int(s.r, ROUNDS-1), cfg:saneCfg(s.cfg), sc:pair(s.sc, x => int(x, ROUNDS)), rd:pair(s.rd, x => int(x, 1)), up:pair(s.up, x => int(x, 1)), f:pair(s.f, x => x ? 1 : null), A:club(s.A), B:club(s.B), hist};
-  if (Array.isArray(s.cnt)) o.cnt = CLUBS.map((_, i) => int(s.cnt[i], 999));
+  if (Array.isArray(s.cnt)) o.cnt = CLUB_IDS.map(i => int(s.cnt[i], 999));
   if ((s.ph === 'play' && (o.A == null || o.B == null)) || (['reveal','end'].includes(s.ph) && !hist.length)) return null;
   return o;
 }
@@ -1122,26 +1358,35 @@ function cfgView(){ // reporte les réglages à l'écran
   for (const e of $('oDiv').querySelectorAll('input')) e.checked = cfg.d & e.dataset.d;
   for (const e of $('oLand').querySelectorAll('[data-p]')) e.checked = cfg.l[e.dataset.p] === '1';
   for (const e of $('oLand').querySelectorAll('[data-z]')) {
-    const l = ZONES[e.dataset.z][1], on = l.filter(x => cfg.l[LANDS.indexOf(x)] === '1').length, nb = CLUBS.filter((c,i) => l.includes(c[4]) && inCfg({...cfg, l:cfg.l.replace(/0/g,'1')}, i)).length;
+    const l = ZONES[e.dataset.z][1], on = l.filter(x => cfg.l[LANDS.indexOf(x)] === '1').length, nb = CLUB_IDS.filter(i => l.includes(land(i)) && inCfg({...cfg, l:cfg.l.replace(/0/g,'1')}, i)).length;
     e.checked = on === l.length; e.indeterminate = on > 0 && on < l.length;
     e.nextElementSibling.lastElementChild.textContent = (l.length > 1 ? `${on} pays sur ${l.length}, ` : '') + `${nb} clubs`;
   }
   const s = cfgStats(cfg), bad = s.p < ROUNDS;
-  $('oNb').textContent = bad ? 'Réglages trop stricts : il ne reste pas assez de duos de clubs pour une partie.' : `${s.c} clubs, ${s.p.toLocaleString('fr-FR')} duos possibles.`; $('oNb').className = bad ? 'err' : '';
-  $('oSum').textContent = cfgText(cfg); return !bad;
+  $('oNb').textContent = bad ? 'Réglages trop stricts : il ne reste pas assez de duos de clubs pour une partie.' : `${s.c} clubs, ${cfg.t ? s.n + ' nationalités, ' : ''}${s.p.toLocaleString('fr-FR')} duos possibles.`; $('oNb').className = bad ? 'err' : '';
+  $('oSum').textContent = cfgText(cfg, true); $('oHomeRow').hidden = !cfg.t; $('oHome').checked = cfg.h; return !bad;
 }
 function setCfg(g){ cfg = g; store.set('cfg', cfg); cfgView(); }
 const setLands = (ids, on) => setCfg({...cfg, l:[...cfg.l].map((x,i) => ids.includes(i) ? (on ? '1' : '0') : x).join('')});
 $('oMin').addEventListener('change', e => setCfg({...cfg, m:+e.target.value}));
 $('oDiv').addEventListener('change', e => setCfg({...cfg, d:cfg.d ^ e.target.dataset.d}));
 $('oLand').addEventListener('change', e => { const t = e.target; t.dataset.z ? setLands(ZONES[t.dataset.z][1].map(x => LANDS.indexOf(x)), t.checked) : setLands([+t.dataset.p], t.checked); });
-$('oReset').addEventListener('click', () => setCfg({...CFG0}));
+$('oReset').addEventListener('click', () => setCfg({...CFG0, t:type}));
+$('oHome').addEventListener('change', e => setCfg({...cfg, h:e.target.checked ? 1 : 0}));
+for (const e of document.querySelectorAll('.kind')) e.addEventListener('click', x => { const b = x.target.closest('button'); if (!b) return; setType(+b.dataset.t); if (S.view === 'home') levelsView(); else { cfg = {...cfg, t:type}; cfgView(); netLead(); } e.querySelector('[aria-pressed=true]').focus({preventScroll:true}); });
+let joining = false;
+function netLead(){
+  const duo = joining ? '' : type ? 'une nationalité, puis un club' : 'deux clubs';
+  $('netL').textContent = salonMode
+    ? (joining ? 'De 2 à 5 joueurs. ' : `De 2 à 5 joueurs. À chaque round, deux joueurs choisissent ${duo}, et tout le monde cherche. `) + 'Une bonne réponse vaut un point, avec un bonus si elle est unique et un autre pour le plus rapide.'
+    : (joining ? 'À deux. ' : type ? 'À deux. À chaque round, l’un choisit une nationalité, l’autre choisit un club sans la connaître. ' : 'À deux. À chaque round, l’un choisit un club, l’autre choisit le deuxième sans connaître le premier. ') + 'Le premier qui trouve un joueur marque le point.';
+}
 function lobby(code, salon){
   salonMode = code ? isSalon(code) : !!salon;
   clearInterval(tick); S = {view:'net'}; show('net');
   $('setup').hidden = false; $('waiting').hidden = $('code').hidden = true; $('netL').hidden = false; $('netT').textContent = code ? (salonMode ? 'Rejoins le salon' : 'Rejoins le duel') : salonMode ? 'Mode salon' : 'Mode duel';
-  $('netL').textContent = salonMode ? 'De 2 à 5 joueurs. À chaque round, deux joueurs choisissent les clubs et tout le monde cherche. Une bonne réponse vaut un point, avec un bonus si elle est unique et un autre pour le plus rapide.' : 'À deux. À chaque round, l’un choisit un club, l’autre choisit le deuxième sans connaître le premier. Le premier qui trouve un joueur marque le point.';
-  $('create').textContent = salonMode ? 'Créer un salon' : 'Créer un duel'; $('opts').hidden = !!code; $('opts').open = false; $('oBon').hidden = !salonMode; cfg = saneCfg(store.get('cfg', null)); cfgView(); $('oUni').checked = store.get('bonus',3) & 1; $('oTop').checked = store.get('bonus',3) & 2; $('plys').innerHTML = $('bon').textContent = ''; $('go').hidden = true;
+  joining = !!code;
+  $('create').textContent = salonMode ? 'Créer un salon' : 'Créer un duel'; $('opts').hidden = !!code; $('opts').open = false; $('oBon').hidden = !salonMode; $('kindNet').hidden = !!code; cfg = {...saneCfg(store.get('cfg', null)), t:type}; setType(type); cfgView(); netLead(); $('oUni').checked = store.get('bonus',3) & 1; $('oTop').checked = store.get('bonus',3) & 2; $('plys').innerHTML = $('bon').textContent = ''; $('go').hidden = true;
   $('nick').value = store.get('nom',''); $('jc').value = code || ''; stat('');
   $('netH').textContent = inClaude ? 'Sur cette page Claude, tes amis ont besoin d’un compte Claude et d’une invitation par e-mail (menu Partager).' : '';
   $('create').className = code ? 'alt' : 'main'; $('join').className = code ? 'main' : 'alt'; $('join').style.width = 'auto';
@@ -1152,7 +1397,7 @@ async function connect(host, code, saved){
   const me = N = {host, me: host ? 0 : 1, code, name, k: 0, s: saved?.s || {v:1, ph:'lobby', k:0, g:'', names:[name,''], start:0, cfg}};
   setHash('#partie-' + code);
   $('setup').hidden = true; $('waiting').hidden = !host; $('plys').innerHTML = $('bon').textContent = ''; $('go').hidden = true; $('code').hidden = false; $('code').textContent = code; $('netL').hidden = true;
-  $('netT').textContent = host ? 'Envoie ce code à ton ami' : 'Duel'; if (host) $('bon').textContent = 'Clubs : ' + cfgText(N.s.cfg); $('link').textContent = linkFor(code); $('share').textContent = !inClaude && navigator.share ? 'Partager le lien' : 'Copier le lien';
+  $('netT').textContent = host ? 'Envoie ce code à ton ami' : 'Duel'; if (host) $('bon').textContent = cfgText(N.s.cfg); $('link').textContent = linkFor(code); $('share').textContent = !inClaude && navigator.share ? 'Partager le lien' : 'Copier le lien';
   stat(host ? 'En attente de ton ami…' : 'Connexion à la partie…');
   try {
     const t = await (inClaude ? openRoom : openRelay)(code, host, m => { if (N === me) m ? receive(m) : lost(true); }, (x,e) => { if (N === me && x) stat(x,e); });
@@ -1166,7 +1411,7 @@ async function connect(host, code, saved){
   }
 }
 // club 1 secret : l'invité qui choisit en second ne reçoit que le nombre de réponses par club
-const counts = s => CLUBS.map((c,i) => canPair(s, s.A, i) ? partners.get(keyOf(s.A,i)) : 0);
+const counts = s => CLUB_IDS.map(i => canPair(s, s.A, i) ? partners.get(keyOf(s.A,i)) : 0);
 const forGuest = s => s.ph === 'second' && firstOf(s) === 0 ? {...s, A:null, cnt:counts(s)} : s;
 function push(){ N.t?.set(N.host ? {h:1, pid, s:forGuest(N.s)} : {pid, n:N.name, a:N.a || null}); }
 function keep(){ store.set('net2', {host:N.host, code:N.code, name:N.name, s:N.host ? N.s : null, at:Date.now()}); }
@@ -1206,9 +1451,9 @@ function changed(){ N.s = JSON.parse(JSON.stringify(N.s)); push(); keep(); netVi
 let timer = 0;
 const firstOf = s => (s.r + s.start) % 2;
 function fresh(starter){ Object.assign(N.s, {ph:'first', r:0, sc:[0,0], A:null, B:null, hist:[], start:starter, rd:[0,0], up:[0,0], f:[null,null]}); }
-const canPair = (s,a,b) => (partners.get(keyOf(a,b)) || 0) >= Math.max(1, s.cfg.m) && inCfg(s.cfg, b) && !s.hist.some(h => keyOf(h.a,h.b) === keyOf(a,b));
-// premiers clubs proposés : ceux qui ont encore au moins un deuxième club possible
-const firsts = s => [...CLUBS.keys()].filter(i => inCfg(s.cfg, i) && ADJ[i].some(([b,n]) => n >= s.cfg.m && canPair(s, i, b)));
+const canPair = (s,a,b) => (partners.get(keyOf(a,b)) || 0) >= Math.max(1, s.cfg.m) && fits(s.cfg, a, b) && !s.hist.some(h => keyOf(h.a,h.b) === keyOf(a,b));
+// premiers clubs (ou nationalités) proposés : ceux qui ont encore au moins un deuxième club possible
+const firsts = s => (s.cfg.t ? NAT_IDS : CLUB_IDS).filter(i => (s.cfg.t || inCfg(s.cfg, i)) && ADJ[i].some(([b,n]) => n >= s.cfg.m && canPair(s, i, b)));
 function act(who, a){
   const s = N.s; if (a.r !== s.r) return;
   if (a.t === 'pick' && CLUBS[a.c]) {
@@ -1263,14 +1508,14 @@ function pickView(){
   const s = N.s, second = s.ph === 'second', mine = (firstOf(s) === N.me) !== second;
   clearInterval(tick); S = {view:'pick', net:DUEL}; show('pick');
   $('pr').textContent = `Round ${s.r+1}/${ROUNDS}`;
-  $('pt').textContent = mine ? (second ? 'Choisis le deuxième club' : 'Choisis le premier club') : `${other()} choisit le ${second ? 'deuxième' : 'premier'} club`;
-  $('pa').innerHTML = !second ? '' : mine ? MYSTERY + `<div>${esc(other())} a choisi<b>Club secret</b></div>` : shirt(s.A) + `<div>Tu as choisi<b>${esc(CLUBS[s.A][0])}</b></div>`; $('pa').hidden = !second;
+  const t = s.cfg.t; $('pt').textContent = pickTitle(t, second, mine ? '' : other()); hintPq(t && !second);
+  $('pa').innerHTML = !second ? '' : mine ? MYSTERY(t) + `<div>${esc(other())} a choisi<b>${secretName(t)}</b></div>` : shirt(s.A) + `<div>Tu as choisi<b>${esc(CLUBS[s.A][0])}</b></div>`; $('pa').hidden = !second;
   $('pbox').hidden = !mine; $('pwait').hidden = mine;
-  $('pwait').textContent = second ? `${other()} ne voit pas ton club, seulement le nombre de réponses possibles. Le chrono de 30 secondes part dès sa validation.` : 'Son club restera secret. Tu choisiras le tien d’après le nombre de réponses possibles.';
+  $('pwait').textContent = second ? `${other()} ne voit pas ${t ? 'ta nationalité' : 'ton club'}, seulement le nombre de réponses possibles. Le chrono de 30 secondes part dès sa validation.` : (t ? 'Son choix restera secret. Tu choisiras le club' : 'Son club restera secret. Tu choisiras le tien') + ' d’après le nombre de réponses possibles.';
   $('okbar').hidden = $('plim').hidden = true; $('pcfg').textContent = cfgText(s.cfg);
   if (mine) { K = {second, asc:false, sel:null, list:choices, send:c => doAct({t:'pick', c})}; $('pq').value = ''; pickList(); }
 }
-function choices(){ const s = N.s; if (s.ph !== 'second') return firsts(s).map(i => ({i, n:''})); const n = s.cnt || counts(s); return CLUBS.map((c,i) => ({i, n:n[i] || 0})).filter(x => x.n); }
+function choices(){ const s = N.s; if (s.ph !== 'second') return firsts(s).map(i => ({i, n:''})); const n = s.cnt || counts(s); return CLUB_IDS.map(i => ({i, n:n[i] || 0})).filter(x => x.n); }
 let K = null; // choix en cours, commun aux modes duel et salon : {second, asc, sel, list(), send(club)}
 const head = i => land(i) + ['', '', ', 2e division', ', divisions inférieures'][divOf(i)];
 function pickList(){
@@ -1280,7 +1525,7 @@ function pickList(){
   $('sort').hidden = !second; $('sort').textContent = K.asc ? 'Trié du moins au plus de réponses. Inverser' : 'Trié du plus au moins de réponses. Inverser';
   if (second) { l.sort((x,y) => (K.asc ? x.n - y.n : y.n - x.n) || CLUBS[x.i][0].localeCompare(CLUBS[y.i][0],'fr')); $('plist').innerHTML = l.map(row).join(''); }
   else { let was = ''; $('plist').innerHTML = l.map(x => (head(x.i) !== was ? `<h2>${esc(was = head(x.i))}</h2>` : '') + row(x)).join(''); }
-  if (!l.length) $('plist').innerHTML = '<p>Aucun club ne correspond.</p>';
+  if (!l.length) $('plist').innerHTML = '<p>Aucun résultat.</p>';
 }
 function selClub(c){
   K.sel = c; for (const b of $('plist').querySelectorAll('button')) b.setAttribute('aria-pressed', +b.dataset.c === c);
@@ -1331,7 +1576,7 @@ $('pq').addEventListener('input', pickList);
 $('sort').addEventListener('click', () => { K.asc = !K.asc; pickList(); });
 $('plist').addEventListener('click', e => { const b = e.target.closest('button'); if (b) selClub(+b.dataset.c); });
 $('okpick').addEventListener('click', pickClub);
-$('rand').addEventListener('click', () => { const l = K.list(); selClub(l[Math.floor(Math.random()*l.length)].i); });
+$('rand').addEventListener('click', () => { selClub(anyOf(K.list().map(x => x.i))); });
 addEventListener('hashchange', () => { const c = hashCode(); if (c && c !== (M || N)?.code) { closeSalon(true); N?.t?.close(); N = null; lobby(c); } });
 
 /* ---------- mode salon : 2 à 5 joueurs ----------
@@ -1355,7 +1600,7 @@ async function busRoom(code, on, onStat){
 }
 async function busRelay(code, on, onStat){
   await loadMqtt();
-  const topic = 'deux-maillots/2/' + code, sid = rid(), top = new Map(); let out = null, n = 0, echo = 0;
+  const topic = 'deux-maillots/3/' + code, sid = rid(), top = new Map(); let out = null, n = 0, echo = 0;
   const send = () => { if (!out) return; const t = JSON.stringify({sid, n: ++n, o: out}); for (const c of links) if (c.connected) c.publish(topic, t); };
   const links = RELAYS.map(url => {
     const c = window.mqtt.connect(url, {clientId: 'dm-' + sid + rid().slice(0,4), clean: true, keepalive: 30, connectTimeout: 8000, reconnectPeriod: 2500});
@@ -1384,7 +1629,7 @@ function saneSalon(s){ // l'état vient du réseau : on ne garde que des valeurs
   const o = {id:String(s.id).slice(0,12), ep:int(s.ep,1e6), ver:int(s.ver,1e9), host:String(s.host).slice(0,20), ph:s.ph, P, r:int(s.r,9), auto:s.auto ? 1 : 0, opt:s.opt == null ? 3 : int(s.opt,3), cfg:saneCfg(s.cfg), A:club(s.A), B:club(s.B),
     plan: arr(s.plan).slice(0,10).map(x => [int(x?.[0],n-1), int(x?.[1],n-1)]), sc: P.map((_,i) => int(arr(s.sc)[i],99)), d: P.map((_,i) => int(arr(s.d)[i],2)),
     hist: arr(s.hist).slice(0,10).map(h => ({a:club(h?.a) ?? 0, b:club(h?.b) ?? 0, e:P.map((_,i) => { const e = arr(h?.e)[i]; return Array.isArray(e) ? [String(e[0]).slice(0,60), int(e[1],SECS*10), int(e[2],3)] : 0; })})), cnt:null};
-  if (typeof s.cnt === 'string' && s.cnt.length === CLUBS.length*2) o.cnt = CLUBS.map((_,i) => parseInt(s.cnt.substr(i*2,2),36) || 0);
+  if (typeof s.cnt === 'string' && s.cnt.length === NC*2) o.cnt = CLUB_IDS.map(i => parseInt(s.cnt.substr(i*2,2),36) || 0);
   if (s.ph !== 'lobby' && !o.plan[o.r] || s.ph === 'play' && (o.A == null || o.B == null) || ['reveal','end'].includes(s.ph) && !o.hist.length || s.ph === 'second' && !o.cnt) return null;
   return o;
 }
@@ -1485,8 +1730,8 @@ function hostStep(){
   else if (s.ph === 'first' || s.ph === 'second') {
     const id = s.P[s.plan[s.r][s.ph === 'first' ? 0 : 1]].id, off = id !== M.pid && Date.now() - seenAt(id) > GONE + 8000;
     if (!(off && age > 2500) && age < PICK_S*1000 + 1500) return;
-    if (s.ph === 'first') setFirst(any(firsts(s)), true);
-    else setSecond(any([...CLUBS.keys()].filter(c => canPair(s, M.x.A, c))), true);
+    if (s.ph === 'first') setFirst(anyOf(firsts(s)), true);
+    else setSecond(any(CLUB_IDS.filter(c => canPair(s, M.x.A, c))), true);
   }
   else if (s.ph === 'play') { if (age > SECS*1000 + 1500 || age > 400 && s.P.every((p,i) => s.d[i] || !online(p.id))) settleSalon(); }
   else if (s.ph === 'reveal' && age > RANK_S*1000) {
@@ -1498,7 +1743,7 @@ function takeOver(){ // l'hôte est parti : je continue avec ce que chacun a dif
   const s = M.s; s.ep++; s.host = M.pid; M.x = {A:null, f:[]}; M.lostAt = 0; publish();
   const order = s.plan[s.r] ? [s.plan[s.r][0], ...s.P.keys()] : [];
   for (const i of order) absorb(i, M.s.P[i].id === M.pid ? M.a : M.last.get(M.s.P[i].id)?.a);
-  if (M.s.ph === 'second' && M.x.A == null) { const l = firsts(M.s); setFirst(l[Math.floor(Math.random()*l.length)], true); }
+  if (M.s.ph === 'second' && M.x.A == null) setFirst(anyOf(firsts(M.s)), true);
 }
 function beatSalon(){
   const now = Date.now(), s = M.s; if (!M.bus?.alive()) M.since = 0; else if (!M.since) M.since = now;
@@ -1533,18 +1778,18 @@ function lobbySalon(){
   if (S.view !== 'net') { S = {view:'net', net:SALON}; show('net'); }
   $('setup').hidden = $('netL').hidden = true; $('code').hidden = $('waiting').hidden = false; $('netT').textContent = 'Salon'; $('code').textContent = M.code;
   $('plys').innerHTML = s.P.map(p => `<li>${esc(p.n)}${p.id === M.pid ? ' <span>toi</span>' : p.id === s.host ? ' <span>hôte</span>' : ''}</li>`).join('') + (n < MAXP ? `<li class="free">${MAXP - n > 1 ? `Encore ${MAXP - n} places` : 'Encore une place'}</li>` : '');
-  $('bon').textContent = ['Sans point bonus.', 'Bonus : réponse unique +1.', 'Bonus : premier à trouver +1.', 'Bonus : réponse unique +1, premier à trouver +1.'][s.opt] + ' Clubs : ' + cfgText(s.cfg);
+  $('bon').textContent = ['Sans point bonus.', 'Bonus : réponse unique +1.', 'Bonus : premier à trouver +1.', 'Bonus : réponse unique +1, premier à trouver +1.'][s.opt] + ' ' + cfgText(s.cfg);
   $('go').hidden = !isHost(); $('go').disabled = n < 2; $('go').textContent = n < 2 ? 'En attente d’un autre joueur…' : `Lancer à ${n} joueurs, ${TOURS[n]} rounds`;
   stat(isHost() ? '' : inside ? `${s.P.find(p => p.id === s.host)?.n || 'L’hôte'} va lancer la partie.` : n >= MAXP ? 'Ce salon est complet (5 joueurs).' : 'Connexion au salon…', !inside && n >= MAXP);
 }
 function pickSalon(){
   const s = M.s, [f,g] = s.plan[s.r], second = s.ph === 'second', me = myI(), my = me === (second ? g : f), who = nameOf(second ? g : f);
   clearInterval(tick); S = {view:'pick', net:SALON}; show('pick'); $('pr').textContent = `Round ${s.r+1}/${s.plan.length}`;
-  $('pt').textContent = my ? (second ? 'Choisis le deuxième club' : 'Choisis le premier club') : `${who} choisit le ${second ? 'deuxième' : 'premier'} club`;
+  const t = s.cfg.t; $('pt').textContent = pickTitle(t, second, my ? '' : who); hintPq(t && !second);
   const own = second && f === me && !s.auto && CLUBS[M.a?.pick] ? M.a.pick : null;
-  $('pa').hidden = !second; $('pa').innerHTML = !second ? '' : own != null ? shirt(own) + `<div>Tu as choisi<b>${esc(CLUBS[own][0])}</b></div>` : MYSTERY + `<div>${s.auto ? 'Tiré au hasard' : esc(nameOf(f)) + ' a choisi'}<b>Club secret</b></div>`;
+  $('pa').hidden = !second; $('pa').innerHTML = !second ? '' : own != null ? shirt(own) + `<div>Tu as choisi<b>${esc(CLUBS[own][0])}</b></div>` : MYSTERY(t) + `<div>${s.auto ? 'Tiré au hasard' : esc(nameOf(f)) + ' a choisi'}<b>${secretName(t)}</b></div>`;
   $('pbox').hidden = !my; $('pwait').hidden = my; $('okbar').hidden = true; $('pcfg').textContent = cfgText(s.cfg);
-  $('pwait').textContent = !second && g === me ? 'Ensuite, tu choisiras le deuxième club sans connaître le premier.' : 'Les deux clubs s’affichent dès que le chrono démarre.';
+  $('pwait').textContent = !second && g === me ? (t ? 'Ensuite, tu choisiras le club sans connaître la nationalité.' : 'Ensuite, tu choisiras le deuxième club sans connaître le premier.') : (t ? 'La nationalité et le club' : 'Les deux clubs') + ' s’affichent dès que le chrono démarre.';
   if (my) { K = {second, asc:false, sel:null, list:() => second ? M.s.cnt.map((n,i) => ({i, n})).filter(x => x.n) : firsts(M.s).map(i => ({i, n:''})), send:c => doSalon({pick:c})}; $('pq').value = ''; pickList(); }
 }
 function playSalon(){
@@ -1592,7 +1837,7 @@ function salonTick(){
   if (S.view === 'play') progress();
 }
 function againSalon(){ if (!isHost() || M.s.ph !== 'end') return; const s = M.s; s.P = s.P.filter(p => online(p.id)); Object.assign(s, {ph:'lobby', sc:s.P.map(() => 0), d:s.P.map(() => 0), hist:[], plan:[], r:0, A:null, B:null}); publish(); }
-const SALON = {answer:answerSalon, leave:leaveSalon, reveal(){}, ready(){}, score:() => { const s = M.s; return 'Deux maillots, un joueur, mode salon :\n' + s.P.map((p,i) => [s.sc[i], p.n]).sort((a,b) => b[0]-a[0]).map(x => `${x[1]} ${x[0]}`).join('\n'); }};
+const SALON = {answer:answerSalon, leave:leaveSalon, reveal(){}, ready(){}, score:() => { const s = M.s; return `Deux maillots, un joueur, mode salon${s.cfg.t ? ', mode nationalité' : ''} :\n` + s.P.map((p,i) => [s.sc[i], p.n]).sort((a,b) => b[0]-a[0]).map(x => `${x[1]} ${x[0]}`).join('\n'); }};
 
 $('goSalon').addEventListener('click', () => lobby('', true));
 $('go').addEventListener('click', startSalon);
@@ -1601,14 +1846,14 @@ $('kquit').addEventListener('click', leaveSalon);
 $('kcopy').addEventListener('click', async () => { try { await navigator.clipboard.writeText(SALON.score()); $('kcopy').textContent = 'Copié'; } catch { $('kcopy').textContent = 'Copie impossible ici'; } });
 
 /* ---------- démarrage ---------- */
-$('poster').innerHTML = `<g fill="none" stroke="#ffffff8c" stroke-width="4"><path d="M310 -20V270"/><circle cx="310" cy="128" r="112"/></g><circle cx="310" cy="128" r="7" fill="#fff"/>` + nested(club('Olympique de Marseille'),92,18,214,-7) + nested(club('Juventus'),314,18,214,7);
+setType(type);
 async function boot(saved){
   try {
-    const f = await fetch('joueurs.csv'); if (!f.ok) throw 0;
-    parse(await f.text());
+    const [f, d] = await Promise.all([fetch('carrieres.csv'), fetch('drapeaux.json').then(r => r.json()).catch(() => ({}))]); if (!f.ok) throw 0;
+    FLAGS = d; parse(await f.text());
   } catch { $('load').textContent = 'Les joueurs n’ont pas pu être chargés. Recharge la page.'; return; }
-  $('load').hidden = true; $('levels').hidden = $('solo').hidden = $('note').hidden = $('online').hidden = false;
-  $('note').textContent = `${players.length.toLocaleString('fr-FR')} joueurs actifs depuis 2000 et ${CLUBS.length} clubs : première et deuxième division des cinq grands championnats en 2026-27, première division du Portugal, clubs européens vus en coupe d’Europe depuis 2016, et les grands clubs d’Amérique du Sud, de MLS, du Mexique et de la péninsule arabique. Les quatre niveaux piochent dans les clubs européens de première division et les habitués des coupes d’Europe. Un joueur compte s’il a joué au moins un match officiel avec l’équipe première. Pour ceux dont les matchs manquent dans la base, le passage est déduit des transferts. Données à jour à l’automne 2025, plus les principaux transferts de 2026. Données Transfermarkt, via des bases publiques.`;
+  $('load').hidden = true; $('levels').hidden = $('solo').hidden = $('note').hidden = $('online').hidden = $('kindBox').hidden = false;
+  $('note').textContent = `${players.length.toLocaleString('fr-FR')} joueurs actifs depuis 2000 et ${NC} clubs : première et deuxième division des cinq grands championnats en 2026-27, première division du Portugal, clubs européens vus en coupe d’Europe depuis 2016, et les grands clubs d’Amérique du Sud, de MLS, du Mexique et de la péninsule arabique. Une seule nationalité par joueur, celle de sa carrière internationale : Riyad Mahrez compte comme Algérien, pas comme Français. Les quatre niveaux piochent dans les clubs européens de première division et les habitués des coupes d’Europe. Un joueur compte s’il a joué au moins un match officiel avec l’équipe première. Pour ceux dont les matchs manquent dans la base, le passage est déduit des transferts. Données à jour à l’automne 2025, plus les principaux transferts de 2026. Données Transfermarkt, via des bases publiques. Drapeaux Twemoji, licence CC BY 4.0.`;
   home();
   const code = hashCode(), here = tab.get(), old = store.get('net2', null);
   if (code && here?.code === code) return openSalon(code, false, here);
