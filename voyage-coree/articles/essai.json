@@ -9,7 +9,9 @@
  "blocs": [
   {
    "t": "texte",
-   "v": "On a passé la soirée au marché de Gwangjang.\nBruit, vapeur, et des dizaines de comptoirs côte à côte.\n\nOn s'est assis au hasard, serrés entre deux habitués. La dame nous a servi des galettes de haricots mungo, brûlantes, et elle a ri en nous voyant souffler dessus."
+   "v": "On a passé la soirée au marché de Gwangjang.\nBruit, vapeur, et des dizaines de comptoirs côte à côte.\n\nOn s'est assis au hasard, serrés entre deux habitués. La dame nous a servi des galettes de haricots mungo, brûlantes, et elle a ri en nous voyant souffler dessus.",
+   "es": "Pasamos la noche en el mercado de Gwangjang.\nHabía mucho ruido, vapor y decenas de puestos uno al lado del otro.\n\nNosotros nos sentamos donde encontramos sitio, apretados entre dos clientes habituales. La señora nos sirvió unas galletas de frijol mungo, bien calientes, y se rió al vernos soplarlas para que se enfriaran.",
+   "esAuto": "c6b1b3b108"
   },
   {
    "t": "photo",
@@ -17,7 +19,11 @@
    "w": 1,
    "h": 1,
    "o": 0,
-   "legende": "Notre voisine de comptoir"
+   "legende": "Notre voisine de comptoir",
+   "legendeEs": "Nuestra vecina de mesa",
+   "legendeEsAuto": "11d1847cc9"
   }
- ]
+ ],
+ "titreEs": "El mercado de Gwangjang",
+ "titreEsAuto": "a7f465c735"
 }
