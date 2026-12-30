@@ -26,6 +26,22 @@
    "lon": 126.978,
    "lieux": [],
    "vignette": "./photos/p261229zs1xwii1.jpg"
+  },
+  {
+   "id": "a261230sysr",
+   "titre": "Séoul test",
+   "auteur": "Elias",
+   "lieu": "Séoul, Gyeongbokgung",
+   "date": "2026-12-30",
+   "lat": 37.58,
+   "lon": 126.977,
+   "lieux": [
+    {
+     "k": "zu8p6m",
+     "balade": "e2612304egi"
+    }
+   ],
+   "vignette": ""
   }
  ],
  "diaporamas": [
