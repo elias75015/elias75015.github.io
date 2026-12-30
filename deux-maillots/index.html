@@ -2,11 +2,11 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-JWi4Qo3qckQSxPtN5YJ518vDg9WgJHPZ8oxdcA4ZGkM='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; connect-src 'self' wss://broker.emqx.io:8084 wss://broker.hivemq.com:8884 wss://mqtt.eclipseprojects.io:443; worker-src blob:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-iqTGQC7Uz4ZjQgei0uJ01feEo4Z2X9D9rhO+v34jic4='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; connect-src 'self' wss://broker.emqx.io:8084 wss://broker.hivemq.com:8884 wss://mqtt.eclipseprojects.io:443; worker-src blob:; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Deux maillots, un joueur</title>
-<meta name="claude:search" content="Jeu de quiz football en français : deux clubs s'affichent, il faut trouver un joueur passé par les deux. Parties de 10 rounds de 30 secondes, quatre niveaux de facile à hardcore, un mode solo autour d'un seul club, un type de partie nationalité et club, nombre de réponses possibles affiché. En ligne avec code ou lien : un mode duel à deux et un mode salon de 2 à 5 joueurs, où les joueurs choisissent les clubs à tour de rôle. Terrain vert, maillots dessinés, chrono dans le rond central. Du même genre que les grilles de foot quotidiennes.">
+<meta name="claude:search" content="Jeu de quiz football en français : deux clubs s'affichent, il faut trouver un joueur passé par les deux. Parties de 10 rounds de 30 secondes, quatre niveaux de facile à hardcore, un mode solo autour d'un seul club, un type de partie nationalité et club, nombre de réponses possibles affiché. En ligne avec code ou lien : un mode duel à deux, classique ou bluff, et un mode salon de 2 à 5 joueurs, où les joueurs choisissent les clubs à tour de rôle. Terrain vert, maillots dessinés, chrono dans le rond central. Du même genre que les grilles de foot quotidiennes.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
 <style>
 :root{color-scheme:light;--grass:#13803f;--grass2:#107339;--deep:#07331b;--panel:#fff;--ink:#0b2114;--soft:#51655a;--line:#d5dfd8;--card:#ffe11a;--red:#d8222f;--ok:#0c7a39;--tint:#eef5f0}
@@ -67,7 +67,7 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:tra
   <div class="wrap">
     <div id="kindBox" hidden><h2 id="kindT">Type de partie</h2><div class="kind" role="group" aria-labelledby="kindT"></div></div>
     <p id="load">Chargement des joueurs…</p>
-    <div id="online" hidden><h2>Jouer en ligne</h2><div class="modes"><button class="main" id="goNet" type="button">Mode duel<span>2 joueurs</span></button><button class="main" id="goSalon" type="button">Mode salon<span>2 à 5 joueurs</span></button></div><button class="alt" id="resume" type="button" hidden></button></div>
+    <div id="online" hidden><h2>Jouer en ligne</h2><div class="modes"><button class="main" id="goNet" type="button">Mode duel<span>2 joueurs, classique ou bluff</span></button><button class="main" id="goSalon" type="button">Mode salon<span>2 à 5 joueurs</span></button></div><button class="alt" id="resume" type="button" hidden></button></div>
     <h2 id="solo" hidden>Jouer seul</h2>
     <div class="levels" id="levels" hidden></div>
     <p class="note" id="note" hidden></p>
@@ -81,7 +81,11 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:tra
 #net h1{font-size:clamp(36px,9.5vw,56px)}
 #net .lead{margin:8px 0 0;max-width:36em}
 .form{display:grid;gap:12px;padding-block:20px 8px;max-width:520px}
-#kindNet>b{display:block;font-weight:600;margin-bottom:6px}
+#kindNet>b,#duoNet>b{display:block;font-weight:600;margin-bottom:6px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.duo button{border:2px solid var(--line);border-radius:10px;background:none;color:var(--ink);padding:10px 12px;text-align:left;font:700 22px/1.1 "Barlow Condensed",sans-serif}
+.duo button span{display:block;margin-top:4px;color:var(--soft);font:500 14px/1.3 Barlow,sans-serif}
+.duo button[aria-pressed=true]{background:var(--card);border-color:var(--card);color:#1a1a00}.duo button[aria-pressed=true] span{color:#4a4400}
 .form label{font-weight:600;display:grid;gap:6px}
 .field{width:100%;height:54px;border:2px solid var(--ink);border-radius:10px;background:var(--panel);color:var(--ink);font:600 19px Barlow,sans-serif;padding:0 14px}
 .join{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:end;border-top:1px solid var(--line);padding-top:18px;margin-top:8px}
@@ -126,6 +130,7 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:tra
   <div class="wrap">
     <div class="form" id="setup">
       <label for="nick">Ton prénom<input class="field" id="nick" type="text" maxlength="14" autocomplete="given-name"></label>
+      <div id="duoNet" hidden><b>Règles du duel</b><div class="duo" role="group" aria-label="Règles du duel"><button type="button" data-b="0">Classique<span>Deux clubs, le plus rapide marque</span></button><button type="button" data-b="1">Bluff<span>On ajoute des clubs jusqu’à « Tu bluffes ! »</span></button></div></div>
       <div id="kindNet"><b>Type de partie</b><div class="kind" role="group" aria-label="Type de partie"></div></div>
       <details id="opts" hidden><summary><span>Options avancées<small id="oSum"></small></span></summary>
         <div id="oBon">
@@ -186,7 +191,18 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:tra
 .vs .chip{display:inline-flex;align-items:center;gap:6px;background:#0003;border-radius:6px;padding:3px 9px;font-size:15px;text-align:left}
 .vs .chip b{font-size:20px}.vs .chip em{font-style:normal;font-size:13px}
 .vs .chip.ok{background:var(--card);color:#1a1a00}.vs .chip.up{background:var(--deep)}.vs .chip.gone{background:none;outline:1px dashed #ffffff80;outline-offset:-1px}
-#pwait{padding-block:28px;font-size:18px;max-width:46ch}
+#pwait{padding-block:28px;font-size:18px;max-width:46ch;white-space:pre-line}
+.chain{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 10px;margin-top:12px}
+.chain div{width:96px;text-align:center;font:700 18px/1.05 "Barlow Condensed",sans-serif;overflow-wrap:break-word}
+.chain svg{display:block;width:78px;margin:0 auto 3px}
+.chain.many div{width:74px;font-size:15px}.chain.many svg{width:52px}
+#ptime{display:grid;grid-template-columns:1fr 1.6em;gap:12px;align-items:center;margin-top:12px;font:700 26px/1 "Barlow Condensed",sans-serif;font-variant-numeric:tabular-nums}
+#ptime span{height:8px;border-radius:4px;background:#ffffff40;overflow:hidden}
+#ptime i{display:block;height:100%;background:#fff;transform-origin:left}
+#ptime b{text-align:right}#ptime.hot b{color:var(--card)}#ptime.hot i{background:var(--card)}
+#okbar .wrap{display:flex;gap:10px}#okbar button{flex:1 1 0;min-width:0;padding-inline:10px;line-height:1.05}
+.foul{border:0;border-radius:10px;background:var(--red);color:#fff;min-height:52px;font:700 22px "Barlow Condensed",sans-serif}
+:root[data-theme=dark] .foul{color:#1c0003}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .foul{color:#1c0003}}
 </style>
 <main id="pick" hidden>
   <div class="pitch"><div class="wrap">
@@ -195,6 +211,8 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:tra
     <h1 id="pt"></h1>
     <div class="chosen" id="pa"></div>
     <p id="plim" hidden></p>
+    <div class="chain" id="chain" hidden></div>
+    <div id="ptime" role="timer" hidden><span><i></i></span><b></b></div>
   </div></div>
   <p class="off" hidden></p>
   <div class="wrap">
@@ -206,7 +224,7 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:tra
       <div id="plist"></div>
     </div>
   </div>
-  <div id="okbar" hidden><div class="wrap"><button class="main" id="okpick" type="button"></button></div></div>
+  <div id="okbar" hidden><div class="wrap"><button class="foul" id="accuse" type="button" hidden>Tu bluffes !</button><button class="main" id="okpick" type="button"></button></div></div>
 </main>
 
 <style>
@@ -237,6 +255,10 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:tra
 #skip{border:0;background:none;color:var(--soft);text-decoration:underline;text-underline-offset:3px;min-height:44px;padding:0}
 .shake{animation:shake .35s}
 @keyframes shake{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+#play.bluff .duel{grid-template-columns:1fr;justify-items:center;padding-bottom:4px}#play.bluff .club{display:none}#play.bluff .duel::before{display:none}#play.bluff .clock{margin-top:0}
+#chain2{position:relative;padding-bottom:18px;margin-top:4px}
+body.typing #chain2 svg{width:36px}body.typing #chain2 div{width:70px;font-size:14px}body.typing #chain2{padding-bottom:8px;gap:4px 6px}
+#watch{font-size:18px;max-width:46ch;padding-block:20px 30px;margin:0}
 body.typing .duel{padding-block:0 8px;grid-template-columns:1fr 64px 1fr}
 body.typing .club{display:flex;align-items:center;gap:6px;text-align:left}
 body.typing .club:last-child{flex-direction:row-reverse;text-align:right}
@@ -256,10 +278,12 @@ body.typing .bar{padding-block:0}body.typing .vs{padding-bottom:0}body.typing .v
       <div class="clock" id="clock"><svg viewBox="0 0 108 108" aria-hidden="true"><circle cx="54" cy="54" r="50" fill="var(--grass)" stroke="#ffffff59" stroke-width="5"/><circle id="ring" cx="54" cy="54" r="50" fill="none" stroke="#fff" stroke-width="5" pathLength="100" stroke-dasharray="100" transform="rotate(-90 54 54)"/></svg><b id="sec" role="timer">30</b></div>
       <div class="club" id="cb"></div>
     </div>
+    <div class="chain" id="chain2" hidden></div>
   </div></div>
   <p class="off" hidden></p>
   <p class="count" id="count"></p>
   <div class="wrap">
+    <p id="watch" role="status" hidden></p>
     <div class="ask" id="ask">
       <input id="guess" type="text" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false" enterkeyhint="go" placeholder="Nom du joueur" aria-label="Nom du joueur" aria-controls="sug">
       <ul id="sug"></ul>
@@ -985,6 +1009,8 @@ CLUBS.push(...[
 ].map(([n,f,r]) => [n, f, '', 'nat', r]));
 const isNat = i => i >= NC, CLUB_IDS = [...Array(NC).keys()], NAT_IDS = [...CLUBS.keys()].slice(NC);
 const SECS = 30, ROUNDS = 10, TRIES = 5; // TRIES : essais par round, en ligne seulement
+const BLUFF = {secs:20, rounds:6, tries:3}; // duel « bluff » : 20 s par décision et pour prouver
+const secsOf = r => r.cs ? BLUFF.secs : SECS, triesOf = r => r.cs ? BLUFF.tries : TRIES; // r.cs : liste des clubs, en mode bluff
 // min/max : réponses possibles ; fame/need : au moins `need` réponses assez connues, pour rester trouvable
 // abroad : nombre de rounds sur 10 qui opposent des clubs de deux pays différents
 const LEVELS = [
@@ -1068,6 +1094,8 @@ function parse(txt){
   }
 }
 const answers = (a,b) => players.filter(p => p.c[a] && p.c[b]);
+const hasAll = (p,l) => l.every(c => p.c[c]), answersOf = r => r.cs ? players.filter(p => hasAll(p, r.cs)) : answers(r.a, r.b);
+const enum_ = l => l.length < 2 ? l.join('') : l.slice(0,-1).join(', ') + ' et ' + l[l.length-1];
 const years = s => s === '*' ? '' : s.split(',').map(r => r.split('-').map(y => (+y > 60 ? '19' : '20') + y).join('–')).join(', ');
 
 function draw(L){
@@ -1101,7 +1129,7 @@ function drawTheme(c){
 
 /* ---------- partie ---------- */
 let S = {view:'home'}, tick = 0, hits = [], sel = 0;
-function show(v){ S.view = v; for (const x of ['home','net','pick','play','rank','end']) $(x).hidden = x !== v; document.body.classList.remove('typing'); scrollTo(0,0); }
+function show(v){ S.view = v; for (const x of ['home','net','pick','play','rank','end']) $(x).hidden = x !== v; document.body.classList.remove('typing'); $('chain').hidden = $('ptime').hidden = $('accuse').hidden = true; $('okpick').hidden = false; scrollTo(0,0); }
 
 const KINDS = [['Deux clubs', () => shirt(club('Real Madrid')) + shirt(club('Arsenal'))], ['Nationalité', () => flag(natOf('Brésil')) + shirt(club('AC Milan'))]];
 function setType(t){
@@ -1139,27 +1167,29 @@ function round(){
   paint(); $('guess').focus({preventScroll:true});
 }
 function paint(){
-  const r = S.rounds[S.i], n = answers(r.a,r.b).length;
+  const r = S.rounds[S.i], n = answersOf(r).length;
   $('where').textContent = `Round ${S.i+1}/${S.total || ROUNDS}`;
   $('dots').hidden = !!S.net; $('vs2').hidden = !S.net;
   if (!S.net) $('dots').innerHTML = S.rounds.map((x,j) => `<i class="${x.done ? (x.found ? 'y':'n') : j === S.i ? 'now' : ''}"></i>`).join('');
   $('ca').innerHTML = shirt(r.a) + `<h2>${esc(CLUBS[r.a][0])}</h2>`;
   $('cb').innerHTML = shirt(r.b) + `<h2>${esc(CLUBS[r.b][0])}</h2>`;
   $('count').innerHTML = `<b>${n}</b> ${n > 1 ? 'réponses possibles' : 'réponse possible'}`;
+  $('play').classList.toggle('bluff', !!r.cs); $('chain2').hidden = !r.cs; $('watch').hidden = !r.watch || r.done; $('skip').textContent = r.cs ? 'Abandonner' : 'Passer et voir les réponses';
+  if (r.cs) { chainInto('chain2', r.cs); if (!r.done) $('count').innerHTML = `Un joueur passé par ces <b>${r.cs.length}</b> clubs`; } // le nombre de réponses reste caché
   $('guess').value = ''; $('msg').textContent = $('msg').className = ''; suggest();
-  triesLeft(r); $('ask').hidden = r.done; $('result').hidden = !r.done;
+  triesLeft(r); $('ask').hidden = r.done || !!r.watch; $('result').hidden = !r.done;
   clearInterval(tick);
   if (r.done) reveal(); else { tick = setInterval(clock,100); }
   clock();
 }
 // en ligne : 5 essais par round, retenus même si la page est rechargée
 const memo = {get(k){ try { const v = JSON.parse(sessionStorage.getItem('2m1j-essais')); return v?.k === k && Array.isArray(v.l) ? v.l : []; } catch { return []; } }, set(k,l){ try { sessionStorage.setItem('2m1j-essais', JSON.stringify({k, l})); } catch {} }};
-const spent = r => !!S.net && (r.miss?.length || 0) >= TRIES;
-function triesLeft(r){ const n = TRIES - (r.miss?.length || 0); $('left').hidden = !S.net || r.done || r.sent; $('left').textContent = n > 1 ? `${n} essais` : 'Dernier essai'; }
+const spent = r => !!S.net && (r.miss?.length || 0) >= triesOf(r);
+function triesLeft(r){ const n = triesOf(r) - (r.miss?.length || 0); $('left').hidden = !S.net || r.done || r.sent; $('left').textContent = n > 1 ? `${n} essais` : 'Dernier essai'; }
 function clock(){
   const r = S.rounds[S.i], left = r.done ? r.left : Math.max(0, r.end - Date.now());
   $('sec').textContent = Math.ceil(left/1000);
-  $('ring').style.strokeDashoffset = 100 - left/SECS/10;
+  $('ring').style.strokeDashoffset = 100 - left/secsOf(r)/10;
   $('clock').classList.toggle('hot', !r.done && left <= 10000);
   if (!r.done && left <= 0) finish(null);
 }
@@ -1171,15 +1201,15 @@ function finish(p, skipped){
   $('guess').blur(); document.body.classList.remove('typing'); paint(); scrollTo(0,0);
 }
 const eg = (a,b) => answers(a,b).slice(0,3).map(p => p.name).join(', ');
-const ansLi = (p,a,b,me) => `<li class="${me ? 'me' : ''}"><b>${esc(p.name)}</b>${[a,b].filter(c => !isNat(c)).map(c => `<div>${esc(CLUBS[c][0])}<span>${years(p.c[c])}</span></div>`).join('')}</li>`;
+const ansLi = (p,l,me) => `<li class="${me ? 'me' : ''}"><b>${esc(p.name)}</b>${l.filter(c => !isNat(c)).map(c => `<div>${esc(CLUBS[c][0])}<span>${years(p.c[c])}</span></div>`).join('')}</li>`;
 function reveal(){
-  const r = S.rounds[S.i], list = answers(r.a,r.b), me = p => p.name === r.found && p.born === r.born;
+  const r = S.rounds[S.i], list = answersOf(r), me = p => p.name === r.found && p.born === r.born;
   $('rt').textContent = r.found ? `But ! ${r.found}` : r.skipped ? 'Round passé' : 'Temps écoulé';
   $('rs').textContent = r.found ? `Trouvé en ${r.time} s.` + (list.length > 1 ? ' Les autres réponses :' : ' C’était la seule réponse.') : list.length > 1 ? 'Il fallait citer l’un de ces joueurs :' : 'Il fallait citer ce joueur :';
   $('next').textContent = S.i + 1 < ROUNDS ? 'Round suivant' : 'Voir mon score';
   if (S.net) S.net.reveal(r, list.length);
   list.sort((x,y) => me(y) - me(x) || y.fame - x.fame);
-  const li = p => ansLi(p, r.a, r.b, me(p));
+  const li = p => ansLi(p, r.cs || [r.a, r.b], me(p));
   $('answers').innerHTML = list.slice(0,12).map(li).join('');
   $('more').hidden = list.length <= 12; $('more').textContent = `Voir les ${list.length} réponses`;
   $('more').onclick = () => { $('answers').innerHTML = list.map(li).join(''); $('more').hidden = true; };
@@ -1226,6 +1256,7 @@ function suggest(){
 }
 function submit(p){
   const r = S.rounds[S.i]; if (!p || r.done || r.sent) return;
+  if (r.cs) return submitBluff(r, p);
   // homonymes : si l'un d'eux convient, c'est bon
   p = players.find(x => x.n === p.n && x.c[r.a] && x.c[r.b]) || p;
   const a = p.c[r.a], b = p.c[r.b];
@@ -1352,22 +1383,26 @@ async function openRelay(code, host, onMsg, onStat){
 }
 // l'état reçu vient du réseau : on ne garde que des valeurs attendues
 const MINS = [0,2,3,4,5,6,8,10,12,15,20], DIVS = ['Première division', 'Deuxième division', 'Divisions inférieures'];
-const CFG0 = {t:0, h:0, m:0, d:1, l:LANDS.map(l => zoneOf(l) === 'Europe' ? 1 : 0).join('')}; // t : type de partie, h : clubs du pays de la nationalité admis, m : réponses au minimum, d : divisions (1, 2, 4), l : un 0 ou un 1 par pays
-const saneCfg = c => ({t: c?.t ? 1 : 0, h: c?.h ? 1 : 0, m: MINS.includes(+c?.m) ? +c.m : 0, d: (c?.d & 7) || 1, l: typeof c?.l === 'string' && c.l.length === LANDS.length && /^[01]*1[01]*$/.test(c.l) ? c.l : CFG0.l});
+const CFG0 = {bl:0, t:0, h:0, m:0, d:1, l:LANDS.map(l => zoneOf(l) === 'Europe' ? 1 : 0).join('')}; // bl : duel bluff, t : type de partie, h : clubs du pays de la nationalité admis, m : réponses au minimum, d : divisions (1, 2, 4), l : un 0 ou un 1 par pays
+const CFGB = {...CFG0, bl:1, d:7, l:'1'.repeat(LANDS.length)}, cfgOf = bl => bl ? {...saneCfg({...CFGB, ...store.get('cfgb', null), bl:1})} : {...saneCfg(store.get('cfg', null)), bl:0, t:type}; // le bluff part de tous les clubs et garde ses réglages à part
+const saneCfg = c => ({bl: c?.bl ? 1 : 0, t: c?.t && !c?.bl ? 1 : 0, h: c?.h ? 1 : 0, m: MINS.includes(+c?.m) ? +c.m : 0, d: (c?.d & 7) || 1, l: typeof c?.l === 'string' && c.l.length === LANDS.length && /^[01]*1[01]*$/.test(c.l) ? c.l : CFG0.l});
 const inCfg = (g,i) => g.l[LI[i]] === '1' && !!(g.d >> divOf(i)-1 & 1);
 const fits = (g,a,b) => !isNat(b) && inCfg(g,b) && (g.t ? isNat(a) && (!!g.h || !isHome(a,b)) : !isNat(a) && inCfg(g,a)); // a : premier choix, b : club choisi en deuxième
 function cfgText(g, short){
   const z = ZONES.map(([n,l]) => { const on = l.filter(x => g.l[LANDS.indexOf(x)] === '1'); return !on.length ? '' : on.length === l.length ? n : on.length < 4 ? on.join(', ') : `${n} (${on.length} pays)`; }).filter(Boolean).join(', ');
   const d = ['', '1re division', '2e division', '1re et 2e divisions', 'divisions inférieures', '1re division et divisions inférieures', '2e division et moins', 'toutes les divisions'][g.d];
-  return (short ? '' : KINDS[g.t][0] + '. ') + `${z}, ${d}` + (g.t && g.h ? ', clubs du pays compris' : '') + (g.m ? `, au moins ${g.m} joueurs en commun` : '') + '.';
+  return (short ? '' : (g.bl ? 'Mode bluff' : KINDS[g.t][0]) + '. ') + (g.d === 7 && !g.l.includes('0') ? 'Tous les clubs' : `${z}, ${d}`) + (g.t && g.h ? ', clubs du pays compris' : '') + (g.m ? `, au moins ${g.m} joueurs en commun` : '') + '.';
 }
 function cfgStats(g){ const on = new Set(); let p = 0; ADJ.forEach((l,a) => { for (const [b,n] of l) if (n >= g.m && (g.t || a < b) && fits(g,a,b)) { p++; on.add(a).add(b); } }); const n = [...on].filter(isNat).length; return {c: on.size - n, n, p}; }
 function sane(s){
   const int = (x, max) => { x = Math.floor(+x); return x >= 0 && x <= max ? x : 0; }, club = x => x == null || !CLUBS[x] ? null : int(x, CLUBS.length - 1), pair = (l, f) => [f(l?.[0]), f(l?.[1])];
-  if (!s || !['lobby','first','second','play','reveal','end'].includes(s.ph)) return null;
-  const hist = (Array.isArray(s.hist) ? s.hist : []).slice(0, ROUNDS).map(h => ({a: club(h?.a) ?? 0, b: club(h?.b) ?? 0, w: h?.w === 0 || h?.w === 1 ? h.w : -1, p: String(h?.p ?? '').slice(0, 80), ms: int(h?.ms, SECS*1000)}));
+  if (!s || !['lobby','first','second','play','turn','prove','reveal','end'].includes(s.ph)) return null;
+  const chain = l => [...new Set((Array.isArray(l) ? l : []).slice(0, 40).map(club).filter(x => x != null && !isNat(x)))];
+  const hist = (Array.isArray(s.hist) ? s.hist : []).slice(0, ROUNDS).map(h => ({a: club(h?.a) ?? 0, b: club(h?.b) ?? 0, w: h?.w === 0 || h?.w === 1 ? h.w : -1, p: String(h?.p ?? '').slice(0, 80), ms: int(h?.ms, SECS*1000), ...(s.cfg?.bl ? {cs: chain(h?.cs)} : {})}));
   const o = {v:1, ph:s.ph, k:int(s.k, 1e9), g:String(s.g ?? '').slice(0, 20), names:pair(s.names, clean), start:int(s.start, 1), r:int(s.r, ROUNDS-1), cfg:saneCfg(s.cfg), sc:pair(s.sc, x => int(x, ROUNDS)), rd:pair(s.rd, x => int(x, 1)), up:pair(s.up, x => int(x, 1)), f:pair(s.f, x => x ? 1 : null), A:club(s.A), B:club(s.B), hist};
   if (Array.isArray(s.cnt)) o.cnt = CLUB_IDS.map(i => int(s.cnt[i], 999));
+  if (o.cfg.bl) { Object.assign(o, {C:chain(s.C), tn:int(s.tn, 1e9), au:s.au ? 1 : 0}); if (['first','second','play'].includes(o.ph) || o.ph === 'prove' && o.C.length < 2 || hist.some(h => h.cs.length < 2)) return null; }
+  else if (['turn','prove'].includes(o.ph)) return null;
   if ((s.ph === 'play' && (o.A == null || o.B == null)) || (['reveal','end'].includes(s.ph) && !hist.length)) return null;
   return o;
 }
@@ -1391,27 +1426,33 @@ function cfgView(){ // reporte les réglages à l'écran
   $('oNb').textContent = bad ? 'Réglages trop stricts : il ne reste pas assez de duos de clubs pour une partie.' : `${s.c} clubs, ${cfg.t ? s.n + ' nationalités, ' : ''}${s.p.toLocaleString('fr-FR')} duos possibles.`; $('oNb').className = bad ? 'err' : '';
   $('oSum').textContent = cfgText(cfg, true); $('oHomeRow').hidden = !cfg.t; $('oHome').checked = cfg.h; return !bad;
 }
-function setCfg(g){ cfg = g; store.set('cfg', cfg); cfgView(); }
+function setCfg(g){ cfg = g; store.set(cfg.bl ? 'cfgb' : 'cfg', cfg); cfgView(); }
 const setLands = (ids, on) => setCfg({...cfg, l:[...cfg.l].map((x,i) => ids.includes(i) ? (on ? '1' : '0') : x).join('')});
 $('oMin').addEventListener('change', e => setCfg({...cfg, m:+e.target.value}));
 $('oDiv').addEventListener('change', e => setCfg({...cfg, d:cfg.d ^ e.target.dataset.d}));
 $('oLand').addEventListener('change', e => { const t = e.target; t.dataset.z ? setLands(ZONES[t.dataset.z][1].map(x => LANDS.indexOf(x)), t.checked) : setLands([+t.dataset.p], t.checked); });
-$('oReset').addEventListener('click', () => setCfg({...CFG0, t:type}));
+$('oReset').addEventListener('click', () => setCfg(cfg.bl ? {...CFGB} : {...CFG0, t:type}));
 $('oHome').addEventListener('change', e => setCfg({...cfg, h:e.target.checked ? 1 : 0}));
 for (const e of document.querySelectorAll('.kind')) e.addEventListener('click', x => { const b = x.target.closest('button'); if (!b) return; setType(+b.dataset.t); if (S.view === 'home') levelsView(); else { cfg = {...cfg, t:type}; cfgView(); netLead(); } e.querySelector('[aria-pressed=true]').focus({preventScroll:true}); });
 let joining = false;
+function duoView(){ // règles du duel : classique ou bluff (deux clubs seulement, sans nationalité)
+  cfg.t = cfg.bl ? 0 : type; $('duoNet').hidden = salonMode || joining; $('kindNet').hidden = joining || !!cfg.bl;
+  for (const b of $('duoNet').querySelectorAll('button')) b.setAttribute('aria-pressed', +b.dataset.b === cfg.bl);
+}
+$('duoNet').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; cfg = cfgOf(+b.dataset.b); store.set('bluff', cfg.bl); duoView(); cfgView(); netLead(); });
 function netLead(){
   const duo = joining ? '' : type ? 'une nationalité, puis un club' : 'deux clubs';
   $('netL').textContent = salonMode
     ? (joining ? 'De 2 à 5 joueurs. ' : `De 2 à 5 joueurs. À chaque round, deux joueurs choisissent ${duo}, et tout le monde cherche. `) + 'Une bonne réponse vaut un point, avec un bonus si elle est unique et un autre pour le plus rapide.'
-    : (joining ? 'À deux. ' : type ? 'À deux. À chaque round, l’un choisit une nationalité, l’autre choisit un club sans la connaître. ' : 'À deux. À chaque round, l’un choisit un club, l’autre choisit le deuxième sans connaître le premier. ') + 'Le premier qui trouve un joueur marque le point.';
+    : joining ? 'À deux, en règles classiques ou bluff selon le choix de ton ami.' : cfg.bl ? 'À deux, en 6 rounds. Chacun ajoute un club à son tour, et un même joueur doit être passé par tous. Tu doutes ? Dis « Tu bluffes ! » : l’autre a 20 secondes pour citer ce joueur. S’il trouve, il marque. Sinon, c’est toi.'
+    : (type ? 'À deux. À chaque round, l’un choisit une nationalité, l’autre choisit un club sans la connaître. ' : 'À deux. À chaque round, l’un choisit un club, l’autre choisit le deuxième sans connaître le premier. ') + 'Le premier qui trouve un joueur marque le point.';
 }
 function lobby(code, salon){
   salonMode = code ? isSalon(code) : !!salon;
   clearInterval(tick); S = {view:'net'}; show('net');
   $('setup').hidden = false; $('waiting').hidden = $('code').hidden = true; $('netL').hidden = false; $('netT').textContent = code ? (salonMode ? 'Rejoins le salon' : 'Rejoins le duel') : salonMode ? 'Mode salon' : 'Mode duel';
   joining = !!code;
-  $('create').textContent = salonMode ? 'Créer un salon' : 'Créer un duel'; $('opts').hidden = !!code; $('opts').open = false; $('oBon').hidden = !salonMode; $('kindNet').hidden = !!code; cfg = {...saneCfg(store.get('cfg', null)), t:type}; setType(type); cfgView(); netLead(); $('oUni').checked = store.get('bonus',3) & 1; $('oTop').checked = store.get('bonus',3) & 2; $('plys').innerHTML = $('bon').textContent = ''; $('go').hidden = true;
+  $('create').textContent = salonMode ? 'Créer un salon' : 'Créer un duel'; $('opts').hidden = !!code; $('opts').open = false; $('oBon').hidden = !salonMode; cfg = cfgOf(!salonMode && !code && store.get('bluff', 0)); setType(type); duoView(); cfgView(); netLead(); $('oUni').checked = store.get('bonus',3) & 1; $('oTop').checked = store.get('bonus',3) & 2; $('plys').innerHTML = $('bon').textContent = ''; $('go').hidden = true;
   $('nick').value = store.get('nom',''); $('jc').value = code ? showCode(code) : ''; stat('');
   $('netH').textContent = inClaude ? 'Sur cette page Claude, tes amis ont besoin d’un compte Claude et d’une invitation par e-mail (menu Partager).' : '';
   $('create').className = code ? 'alt' : 'main'; $('join').className = code ? 'main' : 'alt'; $('join').style.width = 'auto';
@@ -1468,19 +1509,21 @@ function receive(m){
   }
 }
 function doAct(a){ // mon action : appliquée tout de suite chez l'hôte, envoyée sinon
-  a.r = N.s.r; if (N.host) { act(0, a); changed(); } else { N.a = {...a, k: ++N.k}; push(); }
+  a.r = N.s.r; a.tn = N.s.tn; if (N.host) { act(0, a); changed(); } else { N.a = {...a, k: ++N.k}; push(); }
 }
 function changed(){ N.s = JSON.parse(JSON.stringify(N.s)); push(); keep(); netView(); }
 
 /* ---- règles, chez l'hôte seulement ---- */
 let timer = 0;
 const firstOf = s => (s.r + s.start) % 2;
-function fresh(starter){ Object.assign(N.s, {ph:'first', r:0, sc:[0,0], A:null, B:null, hist:[], start:starter, rd:[0,0], up:[0,0], f:[null,null]}); }
+function fresh(starter){ Object.assign(N.s, {ph:'first', r:0, sc:[0,0], A:null, B:null, hist:[], start:starter, rd:[0,0], up:[0,0], f:[null,null]}); if (N.s.cfg.bl) newTurn(); }
+const roundsOf = s => s.cfg.bl ? BLUFF.rounds : ROUNDS;
 const canPair = (s,a,b) => (partners.get(keyOf(a,b)) || 0) >= Math.max(1, s.cfg.m) && fits(s.cfg, a, b) && !s.hist.some(h => keyOf(h.a,h.b) === keyOf(a,b));
 // premiers clubs (ou nationalités) proposés : ceux qui ont encore au moins un deuxième club possible
 const firsts = s => (s.cfg.t ? NAT_IDS : CLUB_IDS).filter(i => (s.cfg.t || inCfg(s.cfg, i)) && ADJ[i].some(([b,n]) => n >= s.cfg.m && canPair(s, i, b)));
 function act(who, a){
   const s = N.s; if (a.r !== s.r) return;
+  if (s.cfg.bl && a.t !== 'ok') return actBluff(who, a);
   if (a.t === 'pick' && CLUBS[a.c]) {
     if (s.ph === 'first' && who === firstOf(s) && firsts(s).includes(a.c)) { s.A = a.c; s.ph = 'second'; }
     else if (s.ph === 'second' && who !== firstOf(s) && canPair(s, s.A, a.c)) {
@@ -1498,20 +1541,57 @@ function settle(quiet){
   const s = N.s, [x,y] = s.f, w = x && y ? (y.ms < x.ms ? 1 : 0) : x ? 0 : y ? 1 : -1;
   if (w >= 0) s.sc[w]++;
   s.hist.push({a:s.A, b:s.B, w, p:w < 0 ? '' : s.f[w].p, ms:w < 0 ? 0 : s.f[w].ms});
-  s.ph = 'reveal'; s.rd = [0,0]; timer = setTimeout(() => { if (N?.host && N.s.ph === 'reveal') { go(); changed(); } }, READY_S*1000);
+  toReveal();
   if (quiet !== true) changed();
 }
+function toReveal(){ N.s.ph = 'reveal'; N.s.rd = [0,0]; clearTimeout(timer); timer = setTimeout(() => { if (N?.host && N.s.ph === 'reveal') { go(); changed(); } }, READY_S*1000); }
 function go(){
   const s = N.s; clearTimeout(timer); s.rd = [0,0];
   if (s.ph === 'end') return fresh(1 - s.start);
-  if (s.r + 1 >= ROUNDS) { s.ph = 'end'; return; }
-  s.r++; s.A = s.B = null; s.ph = 'first';
+  if (s.r + 1 >= roundsOf(s)) { s.ph = 'end'; return; }
+  s.r++; s.A = s.B = null; s.ph = 'first'; if (s.cfg.bl) newTurn();
+}
+
+/* ---- duel bluff ----
+   Chacun ajoute un club à la chaîne s.C, ou accuse l'autre dès qu'il y a deux clubs. L'accusé, qui vient de poser
+   le dernier club, doit citer un joueur passé par tous. s.tn numérote chaque étape : une action en retard est ignorée. */
+function newTurn(){ const s = N.s; s.ph = 'turn'; s.C = []; s.au = 0; s.tn = (s.tn || 0) + 1; }
+const turnOf = s => (firstOf(s) + s.C.length) % 2, accusedOf = s => 1 - turnOf(s), actorOf = s => s.ph === 'prove' ? accusedOf(s) : turnOf(s);
+function nexts(s){ // clubs qu'on peut encore ajouter : au moins un joueur est passé par toute la chaîne et par ce club
+  if (!s.C.length) return firsts(s);
+  if (s.C.length === 1) return CLUB_IDS.filter(i => i !== s.C[0] && canPair(s, s.C[0], i));
+  const n = {}; for (const p of players) if (hasAll(p, s.C)) for (const k in p.c) n[k] = (n[k] || 0) + 1;
+  return Object.keys(n).map(Number).filter(i => !isNat(i) && !s.C.includes(i) && inCfg(s.cfg, i) && n[i] >= Math.max(1, s.cfg.m));
+}
+function addClub(c, auto){ const s = N.s; s.C.push(c); s.au = auto ? 1 : 0; s.tn++; }
+function accuse(){ const s = N.s; s.ph = 'prove'; s.tn++; }
+function settleBluff(p, ms){ // p : la réponse de l'accusé, vide s'il n'a pas trouvé
+  const s = N.s, w = p ? accusedOf(s) : turnOf(s); s.sc[w]++;
+  s.hist.push({a:s.C[0], b:s.C[1], cs:s.C, w, p:p || '', ms:p ? ms : 0}); toReveal();
+}
+function actBluff(who, a){
+  const s = N.s; if (a.tn !== s.tn || !['turn','prove'].includes(s.ph) || who !== actorOf(s)) return;
+  if (s.ph === 'turn') { if (a.t === 'pick' && nexts(s).includes(a.c)) addClub(a.c); else if (a.t === 'bluff' && s.C.length > 1) accuse(); }
+  else if (a.t === 'found') { if (players.some(p => p.name + '|' + p.born === a.p && hasAll(p, s.C))) settleBluff(a.p, Math.min(BLUFF.secs*1000, Math.max(0, +a.ms || 0))); }
+  else if (a.t === 'up') settleBluff();
+}
+function armBluff(){ clearTimeout(timer); const due = Date.now() + BLUFF.secs*1000 + 1500; timer = setTimeout(lateBluff, due - Date.now(), N, N.s.tn, due); }
+function lateBluff(n, tn, due, held){ // temps écoulé, chez l'hôte
+  const s = N?.s; if (N !== n || !['turn','prove'].includes(s.ph) || s.tn !== tn) return;
+  if (actorOf(s) === 1) { // ton ami est coupé, ou mon téléphone dormait : on l'attend, puis il retrouve un tour complet
+    if (N.away) { timer = setTimeout(lateBluff, 1000, n, tn, due, true); return; }
+    if (held || Date.now() > due + 3000) { s.tn++; return changed(); }
+  }
+  if (s.ph === 'prove') settleBluff();
+  else { const l = nexts(s); l.length ? addClub(l[rnd(Math.min(l.length, 256))], true) : accuse(); }
+  changed();
 }
 
 /* ---- affichage ---- */
 function vs(){ $('vs1').className = $('vs2').className = 'vs'; const s = N.s, h = `<span>${esc(s.names[0])}</span><b>${s.sc[0]} – ${s.sc[1]}</b><span>${esc(s.names[1])}</span>`; $('vs1').innerHTML = $('vs2').innerHTML = h; }
 function netView(){
-  const s = N.s, step = [s.start, s.r, s.ph].join(), isNew = N.step !== step; N.step = step; vs();
+  const s = N.s, step = [s.start, s.r, s.ph, s.tn].join(), isNew = N.step !== step; N.step = step; vs();
+  if (s.cfg.bl && s.ph !== 'end') return bluffView(isNew);
   if (s.ph === 'first' || s.ph === 'second') { if (isNew) pickView(); }
   else if (s.ph === 'play') {
     if (isNew) {
@@ -1540,6 +1620,50 @@ function pickView(){
   $('okbar').hidden = $('plim').hidden = true; $('pcfg').textContent = cfgText(s.cfg);
   if (mine) { K = {second, asc:false, sel:null, list:choices, send:c => doAct({t:'pick', c})}; $('pq').value = ''; pickList(); }
 }
+function chainInto(id, l){ $(id).className = 'chain' + (l.length > 3 ? ' many' : ''); $(id).innerHTML = l.map(c => `<div>${shirt(c)}${esc(CLUBS[c][0])}</div>`).join(''); }
+function bluffView(isNew){
+  const s = N.s;
+  if (!isNew) { if (s.ph === 'reveal') readyLabel(); return; }
+  if (N.host && s.ph !== 'reveal') armBluff();
+  if (s.ph === 'turn') return bluffTurn();
+  const mine = accusedOf(s) === N.me, mk = [N.code, s.start, s.r, s.tn].join(), base = {view:'play', net:DUEL, i:s.r, total:BLUFF.rounds, rounds:[]};
+  if (s.ph === 'prove') {
+    S = base; const r = S.rounds[s.r] = {cs:s.C, a:s.C[0], b:s.C[1], end:Date.now() + BLUFF.secs*1000, mk, miss:memo.get(mk), watch:!mine, sent:!mine};
+    show('play'); $('watch').textContent = `Tu as dit « Tu bluffes ! ». ${other()} a 20 secondes et 3 essais pour citer un joueur passé par tous ces clubs. Sans bonne réponse, le point est pour toi.`;
+    $('guess').disabled = !mine; $('skip').hidden = !mine; paint();
+    if (mine) { $('msg').className = 'calm'; $('msg').textContent = `${other()} dit que tu bluffes. Prouve le contraire !`; $('guess').focus({preventScroll:true}); if (spent(r)) netAnswer(r, null, true); }
+  } else {
+    const h = s.hist[s.r], p = h.p && players.find(x => x.name + '|' + x.born === h.p && hasAll(x, h.cs));
+    S = base; S.rounds[s.r] = {cs:h.cs, a:h.a, b:h.b, done:true, left:p ? BLUFF.secs*1000 - h.ms : 0, time:Math.max(1, Math.round(h.ms/1000)), found:p?.name || null, born:p?.born, w:h.w};
+    N.until = Date.now() + READY_S*1000; $('guess').blur(); show('play'); paint();
+  }
+}
+function bluffTurn(){
+  const s = N.s, n = s.C.length, mine = turnOf(s) === N.me, l = mine ? nexts(s) : [], can = n > 1, end = Date.now() + BLUFF.secs*1000;
+  clearInterval(tick); S = {view:'pick', net:DUEL}; show('pick');
+  $('pr').textContent = `Round ${s.r+1}/${BLUFF.rounds}`; $('pa').hidden = $('plim').hidden = true;
+  $('pt').textContent = !mine ? (can ? `${other()} réfléchit` : `${other()} choisit un club`) : !n ? 'Choisis le premier club' : !can ? 'Choisis le deuxième club' : l.length ? 'Bluff, ou un club de plus ?' : 'Plus aucun club possible';
+  $('chain').hidden = !n; chainInto('chain', s.C);
+  const lucky = s.au ? `Temps écoulé : ${CLUBS[s.C[n-1]][0]} a été tiré au hasard.\n\n` : '';
+  $('pwait').hidden = mine && !!l.length; $('pwait').textContent = lucky + (mine ? `Il ne reste qu’une option : « Tu bluffes ! ». ${other()} devra citer un joueur passé par ces ${n} clubs.`
+    : can ? `Prépare un nom : si ${other()} dit « Tu bluffes ! », tu auras 20 secondes et 3 essais pour citer un joueur passé par ces ${n} clubs.`
+    : s.r ? (n ? 'Il lui faut un club où un même joueur est aussi passé.' : 'Ensuite, tu choisiras le deuxième.')
+    : 'Chacun ajoute un club à son tour. Un même joueur doit être passé par tous les clubs, dans n’importe quel ordre.\n\nÀ partir de deux clubs, on peut dire « Tu bluffes ! » : celui qui a posé le dernier club doit alors citer un joueur. S’il trouve, il marque. Sinon, le point est pour l’autre.');
+  $('pbox').hidden = !mine || !l.length; $('pcfg').textContent = lucky.trim() || (n ? (can ? 'Seuls les clubs encore possibles sont proposés.' : 'Seuls les clubs qui ont un joueur en commun sont proposés.') : cfgText(s.cfg)); hintPq(false);
+  $('okbar').hidden = !mine || !can; $('accuse').hidden = !mine || !can; $('okpick').hidden = true;
+  if (mine && l.length) { const list = l.sort((x,y) => x - y).map(i => ({i, n:''})); K = {second:false, sel:null, verb:n ? 'Ajouter' : 'Valider', list:() => list, send:c => doAct({t:'pick', c})}; $('pq').value = ''; pickList(); } else K = null;
+  const run = () => { const left = Math.max(0, end - Date.now()); $('ptime').lastElementChild.textContent = Math.ceil(left/1000); $('ptime').querySelector('i').style.transform = `scaleX(${left/BLUFF.secs/1000})`; $('ptime').classList.toggle('hot', left <= 5000); if (!left) { clearInterval(tick); $('okbar').hidden = $('pbox').hidden = true; } };
+  $('ptime').hidden = false; tick = setInterval(run, 100); run();
+}
+$('accuse').addEventListener('click', () => { if (!N || N.s.ph !== 'turn') return; $('pbox').hidden = $('okbar').hidden = true; doAct({t:'bluff'}); });
+function submitBluff(r, p){
+  p = players.find(x => x.n === p.n && hasAll(x, r.cs)) || p; if (hasAll(p, r.cs)) return finish(p);
+  const twice = r.miss.includes(p.n); $('msg').className = '';
+  $('msg').textContent = twice ? `${p.name} : déjà essayé.` : `${p.name} : jamais passé par ${r.cs.filter(c => !p.c[c]).map(c => CLUBS[c][0]).join(' ni ')}.`;
+  if (!twice) { r.miss.push(p.n); memo.set(r.mk, r.miss); triesLeft(r); if (spent(r)) return finish(null, true); }
+  $('guess').value = ''; suggest(); $('guess').focus({preventScroll:true});
+  $('guess').classList.remove('shake'); void $('guess').offsetWidth; $('guess').classList.add('shake');
+}
 function choices(){ const s = N.s; if (s.ph !== 'second') return firsts(s).map(i => ({i, n:''})); const n = s.cnt || counts(s); return CLUB_IDS.map(i => ({i, n:n[i] || 0})).filter(x => x.n); }
 let K = null; // choix en cours, commun aux modes duel et salon : {second, asc, sel, list(), send(club)}
 const head = i => land(i) + ['', '', ', 2e division', ', divisions inférieures'][divOf(i)];
@@ -1554,37 +1678,43 @@ function pickList(){
 }
 function selClub(c){
   K.sel = c; for (const b of $('plist').querySelectorAll('button')) b.setAttribute('aria-pressed', +b.dataset.c === c);
-  $('okbar').hidden = false; $('okpick').textContent = `Valider ${CLUBS[c][0]}`;
+  $('okbar').hidden = $('okpick').hidden = false; $('okpick').textContent = `${K.verb || 'Valider'} ${CLUBS[c][0]}`;
 }
 function pickClub(){ if (K.sel == null) return; const c = K.sel; K.sel = null; $('plist').innerHTML = ''; $('pbox').hidden = $('okbar').hidden = true; $('pq').blur(); K.send(c); }
 function netAnswer(r, p, skipped){
-  if (r.sent) return; r.sent = true; const ms = SECS*1000 - Math.max(0, r.end - Date.now());
+  if (r.sent) return; r.sent = true; const ms = secsOf(r)*1000 - Math.max(0, r.end - Date.now());
   $('guess').value = ''; suggest(); $('guess').blur(); $('guess').disabled = true; $('skip').hidden = $('left').hidden = true;
   if (p) { $('msg').textContent = `${p.name}, c’est bon !`; doAct({t:'found', p:p.name + '|' + p.born, ms}); }
+  else if (r.cs) { if (skipped) doAct({t:'up'}); else $('msg').textContent = 'Temps écoulé.'; }
   else if (skipped) { $('msg').textContent = (spent(r) ? `${$('msg').textContent} C’était ton dernier essai. ` : 'Tu passes. ') + `${other()} peut encore trouver.`; doAct({t:'up'}); }
   else $('msg').textContent = 'Temps écoulé.';
 }
 function netReveal(r, n){
   $('rt').textContent = r.w < 0 ? 'Personne n’a trouvé' : r.w === N.me ? `But ! ${r.found}` : `${other()} marque : ${r.found}`;
   $('rs').textContent = (r.w < 0 ? '' : `Trouvé en ${r.time} s. `) + (n > 1 ? 'Les réponses possibles :' : 'C’était la seule réponse :');
+  if (r.cs) {
+    const me = r.w === N.me, un = n > 1 ? 'Les réponses possibles :' : 'C’était la seule réponse :';
+    $('rt').textContent = r.found ? (me ? `But ! ${r.found}` : `${other()} ne bluffait pas : ${r.found}`) : me ? `Bien vu, ${other()} bluffait !` : 'Démasqué !';
+    $('rs').textContent = (r.found ? `Trouvé en ${r.time} s, ${me ? 'le point est pour toi' : 'le point est pour ' + other()}. ` : me ? 'Pas de bonne réponse, le point est pour toi. ' : `Pas de bonne réponse, le point est pour ${other()}. `) + un;
+  }
   readyLabel(); clearInterval(tick);
   tick = setInterval(() => { if (S.net === DUEL && N?.s.ph === 'reveal') readyLabel(); }, 500);
 }
 function readyLabel(){
   const s = N.s, end_ = s.ph === 'end', b = end_ ? $('again') : $('next'), left = Math.max(0, Math.ceil((N.until - Date.now())/1000)), mine = s.rd[N.me] || N.okd === N.step;
   b.disabled = !!mine;
-  b.textContent = mine ? `En attente de ${other()}…` : end_ ? (s.rd[1 - N.me] ? `${other()} veut sa revanche !` : 'Revanche') : (s.r + 1 < ROUNDS ? 'Round suivant' : 'Voir le résultat') + (left ? ` (${left})` : '');
+  b.textContent = mine ? `En attente de ${other()}…` : end_ ? (s.rd[1 - N.me] ? `${other()} veut sa revanche !` : 'Revanche') : (s.r + 1 < roundsOf(s) ? 'Round suivant' : 'Voir le résultat') + (left ? ` (${left})` : '');
 }
 function netReady(){ if (N.okd === N.step) return; N.okd = N.step; doAct({t:'ok'}); if (N) readyLabel(); }
 function netEnd(){
   clearInterval(tick); S = {view:'end', net:DUEL}; show('end'); $('next').disabled = false;
   const s = N.s, a = s.sc[N.me], b = s.sc[1 - N.me];
   $('fs').textContent = `${a} – ${b}`; $('ft').textContent = a > b ? `Tu gagnes contre ${other()} !` : a < b ? `${other()} gagne cette fois.` : `Match nul avec ${other()}.`;
-  $('recap').innerHTML = s.hist.map(h => `<li class="${h.w === N.me ? 'y' : h.w < 0 ? '' : 'n'}"><b>${esc(CLUBS[h.a][0])} et ${esc(CLUBS[h.b][0])}</b><em>${h.w < 0 ? 'Personne' : h.w === N.me ? 'Toi' : esc(other())}</em><span>${h.w < 0 ? 'Par exemple ' + esc(eg(h.a,h.b)) : esc(h.p.split('|')[0]) + `, ${Math.max(1, Math.round(h.ms/1000))} s`}</span></li>`).join('');
+  $('recap').innerHTML = s.hist.map(h => `<li class="${h.w === N.me ? 'y' : h.w < 0 ? '' : 'n'}"><b>${esc(enum_((h.cs || [h.a, h.b]).map(c => CLUBS[c][0])))}</b><em>${h.w < 0 ? 'Personne' : h.w === N.me ? 'Toi' : esc(other())}</em><span>${h.cs && !h.p ? 'Bluff ! Par exemple ' + esc(answersOf(h).slice(0,3).map(p => p.name).join(', ')) : h.w < 0 ? 'Par exemple ' + esc(eg(h.a,h.b)) : esc(h.p.split('|')[0]) + `, ${Math.max(1, Math.round(h.ms/1000))} s`}</span></li>`).join('');
   $('menu').textContent = 'Quitter la partie'; $('copy').textContent = 'Copier le score'; readyLabel();
 }
 const DUEL = {answer:netAnswer, reveal:netReveal, ready:netReady, leave, score:() => netScoreText()};
-const netScoreText = () => `Deux maillots, un joueur : ${N.s.names[0]} ${N.s.sc[0]} – ${N.s.sc[1]} ${N.s.names[1]}`;
+const netScoreText = () => `Deux maillots, un joueur${N.s.cfg.bl ? ', mode bluff' : ''} : ${N.s.names[0]} ${N.s.sc[0]} – ${N.s.sc[1]} ${N.s.names[1]}`;
 
 $('goNet').addEventListener('click', () => lobby());
 $('netBack').addEventListener('click', () => { if (M) leaveSalon(); else if (N) leave(); else { setHash(''); home(); } });
@@ -1846,7 +1976,7 @@ function rankSalon(){
   const given = new Set(h.e.filter(Boolean).map(e => e[0])), rest = list.filter(p => !given.has(p.name));
   const N12 = 12, more = rest.slice(N12); $('ks').hidden = end_ || !rest.length;
   $('ko').textContent = given.size ? (rest.length > 1 ? `${rest.length} autres réponses possibles` : 'Une autre réponse possible') : rest.length > 1 ? `Les ${rest.length} réponses possibles` : 'La seule réponse possible';
-  $('kp').innerHTML = rest.slice(0,N12).map(p => ansLi(p, h.a, h.b)).join('');
+  $('kp').innerHTML = rest.slice(0,N12).map(p => ansLi(p, [h.a, h.b])).join('');
   $('km').textContent = !more.length ? '' : `Et aussi ${more.slice(0,40).map(p => p.name).join(', ')}${more.length > 40 ? '…' : '.'}`;
   $('ka').hidden = !end_; $('kh').innerHTML = !end_ ? '' : s.hist.map(x => `<li><b>${esc(CLUBS[x.a][0])} et ${esc(CLUBS[x.b][0])}</b><span>${x.e.map((e,i) => e ? `${esc(s.P[i].n)} : ${esc(e[0])} (+${gain(e)})` : '').filter(Boolean).join(', ') || 'Personne n’a trouvé, par exemple ' + esc(eg(x.a,x.b))}</span></li>`).join('');
   $('kcopy').textContent = 'Copier le score'; salonTick();
