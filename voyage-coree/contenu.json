@@ -74,6 +74,25 @@
      "lon": 127.385
     }
    ]
+  },
+  {
+   "id": "e2612304egi",
+   "genre": "balade",
+   "nom": "Rand",
+   "date": "2026-12-30",
+   "note": "",
+   "transport": "pied",
+   "facon": "dessin",
+   "km": 5.3,
+   "cadre": [
+    127.35616,
+    36.32645,
+    127.36666,
+    36.33905
+   ],
+   "trace": [
+    "szw|EkdkhWyAnD_@|GyAxDaJjEw@dKdCpAlHAfGzCdAtEFhF~Ad@d@Wd@}KW_Gr@iAfCV`FbHb@_@XcEv@k@xCzEdDxAfC{B~ILvEwCb@_D@uGm@oDoBBiAr@wB~HuBq@aDaEcCp@wCuC?e@|FgE`BuCFkIk@uAm@RmBdGuBdDeBdBuAJwAu@c@gB{BuA_DvDcDa@CwKo@_BcBF"
+   ]
   }
  ],
  "traduire": true
