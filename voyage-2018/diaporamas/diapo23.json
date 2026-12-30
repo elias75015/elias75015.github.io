@@ -4,63 +4,63 @@
       "images": {
             "img1": {
                   "description": "Centre de Bélem",
-                  "url": "./img/diaporama/AmSud/diapo23/d231.jpg", "w": 2000, "h": 1125
+                  "url": "./img/diaporama/AmSud/diapo23/d231.webp", "w": 2000, "h": 1125
             },
             "img10": {
                   "description": "Churrasco, match retour",
-                  "url": "./img/diaporama/AmSud/diapo23/d2310.jpg", "w": 1280, "h": 962
+                  "url": "./img/diaporama/AmSud/diapo23/d2310.webp", "w": 1280, "h": 962
             },
             "img11": {
                   "description": "",
-                  "url": "./img/diaporama/AmSud/diapo23/d2311.jpg", "w": 1280, "h": 962
+                  "url": "./img/diaporama/AmSud/diapo23/d2311.webp", "w": 1280, "h": 962
             },
             "img12": {
                   "description": "",
-                  "url": "./img/diaporama/AmSud/diapo23/d2312.jpg", "w": 1280, "h": 960
+                  "url": "./img/diaporama/AmSud/diapo23/d2312.webp", "w": 1280, "h": 960
             },
             "img13": {
                   "description": "Avec Marcus",
-                  "url": "./img/diaporama/AmSud/diapo23/d2313.jpg", "w": 1280, "h": 960
+                  "url": "./img/diaporama/AmSud/diapo23/d2313.webp", "w": 1280, "h": 960
             },
             "img14": {
                   "description": "",
-                  "url": "./img/diaporama/AmSud/diapo23/d2314.jpg", "w": 1280, "h": 960
+                  "url": "./img/diaporama/AmSud/diapo23/d2314.webp", "w": 1280, "h": 960
             },
             "img15": {
                   "description": "Merci Thiago !",
-                  "url": "./img/diaporama/AmSud/diapo23/d2315.jpg", "w": 1280, "h": 960
+                  "url": "./img/diaporama/AmSud/diapo23/d2315.webp", "w": 1280, "h": 960
             },
             "img2": {
                   "description": "Au jardin botanique",
-                  "url": "./img/diaporama/AmSud/diapo23/d232.jpg", "w": 2000, "h": 1125
+                  "url": "./img/diaporama/AmSud/diapo23/d232.webp", "w": 2000, "h": 1125
             },
             "img3": {
                   "description": "",
-                  "url": "./img/diaporama/AmSud/diapo23/d233.jpg", "w": 2000, "h": 1125
+                  "url": "./img/diaporama/AmSud/diapo23/d233.webp", "w": 2000, "h": 1125
             },
             "img4": {
                   "description": "",
-                  "url": "./img/diaporama/AmSud/diapo23/d234.jpg", "w": 2000, "h": 1125
+                  "url": "./img/diaporama/AmSud/diapo23/d234.webp", "w": 2000, "h": 1125
             },
             "img5": {
                   "description": "",
-                  "url": "./img/diaporama/AmSud/diapo23/d235.jpg", "w": 2000, "h": 1125
+                  "url": "./img/diaporama/AmSud/diapo23/d235.webp", "w": 2000, "h": 1125
             },
             "img6": {
                   "description": "Les docks",
-                  "url": "./img/diaporama/AmSud/diapo23/d236.jpg", "w": 2000, "h": 1125
+                  "url": "./img/diaporama/AmSud/diapo23/d236.webp", "w": 2000, "h": 1125
             },
             "img7": {
                   "description": "Marché Vero Peso",
-                  "url": "./img/diaporama/AmSud/diapo23/d237.jpg", "w": 2000, "h": 1125
+                  "url": "./img/diaporama/AmSud/diapo23/d237.webp", "w": 2000, "h": 1125
             },
             "img8": {
                   "description": "",
-                  "url": "./img/diaporama/AmSud/diapo23/d238.jpg", "w": 2000, "h": 1125
+                  "url": "./img/diaporama/AmSud/diapo23/d238.webp", "w": 2000, "h": 1125
             },
             "img9": {
                   "description": "",
-                  "url": "./img/diaporama/AmSud/diapo23/d239.jpg", "w": 2000, "h": 1125
+                  "url": "./img/diaporama/AmSud/diapo23/d239.webp", "w": 2000, "h": 1125
             }
       },
       "titre": "Bélem"

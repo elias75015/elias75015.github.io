@@ -4,35 +4,35 @@
       "images": {
             "img1": {
                   "description": "La linda Olinda",
-                  "url": "./img/diaporama/AmSud/diapo18/d1.jpg", "w": 2000, "h": 1125
+                  "url": "./img/diaporama/AmSud/diapo18/d1.webp", "w": 2000, "h": 1125
             },
             "img2": {
                   "description": "",
-                  "url": "./img/diaporama/AmSud/diapo18/d2.jpg", "w": 2000, "h": 1125
+                  "url": "./img/diaporama/AmSud/diapo18/d2.webp", "w": 2000, "h": 1125
             },
             "img3": {
                   "description": "",
-                  "url": "./img/diaporama/AmSud/diapo18/d3.jpg", "w": 2000, "h": 1125
+                  "url": "./img/diaporama/AmSud/diapo18/d3.webp", "w": 2000, "h": 1125
             },
             "img4": {
                   "description": "En haut d'Olinda",
-                  "url": "./img/diaporama/AmSud/diapo18/d4.jpg", "w": 2000, "h": 1125
+                  "url": "./img/diaporama/AmSud/diapo18/d4.webp", "w": 2000, "h": 1125
             },
             "img5": {
                   "description": "",
-                  "url": "./img/diaporama/AmSud/diapo18/d5.jpg", "w": 2000, "h": 1125
+                  "url": "./img/diaporama/AmSud/diapo18/d5.webp", "w": 2000, "h": 1125
             },
             "img6": {
                   "description": "Recife",
-                  "url": "./img/diaporama/AmSud/diapo18/d6.jpg", "w": 2000, "h": 1125
+                  "url": "./img/diaporama/AmSud/diapo18/d6.webp", "w": 2000, "h": 1125
             },
             "img7": {
                   "description": "",
-                  "url": "./img/diaporama/AmSud/diapo18/d7.jpg", "w": 2000, "h": 1125
+                  "url": "./img/diaporama/AmSud/diapo18/d7.webp", "w": 2000, "h": 1125
             },
             "img8": {
                   "description": "",
-                  "url": "./img/diaporama/AmSud/diapo18/d8.jpg", "w": 1125, "h": 2000
+                  "url": "./img/diaporama/AmSud/diapo18/d8.webp", "w": 1125, "h": 2000
             }
       },
       "titre": "Recife et Olinda"

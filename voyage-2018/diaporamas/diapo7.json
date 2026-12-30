@@ -4,39 +4,39 @@
       "images": {
             "img1": {
                   "description": "Drapée du drapeau",
-                  "url": "./img/diaporama/AmSud/diapo7/d71.jpg", "w": 2000, "h": 1125
+                  "url": "./img/diaporama/AmSud/diapo7/d71.webp", "w": 2000, "h": 1125
             },
             "img2": {
                   "description": "Avec Carioca et André",
-                  "url": "./img/diaporama/AmSud/diapo7/d72.jpg", "w": 2000, "h": 1125
+                  "url": "./img/diaporama/AmSud/diapo7/d72.webp", "w": 2000, "h": 1125
             },
             "img3": {
                   "description": "Tout le groupe au lanchonete",
-                  "url": "./img/diaporama/AmSud/diapo7/d73.jpg", "w": 2000, "h": 1125
+                  "url": "./img/diaporama/AmSud/diapo7/d73.webp", "w": 2000, "h": 1125
             },
             "img4": {
                   "description": "Boteco time !",
-                  "url": "./img/diaporama/AmSud/diapo7/d74.jpg", "w": 2000, "h": 1125
+                  "url": "./img/diaporama/AmSud/diapo7/d74.webp", "w": 2000, "h": 1125
             },
             "img5": {
                   "description": "Cheese !",
-                  "url": "./img/diaporama/AmSud/diapo7/d75.jpeg", "w": 1152, "h": 648
+                  "url": "./img/diaporama/AmSud/diapo7/d75.webp", "w": 1152, "h": 648
             },
             "img6": {
                   "description": "Au pico, la colline surplombant la ville",
-                  "url": "./img/diaporama/AmSud/diapo7/d76.jpeg", "w": 1152, "h": 864
+                  "url": "./img/diaporama/AmSud/diapo7/d76.webp", "w": 1152, "h": 864
             },
             "img7": {
                   "description": "Vai Brasil !",
-                  "url": "./img/diaporama/AmSud/diapo7/d77.jpeg", "w": 1800, "h": 1080
+                  "url": "./img/diaporama/AmSud/diapo7/d77.webp", "w": 1800, "h": 1080
             },
             "img8": {
                   "description": "Coeur avec les doigts, Mariana et Nayana ! ",
-                  "url": "./img/diaporama/AmSud/diapo7/d78.jpeg", "w": 2040, "h": 1150
+                  "url": "./img/diaporama/AmSud/diapo7/d78.webp", "w": 2040, "h": 1150
             },
             "img9": {
                   "description": "Victoire avec Gabriel !",
-                  "url": "./img/diaporama/AmSud/diapo7/d79.jpeg", "w": 1800, "h": 1080
+                  "url": "./img/diaporama/AmSud/diapo7/d79.webp", "w": 1800, "h": 1080
             }
       },
       "titre": "Presidente Prudente"

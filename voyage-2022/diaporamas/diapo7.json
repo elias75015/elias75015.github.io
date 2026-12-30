@@ -1,19 +1,19 @@
 {
   "images": {
     "img1": {
-      "url": "./img/diaporama/Bresil/diapo7/d71.jpg", "w": 2048, "h": 1536,
+      "url": "./img/diaporama/Bresil/diapo7/d71.webp", "w": 2048, "h": 1536,
       "description": "Heron Cocoi"
     },
     "img2": {
-      "url": "./img/diaporama/Bresil/diapo7/d72.jpg", "w": 2048, "h": 1536,
+      "url": "./img/diaporama/Bresil/diapo7/d72.webp", "w": 2048, "h": 1536,
       "description": "Chevechette Brune"
     },
     "img3": {
-      "url": "./img/diaporama/Bresil/diapo7/d73.jpg", "w": 1599, "h": 1200,
+      "url": "./img/diaporama/Bresil/diapo7/d73.webp", "w": 1599, "h": 1200,
       "description": "Toucan toco"
     },
     "img4": {
-      "url": "./img/diaporama/Bresil/diapo7/d74.jpg", "w": 1599, "h": 1200,
+      "url": "./img/diaporama/Bresil/diapo7/d74.webp", "w": 1599, "h": 1200,
       "description": "Cabibara"
     }
   },

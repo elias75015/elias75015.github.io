@@ -1,83 +1,83 @@
 {
   "images": {
     "img1": {
-      "url": "./img/diaporama/Argentine/diapo35/d351.jpg", "w": 1600, "h": 1200,
+      "url": "./img/diaporama/Argentine/diapo35/d351.webp", "w": 1600, "h": 1200,
       "description": "Parque Sarmiento"
     },
     "img2": {
-      "url": "./img/diaporama/Argentine/diapo35/d352.jpg", "w": 1600, "h": 1066,
+      "url": "./img/diaporama/Argentine/diapo35/d352.webp", "w": 1600, "h": 1066,
       "description": "Sport en groupe"
     },
     "img3": {
-      "url": "./img/diaporama/Argentine/diapo35/d353.jpg", "w": 1600, "h": 1200,
+      "url": "./img/diaporama/Argentine/diapo35/d353.webp", "w": 1600, "h": 1200,
       "description": ""
     },
     "img4": {
-      "url": "./img/diaporama/Argentine/diapo35/d354.jpg", "w": 1066, "h": 1600,
+      "url": "./img/diaporama/Argentine/diapo35/d354.webp", "w": 1066, "h": 1600,
       "description": ""
     },
     "img5": {
-      "url": "./img/diaporama/Argentine/diapo35/d355.jpg", "w": 1600, "h": 1066,
+      "url": "./img/diaporama/Argentine/diapo35/d355.webp", "w": 1600, "h": 1066,
       "description": "Centre culturel de Cordoba"
     },
     "img6": {
-      "url": "./img/diaporama/Argentine/diapo35/d356.jpg", "w": 1600, "h": 1200,
+      "url": "./img/diaporama/Argentine/diapo35/d356.webp", "w": 1600, "h": 1200,
       "description": "Recto..."
     },
     "img7": {
-      "url": "./img/diaporama/Argentine/diapo35/d357.jpg", "w": 1600, "h": 1200,
+      "url": "./img/diaporama/Argentine/diapo35/d357.webp", "w": 1600, "h": 1200,
       "description": "Verso"
     },
     "img8": {
-      "url": "./img/diaporama/Argentine/diapo35/d358.jpg", "w": 1600, "h": 1066,
+      "url": "./img/diaporama/Argentine/diapo35/d358.webp", "w": 1600, "h": 1066,
       "description": ""
     },
     "img9": {
-      "url": "./img/diaporama/Argentine/diapo35/d359.jpg", "w": 1066, "h": 1600,
+      "url": "./img/diaporama/Argentine/diapo35/d359.webp", "w": 1066, "h": 1600,
       "description": "Université"
     },
     "img10": {
-      "url": "./img/diaporama/Argentine/diapo35/d3510.jpg", "w": 1600, "h": 1200,
+      "url": "./img/diaporama/Argentine/diapo35/d3510.webp", "w": 1600, "h": 1200,
       "description": "Rue principale"
     },
     "img11": {
-      "url": "./img/diaporama/Argentine/diapo35/d3511.jpg", "w": 1600, "h": 1200,
+      "url": "./img/diaporama/Argentine/diapo35/d3511.webp", "w": 1600, "h": 1200,
       "description": "Cathédrale de Cordoba"
     },
     "img12": {
-      "url": "./img/diaporama/Argentine/diapo35/d3512.jpg", "w": 1600, "h": 1200,
+      "url": "./img/diaporama/Argentine/diapo35/d3512.webp", "w": 1600, "h": 1200,
       "description": ""
     },
     "img13": {
-      "url": "./img/diaporama/Argentine/diapo35/d3513.jpg", "w": 1200, "h": 1600,
+      "url": "./img/diaporama/Argentine/diapo35/d3513.webp", "w": 1200, "h": 1600,
       "description": ""
     },
     "img14": {
-      "url": "./img/diaporama/Argentine/diapo35/d3514.jpg", "w": 1600, "h": 1200,
+      "url": "./img/diaporama/Argentine/diapo35/d3514.webp", "w": 1600, "h": 1200,
       "description": ""
     },
     "img15": {
-      "url": "./img/diaporama/Argentine/diapo35/d3515.jpg", "w": 1066, "h": 1600,
+      "url": "./img/diaporama/Argentine/diapo35/d3515.webp", "w": 1066, "h": 1600,
       "description": "Contraint et forcé..."
     },
     "img16": {
-      "url": "./img/diaporama/Argentine/diapo35/d3516.jpg", "w": 1600, "h": 1200,
+      "url": "./img/diaporama/Argentine/diapo35/d3516.webp", "w": 1600, "h": 1200,
       "description": "De soutenir des bouchers"
     },
     "img17": {
-      "url": "./img/diaporama/Argentine/diapo35/d3517.jpg", "w": 2000, "h": 1500,
+      "url": "./img/diaporama/Argentine/diapo35/d3517.webp", "w": 2000, "h": 1500,
       "description": "Célébrations"
     },
     "img18": {
-      "url": "./img/diaporama/Argentine/diapo35/d3518.jpg", "w": 1600, "h": 1200,
+      "url": "./img/diaporama/Argentine/diapo35/d3518.webp", "w": 1600, "h": 1200,
       "description": "\"Interdit de les oublier\""
     },
     "img19": {
-      "url": "./img/diaporama/Argentine/diapo35/d3519.jpg", "w": 1066, "h": 1600,
+      "url": "./img/diaporama/Argentine/diapo35/d3519.webp", "w": 1066, "h": 1600,
       "description": "Cappuccino du matin"
     },
     "img20": {
-      "url": "./img/diaporama/Argentine/diapo35/d3520.jpg", "w": 1200, "h": 1600,
+      "url": "./img/diaporama/Argentine/diapo35/d3520.webp", "w": 1200, "h": 1600,
       "description": "Cappuccino du soir"
     },
     "img21": {
@@ -85,23 +85,23 @@
       "description": ""
     },
     "img22": {
-      "url": "./img/diaporama/Argentine/diapo35/d3522.jpg", "w": 1600, "h": 1200,
+      "url": "./img/diaporama/Argentine/diapo35/d3522.webp", "w": 1600, "h": 1200,
       "description": "Mais ils sont où les argentins ?!"
     },
     "img23": {
-      "url": "./img/diaporama/Argentine/diapo35/d3523.jpg", "w": 1600, "h": 1200,
+      "url": "./img/diaporama/Argentine/diapo35/d3523.webp", "w": 1600, "h": 1200,
       "description": "Label ville tranquille"
     },
     "img24": {
-      "url": "./img/diaporama/Argentine/diapo35/d3524.jpg", "w": 1600, "h": 1200,
+      "url": "./img/diaporama/Argentine/diapo35/d3524.webp", "w": 1600, "h": 1200,
       "description": "Paseo Buen Pastor"
     },
     "img25": {
-      "url": "./img/diaporama/Argentine/diapo35/d3525.jpg", "w": 1600, "h": 1066,
+      "url": "./img/diaporama/Argentine/diapo35/d3525.webp", "w": 1600, "h": 1066,
       "description": "Ca sort en soirée !"
     },
     "img26": {
-      "url": "./img/diaporama/Argentine/diapo35/d3526.jpg", "w": 1600, "h": 1200,
+      "url": "./img/diaporama/Argentine/diapo35/d3526.webp", "w": 1600, "h": 1200,
       "description": "Dernière gare routière !"
     }
   },

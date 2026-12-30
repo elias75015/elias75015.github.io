@@ -1,43 +1,43 @@
 {
   "images": {
     "img1": {
-      "url": "./img/diaporama/Argentine/diapo14/d141.jpg", "w": 1600, "h": 1200,
+      "url": "./img/diaporama/Argentine/diapo14/d141.webp", "w": 1600, "h": 1200,
       "description": "Rues piétonnes"
     },
     "img2": {
-      "url": "./img/diaporama/Argentine/diapo14/d142.jpg", "w": 1600, "h": 1200,
+      "url": "./img/diaporama/Argentine/diapo14/d142.webp", "w": 1600, "h": 1200,
       "description": "Cathedrale Basilique"
     },
     "img3": {
-      "url": "./img/diaporama/Argentine/diapo14/d143.jpg", "w": 1600, "h": 1200,
+      "url": "./img/diaporama/Argentine/diapo14/d143.webp", "w": 1600, "h": 1200,
       "description": "Musée archéologique de haute montagne"
     },
     "img4": {
-      "url": "./img/diaporama/Argentine/diapo14/d144.jpg", "w": 2028, "h": 1352,
+      "url": "./img/diaporama/Argentine/diapo14/d144.webp", "w": 2028, "h": 1352,
       "description": "Oh c'est Oooh !"
     },
     "img5": {
-      "url": "./img/diaporama/Argentine/diapo14/d145.jpg", "w": 1200, "h": 1600,
+      "url": "./img/diaporama/Argentine/diapo14/d145.webp", "w": 1200, "h": 1600,
       "description": "Une sainte et une statuette"
     },
     "img6": {
-      "url": "./img/diaporama/Argentine/diapo14/d146.jpg", "w": 1600, "h": 1200,
+      "url": "./img/diaporama/Argentine/diapo14/d146.webp", "w": 1600, "h": 1200,
       "description": ""
     },
     "img7": {
-      "url": "./img/diaporama/Argentine/diapo14/d147.jpg", "w": 2028, "h": 1352,
+      "url": "./img/diaporama/Argentine/diapo14/d147.webp", "w": 2028, "h": 1352,
       "description": ""
     },
     "img8": {
-      "url": "./img/diaporama/Argentine/diapo14/d148.jpg", "w": 1600, "h": 1200,
+      "url": "./img/diaporama/Argentine/diapo14/d148.webp", "w": 1600, "h": 1200,
       "description": "Photo bombing de serveur"
     },
     "img9": {
-      "url": "./img/diaporama/Argentine/diapo14/d149.jpg", "w": 1352, "h": 2028,
+      "url": "./img/diaporama/Argentine/diapo14/d149.webp", "w": 1352, "h": 2028,
       "description": "Circuit court"
     },
     "img10": {
-      "url": "./img/diaporama/Argentine/diapo14/d1410.jpg", "w": 1600, "h": 1200,
+      "url": "./img/diaporama/Argentine/diapo14/d1410.webp", "w": 1600, "h": 1200,
       "description": "Humita "
     },
     "img11": {
@@ -45,11 +45,11 @@
       "description": ""
     },
     "img12": {
-      "url": "./img/diaporama/Argentine/diapo14/d1412.jpg", "w": 1600, "h": 1200,
+      "url": "./img/diaporama/Argentine/diapo14/d1412.webp", "w": 1600, "h": 1200,
       "description": "Prière de rue"
     },
     "img13": {
-      "url": "./img/diaporama/Argentine/diapo14/d1413.jpg", "w": 2000, "h": 1500,
+      "url": "./img/diaporama/Argentine/diapo14/d1413.webp", "w": 2000, "h": 1500,
       "description": "Restaurant-garderie"
     },
     "img14": {
@@ -57,23 +57,23 @@
       "description": "Premières hauteurs"
     },
     "img15": {
-      "url": "./img/diaporama/Argentine/diapo14/d1415.jpg", "w": 1600, "h": 1200,
+      "url": "./img/diaporama/Argentine/diapo14/d1415.webp", "w": 1600, "h": 1200,
       "description": "Vue sur Salta"
     },
     "img16": {
-      "url": "./img/diaporama/Argentine/diapo14/d1416.jpg", "w": 2000, "h": 1500,
+      "url": "./img/diaporama/Argentine/diapo14/d1416.webp", "w": 2000, "h": 1500,
       "description": "Intérieur Centre Culturel America"
     },
     "img17": {
-      "url": "./img/diaporama/Argentine/diapo14/d1417.jpg", "w": 2028, "h": 1352,
+      "url": "./img/diaporama/Argentine/diapo14/d1417.webp", "w": 2028, "h": 1352,
       "description": "Soy Caporal ! "
     },
     "img18": {
-      "url": "./img/diaporama/Argentine/diapo14/d1418.jpg", "w": 2028, "h": 1352,
+      "url": "./img/diaporama/Argentine/diapo14/d1418.webp", "w": 2028, "h": 1352,
       "description": "Budget costume illimité"
     },
     "img19": {
-      "url": "./img/diaporama/Argentine/diapo14/d1419.jpg", "w": 2028, "h": 1352,
+      "url": "./img/diaporama/Argentine/diapo14/d1419.webp", "w": 2028, "h": 1352,
       "description": "Vraiment illimité"
     }
   },

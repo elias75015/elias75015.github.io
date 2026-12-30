@@ -4,39 +4,39 @@
       "images": {
             "img1": {
                   "description": "",
-                  "url": "./img/diaporama/US/diapo26/d261.jpg", "w": 2000, "h": 1500
+                  "url": "./img/diaporama/US/diapo26/d261.webp", "w": 2000, "h": 1500
             },
             "img2": {
                   "description": "",
-                  "url": "./img/diaporama/US/diapo26/d262.jpg", "w": 2000, "h": 1125
+                  "url": "./img/diaporama/US/diapo26/d262.webp", "w": 2000, "h": 1125
             },
             "img3": {
                   "description": "",
-                  "url": "./img/diaporama/US/diapo26/d263.jpg", "w": 2000, "h": 1125
+                  "url": "./img/diaporama/US/diapo26/d263.webp", "w": 2000, "h": 1125
             },
             "img4": {
                   "description": "",
-                  "url": "./img/diaporama/US/diapo26/d264.jpg", "w": 2000, "h": 1125
+                  "url": "./img/diaporama/US/diapo26/d264.webp", "w": 2000, "h": 1125
             },
             "img5": {
                   "description": "Clara et son ami imaginaire",
-                  "url": "./img/diaporama/US/diapo26/d265.jpg", "w": 2000, "h": 1125
+                  "url": "./img/diaporama/US/diapo26/d265.webp", "w": 2000, "h": 1125
             },
             "img6": {
                   "description": "",
-                  "url": "./img/diaporama/US/diapo26/d266.jpg", "w": 2000, "h": 1500
+                  "url": "./img/diaporama/US/diapo26/d266.webp", "w": 2000, "h": 1500
             },
             "img7": {
                   "description": "Ici, on range son vélo à l'avant du bus",
-                  "url": "./img/diaporama/US/diapo26/d267.jpg", "w": 2000, "h": 1125
+                  "url": "./img/diaporama/US/diapo26/d267.webp", "w": 2000, "h": 1125
             },
             "img8": {
                   "description": "Bain public dans la rivière",
-                  "url": "./img/diaporama/US/diapo26/d268.jpg", "w": 2000, "h": 1500
+                  "url": "./img/diaporama/US/diapo26/d268.webp", "w": 2000, "h": 1500
             },
             "img9": {
                   "description": "",
-                  "url": "./img/diaporama/US/diapo26/d269.jpg", "w": 2000, "h": 1500
+                  "url": "./img/diaporama/US/diapo26/d269.webp", "w": 2000, "h": 1500
             }
       },
       "titre": "Austin"

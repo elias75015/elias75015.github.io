@@ -1,47 +1,47 @@
 {
   "images": {
     "img1": {
-      "url": "./img/diaporama/Bresil/diapo6/d61.jpg", "w": 2000, "h": 1500,
+      "url": "./img/diaporama/Bresil/diapo6/d61.webp", "w": 2000, "h": 1500,
       "description": "Chill au Mall"
     },
     "img2": {
-      "url": "./img/diaporama/Bresil/diapo6/d62.jpg", "w": 2000, "h": 1500,
+      "url": "./img/diaporama/Bresil/diapo6/d62.webp", "w": 2000, "h": 1500,
       "description": "Rio Claro"
     },
     "img3": {
-      "url": "./img/diaporama/Bresil/diapo6/d63.jpg", "w": 2000, "h": 1500,
+      "url": "./img/diaporama/Bresil/diapo6/d63.webp", "w": 2000, "h": 1500,
       "description": "Benedito Lacoste"
     },
     "img4": {
-      "url": "./img/diaporama/Bresil/diapo6/d64.jpg", "w": 2000, "h": 1500,
+      "url": "./img/diaporama/Bresil/diapo6/d64.webp", "w": 2000, "h": 1500,
       "description": "Balade en foret"
     },
     "img5": {
-      "url": "./img/diaporama/Bresil/diapo6/d65.jpg", "w": 2000, "h": 1500,
+      "url": "./img/diaporama/Bresil/diapo6/d65.webp", "w": 2000, "h": 1500,
       "description": "Biche curieuse"
     },
     "img6": {
-      "url": "./img/diaporama/Bresil/diapo6/d66.jpg", "w": 2000, "h": 1500,
+      "url": "./img/diaporama/Bresil/diapo6/d66.webp", "w": 2000, "h": 1500,
       "description": "Paysage typique"
     },
     "img7": {
-      "url": "./img/diaporama/Bresil/diapo6/d67.jpg", "w": 2000, "h": 1500,
+      "url": "./img/diaporama/Bresil/diapo6/d67.webp", "w": 2000, "h": 1500,
       "description": ""
     },
     "img8": {
-      "url": "./img/diaporama/Bresil/diapo6/d68.jpg", "w": 2048, "h": 1536,
+      "url": "./img/diaporama/Bresil/diapo6/d68.webp", "w": 2048, "h": 1536,
       "description": "Fleur de cactus"
     },
     "img9": {
-      "url": "./img/diaporama/Bresil/diapo6/d69.jpg", "w": 1536, "h": 2048,
+      "url": "./img/diaporama/Bresil/diapo6/d69.webp", "w": 1536, "h": 2048,
       "description": "Perruche sur le perron"
     },
     "img10": {
-      "url": "./img/diaporama/Bresil/diapo6/d610.jpg", "w": 2000, "h": 1500,
+      "url": "./img/diaporama/Bresil/diapo6/d610.webp", "w": 2000, "h": 1500,
       "description": "Clara qui parle a l'oreille de Whiskey"
     },
     "img11": {
-      "url": "./img/diaporama/Bresil/diapo6/d611.jpg", "w": 2000, "h": 1500,
+      "url": "./img/diaporama/Bresil/diapo6/d611.webp", "w": 2000, "h": 1500,
       "description": "Capi-par-la"
     }
   },

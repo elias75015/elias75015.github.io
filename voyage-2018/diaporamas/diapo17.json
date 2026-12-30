@@ -4,35 +4,35 @@
       "images": {
             "img1": {
                   "description": "Vale do Capao",
-                  "url": "./img/diaporama/AmSud/diapo17/d171.JPG", "w": 2000, "h": 1500
+                  "url": "./img/diaporama/AmSud/diapo17/d171.webp", "w": 2000, "h": 1500
             },
             "img10": {
                   "description": "Vertigo.",
-                  "url": "./img/diaporama/AmSud/diapo17/d1710.JPG", "w": 2000, "h": 1500
+                  "url": "./img/diaporama/AmSud/diapo17/d1710.webp", "w": 2000, "h": 1500
             },
             "img11": {
                   "description": "Rayssa, Marc et Christine",
-                  "url": "./img/diaporama/AmSud/diapo17/d1711.jpg", "w": 2000, "h": 1125
+                  "url": "./img/diaporama/AmSud/diapo17/d1711.webp", "w": 2000, "h": 1125
             },
             "img12": {
                   "description": "I believe i can fly.",
-                  "url": "./img/diaporama/AmSud/diapo17/d1712.JPG", "w": 2000, "h": 1500
+                  "url": "./img/diaporama/AmSud/diapo17/d1712.webp", "w": 2000, "h": 1500
             },
             "img13": {
                   "description": "El condor pasa.",
-                  "url": "./img/diaporama/AmSud/diapo17/d1713.jpg", "w": 2000, "h": 1125
+                  "url": "./img/diaporama/AmSud/diapo17/d1713.webp", "w": 2000, "h": 1125
             },
             "img14": {
                   "description": "Cimetière de chaussures en fin de randonnée",
-                  "url": "./img/diaporama/AmSud/diapo17/d1714.jpg", "w": 1125, "h": 2000
+                  "url": "./img/diaporama/AmSud/diapo17/d1714.webp", "w": 1125, "h": 2000
             },
             "img2": {
                   "description": "",
-                  "url": "./img/diaporama/AmSud/diapo17/d172.jpg", "w": 2000, "h": 1125
+                  "url": "./img/diaporama/AmSud/diapo17/d172.webp", "w": 2000, "h": 1125
             },
             "img3": {
                   "description": "Mer rouge. Riche en fer.",
-                  "url": "./img/diaporama/AmSud/diapo17/d173.JPG", "w": 2000, "h": 1500
+                  "url": "./img/diaporama/AmSud/diapo17/d173.webp", "w": 2000, "h": 1500
             },
             "img4": {
                   "description": "",
@@ -40,23 +40,23 @@
             },
             "img5": {
                   "description": "Direction le Mordor. Morro do Castelo",
-                  "url": "./img/diaporama/AmSud/diapo17/d175.JPG", "w": 2000, "h": 1500
+                  "url": "./img/diaporama/AmSud/diapo17/d175.webp", "w": 2000, "h": 1500
             },
             "img6": {
                   "description": "",
-                  "url": "./img/diaporama/AmSud/diapo17/d176.JPG", "w": 2000, "h": 1500
+                  "url": "./img/diaporama/AmSud/diapo17/d176.webp", "w": 2000, "h": 1500
             },
             "img7": {
                   "description": "",
-                  "url": "./img/diaporama/AmSud/diapo17/d177.JPG", "w": 2000, "h": 1500
+                  "url": "./img/diaporama/AmSud/diapo17/d177.webp", "w": 2000, "h": 1500
             },
             "img8": {
                   "description": "",
-                  "url": "./img/diaporama/AmSud/diapo17/d178.jpg", "w": 2000, "h": 1125
+                  "url": "./img/diaporama/AmSud/diapo17/d178.webp", "w": 2000, "h": 1125
             },
             "img9": {
                   "description": "Cahoeirao",
-                  "url": "./img/diaporama/AmSud/diapo17/d179.JPG", "w": 2000, "h": 1500
+                  "url": "./img/diaporama/AmSud/diapo17/d179.webp", "w": 2000, "h": 1500
             }
       },
       "titre": "Chapada Diamantina"

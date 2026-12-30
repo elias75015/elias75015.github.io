@@ -1,35 +1,35 @@
 {
   "images": {
     "img1": {
-      "url": "./img/diaporama/Argentine/diapo19/d191.jpg", "w": 2000, "h": 1500,
+      "url": "./img/diaporama/Argentine/diapo19/d191.webp", "w": 2000, "h": 1500,
       "description": "Place centrale"
     },
     "img2": {
-      "url": "./img/diaporama/Argentine/diapo19/d192.jpg", "w": 1200, "h": 1600,
+      "url": "./img/diaporama/Argentine/diapo19/d192.webp", "w": 1200, "h": 1600,
       "description": ""
     },
     "img3": {
-      "url": "./img/diaporama/Argentine/diapo19/d193.jpg", "w": 1600, "h": 1200,
+      "url": "./img/diaporama/Argentine/diapo19/d193.webp", "w": 1600, "h": 1200,
       "description": "La rue piétonne"
     },
     "img4": {
-      "url": "./img/diaporama/Argentine/diapo19/d194.jpg", "w": 1600, "h": 1200,
+      "url": "./img/diaporama/Argentine/diapo19/d194.webp", "w": 1600, "h": 1200,
       "description": ""
     },
     "img5": {
-      "url": "./img/diaporama/Argentine/diapo19/d195.jpg", "w": 1600, "h": 1200,
+      "url": "./img/diaporama/Argentine/diapo19/d195.webp", "w": 1600, "h": 1200,
       "description": "Laguna"
     },
     "img6": {
-      "url": "./img/diaporama/Argentine/diapo19/d196.jpg", "w": 1600, "h": 1200,
+      "url": "./img/diaporama/Argentine/diapo19/d196.webp", "w": 1600, "h": 1200,
       "description": ""
     },
     "img7": {
-      "url": "./img/diaporama/Argentine/diapo19/d197.jpg", "w": 1600, "h": 1200,
+      "url": "./img/diaporama/Argentine/diapo19/d197.webp", "w": 1600, "h": 1200,
       "description": ""
     },
     "img8": {
-      "url": "./img/diaporama/Argentine/diapo19/d198.jpg", "w": 1600, "h": 1200,
+      "url": "./img/diaporama/Argentine/diapo19/d198.webp", "w": 1600, "h": 1200,
       "description": ""
     },
     "img9": {
@@ -37,19 +37,19 @@
       "description": "Ici on se baigne"
     },
     "img10": {
-      "url": "./img/diaporama/Argentine/diapo19/d1910.jpg", "w": 1600, "h": 1200,
+      "url": "./img/diaporama/Argentine/diapo19/d1910.webp", "w": 1600, "h": 1200,
       "description": "La sou-soupe"
     },
     "img11": {
-      "url": "./img/diaporama/Argentine/diapo19/d1911.jpg", "w": 1500, "h": 2000,
+      "url": "./img/diaporama/Argentine/diapo19/d1911.webp", "w": 1500, "h": 2000,
       "description": "Albondigas bizarres"
     },
     "img12": {
-      "url": "./img/diaporama/Argentine/diapo19/d1912.jpg", "w": 1600, "h": 1200,
+      "url": "./img/diaporama/Argentine/diapo19/d1912.webp", "w": 1600, "h": 1200,
       "description": "La gelée en dessert"
     },
     "img13": {
-      "url": "./img/diaporama/Argentine/diapo19/d1913.jpg", "w": 1500, "h": 2000,
+      "url": "./img/diaporama/Argentine/diapo19/d1913.webp", "w": 1500, "h": 2000,
       "description": "Retour de marché"
     }
   },

@@ -4,43 +4,43 @@
       "images": {
             "img1": {
                   "description": "Petit verre sur le front de mer",
-                  "url": "./img/diaporama/AmSud/diapo10/d101.jpg", "w": 2000, "h": 1125
+                  "url": "./img/diaporama/AmSud/diapo10/d101.webp", "w": 2000, "h": 1125
             },
             "img10": {
                   "description": "Clara à la plage",
-                  "url": "./img/diaporama/AmSud/diapo10/d1010.jpg", "w": 2000, "h": 1125
+                  "url": "./img/diaporama/AmSud/diapo10/d1010.webp", "w": 2000, "h": 1125
             },
             "img2": {
                   "description": "Temps bof bof...",
-                  "url": "./img/diaporama/AmSud/diapo10/d102.jpg", "w": 2000, "h": 1125
+                  "url": "./img/diaporama/AmSud/diapo10/d102.webp", "w": 2000, "h": 1125
             },
             "img3": {
                   "description": "Front de mer de Guaruja",
-                  "url": "./img/diaporama/AmSud/diapo10/d103.jpg", "w": 2000, "h": 1125
+                  "url": "./img/diaporama/AmSud/diapo10/d103.webp", "w": 2000, "h": 1125
             },
             "img4": {
                   "description": "Petit marché local",
-                  "url": "./img/diaporama/AmSud/diapo10/d104.jpg", "w": 2000, "h": 1125
+                  "url": "./img/diaporama/AmSud/diapo10/d104.webp", "w": 2000, "h": 1125
             },
             "img5": {
                   "description": "Pasteis au marché",
-                  "url": "./img/diaporama/AmSud/diapo10/d105.jpg", "w": 2000, "h": 1125
+                  "url": "./img/diaporama/AmSud/diapo10/d105.webp", "w": 2000, "h": 1125
             },
             "img6": {
                   "description": "Vue avec temps moche",
-                  "url": "./img/diaporama/AmSud/diapo10/d106.jpg", "w": 2000, "h": 1125
+                  "url": "./img/diaporama/AmSud/diapo10/d106.webp", "w": 2000, "h": 1125
             },
             "img7": {
                   "description": "",
-                  "url": "./img/diaporama/AmSud/diapo10/d107.jpg", "w": 2000, "h": 1125
+                  "url": "./img/diaporama/AmSud/diapo10/d107.webp", "w": 2000, "h": 1125
             },
             "img8": {
                   "description": "Vue avec temps beau",
-                  "url": "./img/diaporama/AmSud/diapo10/d108.jpg", "w": 2000, "h": 1125
+                  "url": "./img/diaporama/AmSud/diapo10/d108.webp", "w": 2000, "h": 1125
             },
             "img9": {
                   "description": "",
-                  "url": "./img/diaporama/AmSud/diapo10/d109.jpg", "w": 2000, "h": 1125
+                  "url": "./img/diaporama/AmSud/diapo10/d109.webp", "w": 2000, "h": 1125
             }
       },
       "titre": "Guaruja"

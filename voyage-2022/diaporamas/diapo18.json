@@ -5,7 +5,7 @@
       "description": "Bienvenue à la cave"
     },
     "img2": {
-      "url": "./img/diaporama/Argentine/diapo18/d182.jpg", "w": 1500, "h": 2000,
+      "url": "./img/diaporama/Argentine/diapo18/d182.webp", "w": 1500, "h": 2000,
       "description": "A-fleurement"
     },
     "img3": {
@@ -13,23 +13,23 @@
       "description": "Une Bouche dans le cerro"
     },
     "img4": {
-      "url": "./img/diaporama/Argentine/diapo18/d184.jpg", "w": 2048, "h": 1536,
+      "url": "./img/diaporama/Argentine/diapo18/d184.webp", "w": 2048, "h": 1536,
       "description": ""
     },
     "img5": {
-      "url": "./img/diaporama/Argentine/diapo18/d185.jpg", "w": 2048, "h": 1536,
+      "url": "./img/diaporama/Argentine/diapo18/d185.webp", "w": 2048, "h": 1536,
       "description": "Vue sur Tilcara"
     },
     "img6": {
-      "url": "./img/diaporama/Argentine/diapo18/d186.jpg", "w": 2048, "h": 1536,
+      "url": "./img/diaporama/Argentine/diapo18/d186.webp", "w": 2048, "h": 1536,
       "description": ""
     },
     "img7": {
-      "url": "./img/diaporama/Argentine/diapo18/d187.jpg", "w": 1600, "h": 720,
+      "url": "./img/diaporama/Argentine/diapo18/d187.webp", "w": 1600, "h": 720,
       "description": "Dans le ventre de la Pachamama"
     },
     "img8": {
-      "url": "./img/diaporama/Argentine/diapo18/d188.jpg", "w": 1600, "h": 1200,
+      "url": "./img/diaporama/Argentine/diapo18/d188.webp", "w": 1600, "h": 1200,
       "description": "Contorsion"
     },
     "img9": {
@@ -37,27 +37,27 @@
       "description": ""
     },
     "img10": {
-      "url": "./img/diaporama/Argentine/diapo18/d1810.jpg", "w": 1200, "h": 1600,
+      "url": "./img/diaporama/Argentine/diapo18/d1810.webp", "w": 1200, "h": 1600,
       "description": "Voir la lumière"
     },
     "img11": {
-      "url": "./img/diaporama/Argentine/diapo18/d1811.jpg", "w": 1200, "h": 1600,
+      "url": "./img/diaporama/Argentine/diapo18/d1811.webp", "w": 1200, "h": 1600,
       "description": "Notre guide Celso"
     },
     "img12": {
-      "url": "./img/diaporama/Argentine/diapo18/d1812.jpg", "w": 2028, "h": 1352,
+      "url": "./img/diaporama/Argentine/diapo18/d1812.webp", "w": 2028, "h": 1352,
       "description": ""
     },
     "img13": {
-      "url": "./img/diaporama/Argentine/diapo18/d1813.jpg", "w": 1352, "h": 2028,
+      "url": "./img/diaporama/Argentine/diapo18/d1813.webp", "w": 1352, "h": 2028,
       "description": "Spéléologie"
     },
     "img14": {
-      "url": "./img/diaporama/Argentine/diapo18/d1814.jpg", "w": 1352, "h": 2028,
+      "url": "./img/diaporama/Argentine/diapo18/d1814.webp", "w": 1352, "h": 2028,
       "description": ""
     },
     "img15": {
-      "url": "./img/diaporama/Argentine/diapo18/d1815.jpg", "w": 1200, "h": 1600,
+      "url": "./img/diaporama/Argentine/diapo18/d1815.webp", "w": 1200, "h": 1600,
       "description": ""
     }
   },

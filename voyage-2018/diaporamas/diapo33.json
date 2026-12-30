@@ -4,43 +4,43 @@
       "images": {
             "img1": {
                   "description": "",
-                  "url": "./img/diaporama/US/diapo33/d331-min.jpg", "w": 2000, "h": 1125
+                  "url": "./img/diaporama/US/diapo33/d331-min.webp", "w": 2000, "h": 1125
             },
             "img10": {
                   "description": "",
-                  "url": "./img/diaporama/US/diapo33/d3310-min.jpg", "w": 2000, "h": 1500
+                  "url": "./img/diaporama/US/diapo33/d3310-min.webp", "w": 2000, "h": 1500
             },
             "img2": {
                   "description": "",
-                  "url": "./img/diaporama/US/diapo33/d332-min.jpg", "w": 1500, "h": 2000
+                  "url": "./img/diaporama/US/diapo33/d332-min.webp", "w": 1500, "h": 2000
             },
             "img3": {
                   "description": "",
-                  "url": "./img/diaporama/US/diapo33/d333-min.jpg", "w": 2000, "h": 1125
+                  "url": "./img/diaporama/US/diapo33/d333-min.webp", "w": 2000, "h": 1125
             },
             "img4": {
                   "description": "",
-                  "url": "./img/diaporama/US/diapo33/d334-min.jpg", "w": 1125, "h": 2000
+                  "url": "./img/diaporama/US/diapo33/d334-min.webp", "w": 1125, "h": 2000
             },
             "img5": {
                   "description": "",
-                  "url": "./img/diaporama/US/diapo33/d335-min.jpg", "w": 2000, "h": 1500
+                  "url": "./img/diaporama/US/diapo33/d335-min.webp", "w": 2000, "h": 1500
             },
             "img6": {
                   "description": "Un peu d'eau",
-                  "url": "./img/diaporama/US/diapo33/d336-min.jpg", "w": 2000, "h": 1500
+                  "url": "./img/diaporama/US/diapo33/d336-min.webp", "w": 2000, "h": 1500
             },
             "img7": {
                   "description": "",
-                  "url": "./img/diaporama/US/diapo33/d337-min.jpg", "w": 2000, "h": 1500
+                  "url": "./img/diaporama/US/diapo33/d337-min.webp", "w": 2000, "h": 1500
             },
             "img8": {
                   "description": "Vue sur Springdale, dans la vallée",
-                  "url": "./img/diaporama/US/diapo33/d338-min.jpg", "w": 2000, "h": 1500
+                  "url": "./img/diaporama/US/diapo33/d338-min.webp", "w": 2000, "h": 1500
             },
             "img9": {
                   "description": "",
-                  "url": "./img/diaporama/US/diapo33/d339-min.jpg", "w": 1500, "h": 2000
+                  "url": "./img/diaporama/US/diapo33/d339-min.webp", "w": 1500, "h": 2000
             }
       },
       "titre": "Zion"

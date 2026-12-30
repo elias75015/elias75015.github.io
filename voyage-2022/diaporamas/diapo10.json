@@ -1,35 +1,35 @@
 {
   "images": {
     "img1": {
-      "url": "./img/diaporama/Paraguay/diapo10/d101.jpg", "w": 1600, "h": 1200,
+      "url": "./img/diaporama/Paraguay/diapo10/d101.webp", "w": 1600, "h": 1200,
       "description": ""
     },
     "img2": {
-      "url": "./img/diaporama/Paraguay/diapo10/d102.jpg", "w": 1200, "h": 1600,
+      "url": "./img/diaporama/Paraguay/diapo10/d102.webp", "w": 1200, "h": 1600,
       "description": ""
     },
     "img3": {
-      "url": "./img/diaporama/Paraguay/diapo10/d103.jpg", "w": 1600, "h": 1200,
+      "url": "./img/diaporama/Paraguay/diapo10/d103.webp", "w": 1600, "h": 1200,
       "description": ""
     },
     "img4": {
-      "url": "./img/diaporama/Paraguay/diapo10/d104.jpg", "w": 1600, "h": 1200,
+      "url": "./img/diaporama/Paraguay/diapo10/d104.webp", "w": 1600, "h": 1200,
       "description": ""
     },
     "img5": {
-      "url": "./img/diaporama/Paraguay/diapo10/d105.jpg", "w": 1600, "h": 1200,
+      "url": "./img/diaporama/Paraguay/diapo10/d105.webp", "w": 1600, "h": 1200,
       "description": ""
     },
     "img6": {
-      "url": "./img/diaporama/Paraguay/diapo10/d106.jpg", "w": 1600, "h": 1200,
+      "url": "./img/diaporama/Paraguay/diapo10/d106.webp", "w": 1600, "h": 1200,
       "description": ""
     },
     "img7": {
-      "url": "./img/diaporama/Paraguay/diapo10/d107.jpg", "w": 1200, "h": 1600,
+      "url": "./img/diaporama/Paraguay/diapo10/d107.webp", "w": 1200, "h": 1600,
       "description": ""
     },
     "img8": {
-      "url": "./img/diaporama/Paraguay/diapo10/d108.jpg", "w": 1600, "h": 1200,
+      "url": "./img/diaporama/Paraguay/diapo10/d108.webp", "w": 1600, "h": 1200,
       "description": ""
     }
   },

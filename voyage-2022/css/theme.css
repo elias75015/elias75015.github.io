@@ -5,8 +5,8 @@
   --liste: #04244d; --liste-texte: #fff; --liste-trait: #7babd84d; --liste-survol: #0d3a72;
   --titre: 'Courier Prime', 'Courier New', monospace; --corps: 'Chivo', Arial, sans-serif;
 }
-#background1 { background-image: url("../img/backgroundIndex.jpg"); }
-#background2 { background-image: url("../img/backgroundIndex2.jpg"); }
-#background3 { background-image: url("../img/backgroundIndex3.jpg"); }
+#background1 { background-image: url("../img/backgroundIndex.webp"); }
+#background2 { background-image: url("../img/backgroundIndex2.webp"); }
+#background3 { background-image: url("../img/backgroundIndex3.webp"); }
 .recit { background: #04244d; }
-.liste { background-image: url("../img/americaSite.jpg"); }
+.liste { background-image: url("../img/americaSite.webp"); }

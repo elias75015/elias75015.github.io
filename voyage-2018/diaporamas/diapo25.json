@@ -4,35 +4,35 @@
       "images": {
             "img1": {
                   "description": "Rocket ",
-                  "url": "./img/diaporama/US/diapo25/d251.jpg", "w": 2000, "h": 1125
+                  "url": "./img/diaporama/US/diapo25/d251.webp", "w": 2000, "h": 1125
             },
             "img2": {
                   "description": "Iron Man",
-                  "url": "./img/diaporama/US/diapo25/d252.jpg", "w": 2000, "h": 1500
+                  "url": "./img/diaporama/US/diapo25/d252.webp", "w": 2000, "h": 1500
             },
             "img3": {
                   "description": "Simulateur spatial",
-                  "url": "./img/diaporama/US/diapo25/d253.jpg", "w": 1500, "h": 2000
+                  "url": "./img/diaporama/US/diapo25/d253.webp", "w": 1500, "h": 2000
             },
             "img4": {
                   "description": "Préparation de la collection spatiale printemps/été 2019",
-                  "url": "./img/diaporama/US/diapo25/d254.jpg", "w": 2000, "h": 1500
+                  "url": "./img/diaporama/US/diapo25/d254.webp", "w": 2000, "h": 1500
             },
             "img5": {
                   "description": "",
-                  "url": "./img/diaporama/US/diapo25/d255.jpg", "w": 1500, "h": 2000
+                  "url": "./img/diaporama/US/diapo25/d255.webp", "w": 1500, "h": 2000
             },
             "img6": {
                   "description": "Premier contact",
-                  "url": "./img/diaporama/US/diapo25/d256.jpg", "w": 2000, "h": 1125
+                  "url": "./img/diaporama/US/diapo25/d256.webp", "w": 2000, "h": 1125
             },
             "img7": {
                   "description": "",
-                  "url": "./img/diaporama/US/diapo25/d257.jpg", "w": 2000, "h": 1125
+                  "url": "./img/diaporama/US/diapo25/d257.webp", "w": 2000, "h": 1125
             },
             "img8": {
                   "description": "Supermarché latino",
-                  "url": "./img/diaporama/US/diapo25/d258.jpg", "w": 2000, "h": 1125
+                  "url": "./img/diaporama/US/diapo25/d258.webp", "w": 2000, "h": 1125
             }
       },
       "titre": "Houston"

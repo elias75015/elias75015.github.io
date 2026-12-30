@@ -1,7 +1,7 @@
 {
   "images": {
     "img1": {
-      "url": "./img/diaporama/Chili/diapo20/d201.jpg", "w": 2048, "h": 1536,
+      "url": "./img/diaporama/Chili/diapo20/d201.webp", "w": 2048, "h": 1536,
       "description": ""
     },
     "img2": {
@@ -9,7 +9,7 @@
       "description": ""
     },
     "img3": {
-      "url": "./img/diaporama/Chili/diapo20/d203.jpg", "w": 2000, "h": 1500,
+      "url": "./img/diaporama/Chili/diapo20/d203.webp", "w": 2000, "h": 1500,
       "description": "Poste frontière"
     },
     "img4": {
@@ -17,47 +17,47 @@
       "description": ""
     },
     "img5": {
-      "url": "./img/diaporama/Chili/diapo20/d205.jpg", "w": 2048, "h": 1536,
+      "url": "./img/diaporama/Chili/diapo20/d205.webp", "w": 2048, "h": 1536,
       "description": ""
     },
     "img6": {
-      "url": "./img/diaporama/Chili/diapo20/d206.jpg", "w": 2048, "h": 1536,
+      "url": "./img/diaporama/Chili/diapo20/d206.webp", "w": 2048, "h": 1536,
       "description": ""
     },
     "img7": {
-      "url": "./img/diaporama/Chili/diapo20/d207.jpg", "w": 2048, "h": 1536,
+      "url": "./img/diaporama/Chili/diapo20/d207.webp", "w": 2048, "h": 1536,
       "description": ""
     },
     "img8": {
-      "url": "./img/diaporama/Chili/diapo20/d208.jpg", "w": 2048, "h": 1536,
+      "url": "./img/diaporama/Chili/diapo20/d208.webp", "w": 2048, "h": 1536,
       "description": ""
     },
     "img9": {
-      "url": "./img/diaporama/Chili/diapo20/d209.jpg", "w": 2048, "h": 1536,
+      "url": "./img/diaporama/Chili/diapo20/d209.webp", "w": 2048, "h": 1536,
       "description": ""
     },
     "img10": {
-      "url": "./img/diaporama/Chili/diapo20/d2010.jpg", "w": 2048, "h": 1536,
+      "url": "./img/diaporama/Chili/diapo20/d2010.webp", "w": 2048, "h": 1536,
       "description": ""
     },
     "img11": {
-      "url": "./img/diaporama/Chili/diapo20/d2011.jpg", "w": 2048, "h": 1536,
+      "url": "./img/diaporama/Chili/diapo20/d2011.webp", "w": 2048, "h": 1536,
       "description": ""
     },
     "img12": {
-      "url": "./img/diaporama/Chili/diapo20/d2012.jpg", "w": 2048, "h": 1536,
+      "url": "./img/diaporama/Chili/diapo20/d2012.webp", "w": 2048, "h": 1536,
       "description": ""
     },
     "img13": {
-      "url": "./img/diaporama/Chili/diapo20/d2013.jpg", "w": 2048, "h": 1536,
+      "url": "./img/diaporama/Chili/diapo20/d2013.webp", "w": 2048, "h": 1536,
       "description": "On va par lama !"
     },
     "img14": {
-      "url": "./img/diaporama/Chili/diapo20/d2014.jpg", "w": 2048, "h": 1536,
+      "url": "./img/diaporama/Chili/diapo20/d2014.webp", "w": 2048, "h": 1536,
       "description": "Le Licancatur"
     },
     "img15": {
-      "url": "./img/diaporama/Chili/diapo20/d2015.jpg", "w": 2048, "h": 1536,
+      "url": "./img/diaporama/Chili/diapo20/d2015.webp", "w": 2048, "h": 1536,
       "description": ""
     }
   },

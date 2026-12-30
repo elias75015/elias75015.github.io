@@ -4,35 +4,35 @@
       "images": {
             "img1": {
                   "description": "",
-                  "url": "./img/diaporama/US/diapo31/d311-min.jpg", "w": 2000, "h": 1500
+                  "url": "./img/diaporama/US/diapo31/d311-min.webp", "w": 2000, "h": 1500
             },
             "img2": {
                   "description": "",
-                  "url": "./img/diaporama/US/diapo31/d312-min.jpg", "w": 2000, "h": 1500
+                  "url": "./img/diaporama/US/diapo31/d312-min.webp", "w": 2000, "h": 1500
             },
             "img3": {
                   "description": "",
-                  "url": "./img/diaporama/US/diapo31/d313-min.jpg", "w": 1125, "h": 2000
+                  "url": "./img/diaporama/US/diapo31/d313-min.webp", "w": 1125, "h": 2000
             },
             "img4": {
                   "description": "Les temples, ilots de roche",
-                  "url": "./img/diaporama/US/diapo31/d314-min.jpg", "w": 2000, "h": 1500
+                  "url": "./img/diaporama/US/diapo31/d314-min.webp", "w": 2000, "h": 1500
             },
             "img5": {
                   "description": "",
-                  "url": "./img/diaporama/US/diapo31/d315-min.jpg", "w": 2000, "h": 1125
+                  "url": "./img/diaporama/US/diapo31/d315-min.webp", "w": 2000, "h": 1125
             },
             "img6": {
                   "description": "",
-                  "url": "./img/diaporama/US/diapo31/d316-min.jpg", "w": 2000, "h": 1500
+                  "url": "./img/diaporama/US/diapo31/d316-min.webp", "w": 2000, "h": 1500
             },
             "img7": {
                   "description": "",
-                  "url": "./img/diaporama/US/diapo31/d317-min.jpg", "w": 2000, "h": 1500
+                  "url": "./img/diaporama/US/diapo31/d317-min.webp", "w": 2000, "h": 1500
             },
             "img8": {
                   "description": "",
-                  "url": "./img/diaporama/US/diapo31/d318-min.jpg", "w": 2000, "h": 1500
+                  "url": "./img/diaporama/US/diapo31/d318-min.webp", "w": 2000, "h": 1500
             }
       },
       "titre": "Grand Canyon"

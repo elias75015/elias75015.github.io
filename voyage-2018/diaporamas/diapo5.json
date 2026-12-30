@@ -4,39 +4,39 @@
       "images": {
             "img1": {
                   "description": "Tube de l'été (bus de Curitiba)",
-                  "url": "./img/diaporama/AmSud/diapo5/d51.jpg", "w": 2000, "h": 1125
+                  "url": "./img/diaporama/AmSud/diapo5/d51.webp", "w": 2000, "h": 1125
             },
             "img2": {
                   "description": "Jardin botanique de Curitiba",
-                  "url": "./img/diaporama/AmSud/diapo5/d52.jpg", "w": 2000, "h": 1125
+                  "url": "./img/diaporama/AmSud/diapo5/d52.webp", "w": 2000, "h": 1125
             },
             "img3": {
                   "description": "L'oasis au coeur de la ville",
-                  "url": "./img/diaporama/AmSud/diapo5/d53.jpg", "w": 2000, "h": 1125
+                  "url": "./img/diaporama/AmSud/diapo5/d53.webp", "w": 2000, "h": 1125
             },
             "img4": {
                   "description": "Un pont et de l'eau",
-                  "url": "./img/diaporama/AmSud/diapo5/d54.JPG", "w": 2000, "h": 1500
+                  "url": "./img/diaporama/AmSud/diapo5/d54.webp", "w": 2000, "h": 1500
             },
             "img5": {
                   "description": "Side-cars",
-                  "url": "./img/diaporama/AmSud/diapo5/d55.jpg", "w": 2000, "h": 1125
+                  "url": "./img/diaporama/AmSud/diapo5/d55.webp", "w": 2000, "h": 1125
             },
             "img6": {
                   "description": "Une des places de Curitiba",
-                  "url": "./img/diaporama/AmSud/diapo5/d56.jpg", "w": 2000, "h": 1125
+                  "url": "./img/diaporama/AmSud/diapo5/d56.webp", "w": 2000, "h": 1125
             },
             "img7": {
                   "description": "Avec Gabriel pour le match des bleus ! (Matuidi Ailier gauche ?!)",
-                  "url": "./img/diaporama/AmSud/diapo5/d57.jpg", "w": 2000, "h": 1125
+                  "url": "./img/diaporama/AmSud/diapo5/d57.webp", "w": 2000, "h": 1125
             },
             "img8": {
                   "description": "Plus vieille rue de Curitiba",
-                  "url": "./img/diaporama/AmSud/diapo5/d58.jpg", "w": 2000, "h": 1125
+                  "url": "./img/diaporama/AmSud/diapo5/d58.webp", "w": 2000, "h": 1125
             },
             "img9": {
                   "description": "Toucan cage",
-                  "url": "./img/diaporama/AmSud/diapo5/d59.jpg", "w": 2000, "h": 1125
+                  "url": "./img/diaporama/AmSud/diapo5/d59.webp", "w": 2000, "h": 1125
             }
       },
       "titre": "Curitiba"

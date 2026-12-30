@@ -4,35 +4,35 @@
       "images": {
             "img1": {
                   "description": "Churrascaria en famille",
-                  "url": "./img/diaporama/AmSud/diapo3/d31.JPG", "w": 2000, "h": 1500
+                  "url": "./img/diaporama/AmSud/diapo3/d31.webp", "w": 2000, "h": 1500
             },
             "img2": {
                   "description": "Danse traditionnelle des Gauchos",
-                  "url": "./img/diaporama/AmSud/diapo3/d32.JPG", "w": 2000, "h": 1500
+                  "url": "./img/diaporama/AmSud/diapo3/d32.webp", "w": 2000, "h": 1500
             },
             "img3": {
                   "description": "Clara capturant Porto-Alegre",
-                  "url": "./img/diaporama/AmSud/diapo3/d33.jpg", "w": 2000, "h": 1125
+                  "url": "./img/diaporama/AmSud/diapo3/d33.webp", "w": 2000, "h": 1125
             },
             "img4": {
                   "description": "Bong, le sage.",
-                  "url": "./img/diaporama/AmSud/diapo3/d34.jpg", "w": 2000, "h": 1125
+                  "url": "./img/diaporama/AmSud/diapo3/d34.webp", "w": 2000, "h": 1125
             },
             "img5": {
                   "description": "Une autre vue",
-                  "url": "./img/diaporama/AmSud/diapo3/d35.JPG", "w": 2000, "h": 1500
+                  "url": "./img/diaporama/AmSud/diapo3/d35.webp", "w": 2000, "h": 1500
             },
             "img6": {
                   "description": "Pedro et Kia, le plus jeune des deux chiens",
-                  "url": "./img/diaporama/AmSud/diapo3/d36.JPG", "w": 2000, "h": 1500
+                  "url": "./img/diaporama/AmSud/diapo3/d36.webp", "w": 2000, "h": 1500
             },
             "img7": {
                   "description": "Fin de journée sur Porto-Alegre",
-                  "url": "./img/diaporama/AmSud/diapo3/d37.JPG", "w": 2000, "h": 1500
+                  "url": "./img/diaporama/AmSud/diapo3/d37.webp", "w": 2000, "h": 1500
             },
             "img8": {
                   "description": "Clara sur de la samba",
-                  "url": "./img/diaporama/AmSud/diapo3/d38.jpg", "w": 1125, "h": 2000
+                  "url": "./img/diaporama/AmSud/diapo3/d38.webp", "w": 1125, "h": 2000
             }
       },
       "titre": "Porto Alegre"

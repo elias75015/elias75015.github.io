@@ -4,31 +4,31 @@
       "images": {
             "img1": {
                   "description": "Cathédrale de Sao Paulo",
-                  "url": "./img/diaporama/AmSud/diapo11/d111.jpg", "w": 1125, "h": 2000
+                  "url": "./img/diaporama/AmSud/diapo11/d111.webp", "w": 1125, "h": 2000
             },
             "img10": {
                   "description": "Quelques minutes avant le drame...",
-                  "url": "./img/diaporama/AmSud/diapo11/d1110.jpg", "w": 2000, "h": 1125
+                  "url": "./img/diaporama/AmSud/diapo11/d1110.webp", "w": 2000, "h": 1125
             },
             "img2": {
                   "description": "Mercado Municipal",
-                  "url": "./img/diaporama/AmSud/diapo11/d112.jpg", "w": 2000, "h": 1125
+                  "url": "./img/diaporama/AmSud/diapo11/d112.webp", "w": 2000, "h": 1125
             },
             "img3": {
                   "description": "",
-                  "url": "./img/diaporama/AmSud/diapo11/d113.jpg", "w": 2000, "h": 1125
+                  "url": "./img/diaporama/AmSud/diapo11/d113.webp", "w": 2000, "h": 1125
             },
             "img4": {
                   "description": "Vue sur la gare",
-                  "url": "./img/diaporama/AmSud/diapo11/d114.jpg", "w": 2000, "h": 1125
+                  "url": "./img/diaporama/AmSud/diapo11/d114.webp", "w": 2000, "h": 1125
             },
             "img5": {
                   "description": "",
-                  "url": "./img/diaporama/AmSud/diapo11/d115.jpg", "w": 2000, "h": 1125
+                  "url": "./img/diaporama/AmSud/diapo11/d115.webp", "w": 2000, "h": 1125
             },
             "img6": {
                   "description": "Le roi Pelé",
-                  "url": "./img/diaporama/AmSud/diapo11/d116.jpg", "w": 1125, "h": 2000
+                  "url": "./img/diaporama/AmSud/diapo11/d116.webp", "w": 1125, "h": 2000
             },
             "img7": {
                   "description": "Parc Ibirapuera",
@@ -36,11 +36,11 @@
             },
             "img8": {
                   "description": "Parc Ibirapuera",
-                  "url": "./img/diaporama/AmSud/diapo11/d118.jpg", "w": 2000, "h": 1125
+                  "url": "./img/diaporama/AmSud/diapo11/d118.webp", "w": 2000, "h": 1125
             },
             "img9": {
                   "description": "",
-                  "url": "./img/diaporama/AmSud/diapo11/d119.jpg", "w": 1125, "h": 2000
+                  "url": "./img/diaporama/AmSud/diapo11/d119.webp", "w": 1125, "h": 2000
             }
       },
       "titre": "Sao Paulo"

@@ -1,39 +1,39 @@
 {
   "images": {
     "img1": {
-      "url": "./img/diaporama/Bresil/diapo8/d81.jpg", "w": 2000, "h": 1500,
+      "url": "./img/diaporama/Bresil/diapo8/d81.webp", "w": 2000, "h": 1500,
       "description": "Gare routiere"
     },
     "img2": {
-      "url": "./img/diaporama/Bresil/diapo8/d82.jpg", "w": 2000, "h": 1500,
+      "url": "./img/diaporama/Bresil/diapo8/d82.webp", "w": 2000, "h": 1500,
       "description": "Vers le jardin du Luxembourg"
     },
     "img3": {
-      "url": "./img/diaporama/Bresil/diapo8/d83.jpg", "w": 2000, "h": 1500,
+      "url": "./img/diaporama/Bresil/diapo8/d83.webp", "w": 2000, "h": 1500,
       "description": "Pour se faire floquer...sa voiture"
     },
     "img4": {
-      "url": "./img/diaporama/Bresil/diapo8/d84.jpg", "w": 1500, "h": 2000,
+      "url": "./img/diaporama/Bresil/diapo8/d84.webp", "w": 1500, "h": 2000,
       "description": "Le rayonnement du cinema francais"
     },
     "img5": {
-      "url": "./img/diaporama/Bresil/diapo8/d85.jpg", "w": 2000, "h": 1500,
+      "url": "./img/diaporama/Bresil/diapo8/d85.webp", "w": 2000, "h": 1500,
       "description": "Carrefour au Bresil"
     },
     "img6": {
-      "url": "./img/diaporama/Bresil/diapo8/d86.jpg", "w": 1500, "h": 2000,
+      "url": "./img/diaporama/Bresil/diapo8/d86.webp", "w": 1500, "h": 2000,
       "description": "Encore un peu de France"
     },
     "img7": {
-      "url": "./img/diaporama/Bresil/diapo8/d87.jpg", "w": 2000, "h": 1500,
+      "url": "./img/diaporama/Bresil/diapo8/d87.webp", "w": 2000, "h": 1500,
       "description": "L'OM sur le grand terrain"
     },
     "img8": {
-      "url": "./img/diaporama/Bresil/diapo8/d88.jpg", "w": 2000, "h": 1500,
+      "url": "./img/diaporama/Bresil/diapo8/d88.webp", "w": 2000, "h": 1500,
       "description": "L'attaque des clowns"
     },
     "img9": {
-      "url": "./img/diaporama/Bresil/diapo8/d89.jpg", "w": 2000, "h": 1500,
+      "url": "./img/diaporama/Bresil/diapo8/d89.webp", "w": 2000, "h": 1500,
       "description": "ClaRaoni"
     }
   },

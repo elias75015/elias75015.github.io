@@ -319,7 +319,7 @@
   }
 
   async function reglages() {
-    titreHaut('Réglages', '#'); const r = {titre: contenu.titre, intro: contenu.intro, visible: contenu.visible, traduire: contenu.traduire !== false, couverture: contenu.couverture, neuve: null}, vue = el('div'), PLACE = 190e6;
+    titreHaut('Réglages', '#'); const r = {titre: contenu.titre, intro: contenu.intro, visible: contenu.visible, traduire: contenu.traduire !== false, couverture: contenu.couverture, neuve: null}, vue = el('div'), PLACE = 370e6;
     const montrer = () => vue.replaceChildren(r.neuve ? image(r.neuve) : r.couverture ? image({url: r.couverture}) : el('p', {className: 'note', textContent: 'Le dessin du blog, tant que tu n’as pas choisi de photo.'})); montrer(); vue.className = 'bloc';
     bas(el('p', {textContent: 'Ces réglages changent le blog pour tout le monde.'}), bouton('Enregistrer', async () => {
       if (occupe) return; if (!GH.cle()) { location.hash = '#cle'; return; } occupe = true; const v = voile('Enregistrement');

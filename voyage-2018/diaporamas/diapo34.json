@@ -4,39 +4,39 @@
       "images": {
             "img1": {
                   "description": "",
-                  "url": "./img/diaporama/US/diapo34/d341-min.jpg", "w": 2000, "h": 1125
+                  "url": "./img/diaporama/US/diapo34/d341-min.webp", "w": 2000, "h": 1125
             },
             "img2": {
                   "description": "",
-                  "url": "./img/diaporama/US/diapo34/d342-min.jpg", "w": 2000, "h": 1125
+                  "url": "./img/diaporama/US/diapo34/d342-min.webp", "w": 2000, "h": 1125
             },
             "img3": {
                   "description": "",
-                  "url": "./img/diaporama/US/diapo34/d343-min.jpg", "w": 2000, "h": 1125
+                  "url": "./img/diaporama/US/diapo34/d343-min.webp", "w": 2000, "h": 1125
             },
             "img4": {
                   "description": "",
-                  "url": "./img/diaporama/US/diapo34/d344-min.jpg", "w": 2000, "h": 1500
+                  "url": "./img/diaporama/US/diapo34/d344-min.webp", "w": 2000, "h": 1500
             },
             "img5": {
                   "description": "",
-                  "url": "./img/diaporama/US/diapo34/d345-min.jpg", "w": 2000, "h": 1500
+                  "url": "./img/diaporama/US/diapo34/d345-min.webp", "w": 2000, "h": 1500
             },
             "img6": {
                   "description": "Petroglyphes",
-                  "url": "./img/diaporama/US/diapo34/d346-min.jpg", "w": 2000, "h": 1500
+                  "url": "./img/diaporama/US/diapo34/d346-min.webp", "w": 2000, "h": 1500
             },
             "img7": {
                   "description": "",
-                  "url": "./img/diaporama/US/diapo34/d347-min.jpg", "w": 2000, "h": 1500
+                  "url": "./img/diaporama/US/diapo34/d347-min.webp", "w": 2000, "h": 1500
             },
             "img8": {
                   "description": "Au coucher de soleil",
-                  "url": "./img/diaporama/US/diapo34/d348-min.jpg", "w": 2000, "h": 1500
+                  "url": "./img/diaporama/US/diapo34/d348-min.webp", "w": 2000, "h": 1500
             },
             "img9": {
                   "description": "",
-                  "url": "./img/diaporama/US/diapo34/d349-min.jpg", "w": 2000, "h": 1500
+                  "url": "./img/diaporama/US/diapo34/d349-min.webp", "w": 2000, "h": 1500
             }
       },
       "titre": "Valley of Fire"

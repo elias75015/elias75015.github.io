@@ -1,23 +1,23 @@
 {
   "images": {
     "img1": {
-      "url": "./img/diaporama/Argentine/diapo16/d161.jpg", "w": 2048, "h": 1536,
+      "url": "./img/diaporama/Argentine/diapo16/d161.webp", "w": 2048, "h": 1536,
       "description": "Couleurs de l'au-delà"
     },
     "img2": {
-      "url": "./img/diaporama/Argentine/diapo16/d162.jpg", "w": 2048, "h": 1536,
+      "url": "./img/diaporama/Argentine/diapo16/d162.webp", "w": 2048, "h": 1536,
       "description": "Tropique du Capricorne"
     },
     "img3": {
-      "url": "./img/diaporama/Argentine/diapo16/d163.jpg", "w": 1600, "h": 1200,
+      "url": "./img/diaporama/Argentine/diapo16/d163.webp", "w": 1600, "h": 1200,
       "description": "A l'assaut des Señoritas"
     },
     "img4": {
-      "url": "./img/diaporama/Argentine/diapo16/d164.jpg", "w": 2048, "h": 1536,
+      "url": "./img/diaporama/Argentine/diapo16/d164.webp", "w": 2048, "h": 1536,
       "description": "Pacheta, pour honorer la Pachamama"
     },
     "img5": {
-      "url": "./img/diaporama/Argentine/diapo16/d165.jpg", "w": 1200, "h": 1600,
+      "url": "./img/diaporama/Argentine/diapo16/d165.webp", "w": 1200, "h": 1600,
       "description": "Canyon"
     },
     "img6": {
@@ -25,39 +25,39 @@
       "description": "Bois de cactus"
     },
     "img7": {
-      "url": "./img/diaporama/Argentine/diapo16/d167.jpg", "w": 1536, "h": 2048,
+      "url": "./img/diaporama/Argentine/diapo16/d167.webp", "w": 1536, "h": 2048,
       "description": ""
     },
     "img8": {
-      "url": "./img/diaporama/Argentine/diapo16/d168.jpg", "w": 2048, "h": 1536,
+      "url": "./img/diaporama/Argentine/diapo16/d168.webp", "w": 2048, "h": 1536,
       "description": "Vue sur la vallée"
     },
     "img9": {
-      "url": "./img/diaporama/Argentine/diapo16/d169.jpg", "w": 2048, "h": 1536,
+      "url": "./img/diaporama/Argentine/diapo16/d169.webp", "w": 2048, "h": 1536,
       "description": ""
     },
     "img10": {
-      "url": "./img/diaporama/Argentine/diapo16/d1610.jpg", "w": 1600, "h": 1200,
+      "url": "./img/diaporama/Argentine/diapo16/d1610.webp", "w": 1600, "h": 1200,
       "description": "De loin"
     },
     "img11": {
-      "url": "./img/diaporama/Argentine/diapo16/d1611.jpg", "w": 2048, "h": 1536,
+      "url": "./img/diaporama/Argentine/diapo16/d1611.webp", "w": 2048, "h": 1536,
       "description": "De moins loin"
     },
     "img12": {
-      "url": "./img/diaporama/Argentine/diapo16/d1612.jpg", "w": 2048, "h": 1536,
+      "url": "./img/diaporama/Argentine/diapo16/d1612.webp", "w": 2048, "h": 1536,
       "description": "De près"
     },
     "img13": {
-      "url": "./img/diaporama/Argentine/diapo16/d1613.jpg", "w": 1536, "h": 2048,
+      "url": "./img/diaporama/Argentine/diapo16/d1613.webp", "w": 1536, "h": 2048,
       "description": "Dans la faille"
     },
     "img14": {
-      "url": "./img/diaporama/Argentine/diapo16/d1614.jpg", "w": 1536, "h": 2048,
+      "url": "./img/diaporama/Argentine/diapo16/d1614.webp", "w": 1536, "h": 2048,
       "description": ""
     },
     "img15": {
-      "url": "./img/diaporama/Argentine/diapo16/d1615.jpg", "w": 2048, "h": 1536,
+      "url": "./img/diaporama/Argentine/diapo16/d1615.webp", "w": 2048, "h": 1536,
       "description": ""
     }
   },

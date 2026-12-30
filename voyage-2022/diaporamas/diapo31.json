@@ -1,51 +1,51 @@
 {
   "images": {
     "img1": {
-      "url": "./img/diaporama/Argentine/diapo31/d311.jpg", "w": 1600, "h": 1200,
+      "url": "./img/diaporama/Argentine/diapo31/d311.webp", "w": 1600, "h": 1200,
       "description": ""
     },
     "img2": {
-      "url": "./img/diaporama/Argentine/diapo31/d312.jpg", "w": 1600, "h": 1200,
+      "url": "./img/diaporama/Argentine/diapo31/d312.webp", "w": 1600, "h": 1200,
       "description": ""
     },
     "img3": {
-      "url": "./img/diaporama/Argentine/diapo31/d313.jpg", "w": 2048, "h": 1536,
+      "url": "./img/diaporama/Argentine/diapo31/d313.webp", "w": 2048, "h": 1536,
       "description": ""
     },
     "img4": {
-      "url": "./img/diaporama/Argentine/diapo31/d314.jpg", "w": 1600, "h": 1200,
+      "url": "./img/diaporama/Argentine/diapo31/d314.webp", "w": 1600, "h": 1200,
       "description": "Alpes d'Huez ?"
     },
     "img5": {
-      "url": "./img/diaporama/Argentine/diapo31/d315.jpg", "w": 2048, "h": 1536,
+      "url": "./img/diaporama/Argentine/diapo31/d315.webp", "w": 2048, "h": 1536,
       "description": "Chao Chile !"
     },
     "img6": {
-      "url": "./img/diaporama/Argentine/diapo31/d316.jpg", "w": 1600, "h": 1200,
+      "url": "./img/diaporama/Argentine/diapo31/d316.webp", "w": 1600, "h": 1200,
       "description": ""
     },
     "img7": {
-      "url": "./img/diaporama/Argentine/diapo31/d317.jpg", "w": 2048, "h": 1536,
+      "url": "./img/diaporama/Argentine/diapo31/d317.webp", "w": 2048, "h": 1536,
       "description": ""
     },
     "img8": {
-      "url": "./img/diaporama/Argentine/diapo31/d318.jpg", "w": 1600, "h": 1200,
+      "url": "./img/diaporama/Argentine/diapo31/d318.webp", "w": 1600, "h": 1200,
       "description": ""
     },
     "img9": {
-      "url": "./img/diaporama/Argentine/diapo31/d319.jpg", "w": 1600, "h": 1200,
+      "url": "./img/diaporama/Argentine/diapo31/d319.webp", "w": 1600, "h": 1200,
       "description": ""
     },
     "img10": {
-      "url": "./img/diaporama/Argentine/diapo31/d3110.jpg", "w": 2048, "h": 1536,
+      "url": "./img/diaporama/Argentine/diapo31/d3110.webp", "w": 2048, "h": 1536,
       "description": "Pont ferroviaire suspendu"
     },
     "img11": {
-      "url": "./img/diaporama/Argentine/diapo31/d3111.jpg", "w": 2048, "h": 1536,
+      "url": "./img/diaporama/Argentine/diapo31/d3111.webp", "w": 2048, "h": 1536,
       "description": "Ligne de train désaffectée depuis 1984"
     },
     "img12": {
-      "url": "./img/diaporama/Argentine/diapo31/d3112.jpg", "w": 2048, "h": 1536,
+      "url": "./img/diaporama/Argentine/diapo31/d3112.webp", "w": 2048, "h": 1536,
       "description": ""
     }
   },

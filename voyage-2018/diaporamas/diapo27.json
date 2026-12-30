@@ -4,43 +4,43 @@
       "images": {
             "img1": {
                   "description": "Puits de...puits de quoi ?",
-                  "url": "./img/diaporama/US/diapo27/d271.jpg", "w": 2000, "h": 1500
+                  "url": "./img/diaporama/US/diapo27/d271.webp", "w": 2000, "h": 1500
             },
             "img10": {
                   "description": "Ranch sur une belle route du Colorado.",
-                  "url": "./img/diaporama/US/diapo27/d2710.jpg", "w": 2000, "h": 1500
+                  "url": "./img/diaporama/US/diapo27/d2710.webp", "w": 2000, "h": 1500
             },
             "img2": {
                   "description": "Santa Fe",
-                  "url": "./img/diaporama/US/diapo27/d272.jpg", "w": 2000, "h": 1125
+                  "url": "./img/diaporama/US/diapo27/d272.webp", "w": 2000, "h": 1125
             },
             "img3": {
                   "description": "",
-                  "url": "./img/diaporama/US/diapo27/d273.jpg", "w": 2000, "h": 1125
+                  "url": "./img/diaporama/US/diapo27/d273.webp", "w": 2000, "h": 1125
             },
             "img4": {
                   "description": "Les écussons des familles historiques de la ville",
-                  "url": "./img/diaporama/US/diapo27/d274.jpg", "w": 2000, "h": 1125
+                  "url": "./img/diaporama/US/diapo27/d274.webp", "w": 2000, "h": 1125
             },
             "img5": {
                   "description": "Escudo de los Gonzalez !",
-                  "url": "./img/diaporama/US/diapo27/d275.jpg", "w": 2000, "h": 1500
+                  "url": "./img/diaporama/US/diapo27/d275.webp", "w": 2000, "h": 1500
             },
             "img6": {
                   "description": "",
-                  "url": "./img/diaporama/US/diapo27/d276.jpg", "w": 2000, "h": 1500
+                  "url": "./img/diaporama/US/diapo27/d276.webp", "w": 2000, "h": 1500
             },
             "img7": {
                   "description": "",
-                  "url": "./img/diaporama/US/diapo27/d277.jpg", "w": 2000, "h": 1500
+                  "url": "./img/diaporama/US/diapo27/d277.webp", "w": 2000, "h": 1500
             },
             "img8": {
                   "description": "",
-                  "url": "./img/diaporama/US/diapo27/d278.jpg", "w": 2000, "h": 1500
+                  "url": "./img/diaporama/US/diapo27/d278.webp", "w": 2000, "h": 1500
             },
             "img9": {
                   "description": "",
-                  "url": "./img/diaporama/US/diapo27/d279.jpg", "w": 2000, "h": 1500
+                  "url": "./img/diaporama/US/diapo27/d279.webp", "w": 2000, "h": 1500
             }
       },
       "titre": "Santa Fe"

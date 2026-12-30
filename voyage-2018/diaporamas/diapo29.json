@@ -4,39 +4,39 @@
       "images": {
             "img1": {
                   "description": "Dans tous nos Etats",
-                  "url": "./img/diaporama/US/diapo29/d291-min.jpg", "w": 1125, "h": 2000
+                  "url": "./img/diaporama/US/diapo29/d291-min.webp", "w": 1125, "h": 2000
             },
             "img2": {
                   "description": "Monument Valley",
-                  "url": "./img/diaporama/US/diapo29/d292-min.jpg", "w": 2000, "h": 1125
+                  "url": "./img/diaporama/US/diapo29/d292-min.webp", "w": 2000, "h": 1125
             },
             "img3": {
                   "description": "",
-                  "url": "./img/diaporama/US/diapo29/d293-min.jpg", "w": 2000, "h": 1500
+                  "url": "./img/diaporama/US/diapo29/d293-min.webp", "w": 2000, "h": 1500
             },
             "img4": {
                   "description": "",
-                  "url": "./img/diaporama/US/diapo29/d294-min.jpg", "w": 2000, "h": 1500
+                  "url": "./img/diaporama/US/diapo29/d294-min.webp", "w": 2000, "h": 1500
             },
             "img5": {
                   "description": "",
-                  "url": "./img/diaporama/US/diapo29/d295-min.jpg", "w": 2000, "h": 1500
+                  "url": "./img/diaporama/US/diapo29/d295-min.webp", "w": 2000, "h": 1500
             },
             "img6": {
                   "description": "A la recherche d'indiens",
-                  "url": "./img/diaporama/US/diapo29/d296-min.jpg", "w": 2000, "h": 1500
+                  "url": "./img/diaporama/US/diapo29/d296-min.webp", "w": 2000, "h": 1500
             },
             "img7": {
                   "description": "",
-                  "url": "./img/diaporama/US/diapo29/d297-min.jpg", "w": 2000, "h": 1500
+                  "url": "./img/diaporama/US/diapo29/d297-min.webp", "w": 2000, "h": 1500
             },
             "img8": {
                   "description": "",
-                  "url": "./img/diaporama/US/diapo29/d298-min.jpg", "w": 2000, "h": 1500
+                  "url": "./img/diaporama/US/diapo29/d298-min.webp", "w": 2000, "h": 1500
             },
             "img9": {
                   "description": "",
-                  "url": "./img/diaporama/US/diapo29/d299-min.jpg", "w": 2000, "h": 1500
+                  "url": "./img/diaporama/US/diapo29/d299-min.webp", "w": 2000, "h": 1500
             }
       },
       "titre": "Monument Valley"

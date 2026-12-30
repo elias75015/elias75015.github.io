@@ -4,47 +4,47 @@
       "images": {
             "img1": {
                   "description": "Avec Clara",
-                  "url": "./img/diaporama/US/diapo32/d321-min.jpg", "w": 2000, "h": 1125
+                  "url": "./img/diaporama/US/diapo32/d321-min.webp", "w": 2000, "h": 1125
             },
             "img10": {
                   "description": "Oups..",
-                  "url": "./img/diaporama/US/diapo32/d3210-min.jpg", "w": 2000, "h": 1500
+                  "url": "./img/diaporama/US/diapo32/d3210-min.webp", "w": 2000, "h": 1500
             },
             "img11": {
                   "description": "",
-                  "url": "./img/diaporama/US/diapo32/d3211-min.jpg", "w": 2000, "h": 1125
+                  "url": "./img/diaporama/US/diapo32/d3211-min.webp", "w": 2000, "h": 1125
             },
             "img2": {
                   "description": "Sans Clara",
-                  "url": "./img/diaporama/US/diapo32/d322-min.jpg", "w": 2000, "h": 1500
+                  "url": "./img/diaporama/US/diapo32/d322-min.webp", "w": 2000, "h": 1500
             },
             "img3": {
                   "description": "Duel au sommet",
-                  "url": "./img/diaporama/US/diapo32/d323-min.jpg", "w": 2000, "h": 1125
+                  "url": "./img/diaporama/US/diapo32/d323-min.webp", "w": 2000, "h": 1125
             },
             "img4": {
                   "description": "",
-                  "url": "./img/diaporama/US/diapo32/d324-min.jpg", "w": 2000, "h": 1125
+                  "url": "./img/diaporama/US/diapo32/d324-min.webp", "w": 2000, "h": 1125
             },
             "img5": {
                   "description": "",
-                  "url": "./img/diaporama/US/diapo32/d325-min.jpg", "w": 2000, "h": 1500
+                  "url": "./img/diaporama/US/diapo32/d325-min.webp", "w": 2000, "h": 1500
             },
             "img6": {
                   "description": "",
-                  "url": "./img/diaporama/US/diapo32/d326-min.jpg", "w": 2000, "h": 1125
+                  "url": "./img/diaporama/US/diapo32/d326-min.webp", "w": 2000, "h": 1125
             },
             "img7": {
                   "description": "",
-                  "url": "./img/diaporama/US/diapo32/d327-min.jpg", "w": 2000, "h": 1125
+                  "url": "./img/diaporama/US/diapo32/d327-min.webp", "w": 2000, "h": 1125
             },
             "img8": {
                   "description": "",
-                  "url": "./img/diaporama/US/diapo32/d328-min.jpg", "w": 2000, "h": 1500
+                  "url": "./img/diaporama/US/diapo32/d328-min.webp", "w": 2000, "h": 1500
             },
             "img9": {
                   "description": "",
-                  "url": "./img/diaporama/US/diapo32/d329-min.jpg", "w": 2000, "h": 1125
+                  "url": "./img/diaporama/US/diapo32/d329-min.webp", "w": 2000, "h": 1125
             }
       },
       "titre": "Bryce Canyon"

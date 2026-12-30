@@ -1,71 +1,71 @@
 {
   "images": {
     "img1": {
-      "url": "./img/diaporama/Chili/diapo24/d241.jpg", "w": 1600, "h": 1200,
+      "url": "./img/diaporama/Chili/diapo24/d241.webp", "w": 1600, "h": 1200,
       "description": "Une belle ligne droite"
     },
     "img2": {
-      "url": "./img/diaporama/Chili/diapo24/d242.jpg", "w": 1200, "h": 1600,
+      "url": "./img/diaporama/Chili/diapo24/d242.webp", "w": 1200, "h": 1600,
       "description": "Route de l'Inca X tropique du Capricorne "
     },
     "img3": {
-      "url": "./img/diaporama/Chili/diapo24/d243.jpg", "w": 1600, "h": 1200,
+      "url": "./img/diaporama/Chili/diapo24/d243.webp", "w": 1600, "h": 1200,
       "description": "Salar au loin"
     },
     "img4": {
-      "url": "./img/diaporama/Chili/diapo24/d244.jpg", "w": 1600, "h": 1200,
+      "url": "./img/diaporama/Chili/diapo24/d244.webp", "w": 1600, "h": 1200,
       "description": "Salar moins loin"
     },
     "img5": {
-      "url": "./img/diaporama/Chili/diapo24/d245.jpg", "w": 1600, "h": 1200,
+      "url": "./img/diaporama/Chili/diapo24/d245.webp", "w": 1600, "h": 1200,
       "description": "Piedras rojas"
     },
     "img6": {
-      "url": "./img/diaporama/Chili/diapo24/d246.jpg", "w": 2048, "h": 1536,
+      "url": "./img/diaporama/Chili/diapo24/d246.webp", "w": 2048, "h": 1536,
       "description": "Tant de couleurs !"
     },
     "img7": {
-      "url": "./img/diaporama/Chili/diapo24/d247.jpg", "w": 2048, "h": 1536,
+      "url": "./img/diaporama/Chili/diapo24/d247.webp", "w": 2048, "h": 1536,
       "description": ""
     },
     "img8": {
-      "url": "./img/diaporama/Chili/diapo24/d248.jpg", "w": 1600, "h": 1200,
+      "url": "./img/diaporama/Chili/diapo24/d248.webp", "w": 1600, "h": 1200,
       "description": "Par la c'est interdit"
     },
     "img9": {
-      "url": "./img/diaporama/Chili/diapo24/d249.jpg", "w": 1600, "h": 1200,
+      "url": "./img/diaporama/Chili/diapo24/d249.webp", "w": 1600, "h": 1200,
       "description": ""
     },
     "img10": {
-      "url": "./img/diaporama/Chili/diapo24/d2410.jpg", "w": 2048, "h": 1536,
+      "url": "./img/diaporama/Chili/diapo24/d2410.webp", "w": 2048, "h": 1536,
       "description": ""
     },
     "img11": {
-      "url": "./img/diaporama/Chili/diapo24/d2411.jpg", "w": 2048, "h": 1536,
+      "url": "./img/diaporama/Chili/diapo24/d2411.webp", "w": 2048, "h": 1536,
       "description": ""
     },
     "img12": {
-      "url": "./img/diaporama/Chili/diapo24/d2412.jpg", "w": 2048, "h": 1536,
+      "url": "./img/diaporama/Chili/diapo24/d2412.webp", "w": 2048, "h": 1536,
       "description": ""
     },
     "img13": {
-      "url": "./img/diaporama/Chili/diapo24/d2413.jpg", "w": 1600, "h": 1200,
+      "url": "./img/diaporama/Chili/diapo24/d2413.webp", "w": 1600, "h": 1200,
       "description": "Lagune Miscanti"
     },
     "img14": {
-      "url": "./img/diaporama/Chili/diapo24/d2414.jpg", "w": 2048, "h": 1536,
+      "url": "./img/diaporama/Chili/diapo24/d2414.webp", "w": 2048, "h": 1536,
       "description": "Lagune Miñiques"
     },
     "img15": {
-      "url": "./img/diaporama/Chili/diapo24/d2415.jpg", "w": 1600, "h": 1200,
+      "url": "./img/diaporama/Chili/diapo24/d2415.webp", "w": 1600, "h": 1200,
       "description": ""
     },
     "img16": {
-      "url": "./img/diaporama/Chili/diapo24/d2416.jpg", "w": 2048, "h": 1536,
+      "url": "./img/diaporama/Chili/diapo24/d2416.webp", "w": 2048, "h": 1536,
       "description": "La mer ?"
     },
     "img17": {
-      "url": "./img/diaporama/Chili/diapo24/d2417.jpg", "w": 1600, "h": 1200,
+      "url": "./img/diaporama/Chili/diapo24/d2417.webp", "w": 1600, "h": 1200,
       "description": "La direction est claire"
     },
     "img18": {
@@ -73,11 +73,11 @@
       "description": "Toujours des salars"
     },
     "img19": {
-      "url": "./img/diaporama/Chili/diapo24/d2419.jpg", "w": 2048, "h": 1536,
+      "url": "./img/diaporama/Chili/diapo24/d2419.webp", "w": 2048, "h": 1536,
       "description": "Flamands chiliens du Chili"
     },
     "img20": {
-      "url": "./img/diaporama/Chili/diapo24/d2420.jpg", "w": 2048, "h": 1536,
+      "url": "./img/diaporama/Chili/diapo24/d2420.webp", "w": 2048, "h": 1536,
       "description": "Il est ou le renard ?"
     }
   },

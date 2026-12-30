@@ -4,35 +4,35 @@
       "images": {
             "img1": {
                   "description": "Les rues de Paraty",
-                  "url": "./img/diaporama/AmSud/diapo12/d121.JPG", "w": 2000, "h": 1500
+                  "url": "./img/diaporama/AmSud/diapo12/d121.webp", "w": 2000, "h": 1500
             },
             "img2": {
                   "description": "Le sauveteur acrobate de la cascade Tobogá",
-                  "url": "./img/diaporama/AmSud/diapo12/d122.jpg", "w": 2000, "h": 1125
+                  "url": "./img/diaporama/AmSud/diapo12/d122.webp", "w": 2000, "h": 1125
             },
             "img3": {
                   "description": "",
-                  "url": "./img/diaporama/AmSud/diapo12/d123.JPG", "w": 2000, "h": 1500
+                  "url": "./img/diaporama/AmSud/diapo12/d123.webp", "w": 2000, "h": 1500
             },
             "img4": {
                   "description": "Les rues de Paraty",
-                  "url": "./img/diaporama/AmSud/diapo12/d124.JPG", "w": 2000, "h": 1500
+                  "url": "./img/diaporama/AmSud/diapo12/d124.webp", "w": 2000, "h": 1500
             },
             "img5": {
                   "description": "L'éclairage public décoré",
-                  "url": "./img/diaporama/AmSud/diapo12/d125.JPG", "w": 2000, "h": 1500
+                  "url": "./img/diaporama/AmSud/diapo12/d125.webp", "w": 2000, "h": 1500
             },
             "img6": {
                   "description": "",
-                  "url": "./img/diaporama/AmSud/diapo12/d126.JPG", "w": 2000, "h": 1500
+                  "url": "./img/diaporama/AmSud/diapo12/d126.webp", "w": 2000, "h": 1500
             },
             "img7": {
                   "description": "Les collines verdoyantes de mata atlantica",
-                  "url": "./img/diaporama/AmSud/diapo12/d127.JPG", "w": 2000, "h": 1500
+                  "url": "./img/diaporama/AmSud/diapo12/d127.webp", "w": 2000, "h": 1500
             },
             "img8": {
                   "description": "",
-                  "url": "./img/diaporama/AmSud/diapo12/d128.JPG", "w": 2000, "h": 1500
+                  "url": "./img/diaporama/AmSud/diapo12/d128.webp", "w": 2000, "h": 1500
             }
       },
       "titre": "Paraty"
