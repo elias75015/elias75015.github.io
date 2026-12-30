@@ -10,7 +10,7 @@ self.addEventListener('fetch',e=>{const q=e.request,u=new URL(q.url),P=self.regi
   e.respondWith((async()=>{const copie=()=>caches.match(cle,{cacheName:COPIE});
     try{const r=await Promise.race([reseau,new Promise(ok=>setTimeout(ok,6000))]);return r&&r.ok?r:await copie()||r||await reseau}catch(x){const c=await copie();if(c)return c;throw x}})())});
 self.addEventListener('push',e=>{let d={};try{d=e.data.json()}catch{}
-  e.waitUntil(self.registration.showNotification('Globegrotters',{body:String(d.b||'').slice(0,200),icon:'icone.png',tag:'gg-'+(d.g||''),renotify:true,data:{g:d.g,r:d.r}}))});
+  e.waitUntil(self.registration.showNotification('Globetrotters',{body:String(d.b||'').slice(0,200),icon:'icone.png',tag:'gg-'+(d.g||''),renotify:true,data:{g:d.g,r:d.r}}))});
 self.addEventListener('notificationclick',e=>{e.notification.close();const d=e.notification.data||{},u='./#p='+encodeURIComponent(d.g||'')+'&r='+(+d.r||0);
   e.waitUntil(self.clients.matchAll({type:'window',includeUncontrolled:true}).then(async L=>{const c=L.find(c=>c.url.startsWith(self.registration.scope));
     if(c){c.postMessage({p:d.g,r:+d.r||0});try{return await c.focus()}catch{}}return self.clients.openWindow(u)}))});
