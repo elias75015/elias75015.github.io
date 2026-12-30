@@ -190,3 +190,10 @@ tbody tr:hover { background: var(--vide); }
   .sans-liste #mainContent:not(.carte) { padding-top: 64px; }
   .sans-liste #mainContent.carte .ol-zoom { top: 66px; }
 }
+
+/* ---- installation sur l'écran d'accueil (common/js/appli.js) ---- */
+.installer { padding: 28px 20px; background: var(--barre); color: var(--barre-texte); text-align: center; font: 400 16px/1.45 Lato, Arial, sans-serif; }
+.installer button { min-height: 48px; padding: 8px 24px; border: 1px solid; border-radius: 24px; background: none; font-weight: 700; }
+.installer button:hover { background: var(--barre-survol); }
+.installer p { max-width: 34em; margin: 0 auto; }
+@media (display-mode: standalone) { html, body { overscroll-behavior-y: none; } }
