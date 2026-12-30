@@ -56,42 +56,6 @@
  ],
  "etapes": [
   {
-   "id": "e26123026x3",
-   "genre": "principal",
-   "nom": "De Séoul station à Daejeon",
-   "date": "2027-01-01",
-   "note": "",
-   "transport": "train",
-   "facon": "guide",
-   "km": 230.3,
-   "cadre": [
-    126.978,
-    36.351,
-    128.19135,
-    37.566
-   ],
-   "trace": [
-    "obhdFok_fWvssAm~kF~swCtn|C"
-   ],
-   "points": [
-    {
-     "lieu": "Séoul station",
-     "lat": 37.566,
-     "lon": 126.978
-    },
-    {
-     "lieu": "Jecheon station",
-     "lat": 37.1326,
-     "lon": 128.19135
-    },
-    {
-     "lieu": "Daejeon",
-     "lat": 36.351,
-     "lon": 127.385
-    }
-   ]
-  },
-  {
    "id": "e2612304egi",
    "genre": "balade",
    "nom": "Rand",
