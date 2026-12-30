@@ -35,7 +35,7 @@ async function shareApp(e){
 }
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); ask = e; paintInstall(); });
 addEventListener('appinstalled', () => { ask = null; done = true; paintInstall(); });
-addEventListener('hashchange', fromLink);
+addEventListener('hashchange', () => { if (location.hash === '#installer') fromLink(); else if (el('appli')) closeApp(); }); // un lien de partie passe devant l'écran d'installation
 addEventListener('DOMContentLoaded', () => {
   if (!el('appli')) return;
   paintInstall(); fromLink();
