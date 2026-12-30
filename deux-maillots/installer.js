@@ -1,3 +1,4 @@
+// Deux maillots, un joueur. Copyright (C) 2026 elias75015. SPDX-License-Identifier: AGPL-3.0-or-later
 // Installation sur l'écran d'accueil. Fichier à part : le script du jeu et son empreinte de sécurité ne changent pas.
 // Le lien à partager finit par #installer : il ouvre directement l'écran d'installation, adapté au téléphone.
 {

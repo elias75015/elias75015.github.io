@@ -1,3 +1,4 @@
+// Deux maillots, un joueur. Copyright (C) 2026 elias75015. SPDX-License-Identifier: AGPL-3.0-or-later
 // Compteur anonyme (GoatCounter) : une visite, ou une partie lancée en solo, en duel ou en salon. Rien d'autre.
 // Aucun script externe, aucun cookie. Ni prénom, ni score, ni code de partie : l'adresse de la page n'est jamais envoyée.
 {

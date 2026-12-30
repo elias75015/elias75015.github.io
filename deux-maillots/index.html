@@ -1,4 +1,6 @@
 <!DOCTYPE html>
+<!-- Deux maillots, un joueur. Copyright (C) 2026 elias75015. SPDX-License-Identifier: AGPL-3.0-or-later
+     Logiciel libre, sans aucune garantie. Texte : LICENSE. Composants et données tiers : THIRD-PARTY.txt -->
 <html lang="fr">
 <head>
 <meta charset="utf-8">
@@ -62,6 +64,7 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:tra
 .lv.club1{grid-column:1/-1}
 .lv i{font-style:normal;text-align:right;font-size:14px;color:var(--soft)}
 .lv i strong{display:block;color:var(--ink);font:700 22px/1 "Barlow Condensed",sans-serif}
+.note a{color:var(--ink);text-underline-offset:3px}
 .note{color:var(--soft);font-size:14px;margin:0;padding-bottom:32px;max-width:62ch}
 #load{padding-block:20px;color:var(--soft)}
 #online{display:grid;gap:10px;padding-top:20px}
@@ -88,6 +91,7 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:tra
     <div id="inst"><button class="alt" id="instGo" type="button" hidden>Installer l’appli</button><button class="alt" id="instShare" type="button">Partager l’appli</button></div>
     <p class="note" id="note" hidden></p>
     <p class="note" id="cpt" hidden>Le nombre de visites et de parties est compté de façon anonyme avec GoatCounter, sans cookie. Ni les prénoms, ni les scores, ni les messages ne sont transmis.</p>
+    <p class="note" id="lic">Logiciel libre sous licence AGPL v3, hors données et drapeaux. <a href="https://github.com/elias75015/elias75015.github.io/tree/master/deux-maillots" target="_blank" rel="noopener">Voir le code source</a></p>
   </div>
 </main>
 

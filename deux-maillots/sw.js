@@ -1,3 +1,4 @@
+// Deux maillots, un joueur. Copyright (C) 2026 elias75015. SPDX-License-Identifier: AGPL-3.0-or-later
 // Garde le jeu utilisable sans réseau (parties seul). Réseau d'abord : une mise à jour du site arrive tout de suite.
 const CACHE = 'maillots-1', FILES = ['./', './installer.js', './compteur.js', './mqtt.min.js', './carrieres.csv', './drapeaux.json', './manifest.webmanifest', './icone-192.png'];
 const FONTS = 'https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap';
