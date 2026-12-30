@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-l6hNhJeEEAJK2SusNmj6fn0IB8bD6tK5VZ/l0PbviZI='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; connect-src 'self' wss://broker.emqx.io:8084 wss://broker.hivemq.com:8884 wss://mqtt.eclipseprojects.io:443; worker-src 'self' blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-vTkCdRs6jAIFQdkVQhj/+7sBfYN+5laTp2iRb5J345w='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; connect-src 'self' wss://broker.emqx.io:8084 wss://broker.hivemq.com:8884 wss://mqtt.eclipseprojects.io:443; worker-src 'self' blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Deux maillots, un joueur</title>
@@ -1553,8 +1553,12 @@ const counts = s => CLUB_IDS.map(i => canPair(s, s.A, i) ? partners.get(keyOf(s.
 const forGuest = s => s.ph === 'second' && firstOf(s) === 0 ? {...s, A:null, cnt:counts(s)} : s;
 function push(){ N.t?.set({...(N.host ? {h:1, pid, s:forGuest(N.s)} : {pid, n:N.name, a:N.a || null}), c:tcWire()}); }
 function keep(){ store.set('net3', {host:N.host, code:N.code, name:N.name, s:N.host ? N.s : null, at:Date.now()}); }
+const KEEP = 72e5, fresh2h = r => !!r && Date.now() - r.at < KEEP;
+function savedGame(){ // partie fermée sans quitter : reprise possible pendant 2 heures, puis effacée du téléphone
+  const r = store.get('net3', null); if (r && !fresh2h(r)) { store.set('net3', null); return null; } return r;
+}
 function offerResume(){
-  const r = store.get('net3', null), b = $('resume'); b.hidden = !(r && Date.now() - r.at < 72e5);
+  const r = savedGame(), b = $('resume'); b.hidden = !r;
   if (!b.hidden) { b.textContent = (r.mode === 'salon' ? 'Reprendre le salon ' : 'Reprendre le duel ') + showCode(r.code); b.onclick = () => { lobby(r.code); $('nick').value = r.name; r.mode === 'salon' ? openSalon(r.code, false, r) : connect(r.host, r.code, r); }; }
 }
 function leave(){ lost(false); N?.t?.close(); N = null; clearTimeout(timer); store.set('net3', null); setHash(''); home(); }
@@ -1815,7 +1819,7 @@ addEventListener('hashchange', () => { const c = hashCode(); if (c && c !== (M |
    le joueur suivant reprend la partie là où elle en est. */
 const TOURS = {2:10, 3:9, 4:8, 5:10}, MAXP = 5, PICK_S = 60, RANK_S = 10, GONE = 14000;
 const rid = () => token(12);
-const tab = {get(){ try { return JSON.parse(sessionStorage.getItem('2m1j-salon3')); } catch { return null; } }, set(v){ try { v ? sessionStorage.setItem('2m1j-salon3', JSON.stringify(v)) : sessionStorage.removeItem('2m1j-salon3'); } catch {} }};
+const tab = {get(){ try { const r = JSON.parse(sessionStorage.getItem('2m1j-salon3')); if (r && !fresh2h(r)) { sessionStorage.removeItem('2m1j-salon3'); return null; } return r; } catch { return null; } }, set(v){ try { v ? sessionStorage.setItem('2m1j-salon3', JSON.stringify(v)) : sessionStorage.removeItem('2m1j-salon3'); } catch {} }};
 let M = null;
 
 /* canal commun : set(objet) diffuse, on(objet) reçoit, alive() dit si notre propre connexion marche */
@@ -2192,7 +2196,7 @@ async function boot(saved){
   $('load').hidden = true; $('levels').hidden = $('solo').hidden = $('note').hidden = $('online').hidden = $('kindBox').hidden = false;
   $('note').textContent = `${players.length.toLocaleString('fr-FR')} joueurs actifs depuis 2000 et ${NC} clubs : première et deuxième division des cinq grands championnats en 2026-27, première division du Portugal, clubs européens vus en coupe d’Europe depuis 2016, et les grands clubs d’Amérique du Sud, de MLS, du Mexique et de la péninsule arabique. Une seule nationalité par joueur, celle de sa carrière internationale : Riyad Mahrez compte comme Algérien, pas comme Français. Les quatre niveaux piochent dans les clubs européens de première division et les habitués des coupes d’Europe. Un joueur compte s’il a joué au moins un match officiel avec l’équipe première. Pour ceux dont les matchs manquent dans la base, le passage est déduit des transferts. Données à jour à l’automne 2025, plus les principaux transferts de 2026. Données Transfermarkt, via des bases publiques. Drapeaux Twemoji, licence CC BY 4.0.`;
   home();
-  const code = hashCode(), here = tab.get(), old = store.get('net3', null);
+  const code = hashCode(), here = tab.get(), old = savedGame();
   if (code && here?.code === code) return openSalon(code, false, here);
   if (code && old?.code === code) return $('resume').onclick();
   if (code) return lobby(code);
