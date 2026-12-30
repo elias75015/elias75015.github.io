@@ -24,16 +24,42 @@ const TRACE = (() => {
     txt = txt.replace(/^\uFEFF/, '').trim(); let lignes = [], nom = '';
     if (txt[0] === '{' || txt[0] === '[') {
       let j; try { j = JSON.parse(txt); } catch { return null; }
-      const l = c => { if (Array.isArray(c)) lignes.push(c.map(p => [+p?.[1], +p?.[0]])); }, geo = g => { if (!g) return; if (g.type === 'LineString') l(g.coordinates); else if (g.type === 'MultiLineString' || g.type === 'Polygon') g.coordinates?.forEach(l); else if (g.type === 'GeometryCollection') g.geometries?.forEach(geo); else if (g.type === 'Feature') { if (!nom && typeof g.properties?.name === 'string') nom = g.properties.name; geo(g.geometry); } else if (g.type === 'FeatureCollection') g.features?.forEach(geo); };
+      const l = c => { if (Array.isArray(c)) lignes.push(c.map(p => [+p?.[1], +p?.[0], +(p?.[2] ?? NaN)])); }, geo = g => { if (!g) return; if (g.type === 'LineString') l(g.coordinates); else if (g.type === 'MultiLineString' || g.type === 'Polygon') g.coordinates?.forEach(l); else if (g.type === 'GeometryCollection') g.geometries?.forEach(geo); else if (g.type === 'Feature') { if (!nom && typeof g.properties?.name === 'string') nom = g.properties.name; geo(g.geometry); } else if (g.type === 'FeatureCollection') g.features?.forEach(geo); };
       geo(j);
     } else {
-      const d = new DOMParser().parseFromString(txt, 'text/xml'), all = (n, r = d) => [...r.getElementsByTagNameNS('*', n)], pt = p => [+(p.getAttribute('lat') ?? NaN), +(p.getAttribute('lon') ?? NaN)];
+      const d = new DOMParser().parseFromString(txt, 'text/xml'), all = (n, r = d) => [...r.getElementsByTagNameNS('*', n)], pt = p => { const e = [...p.children].find(x => x.localName === 'ele'); return [+(p.getAttribute('lat') ?? NaN), +(p.getAttribute('lon') ?? NaN), e ? parseFloat(e.textContent) : NaN]; };
       lignes = all('trkseg').map(s => all('trkpt', s).map(pt)); if (!lignes.some(x => x.length > 1)) lignes = all('rte').map(s => all('rtept', s).map(pt));
-      if (!lignes.some(x => x.length > 1)) lignes = all('LineString').map(s => (all('coordinates', s)[0]?.textContent || '').trim().split(/\s+/).map(c => { const [x, y] = c.split(','); return [parseFloat(y), parseFloat(x)]; }));
+      if (!lignes.some(x => x.length > 1)) lignes = all('LineString').map(s => (all('coordinates', s)[0]?.textContent || '').trim().split(/\s+/).map(c => { const [x, y, z] = c.split(','); return [parseFloat(y), parseFloat(x), parseFloat(z)]; }));
       const t = all('trk')[0] || all('rte')[0] || all('Placemark')[0], n = t && [...t.children].find(x => x.localName === 'name'); nom = n?.textContent || '';
     }
     lignes = lignes.map(x => x.filter(bon)).filter(x => x.length > 1); if (!lignes.length) return null;
-    return {lignes: alleger(lignes), km: longueur(lignes), nom: nom.trim().slice(0, 80)};
+    return {lignes: alleger(lignes).map(l => l.map(p => [p[0], p[1]])), km: longueur(lignes), nom: nom.trim().slice(0, 80), profil: profilFichier(lignes)};
+  }
+
+  /* profil d'altitude d'une balade : {alt: altitudes à intervalles réguliers, plus, moins} en mètres.
+     Il vient du fichier GPX quand la montre a noté l'altitude, sinon d'un service d'altitude. */
+  function repartir(lignes, n) { // n points régulièrement espacés le long du tracé ; les trous entre deux morceaux ne comptent pas
+    const total = longueur(lignes), out = []; let fait = 0, k = 0;
+    for (const l of lignes) for (let i = 1; i < l.length; i++) { const p = l[i - 1], q = l[i], d = dist(p, q); while (k < n && (k * total / (n - 1) <= fait + d + 1e-9)) { const t = d ? Math.max(0, Math.min(1, (k * total / (n - 1) - fait) / d)) : 0; out.push(p.map((x, j) => x + (q[j] - x) * t)); k++; } fait += d; }
+    while (out.length < n) { const l = lignes[lignes.length - 1]; out.push([...l[l.length - 1]]); } return out;
+  }
+  const lisser = (a, r) => a.map((x, k) => { const m = a.slice(Math.max(0, k - r), k + r + 1); return m.reduce((s, y) => s + y, 0) / m.length; });
+  function resumer(fin, n, seuil) { // le seuil évite de compter le bruit de mesure comme du dénivelé
+    let plus = 0, moins = 0, ref = fin[0]; for (const v of fin) if (v - ref >= seuil) { plus += v - ref; ref = v; } else if (ref - v >= seuil) { moins += ref - v; ref = v; }
+    const dix = x => Math.round(x / 10) * 10; return {alt: Array.from({length: n}, (_, k) => Math.round(fin[Math.round(k * (fin.length - 1) / (n - 1))])), plus: dix(plus), moins: dix(moins)};
+  }
+  const nombre = lignes => Math.max(40, Math.min(160, Math.round(longueur(lignes) * 20)));
+  function profilFichier(lignes) {
+    const tous = lignes.flat(), z = tous.map(p => p[2]).filter(Number.isFinite); if (z.length < tous.length * .9 || !z.some(x => x) || z.some(x => x < -500 || x > 9000)) return null;
+    const pleins = lignes.map(l => l.filter(p => Number.isFinite(p[2]))).filter(l => l.length > 1), n = nombre(pleins); return resumer(lisser(repartir(pleins, Math.max(n, Math.min(1000, z.length))).map(p => p[2]), 2), n, 5);
+  }
+  const memoire = new Map();
+  async function altitudes(lignes) { // rend null si aucun service ne répond
+    const cle = lignes.map(coder).join(' '); if (memoire.has(cle)) return memoire.get(cle); const n = nombre(lignes), pts = repartir(lignes, n), bonnes = a => { if (!Array.isArray(a) || a.length !== n || a.some(x => !Number.isFinite(x))) throw Error('altitudes'); return a; }, lire = async u => { const r = await fetch(u, {signal: AbortSignal.timeout(12000)}); if (!r.ok) throw Error('altitudes'); return r.json(); };
+    const sources = [async () => (await lire('https://valhalla1.openstreetmap.de/height?json=' + encodeURIComponent(JSON.stringify({encoded_polyline: coder(pts), shape_format: 'polyline5'})))).height,
+      async () => { const a = []; for (let k = 0; k < n; k += 100) { const l = pts.slice(k, k + 100); a.push(...(await lire(`https://api.open-meteo.com/v1/elevation?latitude=${l.map(p => p[0].toFixed(5)).join()}&longitude=${l.map(p => p[1].toFixed(5)).join()}`)).elevation); } return a; }];
+    for (const f of sources) try { const r = resumer(lisser(bonnes(await f()), 1), n, 8); memoire.set(cle, r); return r; } catch {}
+    return null;
   }
 
   /* itinéraire guidé : à pied, à vélo et par la route avec OpenStreetMap (serveur FOSSGIS) ; train par les grandes gares ; avion et bateau en ligne directe */
@@ -65,5 +91,5 @@ const TRACE = (() => {
     } catch {}
     return {...relier((p, q) => [p, q]), approx};
   }
-  return {dist, longueur, simplifier, alleger, cadre, coder, decoder, lireFichier, itineraire};
+  return {dist, longueur, simplifier, alleger, cadre, coder, decoder, lireFichier, itineraire, repartir, altitudes};
 })();

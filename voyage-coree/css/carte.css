@@ -39,3 +39,22 @@
 .inter input:checked + span { background: var(--accent); border-color: var(--accent); }
 .inter input:checked + span::after { transform: translateX(20px); background: var(--accent-texte); }
 .inter input:focus-visible + span { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+/* fiche d'une balade */
+.fiche { position: absolute; z-index: 1000; left: 10px; right: 10px; bottom: 26px; display: grid; gap: 4px; max-height: calc(100% - 46px); overflow-y: auto; padding: 12px 18px; border-radius: 10px; background: #fff; color: #17332d; box-shadow: 0 3px 14px #0006; cursor: auto; }
+.fiche > b { padding-right: 40px; font-size: 18px; }
+.fiche .fermer { position: absolute; top: 2px; right: 2px; width: 46px; height: 46px; border: 0; background: none; font-size: 28px; line-height: 1; }
+.fiche > a, .bulle .voir { display: flex; align-items: center; min-height: 44px; font-weight: 700; color: #17453d; text-decoration: underline; text-underline-offset: 3px; }
+.bulle .voir { padding: 0; border: 0; background: none; }
+.chiffres { display: flex; flex-wrap: wrap; gap: 2px 24px; font-weight: 700; }
+.chiffres small { display: block; font-size: 14px; font-weight: 400; }
+.profil svg { display: block; width: 100%; height: auto; touch-action: none; cursor: crosshair; }
+.profil svg:focus:not(:focus-visible) { outline: none; }
+.profil text { font: 13px Lato, Arial, sans-serif; fill: #3f5a53; }
+.profil .grille { stroke: #17332d; stroke-opacity: .16; }
+.profil .aire { fill: #6d28a8; fill-opacity: .14; }
+.profil .trait { fill: none; stroke: #6d28a8; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.profil .regle { stroke: #17332d; stroke-opacity: .55; }
+.profil .rond { fill: #6d28a8; stroke: #fff; stroke-width: 2; }
+.dit { min-height: 1.5em; font-size: 15px; }
+@media (min-width: 861px) { .fiche { right: auto; width: 380px; left: 16px; } .sans-liste .fiche { max-height: calc(100% - 92px); } }

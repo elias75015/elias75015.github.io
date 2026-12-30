@@ -1,5 +1,5 @@
 // garde l'appli d'écriture utilisable sans réseau ; ne touche ni à GitHub ni au reste du site
-const CACHE = 'coree-3', FILES = ['./', './index.html', './leaflet.css', './admin.css', './leaflet.js', './trace.js', './carte.js', './lieux.js', './github.js', './admin.js', './manifest.webmanifest', './icone-192.png'];
+const CACHE = 'coree-4', FILES = ['./', './index.html', './leaflet.css', './admin.css', './leaflet.js', './trace.js', './carte.js', './lieux.js', './github.js', './admin.js', './manifest.webmanifest', './icone-192.png'];
 self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x.startsWith('coree-') && x !== CACHE).map(x => caches.delete(x)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {

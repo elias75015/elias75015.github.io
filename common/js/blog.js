@@ -43,6 +43,15 @@ const Blog = (() => {
   }
   const entry = id => /^[\w-]+$/.test(id) ? menu.querySelector('li#' + CSS.escape(id)) : null;
 
+  /* ---- grand écran et téléphone couché : la colonne de gauche se ferme, et le choix est retenu d'une page à l'autre ---- */
+  const colonne = menu?.closest('.page');
+  if (colonne) {
+    const CLE = 'blog-menu-ferme', retenu = () => { try { return localStorage.getItem(CLE) === '1'; } catch { return false; } };
+    const poser = (ferme, clic) => { colonne.classList.toggle('sans-liste', ferme); if (!clic) return; try { localStorage.setItem(CLE, ferme ? '1' : '0'); } catch {} dispatchEvent(new Event('resize')); (ferme ? rouvrir : replier).focus({preventScroll: true}); };
+    const replier = el('button', {type: 'button', className: 'replier', textContent: 'Fermer le menu', onclick: () => poser(true, true)}), rouvrir = el('button', {type: 'button', className: 'rouvrir', textContent: 'Menu', onclick: () => poser(false, true)});
+    menu.prepend(replier); colonne.prepend(rouvrir); poser(retenu());
+  }
+
   /* ---- adresse de la page : chaque article, diaporama ou média a la sienne (#article5) ---- */
   function route(selector, open) {
     for (const li of $$(selector, menu)) $(':scope > a', li).href = '#' + li.id;

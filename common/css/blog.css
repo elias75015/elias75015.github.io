@@ -125,7 +125,7 @@ tbody tr:hover { background: var(--vide); }
   .ouvrir::after { content: ""; flex: none; width: 9px; height: 9px; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); margin: -5px 4px 0 0; }
   .ouvrir[aria-expanded=true]::after { transform: rotate(225deg); margin-top: 5px; }
   .liste > ul { display: none; position: absolute; inset: 100% 0 auto; max-height: calc(100vh - 170px); max-height: calc(100dvh - 170px); overflow-y: auto; overscroll-behavior: contain; box-shadow: 0 12px 24px #0006; }
-  .ouvrir[aria-expanded=true] + ul { display: block; }
+  .ouvrir[aria-expanded=true] ~ ul { display: block; }
   #mainContent { min-height: 60vh; padding: 26px 18px 48px; }
   #mainContent .photo { margin: 24px -18px; }
   #mainContent .photo img { border-radius: 0; max-height: none; width: 100%; }
@@ -176,3 +176,17 @@ tbody tr:hover { background: var(--vide); }
 .surcarte { margin-top: -.6em !important; font: 400 16px/1.4 Lato, Arial, sans-serif; }
 .surcarte a { display: inline-flex; align-items: center; min-height: 44px; text-underline-offset: 4px; }
 .vise { scroll-margin-top: 16px; border-radius: 4px; background: #f2a35e55; box-shadow: 0 0 0 8px #f2a35e55; }
+
+/* ---- colonne de gauche qui se ferme ---- */
+.replier, .rouvrir { display: none; }
+@media (min-width: 861px) {
+  .replier { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 46px; padding: 8px 20px; border: 0; border-bottom: 1px solid var(--liste-trait); background: var(--barre); color: var(--barre-texte); text-align: left; }
+  .replier::after { content: "×"; font-size: 26px; line-height: 1; }
+  .replier:hover, .rouvrir:hover { background: var(--barre-survol); }
+  .page.sans-liste { grid-template-columns: minmax(0, 1fr); }
+  .sans-liste .liste { display: none; }
+  .sans-liste .rouvrir { position: fixed; top: 70px; left: 12px; z-index: 16; display: flex; align-items: center; gap: 9px; min-height: 44px; padding: 8px 16px 8px 14px; border: 1px solid var(--liste-trait); border-radius: 8px; background: var(--barre); color: var(--barre-texte); box-shadow: 0 2px 6px #0005; font: 400 16px/1.2 Lato, Arial, sans-serif; }
+  .rouvrir::before { content: ""; width: 18px; height: 12px; border: solid currentColor; border-width: 2px 0; background: linear-gradient(currentColor, currentColor) center/100% 2px no-repeat; }
+  .sans-liste #mainContent:not(.carte) { padding-top: 64px; }
+  .sans-liste #mainContent.carte .ol-zoom { top: 66px; }
+}

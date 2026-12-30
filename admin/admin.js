@@ -52,7 +52,7 @@
     const local = await lit('fiches', id); if (local?.sale) return local;
     const e = contenu[TYPES[type].liste].find(x => x.id === id); let f = null;
     if (e) try {
-      if (type === 'etape') f = e.trace ? {genre: e.genre || 'principal', nom: e.nom, date: e.date, note: e.note || '', transport: e.transport, facon: e.facon, points: e.points?.length > 1 ? e.points.map(p => ({...p})) : [suite(), point()], traces: {[e.facon]: {lignes: e.trace.map(TRACE.decoder), km: e.km, approx: e.approx || ''}}} : moderniser({...e, type: 'etape'});
+      if (type === 'etape') f = e.trace ? {genre: e.genre || 'principal', nom: e.nom, date: e.date, note: e.note || '', transport: e.transport, facon: e.facon, points: e.points?.length > 1 ? e.points.map(p => ({...p})) : [suite(), point()], traces: {[e.facon]: {lignes: e.trace.map(TRACE.decoder), km: e.km, approx: e.approx || '', profil: e.profil}}} : moderniser({...e, type: 'etape'});
       else { const d = await (GH.cle() && navigator.onLine ? GH.lire(TYPES[type].fichier({id})) : fetch('../voyage-coree/' + TYPES[type].fichier({id}), {cache: 'no-cache'}).then(r => r.ok ? r.json() : null)); if (d) f = type === 'article' ? {...d, blocs: d.blocs.map(b => ({...b, k: b.k || alea(6), ...(b.ou ? {ou: {...b.ou}} : {})}))} : {titre: d.titre, datedebut: d.datedebut, datefin: d.datefin, photos: d.images.map(p => ({k: alea(6), url: p.url, w: p.w, h: p.h, o: p.o, legende: p.description}))}; }
     } catch (x) { if (!local) throw x; }
     if (!f) return local || null;
@@ -114,7 +114,7 @@
       fichiers[TYPES.diapo.fichier(f)] = JSON.stringify({titre: f.titre.trim(), datedebut: f.datedebut, datefin: f.datefin, images: f.photos.map(p => ({url: p.url, w: p.w, h: p.h, o: p.o, description: (p.legende || '').trim()}))}, null, 1) + '\n';
       c.diaporamas.push({id: f.id, titre: f.titre.trim(), datedebut: f.datedebut, datefin: f.datefin, n: f.photos.length, vignette: mini(f.photos[0])});
     } else {
-      const t = f.traces[f.facon], n = x => +x.toFixed(5); c.etapes.push({id: f.id, genre: f.genre, nom: TYPES.etape.label(f), date: f.date, note: f.note.trim(), transport: f.transport, facon: f.facon, km: +t.km.toFixed(1), ...(t.approx ? {approx: t.approx} : {}), cadre: TRACE.cadre(t.lignes), trace: t.lignes.map(TRACE.coder), ...(f.facon === 'guide' ? {points: poses(f).map(p => ({lieu: p.lieu.trim(), lat: n(p.lat), lon: n(p.lon)}))} : {})});
+      const t = f.traces[f.facon], n = x => +x.toFixed(5); c.etapes.push({id: f.id, genre: f.genre, nom: TYPES.etape.label(f), date: f.date, note: f.note.trim(), transport: f.transport, facon: f.facon, km: +t.km.toFixed(1), ...(t.approx ? {approx: t.approx} : {}), cadre: TRACE.cadre(t.lignes), trace: t.lignes.map(TRACE.coder), ...(f.genre === 'balade' && t.profil ? {profil: t.profil} : {}), ...(f.facon === 'guide' ? {points: poses(f).map(p => ({lieu: p.lieu.trim(), lat: n(p.lat), lon: n(p.lon)}))} : {})});
     }
   }
   async function envoyerPhotos(fiches, v, refaire) {
@@ -132,13 +132,16 @@
     for (const f of [...fiches]) for (const b of f.blocs || []) if (b.ou?.balade && !fiches.some(x => x.id === b.ou.balade)) { const x = await lit('fiches', b.ou.balade); if (x?.sale) fiches = [...fiches, x]; else if (!x && !contenu.etapes.some(e => e.id === b.ou.balade)) delete b.ou; } // une balade en brouillon part avec l'article qui la raconte
     const flous = fiches.filter(f => f.type === 'etape' && f.facon === 'guide' && poses(f).length > 1 && (!f.traces.guide || f.traces.guide.approx === 'reseau'));
     if (flous.length) { occupe = true; avis('Calcul de l’itinéraire…'); try { for (const f of flous) { f.traces.guide = await TRACE.itineraire(poses(f).map(p => [p.lat, p.lon]), f.transport); await ecrit('fiches', f.id, f); } } finally { occupe = false; } }
+    const profils = new Map(); // altitudes des balades qui n'en ont pas encore, déjà en ligne comprises ; sans réponse, le blog les demandera à l'affichage
+    if (navigator.onLine) { const nues = fiches.filter(f => f.genre === 'balade' && f.traces?.[f.facon] && !f.traces[f.facon].profil), vieilles = contenu.etapes.filter(e => e.genre === 'balade' && !e.profil && !fiches.some(f => f.id === e.id) && !efface.some(f => f.id === e.id)).slice(0, 5);
+      if (nues.length + vieilles.length) { occupe = true; avis('Lecture des altitudes…'); try { for (const f of nues) { f.traces[f.facon].profil = await TRACE.altitudes(f.traces[f.facon].lignes); await ecrit('fiches', f.id, f); } for (const e of vieilles) profils.set(e.id, await TRACE.altitudes(e.trace.map(TRACE.decoder))); } finally { occupe = false; } } }
     for (const f of fiches) { const m = manque(f); if (m) { avis(`${TYPES[f.type].label(f)} : ${m}`); return false; } }
     occupe = true; const v = voile('Publication'); let veille; try { veille = await navigator.wakeLock?.request('screen'); } catch {}
     try {
       let todo = await envoyerPhotos(fiches, v);
       const go = () => GH.publier(c => {
         normaliser(c);
-        const fichiers = {}, garde = new Set(), avant = [];
+        const fichiers = {}, garde = new Set(), avant = []; for (const e of c.etapes) if (!e.profil && profils.get(e.id)) e.profil = profils.get(e.id);
         for (const p of todo) { fichiers[`photos/${p.key}.jpg`] = {sha: p.sha}; }
         const pret = fiches.map(f => ({...f, blocs: f.blocs?.map(b => b.key && !b.url ? {...b, url: `./photos/${b.key}.jpg`} : b), photos: f.photos?.map(b => b.key && !b.url ? {...b, url: `./photos/${b.key}.jpg`} : b)}));
         for (const f of pret) { poser(c, f, fichiers); TYPES[f.type].photos(f).forEach(p => garde.add(p.url)); avant.push(...f.chemins || []); }
@@ -283,7 +286,7 @@
       const nom = texte(f.nom, v => { f.nom = v; change(); }), trace = () => f.traces[f.facon];
       const montrer = () => {
         const t = trace(), l = f.facon === 'guide' ? poses(f).map(p => [p.lat, p.lon]) : []; nom.placeholder = nomAuto(f) || 'Rando du Seoraksan'; carte.hidden = !t && !l.length; if (!carte.hidden) { vue ??= CARTE.vignette(carte); vue.montrer(t?.lignes || [], l); }
-        info.textContent = t ? `${kms(t.km)}. ` + (t.approx === 'reseau' ? 'Ligne droite en attendant : l’itinéraire se calculera avec le réseau.' : t.approx ? 'Aucun chemin trouvé, le tracé est une ligne droite. Ajoute un passage ou dessine-le.' : f.facon === 'guide' && f.transport === 'train' ? 'Tracé approché, de gare en gare.' : '') : ''; info.hidden = !t;
+        info.textContent = t ? `${kms(t.km)}${t.profil ? `, ${t.profil.plus} m de montée` : ''}. ` + (t.approx === 'reseau' ? 'Ligne droite en attendant : l’itinéraire se calculera avec le réseau.' : t.approx ? 'Aucun chemin trouvé, le tracé est une ligne droite. Ajoute un passage ou dessine-le.' : f.facon === 'guide' && f.transport === 'train' ? 'Tracé approché, de gare en gare.' : '') : ''; info.hidden = !t;
       };
       const calculer = () => { // refait l'itinéraire guidé dès qu'un point ou le transport change
         clearTimeout(tempo); const moi = ++n, l = poses(f).map(p => [p.lat, p.lon]); delete f.traces.guide; montrer(); if (l.length < 2) return; info.hidden = false; info.textContent = 'Calcul de l’itinéraire…';
@@ -300,7 +303,7 @@
       carte.onclick = () => { if (f.facon !== 'fichier') surCarte(); };
       const fichier = el('label', {className: 'bouton plein'}, 'Choisir le fichier', el('input', {type: 'file', on: {change: async e => { // pas de filtre d'extension : l'iPhone grise les .geojson
         const x = e.target.files[0]; e.target.value = ''; if (!x) return; if (x.size > 4e7) return avis('Ce fichier est trop lourd (40 Mo maximum).'); let g = null; try { g = TRACE.lireFichier(await x.text()); } catch {} if (!g) return avis('Ce fichier ne contient pas de tracé GPX, GeoJSON ou KML.');
-        f.traces.fichier = {lignes: g.lignes, km: g.km, approx: ''}; if (!f.nom.trim() && g.nom) { f.nom = g.nom; nom.value = g.nom; } change(); montrer(); }}}));
+        f.traces.fichier = {lignes: g.lignes, km: g.km, approx: '', profil: g.profil}; if (!f.nom.trim() && g.nom) { f.nom = g.nom; nom.value = g.nom; } change(); montrer(); }}}));
       const facon = () => {
         [...bascule.children].forEach((b, k) => b.setAttribute('aria-pressed', Object.keys(FACONS)[k] === f.facon)); zonePts.hidden = f.facon !== 'guide';
         aide.textContent = f.facon === 'guide' ? 'Donne le départ et l’arrivée : le chemin se calcule tout seul.' : f.facon === 'dessin' ? 'Trace la route au doigt ou point par point.' : 'GPX, GeoJSON ou KML, depuis Strava, Komoot, ta montre… Seul le tracé est gardé, sans les heures.';
