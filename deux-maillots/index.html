@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-iqTGQC7Uz4ZjQgei0uJ01feEo4Z2X9D9rhO+v34jic4='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; connect-src 'self' wss://broker.emqx.io:8084 wss://broker.hivemq.com:8884 wss://mqtt.eclipseprojects.io:443; worker-src 'self' blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-l6hNhJeEEAJK2SusNmj6fn0IB8bD6tK5VZ/l0PbviZI='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; connect-src 'self' wss://broker.emqx.io:8084 wss://broker.hivemq.com:8884 wss://mqtt.eclipseprojects.io:443; worker-src 'self' blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Deux maillots, un joueur</title>
@@ -132,7 +132,7 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:tra
 </style>
 <main id="net" hidden>
   <div class="pitch"><div class="wrap">
-    <div class="bar"><button class="back" id="netBack" type="button">Retour</button></div>
+    <div class="bar"><button class="back" id="netBack" type="button">Retour</button><button class="tcb" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1h-8l-5 4v-4H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Tchat<b hidden></b></button></div>
     <h1 id="netT">Défier un ami</h1>
     <p class="lead" id="netL">À chaque round, l’un choisit un club, l’autre choisit le deuxième sans connaître le premier. Le premier qui trouve un joueur marque le point.</p>
     <p id="code" hidden></p>
@@ -216,7 +216,7 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:tra
 </style>
 <main id="pick" hidden>
   <div class="pitch"><div class="wrap">
-    <div class="bar"><button class="back quit" type="button">Quitter</button><span id="pr"></span></div>
+    <div class="bar"><button class="back quit" type="button">Quitter</button><span id="pr"></span><button class="tcb" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1h-8l-5 4v-4H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Tchat<b hidden></b></button></div>
     <div class="vs" id="vs1"></div>
     <h1 id="pt"></h1>
     <div class="chosen" id="pa"></div>
@@ -281,7 +281,7 @@ body.typing .bar{padding-block:0}body.typing .vs{padding-bottom:0}body.typing .v
 </style>
 <main id="play" hidden>
   <div class="pitch"><div class="wrap">
-    <div class="bar"><button class="back quit" type="button">Quitter</button><div class="dots" id="dots" aria-hidden="true"></div><span id="where"></span></div>
+    <div class="bar"><button class="back quit" type="button">Quitter</button><div class="dots" id="dots" aria-hidden="true"></div><span id="where"></span><button class="tcb" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1h-8l-5 4v-4H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Tchat<b hidden></b></button></div>
     <div class="vs" id="vs2" hidden></div>
     <div class="duel">
       <div class="club" id="ca"></div>
@@ -353,7 +353,7 @@ body.typing .bar{padding-block:0}body.typing .vs{padding-bottom:0}body.typing .v
 </style>
 <main id="rank" hidden>
   <div class="pitch"><div class="wrap">
-    <div class="bar"><button class="back quit" type="button">Quitter</button><span id="kr"></span></div>
+    <div class="bar"><button class="back quit" type="button">Quitter</button><span id="kr"></span><button class="tcb" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1h-8l-5 4v-4H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Tchat<b hidden></b></button></div>
     <h1 id="kt"></h1><p id="kc"></p>
   </div></div>
   <p id="kn" role="timer"></p>
@@ -369,12 +369,40 @@ body.typing .bar{padding-block:0}body.typing .vs{padding-bottom:0}body.typing .v
 
 <main id="end" hidden>
   <p class="off" hidden></p>
-  <div class="pitch"><div class="wrap"><div class="score" id="fs"></div><p id="ft"></p></div></div>
+  <div class="pitch"><div class="wrap"><button class="tcb" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1h-8l-5 4v-4H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Tchat<b hidden></b></button><div class="score" id="fs"></div><p id="ft"></p></div></div>
   <div class="wrap">
     <div class="acts"><button class="main" id="again" type="button">Rejouer ce niveau</button><button class="alt" id="menu" type="button">Changer de niveau</button><button class="alt" id="copy" type="button">Copier mon score</button></div>
     <ol class="recap" id="recap"></ol>
   </div>
 </main>
+
+<style>
+.tcb{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0;border:0;background:none;color:#fff;font:600 18px "Barlow Condensed",sans-serif;white-space:nowrap}
+.tcb svg{width:20px;height:20px}
+.tcb b{min-width:22px;padding:0 6px;border-radius:11px;background:var(--card);color:#1a1a00;font:700 16px/22px "Barlow Condensed",sans-serif;text-align:center}
+#end .tcb{position:absolute;top:8px;right:16px}#end .tcb:not([hidden])+.score{margin-top:26px}
+#tchat{position:fixed;z-index:4;left:0;right:0;bottom:var(--kb,0px);margin-inline:auto;max-width:560px;height:min(430px,calc(var(--vh,100dvh)*.66));display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-bottom:0;border-radius:16px 16px 0 0;box-shadow:0 -10px 34px #0005;padding:4px 16px calc(12px + env(safe-area-inset-bottom))}
+#tchat header{display:flex;align-items:center;gap:18px}
+#tchat h2{font-size:24px;margin-right:auto}
+#tchat header button{border:0;background:none;min-height:44px;padding:0;font-weight:600;color:var(--soft);text-decoration:underline;text-underline-offset:3px}
+#tcN{margin:0;color:var(--soft);font-size:14px;line-height:1.35}
+#tcL{flex:1;overflow-y:auto;overscroll-behavior:contain;list-style:none;margin:8px 0;padding:0;display:flex;flex-direction:column;gap:6px}
+#tcL li{align-self:flex-start;max-width:84%;padding:6px 12px 7px;border-radius:12px;background:var(--tint);overflow-wrap:anywhere;unicode-bidi:isolate}
+#tcL li:first-child{margin-top:auto}
+#tcL li.me{align-self:flex-end;background:var(--ok);color:var(--panel)}
+#tcL b{display:block;font-size:13px;line-height:1.3;color:var(--soft);unicode-bidi:isolate}
+#tcF{display:grid;grid-template-columns:1fr auto;gap:8px}
+#tcF .main{width:auto;padding:0 18px}
+#tcPop{position:fixed;z-index:5;top:calc(6px + env(safe-area-inset-top));left:12px;right:12px;margin-inline:auto;max-width:520px;min-height:48px;padding:8px 14px;border:0;border-radius:12px;background:var(--panel);color:var(--ink);box-shadow:0 6px 24px #0006;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#tcPop b{margin-right:8px}#tcPop b,#tcPop span{unicode-bidi:isolate}
+</style>
+<button id="tcPop" type="button" aria-live="polite" hidden><b></b><span></span></button>
+<section id="tchat" role="dialog" aria-labelledby="tcT" hidden>
+  <header><h2 id="tcT">Tchat</h2><button id="tcM" type="button" aria-pressed="false">Couper</button><button id="tcX" type="button">Fermer</button></header>
+  <p id="tcN"></p>
+  <ol id="tcL" aria-live="polite"></ol>
+  <form id="tcF"><input class="field" id="tcI" type="text" maxlength="120" placeholder="Ton message" aria-label="Ton message" autocomplete="off" enterkeyhint="send"><button class="main" id="tcS" type="submit">Envoyer</button></form>
+</section>
 
 <script>
 {
@@ -1139,7 +1167,7 @@ function drawTheme(c){
 
 /* ---------- partie ---------- */
 let S = {view:'home'}, tick = 0, hits = [], sel = 0;
-function show(v){ S.view = v; for (const x of ['home','net','pick','play','rank','end']) $(x).hidden = x !== v; document.body.classList.remove('typing'); $('chain').hidden = $('ptime').hidden = $('accuse').hidden = true; $('okpick').hidden = false; scrollTo(0,0); }
+function show(v){ S.view = v; for (const x of ['home','net','pick','play','rank','end']) $(x).hidden = x !== v; document.body.classList.remove('typing'); $('chain').hidden = $('ptime').hidden = $('accuse').hidden = true; $('okpick').hidden = false; scrollTo(0,0); tcSync(); if (tcTurn()) tcShut(); }
 
 const KINDS = [['Deux clubs', () => shirt(club('Real Madrid')) + shirt(club('Arsenal'))], ['Nationalité', () => flag(natOf('Brésil')) + shirt(club('AC Milan'))]];
 function setType(t){
@@ -1471,7 +1499,7 @@ async function connect(host, code, saved){
   const name = clean($('nick').value) || saved?.name || (host ? 'Joueur 1' : 'Joueur 2'); store.set('nom', name);
   closeSalon(); N?.t?.close();
   const me = N = {host, me: host ? 0 : 1, code, name, k: 0, s: saved?.s || {v:1, ph:'lobby', k:0, g:'', names:[name,''], start:0, cfg}};
-  setHash('#partie-' + code);
+  setHash('#partie-' + code); tcOpen(me);
   $('setup').hidden = true; $('waiting').hidden = !host; $('plys').innerHTML = $('bon').textContent = ''; $('go').hidden = true; $('code').hidden = false; $('code').textContent = showCode(code); $('netL').hidden = true;
   $('netT').textContent = host ? 'Envoie ce code à ton ami' : 'Duel'; if (host) $('bon').textContent = cfgText(N.s.cfg); $('link').textContent = linkFor(code); $('share').textContent = !inClaude && navigator.share ? 'Partager le lien' : 'Copier le lien';
   stat(host ? 'En attente de ton ami…' : 'Connexion à la partie…');
@@ -1489,7 +1517,7 @@ async function connect(host, code, saved){
 // club 1 secret : l'invité qui choisit en second ne reçoit que le nombre de réponses par club
 const counts = s => CLUB_IDS.map(i => canPair(s, s.A, i) ? partners.get(keyOf(s.A,i)) : 0);
 const forGuest = s => s.ph === 'second' && firstOf(s) === 0 ? {...s, A:null, cnt:counts(s)} : s;
-function push(){ N.t?.set(N.host ? {h:1, pid, s:forGuest(N.s)} : {pid, n:N.name, a:N.a || null}); }
+function push(){ N.t?.set({...(N.host ? {h:1, pid, s:forGuest(N.s)} : {pid, n:N.name, a:N.a || null}), c:tcWire()}); }
 function keep(){ store.set('net3', {host:N.host, code:N.code, name:N.name, s:N.host ? N.s : null, at:Date.now()}); }
 function offerResume(){
   const r = store.get('net3', null), b = $('resume'); b.hidden = !(r && Date.now() - r.at < 72e5);
@@ -1510,12 +1538,15 @@ function receive(m){
     if (pidIn !== s.g) return;
     if (N.away) { lost(false); push(); }
     const a = m.a; if (a && a.k > s.k) { s.k = a.k; act(1, a); changed(); }
+    tcHear(pidIn, m.c);
   } else {
     const s = sane(m.s); if (!s) return;
     N.seen = true;
-    if (s.g && s.g !== pid) { N.t.close(); N = null; $('code').hidden = true; $('setup').hidden = false; return stat('Cette partie a déjà deux joueurs.', true); }
-    lost(false); N.k = Math.max(N.k, s.k); N.s = s;
-    if (s.ph !== 'lobby') { keep(); netView(); }
+    if (s.g && s.g !== pid) { N.t.close(); N = null; tcSync(); $('code').hidden = true; $('setup').hidden = false; return stat('Cette partie a déjà deux joueurs.', true); }
+    lost(false); N.k = Math.max(N.k, s.k); N.hp = String(m.pid || '').slice(0,20);
+    const j = JSON.stringify(m.s), same = j === N.j; N.j = j; // un message du tchat ne redessine pas la partie
+    if (!same) { N.s = s; if (s.ph !== 'lobby') { keep(); netView(); } }
+    tcHear(N.hp, m.c);
   }
 }
 function doAct(a){ // mon action : appliquée tout de suite chez l'hôte, envoyée sinon
@@ -1799,7 +1830,7 @@ const isHost = () => M.s?.host === M.pid, myI = () => M.s ? M.s.P.findIndex(p =>
 const seenAt = id => { if (!M.seen.has(id)) M.seen.set(id, Date.now()); return M.seen.get(id); };
 const online = id => id === M.pid || Date.now() - seenAt(id) < GONE;
 const mine = () => { const s = M.s; if (!M.a || M.a.id !== s.id || M.a.r !== s.r) M.a = {id:s.id, r:s.r}; return M.a; };
-const packet = () => ({pid:M.pid, n:M.name, a:M.a, s:isHost() ? {...M.s, cnt:packCnt(M.s.cnt)} : undefined});
+const packet = () => ({pid:M.pid, n:M.name, a:M.a, s:isHost() ? {...M.s, cnt:packCnt(M.s.cnt)} : undefined, c:tcWire()});
 function tell(){ M.bus?.set(packet()); }
 function publish(){ M.s = JSON.parse(JSON.stringify(M.s)); M.s.ver++; mine(); tell(); keepSalon(); salonView(); }
 function keepSalon(){
@@ -1813,7 +1844,7 @@ async function openSalon(code, creating, saved){
   const me = M = {code, name, pid:saved?.pid || rid(), s:saved?.s || null, a:saved?.a || null, x:saved?.x || {A:null, f:[]}, seen:new Map(), last:new Map(), at:Date.now(), since:0, born:Date.now(), lostAt:0, step:''};
   if (creating) M.s = {id:rid(), ep:1, ver:1, host:M.pid, ph:'lobby', P:[{id:M.pid, n:name}], r:0, plan:[], sc:[0], d:[0], hist:[], A:null, B:null, cnt:null, auto:0, opt:($('oUni').checked ? 1 : 0) + ($('oTop').checked ? 2 : 0), cfg};
   if (creating) store.set('bonus', M.s.opt);
-  setHash('#salon-' + code); S = {view:'net', net:SALON}; show('net');
+  setHash('#salon-' + code); tcOpen(me); S = {view:'net', net:SALON}; show('net');
   $('setup').hidden = true; $('code').hidden = false; $('code').textContent = showCode(code); $('netL').hidden = true; $('waiting').hidden = false; $('netT').textContent = 'Salon';
   $('link').textContent = linkFor(code); $('share').textContent = !inClaude && navigator.share ? 'Partager le lien' : 'Copier le lien'; $('plys').innerHTML = $('bon').textContent = ''; $('go').hidden = true;
   stat(creating ? '' : 'Connexion au salon…');
@@ -1842,13 +1873,14 @@ function hear(o){
   M.seen.set(o.pid, Date.now()); M.last.set(o.pid, {n:o.n, a:o.a});
   if (o.s && o.s.host === o.pid && (!M.s || M.s.P.some(p => p.id === o.pid))) { // l'état officiel ne peut venir que d'un joueur connu
     const s = saneSalon(o.s); if (s && (newer(s) || !M.heard && s.ep === M.s.ep && s.host === M.s.host && s.ver === M.s.ver)) { M.s = s; mine(); M.lostAt = 0; M.heard = true; keepSalon(); salonView(); } }
-  if (!isHost()) return;
+  if (!isHost()) return void tcHear(o.pid, o.c);
   const s = M.s, i = s.P.findIndex(p => p.id === o.pid);
   if (i >= 0) absorb(i, o.a);
   else if (s.ph === 'lobby' && s.P.length < MAXP) {
     let n = clean(o.n) || 'Joueur', k = 2; const base = n; while (s.P.some(p => p.n === n)) n = base.slice(0,12) + ' ' + k++;
     s.P.push({id:o.pid.slice(0,20), n}); s.sc.push(0); s.d.push(0); publish();
   }
+  tcHear(o.pid, o.c);
 }
 function doSalon(x){ Object.assign(mine(), x); if (isHost()) absorb(myI(), M.a); tell(); keepSalon(); }
 
@@ -1930,6 +1962,7 @@ function chips(){
 }
 function salonView(){
   const s = M.s, step = [s.id, s.r, s.ph].join(), isNew = step !== M.step; if (isNew) { M.step = step; M.at = Date.now(); }
+  tcSync();
   if (s.ph === 'lobby') return lobbySalon();
   if (myI() < 0) { $('waiting').hidden = true; return stat('Une partie est en cours dans ce salon. Tu entreras dès qu’elle sera finie.'); }
   if (s.ph === 'first' || s.ph === 'second') { if (isNew) pickSalon(); }
@@ -2008,6 +2041,112 @@ $('go').addEventListener('click', startSalon);
 $('kagain').addEventListener('click', againSalon);
 $('kquit').addEventListener('click', leaveSalon);
 $('kcopy').addEventListener('click', async () => { try { await navigator.clipboard.writeText(SALON.score()); $('kcopy').textContent = 'Copié'; } catch { $('kcopy').textContent = 'Copie impossible ici'; } });
+
+/* ---------- tchat des modes duel et salon ----------
+   Éphémère : les messages ne vivent qu'en mémoire, jamais dans le stockage du navigateur ni dans l'état de la partie,
+   et s'effacent au départ ou à la partie suivante. Ils voyagent dans les paquets du jeu, déjà chiffrés avec le code,
+   avec un second chiffrement propre au tchat : chaque joueur tire une paire de clés à usage unique (ECDH P-256), dont
+   la partie privée ne quitte pas la page. Retrouver le code plus tard ne permet donc pas de relire les messages.
+   Chaque paquet reprend mes derniers messages : une coupure se répare toute seule, le numéro évite les doublons. */
+const TC = {len:120, out:5, log:60, gap:800, max:14}, enc8 = new TextEncoder();
+const b64 = u => btoa(String.fromCharCode(...u)), un64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+let tc = null;
+const tcOf = () => tc && tc.own === (M || N) ? tc : null, tcMe = () => M ? M.pid : pid, tcWire = () => tcOf()?.wire;
+const tcPeers = () => M ? M.s.P.map(p => p.id).filter(i => i !== M.pid) : [N.host ? N.s.g : N.hp].filter(Boolean);
+const tcGame = () => M ? M.s.id : N.s.start, tcTag = (from, to) => enc8.encode([tcGame(), from, to].join('|'));
+const tcIn = () => !!tcOf() && (M ? !!M.s && myI() >= 0 && M.s.P.length > 1 : N.s.ph !== 'lobby');
+function tcTurn(){ // c'est à moi de jouer : le panneau se ferme pour laisser voir le jeu
+  if (!tcIn()) return false; const s = (M || N).s, sec = s.ph === 'second';
+  if (M) return s.ph === 'play' || (s.ph === 'first' || sec) && s.plan[s.r][sec ? 1 : 0] === myI();
+  return s.ph === 'play' || ['turn','prove'].includes(s.ph) && actorOf(s) === N.me || (s.ph === 'first' || sec) && (firstOf(s) === N.me) !== sec;
+}
+// texte d'autrui : ni caractère de contrôle, ni invisible, ni inversion du sens de lecture, ni pile d'accents
+function tcClean(x){
+  if (typeof x !== 'string') return '';
+  x = x.slice(0, TC.len*4).normalize('NFC').replace(/[\p{Cc}\p{Zl}\p{Zp}]/gu, ' ').replace(/[\p{Cf}\p{Cs}\p{Co}]/gu, c => c === '\u200d' || c >= '\u{e0020}' && c <= '\u{e007f}' ? c : '') // gardés : ce qui compose les émojis
+    .replace(/(\p{M}{4})\p{M}+/gu, '$1').replace(/\s+/g, ' ').trim();
+  return /[\p{L}\p{N}\p{P}\p{S}]/u.test(x) ? [...x].slice(0, TC.len).join('') : '';
+}
+function tcOpen(own){
+  tcClose(); if (inClaude) return;
+  const t = tc = {own, game:null, kp:null, pub:'', wire:undefined, peers:new Map(), pubs:new Map(), out:[], log:[], n:0, job:0, unread:0, sent:0, mute:false};
+  (async () => {
+    t.kp = await crypto.subtle.generateKey({name:'ECDH', namedCurve:'P-256'}, false, ['deriveBits']);
+    t.pub = b64(new Uint8Array(await crypto.subtle.exportKey('raw', t.kp.publicKey))); if (tcOf() === t) await tcSeal();
+  })().catch(e => console.warn('tchat indisponible', e));
+}
+function tcClose(){ tc = null; $('tcI').value = ''; tcShut(); tcList(); }
+function tcWipe(t){ t.log = []; t.out = []; t.unread = 0; tcHush(); tcList(); tcSeal(); }
+function tcSync(){
+  if (tc && !tcOf()) tcClose();
+  const on = tcIn(); if (on && tc.game !== tcGame()) { const first = tc.game == null; tc.game = tcGame(); first ? tcSeal() : tcWipe(tc); }
+  if (!on) tcShut(); tcBadge();
+}
+async function tcKey(t, pub){
+  const k = await crypto.subtle.importKey('raw', un64(pub), {name:'ECDH', namedCurve:'P-256'}, false, []);
+  const base = await crypto.subtle.importKey('raw', await crypto.subtle.deriveBits({name:'ECDH', public:k}, t.kp.privateKey, 256), 'HKDF', false, ['deriveKey']);
+  return crypto.subtle.deriveKey({name:'HKDF', hash:'SHA-256', salt:enc8.encode(t.own.code), info:enc8.encode('deux-maillots/tchat/1')}, base, {name:'AES-GCM', length:256}, false, ['encrypt','decrypt']);
+}
+async function tcSeal(){ // prépare mes derniers messages pour chacun de leurs destinataires, puis les envoie
+  const t = tcOf(); if (!t?.pub) return; const job = ++t.job, m = {};
+  const jobs = !tcIn() ? [] : tcPeers().map(to => ({to, key:t.peers.get(t.pubs.get(to))?.key, tag:tcTag(tcMe(), to), l:t.out.filter(x => x.to.includes(to)).map(x => [x.n, x.t])})).filter(x => x.key && x.l.length);
+  for (const x of jobs) {
+    const iv = crypto.getRandomValues(new Uint8Array(12)), c = new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM', iv, additionalData:x.tag}, x.key, enc8.encode(JSON.stringify(x.l))));
+    m[x.to] = b64([...iv, ...c]);
+  }
+  if (tcOf() !== t || job !== t.job) return;
+  t.wire = {k:t.pub, m}; M ? tell() : push();
+}
+async function tcHear(from, c){
+  try {
+    const t = tcOf(); if (!t?.pub || !tcIn() || typeof c?.k !== 'string' || c.k.length > 100 || !tcPeers().includes(from)) return;
+    let p = t.peers.get(c.k);
+    if (!p) { if (t.peers.size >= 40) return; t.peers.set(c.k, p = {key:null, last:0, done:'', hits:[]}); p.key = await tcKey(t, c.k); }
+    if (!p.key || !tcIn() || tc !== t) return;
+    if (t.pubs.get(from) !== c.k) { t.pubs.set(from, c.k); if (t.out.length) tcSeal(); }
+    const box = c.m?.[tcMe()], game = tcGame(); if (typeof box !== 'string' || box.length > 4500 || box === p.done) return;
+    const u = un64(box), l = JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM', iv:u.slice(0,12), additionalData:tcTag(from, tcMe())}, p.key, u.slice(12))));
+    if (!tcIn() || tc !== t || tcGame() !== game || !Array.isArray(l)) return;
+    p.done = box;
+    for (const [n, x] of l.slice(0, TC.out)) {
+      if (!Number.isSafeInteger(n) || n <= p.last) continue;
+      const now = Date.now(); p.hits = p.hits.filter(h => now - h < 10000); if (p.hits.length >= TC.max) { p.done = ''; break; } // trop de messages d'un coup : la suite attendra
+      p.hits.push(now); p.last = n; const txt = tcClean(x); if (txt && !t.mute) tcAdd(M ? M.s.P.find(q => q.id === from).n : other(), txt);
+    }
+  } catch {} // illisible, falsifié ou d'une autre partie : ignoré
+}
+function tcSend(){
+  const t = tcOf(), x = tcClean($('tcI').value); if (!x || !tcIn() || !t.pub || Date.now() - t.sent < TC.gap) return;
+  t.sent = Date.now(); t.out = [...t.out, {n:++t.n, t:x, to:tcPeers()}].slice(-TC.out); $('tcI').value = ''; $('tcS').disabled = true; setTimeout(() => { $('tcS').disabled = false; }, TC.gap);
+  tcAdd('', x); tcSeal();
+}
+/* affichage : toujours en texte brut, jamais en HTML, et sans lien cliquable */
+let tcPopT = 0, tcFrom = null;
+function tcAdd(who, x){ // who vide : c'est moi
+  tc.log.push({who, x}); if (tc.log.length > TC.log) tc.log.shift(); tcList(); if (!who || !$('tchat').hidden) return;
+  tc.unread++; tcBadge(); const r = S.view === 'play' && S.rounds?.[S.i]; if (r && !r.done && !r.sent) return; // en pleine recherche : la pastille suffit
+  const [b, s] = $('tcPop').children; b.textContent = who; s.textContent = x; $('tcPop').hidden = false; clearTimeout(tcPopT); tcPopT = setTimeout(tcHush, 4500);
+}
+function tcHush(){ clearTimeout(tcPopT); $('tcPop').hidden = true; for (const e of $('tcPop').children) e.textContent = ''; }
+function tcList(){
+  $('tcL').replaceChildren(...(tc?.log || []).map(({who, x}) => { const li = document.createElement('li'); li.dir = 'auto'; if (who) { const b = document.createElement('b'); b.textContent = who; li.append(b); } else li.className = 'me'; li.append(x); return li; }));
+  $('tcL').scrollTop = 1e6; $('tcM').textContent = tc?.mute ? 'Réactiver' : 'Couper'; $('tcM').setAttribute('aria-pressed', !!tc?.mute);
+  $('tcN').textContent = tc?.mute ? 'Tchat coupé : tu ne reçois plus les messages.' : 'Réservé aux joueurs de la partie. Rien n’est enregistré : tout s’efface à la partie suivante ou quand tu quittes.';
+}
+function tcBadge(){ const on = tcIn(), n = on ? tc.unread : 0; for (const e of document.querySelectorAll('.tcb')) { const b = e.lastElementChild; e.hidden = !on; b.hidden = !n; b.textContent = n > 9 ? '9+' : n; e.setAttribute('aria-label', n ? `Tchat, ${n} non lu${n > 1 ? 's' : ''}` : 'Tchat'); } }
+function tcShut(){ tcHush(); if ($('tchat').hidden) return; if ($('tchat').contains(document.activeElement)) document.activeElement.blur(); $('tchat').hidden = true; }
+function tcShow(e){ if (!tcIn()) return; tcFrom = e?.currentTarget; tcHush(); tc.unread = 0; tcBadge(); $('tchat').hidden = false; tcList(); if (matchMedia('(pointer:fine)').matches) $('tcI').focus({preventScroll:true}); }
+for (const b of document.querySelectorAll('.tcb')) b.addEventListener('click', e => $('tchat').hidden ? tcShow(e) : tcShut());
+$('tcPop').addEventListener('click', tcShow);
+$('tcX').addEventListener('click', () => { tcShut(); if (tcFrom?.offsetParent) tcFrom.focus({preventScroll:true}); });
+$('tcM').addEventListener('click', () => { if (tcOf()) { tc.mute = !tc.mute; tcList(); } });
+$('tcF').addEventListener('submit', e => { e.preventDefault(); tcSend(); });
+$('tcS').addEventListener('pointerdown', e => e.preventDefault()); // garde le clavier ouvert
+$('tchat').addEventListener('keydown', e => { if (e.key === 'Escape') $('tcX').click(); });
+if (window.visualViewport) { // au-dessus du clavier du téléphone
+  const fit = () => { const v = visualViewport, st = document.documentElement.style; st.setProperty('--kb', Math.max(0, innerHeight - v.height - v.offsetTop) + 'px'); st.setProperty('--vh', v.height + 'px'); };
+  visualViewport.addEventListener('resize', fit); visualViewport.addEventListener('scroll', fit); fit();
+}
 
 /* ---------- démarrage ---------- */
 setType(type);
