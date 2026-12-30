@@ -1,6 +1,14 @@
-// Affiche les notifications de fin de tour, même quand le jeu est fermé.
-self.addEventListener('install',()=>self.skipWaiting());
-self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
+// Garde une copie du jeu pour l'ouvrir sans réseau, et affiche les notifications de fin de tour.
+const COPIE='gg-1',FICHIERS=['./','entree.js','jeu.bin','mqtt.min.js','manifest.json','icone.png','icone-192.png'];
+self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(COPIE).then(c=>c.addAll(FICHIERS.map(f=>new Request(f,{cache:'no-cache'})))).catch(()=>{}))});
+self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(L=>Promise.all(L.filter(k=>k.startsWith('gg-')&&k!==COPIE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
+// toujours la version en ligne d'abord ; la copie sert si le réseau manque ou tarde
+self.addEventListener('fetch',e=>{const q=e.request,u=new URL(q.url),P=self.registration.scope;if(q.method!=='GET'||!u.href.startsWith(P))return;
+  const cle=P+u.pathname.slice(new URL(P).pathname.length).replace(/^index\.html$/,'');
+  const reseau=fetch(u.href.split('#')[0],{cache:'no-cache',credentials:'same-origin'}).then(async r=>{if(r.ok){const c=await caches.open(COPIE);await c.put(cle,r.clone())}return r});
+  e.waitUntil(reseau.catch(()=>{}));
+  e.respondWith((async()=>{const copie=()=>caches.match(cle,{cacheName:COPIE});
+    try{const r=await Promise.race([reseau,new Promise(ok=>setTimeout(ok,6000))]);return r&&r.ok?r:await copie()||r||await reseau}catch(x){const c=await copie();if(c)return c;throw x}})())});
 self.addEventListener('push',e=>{let d={};try{d=e.data.json()}catch{}
   e.waitUntil(self.registration.showNotification('Globegrotters',{body:String(d.b||'').slice(0,200),icon:'icone.png',tag:'gg-'+(d.g||''),renotify:true,data:{g:d.g,r:d.r}}))});
 self.addEventListener('notificationclick',e=>{e.notification.close();const d=e.notification.data||{},u='./#p='+encodeURIComponent(d.g||'')+'&r='+(+d.r||0);

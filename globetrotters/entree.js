@@ -1,4 +1,7 @@
 // Le jeu (jeu.bin) est chiffré : le mot de passe sert de clé et n'est écrit nulle part ici.
+// installation comme application : le navigateur donne la main une seule fois, on la garde pour le bouton du jeu
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();self.GG_INSTALL=e;dispatchEvent(new Event('gg-install'))});
+if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});
 (async()=>{
 const $=i=>document.getElementById(i),te=new TextEncoder(),MEM='gg-cle';
 const b64=u=>btoa(String.fromCharCode(...u)),un64=t=>Uint8Array.from(atob(t),c=>c.charCodeAt(0));
