@@ -3,20 +3,8 @@
  "intro": "Cap sur la Corée du Sud !\nVous trouverez ici nos récits au jour le jour dans le carnet, nos photos en diaporamas, et notre trajet sur la carte.\nBonne lecture !",
  "couverture": "",
  "visible": false,
- "poids": 81040,
- "articles": [
-  {
-   "id": "a261229il3f",
-   "titre": "Seoul",
-   "lieu": "Séoul",
-   "date": "2026-12-29",
-   "auteur": "",
-   "lat": 37.566,
-   "lon": 126.978,
-   "lieux": [],
-   "vignette": "./photos/p261229zs1xwii1.jpg"
-  }
- ],
+ "poids": 0,
+ "articles": [],
  "diaporamas": [],
  "etapes": [],
  "traduire": true
