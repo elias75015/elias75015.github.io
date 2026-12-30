@@ -3,19 +3,8 @@
  "intro": "Cap sur la Corée du Sud !\nVous trouverez ici nos récits au jour le jour dans le carnet, nos photos en diaporamas, et notre trajet sur la carte.\nBonne lecture !",
  "couverture": "",
  "visible": false,
- "poids": 653701,
+ "poids": 81040,
  "articles": [
-  {
-   "id": "a2612300bis",
-   "titre": "Invadaejon",
-   "lieu": "Daejeon",
-   "date": "2027-01-02",
-   "auteur": "",
-   "lat": 36.351,
-   "lon": 127.385,
-   "lieux": [],
-   "vignette": "./photos/p261230gilujhso.jpg"
-  },
   {
    "id": "a261229il3f",
    "titre": "Seoul",
