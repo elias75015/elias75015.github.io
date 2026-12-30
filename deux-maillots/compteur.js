@@ -1,7 +1,7 @@
 // Compteur anonyme (GoatCounter) : une visite, ou une partie lancée en solo, en duel ou en salon. Rien d'autre.
 // Aucun script externe, aucun cookie. Ni prénom, ni score, ni code de partie : l'adresse de la page n'est jamais envoyée.
 {
-const CODE = ''; // nom du compte GoatCounter ; vide : rien n'est envoyé. À reporter aussi dans connect-src (index.html)
+const CODE = 'deux-maillots'; // nom du compte GoatCounter ; vide : rien n'est envoyé. À reporter aussi dans connect-src (index.html)
 const on = !!CODE && location.hostname === 'elias75015.github.io' && !navigator.webdriver;
 const send = o => { try { navigator.sendBeacon(`https://${CODE}.goatcounter.com/count?` + new URLSearchParams({...o, rnd: Math.random().toString(36).slice(2, 8)})); } catch {} };
 window.compte = mode => { if (on && ['solo', 'duel', 'salon'].includes(mode)) send({p: 'partie-' + mode, t: 'Partie ' + mode, e: 'true', ns: 'true'}); }; // ns : chaque partie compte, même rejouée
