@@ -2,10 +2,17 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-iqTGQC7Uz4ZjQgei0uJ01feEo4Z2X9D9rhO+v34jic4='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; connect-src 'self' wss://broker.emqx.io:8084 wss://broker.hivemq.com:8884 wss://mqtt.eclipseprojects.io:443; worker-src blob:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-iqTGQC7Uz4ZjQgei0uJ01feEo4Z2X9D9rhO+v34jic4='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; connect-src 'self' wss://broker.emqx.io:8084 wss://broker.hivemq.com:8884 wss://mqtt.eclipseprojects.io:443; worker-src 'self' blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Deux maillots, un joueur</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icone-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icone-180.png">
+<meta name="apple-mobile-web-app-title" content="Deux maillots">
+<meta name="theme-color" content="#13803f" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="#0d5a2c" media="(prefers-color-scheme:dark)">
+<script src="installer.js"></script>
 <meta name="claude:search" content="Jeu de quiz football en français : deux clubs s'affichent, il faut trouver un joueur passé par les deux. Parties de 10 rounds de 30 secondes, quatre niveaux de facile à hardcore, un mode solo autour d'un seul club, un type de partie nationalité et club, nombre de réponses possibles affiché. En ligne avec code ou lien : un mode duel à deux, classique ou bluff, et un mode salon de 2 à 5 joueurs, où les joueurs choisissent les clubs à tour de rôle. Terrain vert, maillots dessinés, chrono dans le rond central. Du même genre que les grilles de foot quotidiennes.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
 <style>
@@ -57,6 +64,8 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:tra
 .modes{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .modes .main{padding:12px 8px;line-height:1.1}
 .modes span{display:block;font:500 15px Barlow,sans-serif}
+#inst{padding-bottom:20px}#inst .alt{width:100%}#inst p{margin:0;color:var(--soft);font-size:15px}
+@media(display-mode:standalone){html,body{overscroll-behavior-y:none}}
 </style>
 <main id="home">
   <div class="pitch"><div class="wrap">
@@ -70,6 +79,7 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:tra
     <div id="online" hidden><h2>Jouer en ligne</h2><div class="modes"><button class="main" id="goNet" type="button">Mode duel<span>2 joueurs, classique ou bluff</span></button><button class="main" id="goSalon" type="button">Mode salon<span>2 à 5 joueurs</span></button></div><button class="alt" id="resume" type="button" hidden></button></div>
     <h2 id="solo" hidden>Jouer seul</h2>
     <div class="levels" id="levels" hidden></div>
+    <div id="inst" hidden><button class="alt" id="instGo" type="button" hidden>Installer sur l’écran d’accueil</button><p id="instIos" hidden>Pour installer le jeu : ouvre le menu Partager, puis « Sur l’écran d’accueil ».</p></div>
     <p class="note" id="note" hidden></p>
   </div>
 </main>
