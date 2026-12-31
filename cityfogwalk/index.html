@@ -67,7 +67,6 @@ label.o input{width:22px;height:22px;accent-color:var(--or);flex:none}
 .seg label:has(:checked){background:var(--ink);color:#1c2b27}
 .seg label:has(:focus-visible){outline:3px solid var(--or)}
 .note{font-size:14px;color:#c9d8cf}
-#appli{z-index:5;background:var(--fog)}#appli img{border-radius:22px}#appli h2{font:600 24px var(--cond)}#appli ol{margin:0;padding-left:24px;display:grid;gap:8px}
 #code{font:700 46px var(--cond);letter-spacing:.14em;text-align:center}
 #pts{font:700 76px/1 var(--cond);color:var(--or)}
 table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
@@ -121,8 +120,5 @@ progress{width:100%;accent-color:var(--or)}
   <h2 id="ftitre"></h2><div id="pts"></div><table id="ftab"></table><p class="note" id="fnote"></p>
   <div class="rang"><button class="go" id="bre">Rejouer ce trajet</button><button id="bmenu">Nouveau trajet</button></div>
 </div></div>
-<div class="pan" id="appli" role="dialog" aria-modal="true" aria-labelledby="appT" hidden><div class="carte"><img src="icone-192.png" alt="" width="96" height="96"><h1 id="appT" style="justify-self:start;font:600 38px/1.05 var(--cond)">Installer CityFogWalk</h1><p>Le jeu s’ouvre depuis l’écran d’accueil, en plein écran. Il fonctionne sans réseau, sauf le duel à distance.</p>
-<button class="go" id="appGo" type="button" hidden>Installer</button><h2 id="appH"></h2><ol id="appSteps"></ol><p class="note" id="appHint"></p>
-<div class="rang"><button id="appShare" type="button">Partager l’appli</button><button id="appX" type="button">Jouer sans installer</button></div></div></div>
 <script src="graphe.js"></script><script src="carte.js"></script><script src="relais.js"></script><script src="jeu.js"></script><script src="installer.js"></script>
 </body></html>
