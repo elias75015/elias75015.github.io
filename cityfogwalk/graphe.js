@@ -98,13 +98,6 @@ function prolonger(p,nm){
   while(l<400){const q=ptAt(G.e[ei],av?G.e[ei].len:0),dir=av?[q.tx,q.ty]:[-q.tx,-q.ty];let b=null,autre=false;
     for(const f of G.adj[n]){if(f===ei)continue;const k=G.e[f];if(k.nm!==nm){if(k.nm&&k.cl<6)autre=true;continue}const s=attrait(n,f,dir);if(s>.4&&(!b||s>b.s))b={s,f}}
     if(!b||autre&&l>25)break;ei=b.f;const k=G.e[ei];av=k.u===n;p.auto.push({e:ei,de:av?0:k.len,a:av?k.len:0});l+=k.len;n=av?k.v:k.u}}
-// endroits où les rues franchissent le contour d'un lieu : c'est là que se trace la ligne d'arrivée
-function franchissements(z){
-  const l=[];let a=1e9,b=1e9,c=-1e9,d=-1e9;for(let i=0;i<z.length;i+=2){a=Math.min(a,z[i]);c=Math.max(c,z[i]);b=Math.min(b,z[i+1]);d=Math.max(d,z[i+1])}
-  const vus=new Set();for(let i=Math.floor(a/100)-1;i<=c/100+1;i++)for(let j=Math.floor(b/100)-1;j<=d/100+1;j++)for(const e of G.grid.get(key(i*100,j*100))||[])vus.add(e);
-  for(const ei of vus){const e=G.e[ei];let q0=ptAt(e,0),d0=dansPoly(z,q0.x,q0.y);
-    for(let t=0;t<e.len;){const u=Math.min(e.len,t+3),q=ptAt(e,u),dd=dansPoly(z,q.x,q.y);if(dd!==d0){const m=ptAt(e,(t+u)/2);if(!l.some(o=>Math.hypot(o.x-m.x,o.y-m.y)<12))l.push({x:m.x,y:m.y,a:Math.atan2(m.ty,m.tx)})}d0=dd;t=u}}
-  return l}
 const lieu=e=>G.names[e.nm||e.z];
 // voies différentes de la voie courante atteignables à moins de `max` mètres
 function croisees(p,max){

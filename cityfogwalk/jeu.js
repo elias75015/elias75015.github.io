@@ -58,7 +58,7 @@ const trajetOk=()=>{if($('sa').value===$('sb').value||ecart(+$('sa').value,+$('s
 function nouvelle(a,b,o,type,js=[{nom:'',av:avatar,coul:COULEURS[0]}],reprise){
   const A=G.poi[a],B=G.poi[b],r=chemin([[A.s,0]],n=>dansPoly(B.z,G.x[n],G.y[n]))||{d:ecart(a,b),l:[]};
   J={a,b,A,B,o,type,par:r.d,ideal:r.l,t0:0,phase:type==='solo'?'attente':'compte',fc:performance.now(),centres:[],mailles:new Set(),cel:new Set(),J:js.map(q=>Object.assign(placer(A.s),q)),fini:js.map(()=>null),abandon:js.map(()=>false),bout:false,tc:0};
-  J.vit=[1,1.5,2].includes(o.vit)?o.vit:1.5;J.J[0].vit=J.vit;J.ligne=franchissements(B.z);devoiler(G.x[A.s],G.y[A.s]);
+  J.vit=[1,1.5,2].includes(o.vit)?o.vit:1.5;J.J[0].vit=J.vit;devoiler(G.x[A.s],G.y[A.s]);
   if(reprise){const p=J.J[0],q=reprise;if(G.e[q.e]){p.e=q.e;p.t=Math.max(0,Math.min(G.e[q.e].len,q.t));p.dist=q.d;p.trace=q.f;for(let i=0;i<q.f.length;i+=2)devoiler(q.f[i],q.f[i+1]);maj(p)}J.phase='jeu';J.t0=performance.now()-(Date.now()-q.t0)}
   for(const p of J.J)p.cam={x:p.x,y:p.y};
   zoom=1;vueCarte=false;for(const i of['menu','fin','salon','avatars'])$(i).hidden=true;$('hud').hidden=false;
@@ -148,16 +148,15 @@ function vue(h,t,dt){
   fond.dessiner(x,cx,cy,W,h,s,dpr,J.bout?()=>true:(a,b)=>J.cel.has(a+'_'+b));
   if(J.o.repere&&s>.45){for(const m of G.metro){const X=px(m.x),Y=py(m.y);if(dans(X,Y)&&vu(m.x,m.y))repere(x,m.nom,X,Y,true)}
     for(const m of G.poi){const X=px(m.x),Y=py(m.y);if(m!==J.A&&m!==J.B&&dans(X,Y)&&vu(m.x,m.y))repere(x,m.nom,X,Y,false)}}
-  const porte=(J.bout||Math.hypot(J.B.x-p.x,J.B.y-p.y)<1500)&&s>.12?ligneArrivee(x,J.B.z,J.ligne,px,py,s,p):null;
+  if((J.bout||Math.hypot(J.B.x-p.x,J.B.y-p.y)<1500)&&s>.12)ligneArrivee(x,J.B.z,px,py);
   brouillard(x,J.centres,cx,cy,W,Math.ceil(h),s,T,J.bout?.6:1);
   if(vueCarte&&!J.bout||J.bout&&J.J.length===1)traces(px,py);
   if(J.bout){x.strokeStyle='#ffc94d';x.lineWidth=J.J.length>1?9:3;x.setLineDash(J.J.length>1?[3,7]:[7,6]);x.beginPath();for(const[ei,sg]of J.ideal){const P=G.e[ei].p,n=P.length/2;for(let k=0;k<n;k++){const m=sg>0?k:n-1-k;x.lineTo(px(P[2*m]),py(P[2*m+1]))}}x.stroke();x.setLineDash([])}
   if(J.bout&&J.J.length>1)traces(px,py);
   for(const[q,rgb]of[[J.A,'191,243,224'],[J.B,'255,201,77']]){const d=J.bout?0:Math.hypot(q.x-p.x,q.y-p.y),X=px(q.x),Y=py(q.y);lumiere(x,X,Y,d,T,rgb);if(J.bout||d<PORTEE&&vu(q.x,q.y)){x.font='700 14px "Barlow Condensed",sans-serif';const m=x.measureText(q.nom).width/2+6;repere(x,q.nom,J.bout?Math.max(m,Math.min(W-m,X)):X,Y+18,false)}}
-  if(porte&&!J.bout&&vu(porte.x,porte.y)&&s>.5)portique(x,px(porte.x),py(porte.y));
   hit=[];
   if(!J.bout){
-    if(J.o.croise&&!vueCarte){if(t-(p.tc||0)>120){p.tc=t;p.cr=croisees(p,38)}const haut=$('v0').offsetHeight,pl=[{x:px(p.x)-13,y:py(p.y)-48,w:26,h:52}];if(porte)pl.push({x:px(porte.x)-44,y:py(porte.y)-90,w:88,h:92});
+    if(J.o.croise&&!vueCarte){if(t-(p.tc||0)>120){p.tc=t;p.cr=croisees(p,38)}const haut=$('v0').offsetHeight,pl=[{x:px(p.x)-13,y:py(p.y)-48,w:26,h:52}];
       for(const v of p.cr||[]){const X=px(v.x)+Math.cos(v.ang)*34,Y=py(v.y)+Math.sin(v.ang)*22,b=plaquette(x,v.nom,X,Y,pl,W,h,haut,ville);b.v=v;hit.push(b)}}
     if(p.auto&&p.auto.length){const a=p.auto[p.auto.length-1],q=ptAt(G.e[a.e],a.a);x.strokeStyle=p.coul;x.lineWidth=3;x.beginPath();x.arc(px(q.x),py(q.y),7+2*Math.sin(T*6),0,7);x.stroke()}
     [...J.J].sort((a,b)=>a===p?1:b===p?-1:a.y-b.y).forEach(q=>perso(x,px(q.x),py(q.y),q,T,q.coul,q===p?'':q.nom,q.av));

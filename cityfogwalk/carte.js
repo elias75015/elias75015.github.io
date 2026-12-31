@@ -54,17 +54,14 @@ function lumiere(x,X,Y,d,t,rgb){const f=Math.max(0,Math.min(1,(PORTEE-d)/130));i
   x.globalAlpha=f;x.strokeStyle='#0c3027';x.fillStyle='#0c3027';x.lineWidth=3;x.lineCap='round';x.beginPath();x.moveTo(X,Y);x.lineTo(X,Y-26);x.stroke();x.fillRect(X-6,Y-2,12,4);
   x.fillStyle='#fffbe6';x.beginPath();x.moveTo(X-6,Y-40);x.lineTo(X+6,Y-40);x.lineTo(X+4,Y-27);x.lineTo(X-4,Y-27);x.fill();x.fillStyle='#0c3027';x.beginPath();x.moveTo(X-8,Y-40);x.lineTo(X,Y-47);x.lineTo(X+8,Y-40);x.fill();x.restore()}
 const PLAQUES={londres:['#1b1b1b','#fbfbf7','#1b1b1b','#1b1b1b80'],rome:['#8d877b','#f1ece0','#2a2622','#2a262280']},EMAIL=['#0c5a3c','#12439b','#fff','#ffffffc0']; // bord, fond, texte, filet
-// Ligne d'arrivée : contour à damier du lieu, bande à damier en travers de chaque rue qui y entre, et portique sur la plus proche.
-function ligneArrivee(x,z,l,px,py,s,p){
-  x.save();x.lineJoin='round';const tr=()=>{x.beginPath();for(let i=0;i<z.length;i+=2)x.lineTo(px(z[i]),py(z[i+1]));x.closePath()};
-  tr();x.fillStyle='#ffc94d30';x.fill();x.setLineDash([]);x.strokeStyle='#fff';x.lineWidth=6;x.stroke();x.strokeStyle='#1b1b1b';x.setLineDash([7,7]);x.lineWidth=6;x.stroke();x.setLineDash([]);
-  const c=Math.max(4,3.2*s),n=8;let pres=null,dm=1e9;
-  for(const q of l){const d=Math.hypot(q.x-p.x,q.y-p.y);if(d<dm){dm=d;pres=q}
-    x.save();x.translate(px(q.x),py(q.y));x.rotate(q.a);x.fillStyle='#fff';x.fillRect(-1.5*c-1.5,-n/2*c-1.5,3*c+3,n*c+3);x.fillStyle='#1b1b1b';for(let i=0;i<3;i++)for(let j=0;j<n;j++)if((i+j)%2)x.fillRect((i-1.5)*c,(j-n/2)*c,c+.2,c+.2);x.restore()}
-  x.restore();return pres}
-function portique(x,X,Y){x.save();x.lineCap='round';x.strokeStyle='#1b1b1b';x.lineWidth=4;x.beginPath();x.moveTo(X-38,Y);x.lineTo(X-38,Y-62);x.moveTo(X+38,Y);x.lineTo(X+38,Y-62);x.stroke();
-  x.fillStyle='#ffc94d';x.fillRect(X-42,Y-84,84,24);x.fillStyle='#1b1b1b';for(let i=0;i<14;i++){x.fillRect(X-42+i*6,i%2?Y-84:Y-88,6,4);x.fillRect(X-42+i*6,i%2?Y-60:Y-64,6,4)}
-  x.font='700 18px "Barlow Condensed","Arial Narrow",sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText('ARRIVÉE',X,Y-71.5);x.restore()}
+// Arrivée : le contour du lieu, en damier. Le franchir termine le trajet.
+function ligneArrivee(x,z,px,py){
+  x.save();x.lineJoin='round';x.beginPath();for(let i=0;i<z.length;i+=2)x.lineTo(px(z[i]),py(z[i+1]));x.closePath();
+  x.strokeStyle='#1b1b1b';x.lineWidth=13;x.stroke();x.strokeStyle='#fff';x.lineWidth=11;x.stroke();
+  // damier à deux rangs : tirets sur toute la largeur, puis couleurs inversées sur la moitié intérieure (découpe par le contour)
+  const cases=d=>{x.lineWidth=11;x.setLineDash([]);x.strokeStyle='#fff';x.stroke();x.strokeStyle='#1b1b1b';x.setLineDash([5.5,5.5]);x.lineDashOffset=d;x.stroke()};
+  cases(0);x.clip();cases(5.5);
+  x.restore()}
 function plaquette(x,txt,X,Y,places,W,H,haut,ville){const c=PLAQUES[ville]||EMAIL; // petite plaque de rue sur la carte ; rend sa boîte
   x.font='600 16px "Barlow Condensed","Arial Narrow",sans-serif';const T=txt.toUpperCase(),w=x.measureText(T).width+16,h=26;
   let bx=Math.max(4,Math.min(W-w-4,X-w/2)),by=Math.max(haut,Math.min(H-h-30,Y-h/2));
