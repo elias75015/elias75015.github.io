@@ -1,7 +1,8 @@
 /* Écrit dans le dépôt du blog par l'API GitHub. Tout part en un seul enregistrement : rien n'est en ligne à moitié. */
 const GH = (() => {
   const OWNER = 'elias75015', REPO = 'elias75015.github.io', BRANCH = 'master', ROOT = 'voyage-coree/', KEY = '2m-coree-cle';
-  const cle = () => { try { return localStorage.getItem(KEY) || ''; } catch { return ''; } };
+  const FORME = /^github_pat_\w{20,}$/; // seulement une clé limitée à un dépôt : les anciennes clés « ghp_ » ouvrent tout le compte
+  const cle = () => { try { const k = localStorage.getItem(KEY) || ''; if (!k || FORME.test(k)) return k; localStorage.removeItem(KEY); } catch {} return ''; };
   class Souci extends Error { constructor(msg, code) { super(msg); this.code = code; } }
 
   async function api(path, {method = 'GET', body, raw, key = cle()} = {}) {
@@ -40,5 +41,5 @@ const GH = (() => {
       catch (e) { if (e.code !== 422 || k >= 4) throw e; } // quelqu'un a publié entre-temps : on repart de sa version
     }
   }
-  return {api, lire, envoyer, essayer, publier, cle, garder: k => localStorage.setItem(KEY, k), oublier: () => localStorage.removeItem(KEY), Souci, OWNER, REPO};
+  return {api, lire, envoyer, essayer, publier, cle, FORME, garder: k => localStorage.setItem(KEY, k), oublier: () => localStorage.removeItem(KEY), Souci, OWNER, REPO};
 })();
