@@ -69,7 +69,7 @@ function tirer(niv) {
   for (let t = 0; t < 500; t++) {
     const v = neufs.length >= 12 && t < 250 ? neufs : tous; // les objets restants peuvent être tous à un seul composant
     const suite = d3.shuffle(v.slice()).slice(0, MANCHES);
-    if (suite.filter(o => o.m.length === 1).length > (niv === 'facile' ? 2 : 1)) continue; // pas trop d'objets à un seul composant
+    if (suite.filter(o => o.m.length === 1).length > (niv === 'difficile' ? 1 : 2)) continue; // pas trop d'objets à un seul composant
     if (niv === 'facile' || repartir(suite.flatMap(o => o.m.map(k => IDX[k])), new Set())) return suite.sort((a, b) => a.m.length - b.m.length).map(o => o.id);
   }
   throw Error('Aucune partie possible');
