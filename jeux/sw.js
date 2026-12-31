@@ -1,5 +1,5 @@
 // Page des jeux sans réseau. Réseau d'abord : une mise à jour du site arrive tout de suite.
-const CACHE = 'jeux-1', FICHIERS = ['./', './jeux.css', './jeux.js', './manifest.webmanifest', './icone-192.png'];
+const CACHE = 'jeux-2', FICHIERS = ['./', './jeux.css', './jeux.js', './manifest.webmanifest', './icone-192.png'];
 self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(FICHIERS)).then(() => self.skipWaiting())));
 // le stockage est partagé avec les autres pages du site : on n'efface que les anciennes versions de celle-ci
 self.addEventListener('activate', e => e.waitUntil(caches.keys()

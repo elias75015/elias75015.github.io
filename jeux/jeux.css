@@ -1,12 +1,12 @@
-/* Une seule coupe de paysage : le ciel (Globetrotters), la pelouse (Deux maillots), le sous-sol (Compomine). */
-:root{--ciel:#114b63;--herbe:#13803f;--herbe2:#107339;--sol:#4a2314;--fond:#2b130a;--or:#f1b80a;--titre:'Barlow Condensed','Arial Narrow',sans-serif;--marge:max(20px,calc((100vw - 1080px)/2))}
-@media(prefers-color-scheme:dark){:root{--ciel:#0a2f40;--herbe:#0d5a2c;--herbe2:#0b4f27;--sol:#341608}}
+/* Une seule coupe de paysage : le ciel (Globetrotters), le mur du musée (GeoPainter), la pelouse (Deux maillots), le sous-sol (Compomine). */
+:root{--ciel:#114b63;--mur:#7b1e24;--herbe:#13803f;--herbe2:#107339;--sol:#4a2314;--fond:#2b130a;--or:#f1b80a;--titre:'Barlow Condensed','Arial Narrow',sans-serif;--marge:max(20px,calc((100vw - 1080px)/2))}
+@media(prefers-color-scheme:dark){:root{--ciel:#0a2f40;--mur:#571318;--herbe:#0d5a2c;--herbe2:#0b4f27;--sol:#341608}}
 *{box-sizing:border-box}
 body{margin:0;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;background:var(--fond);color:#fff;font:500 17px/1.45 Barlow,system-ui,sans-serif;-webkit-text-size-adjust:100%}
 header{display:flex;justify-content:space-between;align-items:center;gap:16px;background:var(--ciel);padding:calc(16px + env(safe-area-inset-top,0px)) var(--marge) 0;position:relative;z-index:2}
 h1,h2{font-family:var(--titre);font-weight:700;line-height:1;margin:0;text-wrap:balance}
 h1{font-size:26px}
-main{flex:1;display:grid;grid-template-rows:auto auto 1fr;overflow:hidden}
+main{flex:1;display:grid;grid-template-rows:auto auto auto 1fr;overflow:hidden}
 section{position:relative;display:flex;align-items:center;padding:32px var(--marge)}
 section h2{font-size:clamp(44px,7vw,76px)}
 section h2 a{color:inherit;text-decoration:none}
@@ -32,6 +32,9 @@ svg{display:block;pointer-events:none}
 .pion{offset-path:path("M52 176Q120 20 212 104T352 92");offset-distance:100%;animation:voyage 3.2s cubic-bezier(.5,0,.2,1) .3s backwards}
 @keyframes voyage{from{offset-distance:0}}
 
+.musee{min-height:300px;background:var(--mur);border-bottom:10px solid #3a0d10}
+.tableau{position:absolute;right:calc(var(--marge) + 50px);bottom:22px;width:320px}
+
 .pelouse{min-height:300px;background:repeating-linear-gradient(90deg,var(--herbe) 0 80px,var(--herbe2) 80px 160px)}
 .rond{position:absolute;right:calc(var(--marge) + 20px);bottom:24px;width:400px}
 .maillot{position:absolute;right:calc(var(--marge) + 110px);bottom:62px;width:220px}
@@ -51,14 +54,15 @@ dialog button{background:var(--ciel);width:100%;border:0}
   section{align-items:flex-start;padding-block:28px}
   .ciel{min-height:0;padding-bottom:36px}
   .texte{width:100%}
-  .ciel p{max-width:22ch}.pelouse p{max-width:23ch}.terre p{max-width:23ch}
+  .ciel p{max-width:22ch}.musee p,.pelouse p{max-width:23ch}.terre p{max-width:23ch}
   .globe{width:230px;right:-64px;bottom:-84px}.pion{offset-distance:55%}
+  .musee{min-height:0;padding-bottom:36px}.tableau{width:150px;right:-26px;bottom:64px}
   .pelouse{min-height:0;padding-bottom:36px;background-size:auto;background:repeating-linear-gradient(90deg,var(--herbe) 0 49px,var(--herbe2) 49px 98px)}
   .rond{width:230px;right:-70px;bottom:40px}.maillot{width:128px;right:-14px;bottom:78px}
   .terre{padding-bottom:180px}.strates{height:160px}
   .forage{width:84px;right:14px;top:-80px}
 }
 @media(max-width:359px){
-  .globe{right:-120px;bottom:-110px}.rond{display:none}.maillot{width:96px;right:-20px;bottom:64px}.pelouse p{max-width:19ch}.forage{right:0;width:72px;top:-69px}
+  .globe{right:-120px;bottom:-110px}.rond{display:none}.maillot{width:96px;right:-20px;bottom:64px}.tableau{width:112px;right:-24px;bottom:50px}.musee p,.pelouse p{max-width:19ch}.forage{right:0;width:72px;top:-69px}
 }
 @media(prefers-reduced-motion:reduce){.pion{animation:none}.jouer{transition:none}}
