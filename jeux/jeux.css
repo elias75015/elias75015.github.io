@@ -1,0 +1,64 @@
+/* Une seule coupe de paysage : le ciel (Globetrotters), la pelouse (Deux maillots), le sous-sol (Compomine). */
+:root{--ciel:#114b63;--herbe:#13803f;--herbe2:#107339;--sol:#4a2314;--fond:#2b130a;--or:#f1b80a;--titre:'Barlow Condensed','Arial Narrow',sans-serif;--marge:max(20px,calc((100vw - 1080px)/2))}
+@media(prefers-color-scheme:dark){:root{--ciel:#0a2f40;--herbe:#0d5a2c;--herbe2:#0b4f27;--sol:#341608}}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;background:var(--fond);color:#fff;font:500 17px/1.45 Barlow,system-ui,sans-serif;-webkit-text-size-adjust:100%}
+header{display:flex;justify-content:space-between;align-items:center;gap:16px;background:var(--ciel);padding:calc(16px + env(safe-area-inset-top,0px)) var(--marge) 0;position:relative;z-index:2}
+h1,h2{font-family:var(--titre);font-weight:700;line-height:1;margin:0;text-wrap:balance}
+h1{font-size:26px}
+main{flex:1;display:grid;grid-template-rows:auto auto 1fr;overflow:hidden}
+section{position:relative;display:flex;align-items:center;padding:32px var(--marge)}
+section h2{font-size:clamp(44px,7vw,76px)}
+section h2 a{color:inherit;text-decoration:none}
+section h2 a::after{content:"";position:absolute;inset:0;z-index:2} /* toute la bande ouvre le jeu */
+p{margin:8px 0 0;max-width:32ch}
+.note{font-size:15px;opacity:.85}
+.texte{position:relative;width:min(56%,460px)}
+.texte,.texte h2{position:static}
+.texte>*{position:relative;z-index:1}.texte h2{z-index:auto}
+.jouer,.inst,button{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;margin-top:16px;border-radius:8px;font:600 17px/1.2 Barlow,system-ui,sans-serif}
+.jouer{background:#fff;color:#14212b;transition:background .15s}
+section:hover .jouer{background:var(--or)}
+.texte .inst{z-index:3;color:#fff;text-underline-offset:4px;padding:0 14px}
+button{margin:0;border:1.5px solid #ffffff80;background:none;color:#fff;cursor:pointer}
+button:hover{border-color:#fff}
+:focus-visible{outline:3px solid var(--or);outline-offset:3px}
+section h2 a:focus-visible{outline:0}section h2 a:focus-visible::after{outline:4px solid var(--or);outline-offset:-6px}
+.lu{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+svg{display:block;pointer-events:none}
+
+.ciel{background:var(--ciel);min-height:300px}
+.globe{position:absolute;right:var(--marge);bottom:-150px;width:440px}
+.pion{offset-path:path("M52 176Q120 20 212 104T352 92");offset-distance:100%;animation:voyage 3.2s cubic-bezier(.5,0,.2,1) .3s backwards}
+@keyframes voyage{from{offset-distance:0}}
+
+.pelouse{min-height:300px;background:repeating-linear-gradient(90deg,var(--herbe) 0 80px,var(--herbe2) 80px 160px)}
+.rond{position:absolute;right:calc(var(--marge) + 20px);bottom:24px;width:400px}
+.maillot{position:absolute;right:calc(var(--marge) + 110px);bottom:62px;width:220px}
+
+.terre{background:var(--sol);padding-bottom:230px;border-top:10px solid #07331b}
+.strates{position:absolute;left:0;bottom:-1px;width:100%;height:210px}
+.forage{position:absolute;right:calc(var(--marge) + 10px);top:-106px;width:112px}
+
+footer{background:var(--fond);padding:12px var(--marge) calc(24px + env(safe-area-inset-bottom,0px))}
+[hidden]{display:none!important}
+dialog{width:min(420px,calc(100% - 32px));border:0;border-radius:12px;padding:24px;background:#fff;color:#14212b}
+dialog::backdrop{background:#0b1a21b3}
+dialog h2{font-size:30px}dialog ol{padding-left:22px;margin:14px 0 20px}dialog li{margin:6px 0}
+dialog button{background:var(--ciel);width:100%;border:0}
+
+@media(max-width:759px){
+  section{align-items:flex-start;padding-block:28px}
+  .ciel{min-height:0;padding-bottom:36px}
+  .texte{width:100%}
+  .ciel p{max-width:22ch}.pelouse p{max-width:23ch}.terre p{max-width:23ch}
+  .globe{width:230px;right:-64px;bottom:-84px}.pion{offset-distance:55%}
+  .pelouse{min-height:0;padding-bottom:36px;background-size:auto;background:repeating-linear-gradient(90deg,var(--herbe) 0 49px,var(--herbe2) 49px 98px)}
+  .rond{width:230px;right:-70px;bottom:40px}.maillot{width:128px;right:-14px;bottom:78px}
+  .terre{padding-bottom:180px}.strates{height:160px}
+  .forage{width:84px;right:14px;top:-80px}
+}
+@media(max-width:359px){
+  .globe{right:-120px;bottom:-110px}.rond{display:none}.maillot{width:96px;right:-20px;bottom:64px}.pelouse p{max-width:19ch}.forage{right:0;width:72px;top:-69px}
+}
+@media(prefers-reduced-motion:reduce){.pion{animation:none}.jouer{transition:none}}
