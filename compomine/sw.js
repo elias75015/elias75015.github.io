@@ -1,5 +1,5 @@
 // Compomine : garde le jeu utilisable sans réseau. Réseau d'abord : une mise à jour du site arrive tout de suite.
-const CACHE = 'compomine-3', FILES = ['./', './jeu.js', './objets.js', './icones.js', './installer.js', './d3.min.js', './topojson-client.min.js', './mines.json', './monde.json', './pays.json', './manifest.webmanifest', './icone-192.png'];
+const CACHE = 'compomine-4', FILES = ['./', './jeu.js', './objets.js', './icones.js', './installer.js', './installer.html', './installer-page.js', './d3.min.js', './topojson-client.min.js', './mines.json', './monde.json', './pays.json', './manifest.webmanifest', './icone-192.png'];
 const FONTS = 'https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap';
 const police = u => u.hostname === 'fonts.googleapis.com' || u.hostname === 'fonts.gstatic.com';
 async function garderPolices(c) { // alphabets latins seulement
@@ -24,7 +24,7 @@ self.addEventListener('fetch', e => {
   })());
   if (u.origin !== location.origin || !u.pathname.startsWith(new URL('./', location).pathname)) return;
   e.respondWith((async () => {
-    const c = await caches.open(CACHE), nav = q.mode === 'navigate', cle = nav ? './' : q, old = await c.match(cle, {ignoreSearch:true});
+    const c = await caches.open(CACHE), nav = q.mode === 'navigate', cle = nav ? (u.pathname.endsWith('/installer.html') ? './installer.html' : './') : q, old = await c.match(cle, {ignoreSearch:true});
     const net = fetch(q.url, {cache:'no-cache'}).then(async r => { if (r.ok) await c.put(cle, r.clone()); return r; });
     e.waitUntil(net.catch(() => {}));
     if (!old) return net;
