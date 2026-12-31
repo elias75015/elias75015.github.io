@@ -1,6 +1,6 @@
 CityFogWalk : composants et données tiers
 
-data/            Plans et graphes piétons des seize villes, tirés d'Overture Maps, version 2026-12-16.0. https://overturemaps.org
+data/            Plans et graphes piétons des dix-huit villes, tirés d'Overture Maps, version 2026-12-16.0. https://overturemaps.org
                  (c) les contributeurs d'OpenStreetMap, https://www.openstreetmap.org/copyright
                  Sources des tronçons et des bâtiments : OpenStreetMap, TomTom, Microsoft ML Buildings.
                  Limites administratives : OpenStreetMap et Esri Community Maps (CC BY 4.0).

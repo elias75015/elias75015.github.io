@@ -53,7 +53,7 @@ function lumiere(x,X,Y,d,t,rgb){const f=Math.max(0,Math.min(1,(PORTEE-d)/130));i
   x.save();for(const[r,a]of[[R*1.7,.45],[R*.55,.9]]){const g=x.createRadialGradient(X,Y,0,X,Y,r);g.addColorStop(0,`rgba(${rgb},${a*f})`);g.addColorStop(.45,`rgba(${rgb},${a*f*.4})`);g.addColorStop(1,`rgba(${rgb},0)`);x.fillStyle=g;x.fillRect(X-r,Y-r,2*r,2*r)}
   x.globalAlpha=f;x.strokeStyle='#0c3027';x.fillStyle='#0c3027';x.lineWidth=3;x.lineCap='round';x.beginPath();x.moveTo(X,Y);x.lineTo(X,Y-26);x.stroke();x.fillRect(X-6,Y-2,12,4);
   x.fillStyle='#fffbe6';x.beginPath();x.moveTo(X-6,Y-40);x.lineTo(X+6,Y-40);x.lineTo(X+4,Y-27);x.lineTo(X-4,Y-27);x.fill();x.fillStyle='#0c3027';x.beginPath();x.moveTo(X-8,Y-40);x.lineTo(X,Y-47);x.lineTo(X+8,Y-40);x.fill();x.restore()}
-const PLAQUES={newyork:['#d9e6dc','#0b6b3a','#fff','#ffffffc0'],londres:['#1b1b1b','#fbfbf7','#1b1b1b','#1b1b1b80'],rome:['#8d877b','#f1ece0','#2a2622','#2a262280']},EMAIL=['#0c5a3c','#12439b','#fff','#ffffffc0']; // bord, fond, texte, filet
+const PLAQUES={edimbourg:['#f4f4f0','#1d1d1b','#fff','#ffffff90'],newyork:['#d9e6dc','#0b6b3a','#fff','#ffffffc0'],londres:['#1b1b1b','#fbfbf7','#1b1b1b','#1b1b1b80'],rome:['#8d877b','#f1ece0','#2a2622','#2a262280']},EMAIL=['#0c5a3c','#12439b','#fff','#ffffffc0']; // bord, fond, texte, filet
 // Arrivée : le contour du lieu, en damier. Le franchir termine le trajet.
 function ligneArrivee(x,z,px,py){
   x.save();x.lineJoin='round';x.beginPath();for(let i=0;i<z.length;i+=2)x.lineTo(px(z[i]),py(z[i+1]));x.closePath();
