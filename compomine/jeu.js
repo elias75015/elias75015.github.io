@@ -10,10 +10,14 @@ const encre = h => { const v = [1,3,5].map(i => parseInt(h.substr(i,2),16)); ret
 const puce = (i, cl='') => { const m = MINERAUX[i]; return `<span class="puce ${cl}"><b style="background:${m.c};color:${encre(m.c)}">${m.s}</b>${m.n}</span>`; };
 const dessin = id => `<svg viewBox="0 0 100 100" aria-hidden="true">${ICONES[id]}</svg>`;
 const NIVEAUX = {
-  facile: {n:'Facile', d:'Objets courants, un à trois composants connus. Un pays reste utilisable pour un autre minéral.'},
-  moyen: {n:'Moyen', d:'Objets de toutes sortes. Un pays ne sert qu’une seule fois dans la partie.'},
+  facile: {n:'Facile', d:'Objets du quotidien, un ou deux composants. Un pays reste utilisable pour un autre minéral.'},
+  moyen: {n:'Moyen', d:'Objets connus, jusqu’à quatre composants. Un pays ne sert qu’une seule fois dans la partie.'},
   difficile: {n:'Difficile', d:'Métaux rares et objets techniques. Un pays ne sert qu’une seule fois dans la partie.'}};
 const MANCHES = 5;
+// Réglages par niveau : cases proposées en phase 1, erreurs offertes par phase, erreurs avant un indice gratuit.
+const AIDES = {facile:{cases:10, offert:3, indice:1}, moyen:{cases:18, offert:2, indice:2}, difficile:{cases:30, offert:1, indice:2}};
+// Objets réservés au niveau difficile, même avec peu de composants.
+const TECHNIQUES = new Set('couronne horloge filtre combustible soudure irm lfp guitare avion condensateur fraise satellite epee sr71 turbine solairespatial voyager sofc sodium lampe aube disquedur cdte cigs tactile cdrw dvd peltier jwst cube apollo thermoc thermok rayonsx reformage sprinkler nicd nimh vrfb nas ybco bscco iter ferrite varistance mlcc echographe saw laserdiode nuit gammacam tep transfo aiguillage longeron photo mumetal kovar soupape controle lambda sonar galinstan tig pemfc monel helice conteneur granduit pcd boue kanthal babbitt caractere speculum ligne navette papierpeint laque bleucobalt jaunecad rougecad outremer ouraline'.split(' '));
 const COURANTS = ['coal','gold','copper','silver','iron','zinc','nickel','lead','tin','chromium','aluminium','titanium','manganese','magnesium','diamond','graphite','silica','salt','sulfur','phosphate','potash','gypsum','kaolin','feldspar','talc','bentonite','barite'].map(k => MINERAUX.findIndex(m => m.k === k));
 const STRATES = ['#b3412c','#e08a1e','#7faf4a','#4a86a0','#5a4f8f','#8f3f66'];
 const CLE = 'compomine-3';
@@ -30,13 +34,19 @@ let prod = []; // par minéral : {pays: [sources (1 USGS, 2 WMD), part mondiale 
 const produit = (k, p) => p in prod[k];
 const part1000 = (k, p) => (prod[k][p] || [])[1] || 0;
 const unique = () => partie.niveau !== 'facile';
-const part = (n, vus, es, ab) => Math.round((ab ? 25 * vus / Math.max(es, n) : 50 * n / es) || 0);
+const offert = () => AIDES[partie.niveau].offert;
+const part = (n, vus, es, ab) => { const e = Math.max(n, es - offert()); return Math.round((ab ? 25 * vus : 50 * n) / e) || 0; };
 const trouves = m => Object.keys(m.rep).length;
 const pts1 = m => m.phase === 1 ? 0 : part(m.but.length, m.vus.length, m.e1, m.ab1);
 const pts2 = m => m.fini ? part(m.but.length, trouves(m), m.e2, m.fini === 'abandon') : 0;
 const points = m => pts1(m) + pts2(m);
 const composants = id => OBJETS.find(o => o.id === id).m.map(k => IDX[k]);
-const nouvelleManche = id => ({id, but: composants(id), phase:1, vus:[], faux:[], tol:[], e1:0, ab1:false, e2:0, rep:{}, rates:[], res:[], ind:{}, atl:false, actif:null, fini:null});
+// Cases proposées : les bonnes réponses, mêlées à des minéraux absents de l'objet.
+function cases(id, niv) {
+  const but = composants(id), tol = (OBJETS.find(o => o.id === id).o || []).map(k => IDX[k]), base = niv === 'facile' ? COURANTS : MINERAUX.map((_, k) => k);
+  return but.concat(d3.shuffle(base.filter(k => !but.includes(k) && !tol.includes(k))).slice(0, AIDES[niv].cases - but.length));
+}
+const nouvelleManche = (id, niv = partie.niveau) => ({id, but: composants(id), liste: cases(id, niv), phase:1, vus:[], faux:[], tol:[], e1:0, ab1:false, e2:0, rep:{}, rates:[], res:[], ind:{}, atl:false, actif:null, fini:null});
 const manche = () => partie.manches[partie.manches.length - 1];
 const objet = () => OBJETS.find(o => o.id === manche().id);
 const total = () => partie.manches.reduce((s, m) => s + points(m), 0);
@@ -49,21 +59,23 @@ function repartir(besoins, pris) {
   const r = []; for (const p in qui) r[qui[p]] = p; return r;
 }
 function vivier(niv) {
-  if (niv === 'facile') return OBJETS.filter(o => o.m.length <= 3 && o.m.every(k => COURANTS.includes(IDX[k])));
-  if (niv === 'moyen') return OBJETS.filter(o => o.m.length <= 5);
-  return OBJETS.filter(o => o.m.length >= 5 || o.m.length > 1 && o.m.some(k => Object.keys(prod[IDX[k]]).length <= 14));
+  const commun = o => !TECHNIQUES.has(o.id);
+  if (niv === 'facile') return OBJETS.filter(o => commun(o) && o.m.length <= 2 && o.m.every(k => COURANTS.includes(IDX[k])));
+  if (niv === 'moyen') return OBJETS.filter(o => commun(o) && o.m.length <= 4);
+  return OBJETS.filter(o => o.m.length <= 6 && (o.m.length >= 5 || o.m.length > 1 && (TECHNIQUES.has(o.id) || o.m.some(k => Object.keys(prod[IDX[k]]).length <= 14))));
 }
 function tirer(niv) {
   const tous = vivier(niv), neufs = tous.filter(o => !vus.includes(o.id)), v = neufs.length >= 12 ? neufs : tous;
   for (let t = 0; t < 500; t++) {
     const suite = d3.shuffle(v.slice()).slice(0, MANCHES);
+    if (suite.filter(o => o.m.length === 1).length > (niv === 'facile' ? 2 : 1)) continue; // pas trop d'objets à un seul composant
     if (niv === 'facile' || repartir(suite.flatMap(o => o.m.map(k => IDX[k])), new Set())) return suite.sort((a, b) => a.m.length - b.m.length).map(o => o.id);
   }
   throw Error('Aucune partie possible');
 }
 function commencer(niveau) {
   const suite = tirer(niveau); vus = vus.concat(suite).slice(-90);
-  partie = {niveau, suite, manches:[nouvelleManche(suite[0])], usage:{}};
+  partie = {niveau, suite, manches:[nouvelleManche(suite[0], niveau)], usage:{}};
   atlas = null; choix = null; dernier = ''; garder(); fermer(); tout(); recadrer();
 }
 const usage = k => partie.usage[k] || [];
@@ -98,16 +110,19 @@ const dejaDit = (l, k, p) => l.some(r => r[0] === k && r[1] === p);
 function proposer(p) {
   const m = manche(), k = m.actif;
   if (m.phase !== 2 || m.fini || k in m.rep || bloque(k, p) || dejaDit(m.rates, k, p) || dejaDit(m.res, k, p)) return;
-  if (!produit(k, p)) { m.e2++; m.rates.push([k, p]); }
+  if (!produit(k, p)) { m.e2++; m.rates.push([k, p]); if (m.rates.filter(r => r[0] === k).length >= AIDES[partie.niveau].indice) indicer(m, k); }
   else if (garde(k, p)) m.res.push([k, p]); // bonne réponse, mais elle rendrait la suite impossible : essai non compté
   else { m.e2++; m.rep[k] = {p}; (partie.usage[k] = usage(k)).push({p, n:partie.manches.length}); if (suivant(m) === undefined) m.fini = 'gagne'; }
   garder(); tout();
 }
+function indicer(m, k) {
+  if (m.ind[k]) return false;
+  const deja = pris(k), l = Object.keys(prod[k]).filter(p => !deja.has(p) && !garde(k, p)).sort((a, b) => part1000(k, b) - part1000(k, a)), p = d3.shuffle(l.slice(0, 4))[0]; if (!p) return false; // un des principaux producteurs
+  m.ind[k] = `un pays possible commence par « ${pays.countries[p][0]} »${part1000(k, p) >= 10 ? ` et fournit environ ${pct(k, p)} de la production mondiale` : ''}`; return true;
+}
 function indice2() {
-  const m = manche(), k = m.actif; if (m.fini || k in m.rep || m.ind[k]) return;
-  const deja = pris(k), p = d3.shuffle(Object.keys(prod[k])).find(p => !deja.has(p) && !garde(k, p)); if (!p) return; m.e2++;
-  m.ind[k] = `son nom commence par « ${pays.countries[p][0]} »${part1000(k, p) >= 10 ? ` et il fournit environ ${pct(k, p)} de la production mondiale` : ''}`;
-  choix = null; garder(); tout();
+  const m = manche(), k = m.actif; if (m.fini || k in m.rep || !indicer(m, k)) return;
+  m.e2++; choix = null; garder(); tout();
 }
 const pct = (k, p) => { const v = part1000(k, p) / 10; return v ? `${(v < 10 ? v : Math.round(v)).toLocaleString('fr-FR')} %` : 'moins de 0,1 %'; };
 
@@ -130,8 +145,8 @@ function panneau() {
   $('carotte').innerHTML = STRATES.slice(0, MANCHES).map((c, i) => { const x = partie.manches[i];
     return `<i class="${i === n-1 ? 'ici' : ''}" ${x && x.phase === 2 ? `style="background:linear-gradient(90deg,${c} ${points(x)}%,var(--ligne) 0)"` : ''}></i>`; }).join('');
   $('dessin').innerHTML = dessin(o.id); $('nom').textContent = o.n;
-  const es = m.phase === 1 ? m.e1 : m.e2;
-  $('meta').innerHTML = `<span>Manche ${n} sur ${MANCHES}</span><span>${es} essai${es > 1 ? 's' : ''}</span><span>Score ${nf(total())}</span>`;
+  const es = m.phase === 1 ? m.e1 : m.e2, reste = Math.max(0, offert() - (es - (m.phase === 1 ? m.vus.length : trouves(m))));
+  $('meta').innerHTML = `<span>Manche ${n} sur ${MANCHES}</span><span>${es} essai${es > 1 ? 's' : ''}</span>${m.fini || m.intro || !reste ? '' : `<span>${reste} erreur${reste > 1 ? 's' : ''} offerte${reste > 1 ? 's' : ''}</span>`}<span>Score ${nf(total())}</span>`;
   if (m.phase === 1) $('puces').innerHTML = `<strong class="petit">${m.vus.length} sur ${m.but.length} trouvé${m.but.length > 1 ? 's' : ''}</strong>` + m.vus.map(k => puce(k, 'ok')).join('');
   else {
     $('puces').innerHTML = m.but.map(k => { const q = MINERAUX[k], f = m.rep[k]; return `<button class="puce ${f ? 'ok' : ''} ${!m.fini && !m.intro && m.actif === k ? 'actif' : ''}" data-k="${k}" ${m.fini || m.intro ? 'disabled' : ''}><b style="background:${q.c};color:${encre(q.c)}">${q.s}</b>${q.n}${f ? ` : ${esc(pays.countries[f.p])}` : ''}</button>`; }).join('');
@@ -144,7 +159,7 @@ function tableau() {
   const t = $('tableau'), m = partie && manche(); t.hidden = !m || m.phase !== 1 || !!atlas;
   if (t.hidden) { t.dataset.id = ''; return; }
   const cle = partie.manches.length + m.id, pos = t.dataset.id === cle ? t.scrollTop : 0; t.dataset.id = cle;
-  t.innerHTML = '<div>' + ordre.filter(k => unique() || COURANTS.includes(k)).map(k => { const q = MINERAUX[k], e = m.vus.includes(k) ? 'oui' : m.faux.includes(k) ? 'faux' : m.tol.includes(k) ? 'tol' : '';
+  t.innerHTML = '<div>' + ordre.filter(k => m.liste ? m.liste.includes(k) : unique() || COURANTS.includes(k)).map(k => { const q = MINERAUX[k], e = m.vus.includes(k) ? 'oui' : m.faux.includes(k) ? 'faux' : m.tol.includes(k) ? 'tol' : '';
     return `<button data-k="${k}" class="${e}" ${e ? 'disabled' : ''}><b style="background:${q.c};color:${encre(q.c)}">${q.s}</b>${court(k)}</button>`; }).join('') + '</div>';
   t.scrollTop = pos; t.querySelectorAll('[data-k]').forEach(b => b.onclick = () => nommer(+b.dataset.k));
 }
@@ -242,7 +257,7 @@ function accueil() {
   <div class="niv">${enCours ? `<button class="fort" id="reprendre"><b>Reprendre</b><span>${NIVEAUX[partie.niveau].n}, manche ${partie.manches.length} sur ${MANCHES}, ${nf(total())} points</span></button>` : ''}
   ${Object.entries(NIVEAUX).map(([k, v], i) => `<button data-n="${k}" class="${!enCours && !i ? 'fort' : ''}"><b>${v.n}</b><span>${v.d}${records[k] ? ` Record : ${nf(records[k])}.` : ''}</span></button>`).join('')}
   <button id="aCarte"><b>Carte</b><span>Consulter les mines, ce qu’elles produisent et les pays producteurs${prixAtlas() ? ' (+2 essais pendant une manche)' : ''}.</span></button></div>
-  <details><summary>Règles et score</summary><p>Un pays validé ne peut plus servir : pour ce minéral en facile, pour tous les minéraux en moyen et difficile.</p><p>Chaque manche vaut 100 points : 50 pour les composants, 50 pour les pays. Sans erreur, vous gagnez tout. Deux fois plus d’essais que nécessaire donnent la moitié. Un indice compte pour un essai, un composant révélé pour deux, l’ouverture de la carte des mines pendant la recherche des pays pour deux, une seule fois par manche. Un abandon rapporte au plus la moitié des points de ce que vous avez trouvé.</p><p>Toute partie peut être terminée. Si un pays juste est indispensable plus tard, le jeu vous demande de le garder, sans compter l’essai.</p></details>
+  <details><summary>Règles et score</summary><p>Un pays validé ne peut plus servir : pour ce minéral en facile, pour tous les minéraux en moyen et difficile.</p><p>Chaque manche vaut 100 points : 50 pour les composants, 50 pour les pays. Les premières erreurs de chaque phase sont offertes : trois en facile, deux en moyen, une en difficile. Au-delà, deux fois plus d’essais que nécessaire donnent la moitié. Après une erreur de pays en facile, ou deux aux autres niveaux, un indice s’affiche gratuitement. Un indice demandé compte pour un essai, un composant révélé pour deux, l’ouverture de la carte des mines pendant la recherche des pays pour deux, une seule fois par manche. Un abandon rapporte au plus la moitié des points de ce que vous avez trouvé.</p><p>Toute partie peut être terminée. Si un pays juste est indispensable plus tard, le jeu vous demande de le garder, sans compter l’essai.</p></details>
   <details><summary>Données, sources et limites</summary>
   <p>${OBJETS.length} objets et ${MINERAUX.length} minéraux. La composition de chaque objet renvoie à sa source.</p>
   <p>Pays producteurs : deux bases croisées, un pays compte dès que l’une y voit une production récente. ${BASES.map((b, i) => lien(b[2], ['USGS, Mineral Commodity Summaries 2026 (2024 et 2025)', 'World Mining Data 2026, ministère autrichien des Finances (2023 et 2024), qui donne aussi les parts mondiales'][i])).join(' ; ')}. Pour la silice, le mica, l’iode, le strontium et l’hélium, seul l’USGS donne des pays, et ce sont les principaux : la liste est incomplète.</p>
