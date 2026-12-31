@@ -1,0 +1,20 @@
+Compomine : composants et données tiers
+
+d3.min.js              D3 7.9.0, (c) Mike Bostock, licence ISC. https://d3js.org
+topojson-client.min.js TopoJSON Client 3.1.0, (c) Mike Bostock, licence ISC. https://github.com/topojson/topojson-client
+monde.json             world-atlas 2.0.2, (c) Mike Bostock, licence ISC ; données Natural Earth, domaine public.
+mines.json             ICMM Global Mining Dataset, version 2, (c) ICMM 2026, licence CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+                       Modifié : sites sans mine et fiches de confiance « très faible » retirés, minéraux regroupés et traduits,
+                       corrections, et 95 mines ajoutées d'après Wikidata (CC0), Wikipédia, Mindat et Waymarking.
+pays.json              Pays producteurs établis à partir de :
+                       - USGS, Mineral Commodity Summaries 2026 (domaine public)
+                       - World Mining Data 2026, ministère fédéral autrichien des Finances, extraits du tableau 6.4 avec mention de la source,
+                         https://www.bmf.gv.at/en/topics/mining/mineral-resources-policy/wmd.html
+Police Barlow          (c) The Barlow Project Authors, licence SIL OFL 1.1, servie par Google Fonts.
+
+Licence ISC : Permission to use, copy, modify, and/or distribute this software for any purpose with or without fee is hereby
+granted, provided that the above copyright notice and this permission notice appear in all copies.
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED
+WARRANTIES OF MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY SPECIAL, DIRECT, INDIRECT, OR
+CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT,
+NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.

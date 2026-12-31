@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Compomine</title>
+<meta name="description" content="Devinez les minéraux d’un objet, puis trouvez sur la carte les pays qui les produisent.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icone-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icone-180.png">
+<meta name="apple-mobile-web-app-title" content="Compomine">
+<meta name="theme-color" content="#1d6f86" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="#0b2c38" media="(prefers-color-scheme:dark)">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Compomine">
+<meta property="og:description" content="Devinez les minéraux d’un objet, puis trouvez sur la carte les pays qui les produisent.">
+<meta property="og:url" content="https://elias75015.github.io/compomine/">
+<meta property="og:image" content="https://elias75015.github.io/compomine/icone-512.png">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--mer:light-dark(#1d6f86,#0b2c38);--terre:light-dark(#f0cf8e,#5d5236);--trait:light-dark(#b98a45,#8b7a50);--point:light-dark(#4a2314,#f3dcae);--bg:light-dark(#fff,#12222a);--ink:light-dark(#17272e,#eef4f5);--doux:light-dark(#53656d,#a7b8bf);--ligne:light-dark(#d5dfe2,#2c424c);--acc:#d93a20;--accb:light-dark(#b82c14,#ff8d75);--ok:light-dark(#1f7a43,#6fd394);--titre:'Barlow Condensed','Arial Narrow',sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--mer);color:var(--ink);font:16px/1.45 Barlow,system-ui,sans-serif;overflow:hidden}
+h1,h2,h3{font-family:var(--titre);line-height:1.05;margin:0}
+p{margin:0}a{color:var(--accb)}
+button{font:600 16px/1.2 Barlow,system-ui,sans-serif;min-height:44px;padding:10px 16px;border-radius:6px;border:1.5px solid var(--ligne);background:var(--bg);color:var(--ink);cursor:pointer}
+button.fort{background:var(--acc);border-color:var(--acc);color:#fff}
+button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid #ffd34d;outline-offset:2px}
+[hidden]{display:none!important}
+#app{height:100%;display:grid;grid-template:auto minmax(0,1fr) auto/minmax(0,1fr)}
+#objet{background:var(--bg);padding:8px 14px 10px;z-index:2}
+#carotte{display:flex;gap:2px;height:10px;margin-bottom:8px}
+#carotte i{flex:1;background:var(--ligne)}#carotte i:first-child{border-radius:5px 0 0 5px}#carotte i:last-child{border-radius:0 5px 5px 0}
+#carotte i.ici{box-shadow:inset 0 0 0 2px var(--ink)}
+.obj{display:grid;grid-template-columns:72px minmax(0,1fr);gap:12px;align-items:center}
+.obj svg{width:72px;height:72px;display:block}
+.obj h2{font-size:26px}
+.meta{color:var(--doux);font-size:14px;display:flex;gap:4px 14px;flex-wrap:wrap}
+.puces{align-items:center;display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.puce{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:500;padding:2px 9px 2px 2px;border-radius:5px;border:1.5px solid var(--ligne)}
+.puce b{font:700 14px/1 var(--titre);min-width:26px;padding:5px 3px;text-align:center;border-radius:3px}
+.puce.ok{border-color:var(--ok);color:var(--ok)}
+.puce.non{border-style:dashed;color:var(--doux)}
+#zone{position:relative;overflow:hidden}
+#carte{position:absolute;inset:0;width:100%;height:100%;touch-action:none;display:block;cursor:grab}
+#outils{position:absolute;top:10px;left:10px;right:10px;display:flex;gap:8px;pointer-events:none}
+#outils>*{pointer-events:auto}
+#cherche{flex:1;max-width:340px;font:16px Barlow,system-ui,sans-serif;height:44px;padding:0 12px;border-radius:6px;border:0;background:var(--bg);color:var(--ink)}
+#outils button{width:44px;padding:0;border:0;font-size:22px}
+#resultats{position:absolute;top:60px;left:10px;width:min(340px,calc(100% - 20px));max-height:calc(100% - 70px);overflow:auto;background:var(--bg);border-radius:6px;z-index:3}
+.liste button{display:flex;justify-content:space-between;gap:10px;width:100%;border:0;border-bottom:1px solid var(--ligne);border-radius:0;text-align:start;font-weight:500}
+.liste span{color:var(--doux);font-weight:400;flex:none;max-width:45%}
+#fiche{background:var(--bg);padding:12px 14px calc(12px + env(safe-area-inset-bottom,0px));max-height:46vh;overflow:auto;z-index:2}
+#fiche h3{font-size:22px}
+.act{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.act button{flex:1 1 auto;padding:10px 11px}
+.petit{font-size:14px;color:var(--doux)}
+.verdict{font-weight:600}.verdict.ok{color:var(--ok)}.verdict.ko{color:var(--accb)}
+#voile{position:fixed;inset:0;z-index:10;overflow:auto;background:light-dark(#1d6f86d9,#0b2c38e6);display:grid;padding:16px}
+#voile>div{margin:auto;width:min(640px,100%);background:var(--bg);border-radius:10px;padding:22px 20px;display:grid;gap:14px}
+#voile h1{font-size:52px}#voile h2{font-size:32px}
+.strates{height:92px;border-radius:6px;overflow:hidden;display:block;width:100%}
+.niv{display:grid;gap:8px}.niv button{display:grid;grid-template-columns:90px minmax(0,1fr);gap:10px;text-align:start;align-items:center}
+.niv b{font:700 22px/1 var(--titre)}.niv span{font-weight:400;font-size:15px;color:var(--doux)}.niv .fort span{color:#fff}
+.score{font:700 72px/1 var(--titre)}
+details{border-top:1px solid var(--ligne);padding-top:10px}summary{cursor:pointer;font-weight:600;min-height:32px}
+.recap{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:4px 10px;align-items:center;border-top:1px solid var(--ligne);padding:8px 0}
+.recap svg{width:44px;height:44px}.recap strong{font:700 22px/1 var(--titre)}
+#tableau{position:absolute;inset:0;overflow:auto;background:var(--mer);z-index:4;padding:10px}
+#tableau>div{display:grid;grid-template-columns:repeat(auto-fill,minmax(82px,1fr));gap:7px;max-width:900px;margin:auto}
+#tableau button{display:grid;gap:4px;padding:5px;font-size:13px;font-weight:500;align-content:start;justify-items:stretch;border-color:transparent;overflow-wrap:anywhere}
+#tableau b{font:700 22px/1 var(--titre);padding:8px 2px;border-radius:4px;text-align:center}
+#tableau button:disabled{opacity:1}#tableau .oui{outline:4px solid #2fae62}#tableau .faux{text-decoration:line-through;opacity:.45!important}#tableau .tol{border:2px dashed var(--ink)}
+button.puce{min-height:36px;background:var(--bg);line-height:1.1}button.puce:disabled{opacity:1}.puce.actif{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc)}
+@media(max-width:859px){#puces{flex-wrap:nowrap;overflow-x:auto;padding:3px;margin:4px -3px 0;scrollbar-width:none}#puces>*{flex:none}}
+@media(min-width:860px){#app{grid-template:auto minmax(0,1fr)/360px minmax(0,1fr)}#zone{grid-column:2;grid-row:1/3}#objet{padding:18px}#fiche{max-height:none;padding:18px;border-top:1px solid var(--ligne)}.obj{grid-template-columns:minmax(0,1fr)}.obj svg{width:150px;height:150px;margin:auto}.obj h2{font-size:34px}}
+@media(max-height:620px) and (max-width:859px){.obj svg{width:48px;height:48px}.obj{grid-template-columns:48px minmax(0,1fr)}.obj h2{font-size:22px}}
+button.mot{display:inline;min-height:0;padding:2px 0;border:0;background:none;color:var(--accb);text-decoration:underline;font-weight:500}
+select{font:600 16px Barlow,system-ui,sans-serif;min-height:44px;width:100%;padding:0 10px;border-radius:6px;border:1.5px solid var(--ligne);background:var(--bg);color:var(--ink)}
+.atlas .obj{grid-template-columns:minmax(0,1fr)}.atlas #dessin,.atlas #carotte{display:none}#fiche>.act:first-child{margin:0 0 10px}
+.obj svg,.recap svg{background:#cfe0e4;border:4px solid #cfe0e4;border-radius:10px}
+#objet{padding-top:calc(8px + env(safe-area-inset-top,0px))}
+#appli{position:fixed;inset:0;z-index:20;overflow:auto;background:var(--mer);display:grid;padding:16px}
+#appli>div{margin:auto;width:min(440px,100%);background:var(--bg);border-radius:10px;padding:24px 20px;display:grid;gap:14px}
+#appli img{width:96px;height:96px;border-radius:22px}#appli h1{font-size:40px}#appli h2{font-size:24px}
+#appli ol{margin:0;padding-inline-start:24px;display:grid;gap:8px}
+@media(min-width:860px){#objet{padding-top:18px}}
+</style></head><body>
+<div id="app">
+ <section id="objet" aria-live="polite"><div id="carotte" aria-hidden="true"></div><div class="obj"><div id="dessin"></div><div><h2 id="nom">Compomine</h2><div class="meta" id="meta"></div><div class="puces" id="puces"></div></div></div></section>
+ <div id="zone"><canvas id="carte" aria-label="Carte du monde des mines"></canvas>
+  <div id="outils"><input id="cherche" type="search" placeholder="Nom du pays" aria-label="Chercher un pays ou une mine" autocomplete="off"><button id="plus" aria-label="Agrandir la carte">+</button><button id="moins" aria-label="Réduire la carte">−</button></div>
+  <div id="tableau" hidden></div>
+  <div id="resultats" class="liste" hidden></div></div>
+ <section id="fiche"></section>
+</div>
+<div id="voile"><div id="boite"><h1>Compomine</h1><p id="charge">Chargement des mines…</p></div></div>
+<div id="appli" role="dialog" aria-modal="true" aria-labelledby="appT" hidden><div><img src="icone-192.png" alt="" width="96" height="96"><h1 id="appT">Installer Compomine</h1><p>Le jeu s’ouvre depuis l’écran d’accueil, en plein écran, et fonctionne sans réseau.</p>
+<button class="fort" id="appGo" type="button" hidden>Installer</button><h2 id="appH"></h2><ol id="appSteps"></ol><p class="petit" id="appHint"></p>
+<div class="act"><button id="appShare" type="button">Partager le lien</button><button id="appX" type="button">Jouer sans installer</button></div></div></div>
+<script src="installer.js"></script>
+<script src="d3.min.js"></script><script src="topojson-client.min.js"></script><script src="objets.js"></script><script src="icones.js"></script>
+<script src="jeu.js"></script>
+</body></html>
