@@ -10,6 +10,7 @@ function initGraphe(j){
   G.e=j.edges.map(([u,v,cl,nm,z,a,d],i)=>{
     const p=abs(d),c=new Float32Array(p.length/2);
     for(let k=1;k<c.length;k++)c[k]=c[k-1]+Math.hypot(p[2*k]-p[2*k-2],p[2*k+1]-p[2*k-1]);
+    if(c[c.length-1]<.01)c[c.length-1]=.01; // une voie de longueur nulle ne se franchissait jamais
     G.adj[u].push(i);if(v!==u)G.adj[v].push(i);
     return{u,v,cl,nm,z,a,p,c,len:c[c.length-1]}});
   G.poi=j.poi.map(([nom,x,y,s,z])=>({nom,x:x/2,y:y/2,s,z:abs(z)}));
@@ -51,16 +52,28 @@ function chemin(src,but,ok){
 function placer(n){const ei=G.adj[n][0],e=G.e[ei],p={e:ei,t:e.u===n?0:e.len,s:0,inp:null,auto:null,dist:0,h:1,hx:0,hy:1,bouge:false,trace:[]};maj(p);return p}
 function maj(p){const q=ptAt(G.e[p.e],p.t);p.x=q.x;p.y=q.y;if(p.s){p.hx=q.tx*p.s;p.hy=q.ty*p.s;if(Math.abs(p.hx)>.2)p.h=Math.sign(p.hx)}}
 // intérêt d'une arête depuis un nœud : alignement du déplacement après ~18 m avec la direction voulue
-function attrait(n,ei,inp,reste=18,x0=G.x[n],y0=G.y[n],prof=0){
+// `vus` : carrefours déjà traversés ; sans lui, une petite boucle semblait mener partout et on y tournait en rond
+function attrait(n,ei,inp,reste=18,x0=G.x[n],y0=G.y[n],vus=[n]){
   const e=G.e[ei],av=e.u===n;
-  if(e.len>=reste||prof>3){const l=Math.min(reste,e.len),q=ptAt(e,av?l:e.len-l),dx=q.x-x0,dy=q.y-y0,d=Math.hypot(dx,dy)||1;return(dx*inp[0]+dy*inp[1])/d}
+  if(e.len>=reste||vus.length>4){const l=Math.min(reste,e.len),q=ptAt(e,av?l:e.len-l),dx=q.x-x0,dy=q.y-y0,d=Math.hypot(dx,dy)||1;return(dx*inp[0]+dy*inp[1])/d}
   const m=av?e.v:e.u;let b=-1;
-  for(const f of G.adj[m])if(f!==ei)b=Math.max(b,attrait(m,f,inp,reste-e.len,x0,y0,prof+1));
+  if(!vus.includes(m)){const w=[...vus,m];for(const f of G.adj[m])if(f!==ei&&!w.includes(G.e[f].u===m?G.e[f].v:G.e[f].u))b=Math.max(b,attrait(m,f,inp,reste-e.len,x0,y0,w))}
   if(b===-1){const dx=G.x[m]-x0,dy=G.y[m]-y0,d=Math.hypot(dx,dy)||1;b=(dx*inp[0]+dy*inp[1])/d-.6}
   return b}
 function choisir(n,p){let b=null;const cur=G.e[p.e];
   for(const ei of G.adj[n]){const e=G.e[ei];let s=attrait(n,ei,p.inp);if(ei===p.e){if(p.ent&&p.ent[0]*p.inp[0]+p.ent[1]*p.inp[1]>.8)s-=.55}else if(e.cl===8)s-=cur.cl===8&&s<.6?2:.2;else if(e.nm&&e.nm===cur.nm)s+=.12;if(!b||s>b.s)b={s,ei}}
   return b}
+// En pleine voie : le sens qui rapproche le plus de la direction voulue, virages compris (vus à 6 m puis à 18 m, carrefour suivant inclus).
+// 0 si aucun des deux ne va par là : le personnage attend, mais il n'est jamais retenu quand un des deux côtés convient.
+function sens(p,dot){
+  const e=G.e[p.e],vers=(s,l)=>{const dv=s>0?e.len-p.t:p.t;
+    if(dv>=l){const q=ptAt(e,p.t+s*l),dx=q.x-p.x,dy=q.y-p.y,d=Math.hypot(dx,dy)||1;return(dx*p.inp[0]+dy*p.inp[1])/d}
+    const n=s>0?e.v:e.u;let b=-1;for(const f of G.adj[n])if(f!==p.e)b=Math.max(b,attrait(n,f,p.inp,l-dv,p.x,p.y,[e.u,e.v]));
+    if(G.adj[n].length<2){const dx=G.x[n]-p.x,dy=G.y[n]-p.y,d=Math.hypot(dx,dy)||1;b=(dx*p.inp[0]+dy*p.inp[1])/d-.3}
+    return b};
+  if(Math.abs(dot)>.7)return Math.sign(dot);
+  const note=s=>Math.max(vers(s,6),vers(s,18))+(s===p.s?.1:0),a=note(1),b=note(-1);
+  return Math.max(a,b)<.12?0:a>=b?1:-1}
 function avancer(p,dt){
   let r=V*(p.vit||1)*dt,g=0;p.bouge=false;if(p.inp)p.auto=null;if(!p.inp){p.ent=null;if(!p.auto){p.s=0;return}}
   while(r>1e-4&&g++<60){
@@ -71,17 +84,13 @@ function avancer(p,dt){
     const e=G.e[p.e],q=ptAt(e,p.t),dot=q.tx*p.inp[0]+q.ty*p.inp[1];
     if(p.t<=1e-3||p.t>=e.len-1e-3){ // à un nœud
       const n=p.t<=1e-3?e.u:e.v,b=choisir(n,p);
-      if(!b||b.s<.12)break;
+      if(!b||b.s<.12&&(G.adj[n].length>1||p.ent&&p.ent[0]*p.inp[0]+p.ent[1]*p.inp[1]>.5))break; // au bout d'une impasse, toute nouvelle direction fait repartir
       const f=G.e[b.ei];p.e=b.ei;p.t=f.u===n?.002:f.len-.002;p.s=f.u===n?1:-1;p.ent=p.inp;
     }else{
-      // demi-tour seulement si le joueur a changé de direction depuis son entrée dans la voie, sinon une voie courbe le ferait osciller
-      const change=!p.ent||p.ent[0]*p.inp[0]+p.ent[1]*p.inp[1]<.8;
-      if(!p.s){p.s=dot>=0?1:-1;p.ent=p.inp}else if(change&&dot*p.s<-.5){p.s=-p.s;p.ent=p.inp}
-      else if(change&&dot*p.s<.3){ // direction de travers : carrefour juste derrière, ou bientôt devant ?
-        const dv=p.s>0?e.len-p.t:p.t,dr=e.len-dv,nr=p.s>0?e.u:e.v;
-        if(dr<14&&dv>dr){const c=choisir(nr,p);if(c&&c.ei!==p.e&&c.s>.7){p.s=-p.s;p.ent=p.inp}else if(dv>40&&dot*p.s<.12)break}
-        else if(dv>40&&dot*p.s<.12)break;
-      }
+      // on ne rechoisit le sens que si le joueur a changé de direction depuis son entrée dans la voie, sinon une voie courbe le ferait osciller
+      if(!p.s||!p.ent||p.ent[0]*p.inp[0]+p.ent[1]*p.inp[1]<.8){
+        const s=sens(p,dot);if(!s){p.s=0;p.ent=null;break}
+        p.s=s;p.ent=p.inp}
     }
     const f=G.e[p.e],m=Math.min(r,p.s>0?f.len-p.t:p.t);p.t+=p.s*m;r-=m;p.dist+=m;if(m)p.bouge=true;
   }
