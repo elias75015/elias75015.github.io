@@ -10,3 +10,12 @@
 - ajout automatique snippet javascript pour lien ESP/FR fin article
 - correction image FR à la place de ESP dans le BO
 - API traduction automatique article
+
+## Compteur de visites
+
+Chaque page publique charge `common/js/compteur.js` (GoatCounter, sans cookie). Toute nouvelle page, ou toute page de jeu republiée depuis une autre source, doit garder :
+
+- `<script src="../common/js/compteur.js" defer></script>` dans `<head>` ;
+- `https://deux-maillots.goatcounter.com/count` dans `connect-src` (Content-Security-Policy).
+
+Exceptions : `admin/` n'est pas compté, `deux-maillots/index.html` a son propre `compteur.js`.

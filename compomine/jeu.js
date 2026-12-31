@@ -265,7 +265,8 @@ function accueil() {
   <p>Mines : ${lien(ICMM, 'ICMM Global Mining Dataset, version 2')} (novembre 2026, © ICMM 2026, licence ${lien('https://creativecommons.org/licenses/by/4.0/deed.fr', 'CC BY 4.0')}), modifié : sites sans mine et fiches de confiance « très faible » retirés, minéraux regroupés et traduits, quelques fiches corrigées, ${mines.filter(x => !x[6]).length} mines ajoutées une par une, d’après Wikidata (CC0), Wikipédia, Mindat et Waymarking, avec un lien sur chaque fiche.</p>
   <p>La carte ne montre pas toutes les mines du monde. L’ICMM garde 4 402 sites hors de sa version publique pour des raisons de licence. Les carrières, les petites mines artisanales et la plupart des sites fermés manquent. Certaines mines affichées peuvent être à l’arrêt ou en projet. Le charbon représente plus de la moitié des points.</p>
   <p>Les minéraux d’un objet sont ses constituants principaux, sans les combustibles ni le carbone des aciers.</p>
-  <p>Fond de carte : Natural Earth, via world-atlas.</p></details>`);
+  <p>Fond de carte : Natural Earth, via world-atlas.</p></details>
+  <p class="petit">Visites comptées de façon anonyme avec GoatCounter, sans cookie.</p>`);
   if ($('reprendre')) $('reprendre').onclick = () => { atlas = null; fermer(); tout(); };
   $('aCarte').onclick = ouvrirAtlas;
   if (window.installation) installation($('boite'));

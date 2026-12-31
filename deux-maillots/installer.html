@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!-- Deux maillots, un joueur. Copyright (C) 2026 elias75015. SPDX-License-Identifier: AGPL-3.0-or-later -->
 <html lang="fr"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; connect-src 'self' https://deux-maillots.goatcounter.com/count; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Installer Deux maillots</title>
@@ -27,7 +27,7 @@ img{display:block;border-radius:22px}h1,h2{font-family:"Barlow Condensed","Arial
 p,ol{margin:0}ol{padding-left:24px;display:grid;gap:8px}.note{font-size:15px;color:var(--doux)}
 button,.b{display:grid;place-items:center;min-height:50px;padding:10px 16px;border:0;border-radius:10px;font:600 17px/1.2 Barlow,system-ui,sans-serif;text-align:center;text-decoration:none;color:inherit;background:var(--btn);cursor:pointer}
 .go{background:var(--go);color:var(--goi)}:focus-visible{outline:3px solid var(--encre);outline-offset:3px}
-</style></head><body><main>
+</style><script src="../common/js/compteur.js" defer></script></head><body><main>
 <img src="icone-192.png" alt="" width="88" height="88"><h1>Installer Deux maillots</h1>
 <p>Gratuit, sans compte. Jouable seul même sans réseau.</p>
 <button class="go" id="installer" type="button" hidden>Installer</button>

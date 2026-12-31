@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; connect-src 'self' wss://broker.emqx.io:8084 wss://broker.hivemq.com:8884 wss://mqtt.eclipseprojects.io:443; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; connect-src 'self' wss://broker.emqx.io:8084 wss://broker.hivemq.com:8884 wss://mqtt.eclipseprojects.io:443 https://deux-maillots.goatcounter.com/count; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>CityFogWalk</title>
 <meta name="description" content="Traversez Paris, Londres, Rome, Rio et dix autres villes à pied, d’un monument à l’autre, dans le brouillard. Seul ou jusqu’à cinq.">
@@ -86,7 +86,7 @@ td,th{padding:6px 4px;text-align:right;border-top:1px solid #2c5a50}th{font-weig
 #fin{place-items:end center;background:none;pointer-events:none}#fin .carte{pointer-events:auto;gap:10px}
 progress{width:100%;accent-color:var(--or)}
 @media(prefers-reduced-motion:no-preference){.plaque.neuf{animation:pose .22s ease-out}@keyframes pose{from{transform:translateY(-8px);opacity:.3}}}
-</style></head><body>
+</style><script src="../common/js/compteur.js" defer></script></head><body>
 <canvas id="c" aria-label="Carte de la ville sous le brouillard"></canvas>
 
 <div id="hud" hidden>
@@ -125,6 +125,7 @@ progress{width:100%;accent-color:var(--or)}
   <div class="rang" id="ligne" hidden><input type="text" id="ecode" placeholder="Code reçu" aria-label="Code du salon" autocomplete="off" autocapitalize="characters" spellcheck="false"><button id="bjoin">Rejoindre</button></div>
   <div class="rang"><button id="instGo" type="button">Installer l’appli</button><button id="instShare" type="button">Partager l’appli</button></div>
   <p class="note"><a href="../jeux/">Les autres jeux d’Elias</a></p>
+  <p class="note">Visites comptées de façon anonyme avec GoatCounter, sans cookie.</p>
 </div></div>
 
 <div class="pan" id="salon" hidden><div class="carte">

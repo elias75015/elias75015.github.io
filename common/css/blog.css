@@ -196,4 +196,5 @@ tbody tr:hover { background: var(--vide); }
 .installer button { min-height: 48px; padding: 8px 24px; border: 1px solid; border-radius: 24px; background: none; font-weight: 700; }
 .installer button:hover { background: var(--barre-survol); }
 .installer p { max-width: 34em; margin: 0 auto; }
+.compte { padding: 14px 20px; background: var(--barre); color: var(--barre-texte); text-align: center; font: 400 14px/1.45 Lato, Arial, sans-serif; }
 @media (display-mode: standalone) { html, body { overscroll-behavior-y: none; } }

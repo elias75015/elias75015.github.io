@@ -125,6 +125,7 @@ const Blog = (() => {
     }
     art.append(...doc.children, ...(li ? [neighbours('.articleEntry', li, es ? 'ES' : '')] : []));
     main.replaceChildren(art); if (li) mark(li); document.title = `${name} - ${site}`;
+    if (li) self.compteVue?.(base, document.title);
   }
   // retrouve l'entrée du même nom dans les menus Carte, Photos et Médias
   let index;
@@ -170,6 +171,7 @@ const Blog = (() => {
     };
     const say = k => { cap.replaceChildren(el('b', {textContent: `${k + 1} / ${shots.length}`}), shots[k].description?.trim() || ''); };
     splide.on('move', k => { say(k); fit(k); }); splide.on('resized', () => fit(splide.index)); say(0); splide.mount(); fit(0); mark(li); document.title = `${name} - ${site}`;
+    self.compteVue?.(id, document.title);
   }
 
   /* ---- médias ---- */

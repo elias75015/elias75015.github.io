@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; connect-src 'self' https://deux-maillots.goatcounter.com/count; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <!-- Globetrotters n'est pas référencé par les moteurs de recherche : cette page, qui y mène, ne l'est pas non plus -->
 <meta name="robots" content="noindex,nofollow">
@@ -22,6 +22,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="jeux.css?v=4">
 <script src="jeux.js" defer></script>
+<script src="../common/js/compteur.js" defer></script>
 </head>
 <body>
 <header><h1>Les jeux d’Elias</h1><button id="partager" type="button">Partager</button></header>
@@ -126,7 +127,7 @@
 </section>
 </main>
 
-<footer><button id="installer" type="button">Mettre cette page sur l’écran d’accueil</button></footer>
+<footer><button id="installer" type="button">Mettre cette page sur l’écran d’accueil</button><p class="note">Visites comptées de façon anonyme avec GoatCounter, sans cookie.</p></footer>
 
 <dialog id="guide" aria-labelledby="guideTitre">
   <h2 id="guideTitre"></h2><ol id="guideEtapes"></ol><button id="guideFermer" type="button">Fermer</button>
