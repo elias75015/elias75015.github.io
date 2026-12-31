@@ -94,7 +94,7 @@ function dessiner(){
   if(S){S.M.forEach((p,i)=>{if(!p)return;const li=document.createElement('li'),c=document.createElement('canvas'),b=document.createElement('b'),s=document.createElement('span');c.dataset.w=44;c.dataset.h=52;b.textContent=nomDe(p);s.textContent=[p===z.pid?'vous':'',p===S.h?'dirige le salon':'',p!==z.pid&&!z.gens.has(p)?'déconnecté':''].filter(Boolean).join(', ');li.append(c,b,s);l.append(li);C().portrait(c,avDe(p),C().COULEURS[i])});
     const n=S.M.filter(p=>!p).length;if(n){const li=document.createElement('li');li.className='libre';li.textContent=n===1?'1 place libre':n+' places libres';l.append(li)}}
   C().peindreAvatar();
-  if(h){reglagesVers('salon');el('sres').hidden=true}else{el('reglages').hidden=true;el('sres').hidden=!S;
+  if(h){reglagesVers('salon');el('sres').hidden=el('stmin').hidden=true}else{el('reglages').hidden=true;el('sres').hidden=el('stmin').hidden=!S;
     if(S){const o=S.o,ok=C().ville===S.ville&&C().pret&&G.poi[S.a]&&G.poi[S.b];el('sres').textContent=`${C().fiche(S.ville)[1]}${ok?` : de ${G.poi[S.a].nom} à ${G.poi[S.b].nom}`:', chargement du plan…'}. Vitesse x${String(o.vit||1.5).replace('.',',')}, score au ${{temps:'temps',dist:'plus court'}[o.score]||'temps et à la distance'}.`}}
   el('bstart').hidden=!h||jeu;el('bstart').disabled=!z.room||!C().pret||z.panne;const nb=S?S.M.filter(Boolean).length:1;el('bstart').textContent=nb>1?`Lancer la partie à ${nb}`:'Lancer la partie'}
 const lien=()=>location.origin+location.pathname+'#salon-'+z.code;

@@ -48,6 +48,14 @@ function peindreAvatar(){for(const e of document.querySelectorAll('.avnom'))e.te
 for(const b of document.querySelectorAll('.bavatar'))b.onclick=()=>{document.querySelector(`input[name=genre][value=${avatar&1?'f':'m'}]`).checked=true;$('avatars').hidden=false;peindreAvatar();$('avatars').scrollTop=0};
 document.querySelectorAll('input[name=genre]').forEach(r=>r.onchange=()=>choisirAvatar(avatar>>1<<1|(radio('genre')==='f'?1:0)));
 $('bavok').onclick=()=>{$('avatars').hidden=true;peindreAvatar()};
+// Temps minimum du trajet choisi : le plus court chemin, marché sans arrêt à la vitesse choisie. Le chemin n'est recalculé que si le trajet change.
+const plusCourt=(a,b)=>{const A=G.poi[a],B=G.poi[b];return chemin([[A.s,0]],n=>dansPoly(B.z,G.x[n],G.y[n]))};
+let court={},affiche='';
+function tempsMini(){
+  const a=+$('sa').value,b=+$('sb').value,S=Salon.z?.S,v=S&&!Salon.hote()?S.o.vit||1.5:+radio('vit');let t='';
+  if(pret&&!enCours&&$('sa').value!==''&&G.poi[a]&&G.poi[b]&&a!==b){const k=ville+a+'-'+b;if(court.k!==k)court={k,d:plusCourt(a,b)?.d};if(court.d)t=mmss(Math.ceil(court.d/(V*v)))+'|'+km(court.d)+'|'+v}
+  if(t===affiche)return;affiche=t;const[m,d,x]=t.split('|');
+  for(const e of document.querySelectorAll('.tmin')){e.replaceChildren();if(t){const g=document.createElement('b'),[mi,se]=m.split(':');g.textContent=(+mi?+mi+' min ':'')+(+mi?se:+se)+' s';e.append('Temps minimum : ',g,` à la vitesse x${x.replace('.',',')} (${d})`)}}}
 function mode(){const m=radio('mode');$('ligne').hidden=m!=='salon';$('bgo').textContent=m==='salon'?'Créer un salon':'Partir';
   $('aide').textContent=m==='salon'?'De 1 à 5 joueurs, chacun sur son écran. Le brouillard levé profite à tous. Créez un salon et envoyez l’invitation, ou entrez le code reçu.':'Glissez le doigt pour marcher, ou touchez un endroit dévoilé pour y aller. Au clavier : flèches ou ZQSD.'}
 document.querySelectorAll('input[name=mode]').forEach(r=>r.onchange=mode);mode();
@@ -56,7 +64,7 @@ const trajetOk=()=>{if($('sa').value===$('sb').value||ecart(+$('sa').value,+$('s
 // ---------- partie
 // js : les joueurs, soi-même en premier [{pid,nom,av,coul}] ; reprise : partie retrouvée après un rechargement de la page
 function nouvelle(a,b,o,type,js=[{nom:'',av:avatar,coul:COULEURS[0]}],reprise){
-  const A=G.poi[a],B=G.poi[b],r=chemin([[A.s,0]],n=>dansPoly(B.z,G.x[n],G.y[n]))||{d:ecart(a,b),l:[]};
+  const A=G.poi[a],B=G.poi[b],r=plusCourt(a,b)||{d:ecart(a,b),l:[]};
   J={a,b,A,B,o,type,par:r.d,ideal:r.l,t0:0,phase:type==='solo'?'attente':'compte',fc:performance.now(),centres:[],mailles:new Set(),cel:new Set(),J:js.map(q=>Object.assign(placer(A.s),q)),fini:js.map(()=>null),abandon:js.map(()=>false),bout:false,tc:0};
   J.vit=[1,1.5,2].includes(o.vit)?o.vit:1.5;J.J[0].vit=J.vit;devoiler(G.x[A.s],G.y[A.s]);
   if(reprise){const p=J.J[0],q=reprise;if(G.e[q.e]){p.e=q.e;p.t=Math.max(0,Math.min(G.e[q.e].len,q.t));p.dist=q.d;p.trace=q.f;for(let i=0;i<q.f.length;i+=2)devoiler(q.f[i],q.f[i+1]);maj(p)}J.phase='jeu';J.t0=performance.now()-(Date.now()-q.t0)}
@@ -171,7 +179,7 @@ function accueil(t){ // derrière le menu : une clairière dans le brouillard
   const X=p.x+Math.cos(T*.05)*30,Y=p.y+Math.sin(T*.05)*30;demo.c=[-1.5,0,1.5].flatMap(a=>[-1,1].map(b=>({x:p.x+a*150,y:p.y+b*150})));
   demo.f.dessiner(x,X,Y,W,H,s,dpr,()=>true);brouillard(x,demo.c,X,Y,W,H,s,T,1);lumiere(x,W/2+(p.x-X)*s,H/2+(p.y-Y)*s,0,T,'191,243,224')}
 function boucle(t){const dt=Math.min(.1,(t-last)/1000||0);last=t;
-  if(!J||!pret)accueil(t);else{if(!J.bout||J.type==='salon')simuler(dt,t);if(J)vue(H,t,dt);if(J&&!J.bout){plaque(J.J[0]);info(J.J[0])}}
+  if(!J)tempsMini();if(!J||!pret)accueil(t);else{if(!J.bout||J.type==='salon')simuler(dt,t);if(J)vue(H,t,dt);if(J&&!J.bout){plaque(J.J[0]);info(J.J[0])}}
   if(!$('avatars').hidden){const c=$('galerie').children[avatar>>1]?.firstChild;if(c&&!calme)portrait(c,avatar,maCouleur(),t/1000,true)}
   requestAnimationFrame(boucle)}
 const calme=matchMedia('(prefers-reduced-motion:reduce)').matches;
