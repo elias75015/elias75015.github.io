@@ -1,3 +1,4 @@
+// Globetrotters. Copyright (c) 2022-2026 Elias Couppé. Tous droits réservés. SPDX-License-Identifier: LicenseRef-Proprietary. Licence : LICENSE.txt
 // Le jeu (jeu.bin) est chiffré : le mot de passe sert de clé et n'est écrit nulle part ici.
 // installation comme application : le navigateur donne la main une seule fois, on la garde pour le bouton du jeu
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();self.GG_INSTALL=e;dispatchEvent(new Event('gg-install'))});
@@ -21,14 +22,14 @@ async function ouvre(bits){const b=new Uint8Array(await charge());let clair;
   for(const t of[...j.js.slice(0,3),...(langue==='es'?j.es:[]),...j.js.slice(3)])await script(URL.createObjectURL(new Blob([t],{type:'text/javascript'})));
   return true}
 // langue : choisie à l'entrée, retenue sur l'appareil, modifiable ensuite dans le jeu
-const TX={fr:['Mot de passe','Entrer','Mot de passe incorrect.','Le jeu ne se charge pas. Vérifiez la connexion.'],es:['Contraseña','Entrar','Contraseña incorrecta.','El juego no se carga. Comprueba la conexión.']};
+const TX={fr:['Mot de passe','Entrer','Mot de passe incorrect.','Le jeu ne se charge pas. Vérifiez la connexion.','Tous droits réservés.'],es:['Contraseña','Entrar','Contraseña incorrecta.','El juego no se carga. Comprueba la conexión.','Todos los derechos reservados.']};
 let langue=null;try{langue=localStorage.getItem('gg-langue')}catch{}
 const choisie=TX[langue]?langue:null;langue=choisie||(/^(es|ca|gl|eu)/i.test(navigator.language)?'es':'fr');
 const retient=()=>{try{localStorage.setItem('gg-langue',langue)}catch{}};
 const vu=lis(),connu=vu&&vu.length===80,essai=async()=>{try{if(await ouvre(vu))return true;garde(null)}catch{}return false};
 if(connu&&choisie&&await essai())return;
 let msg=0,direct=connu&&!choisie; // appareil déjà connu : il ne reste qu'à choisir la langue
-const peint=()=>{const t=TX[langue];document.documentElement.lang=langue;$('lib').textContent=t[0];$('entrer').textContent=t[1];$('etat').textContent=msg?t[msg]:'';for(const b of document.querySelectorAll('[data-l]'))b.setAttribute('aria-pressed',b.dataset.l===langue&&!direct);$('acces').hidden=direct;$('mdp').required=!direct};
+const peint=()=>{const t=TX[langue];document.documentElement.lang=langue;$('lib').textContent=t[0];$('entrer').textContent=t[1];$('droits').textContent=t[4];$('lic').textContent=langue==='es'?'Licencia':'Licence';$('etat').textContent=msg?t[msg]:'';for(const b of document.querySelectorAll('[data-l]'))b.setAttribute('aria-pressed',b.dataset.l===langue&&!direct);$('acces').hidden=direct;$('mdp').required=!direct};
 peint();$('porte').hidden=false;if(!direct)$('mdp').focus();
 for(const b of document.querySelectorAll('[data-l]'))b.addEventListener('click',async()=>{langue=b.dataset.l;retient();if(direct){if(await essai())return;direct=false}msg=0;peint();$('mdp').focus()});
 $('porte').addEventListener('submit',async e=>{e.preventDefault();if(direct)return;const b=$('entrer');b.disabled=true;msg=0;peint();

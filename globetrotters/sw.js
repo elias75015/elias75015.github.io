@@ -1,5 +1,6 @@
+// Globetrotters. Copyright (c) 2022-2026 Elias Couppé. Tous droits réservés. SPDX-License-Identifier: LicenseRef-Proprietary. Licence : LICENSE.txt
 // Garde une copie du jeu pour l'ouvrir sans réseau, et affiche les notifications de fin de tour.
-const COPIE='gg-1',FICHIERS=['./','entree.js','jeu.bin','mqtt.min.js','manifest.json','icone.png','icone-192.png'];
+const COPIE='gg-1',FICHIERS=['./','entree.js','jeu.bin','mqtt.min.js','manifest.json','icone.png','icone-192.png','LICENSE.txt','THIRD-PARTY.txt'];
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(COPIE).then(c=>c.addAll(FICHIERS.map(f=>new Request(f,{cache:'no-cache'})))).catch(()=>{}))});
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(L=>Promise.all(L.filter(k=>k.startsWith('gg-')&&k!==COPIE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 // toujours la version en ligne d'abord ; la copie sert si le réseau manque ou tarde

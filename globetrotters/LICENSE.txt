@@ -1,0 +1,71 @@
+GLOBETROTTERS - LICENCE PROPRIÉTAIRE
+Copyright (c) 2022-2026 Elias Couppé. Tous droits réservés.
+
+(Resumen en español al final. English notice at the end.)
+
+1. Ce qui est protégé
+   Cette licence couvre le jeu Globetrotters, dans sa version de plateau et dans sa version en
+   ligne : textes des règles et des cartes, personnages, missions, contrats, objets, souvenirs et
+   événements tels qu'ils sont rédigés, plateau, mise en page, traductions, code source et code
+   publié, fichiers de ce dossier (ci-après « le Jeu »). Elle s'applique aussi aux versions
+   antérieures du Jeu.
+   Le Jeu n'est pas un logiciel libre. Le fait que ses fichiers soient consultables en ligne ne
+   donne aucun autre droit que ceux écrits ici.
+
+2. Ce qui est permis
+   Toute personne à qui le titulaire, ou un joueur qu'il a invité, a donné accès au Jeu peut,
+   gratuitement et à titre personnel :
+   - jouer au Jeu en ligne, seule ou avec d'autres, dans un cadre privé et non commercial ;
+   - installer l'application proposée par le site officiel, avec les copies techniques que cela
+     demande ;
+   - garder et partager les bilans et les captures d'écran de ses propres parties.
+   Cette permission est non exclusive, non cessible et limitée au Jeu tel qu'il est proposé à
+   l'adresse https://elias75015.github.io/globetrotters/. Le titulaire peut y mettre fin à tout
+   moment.
+
+3. Ce qui est interdit sans accord écrit préalable du titulaire
+   - copier, republier, héberger ailleurs ou distribuer tout ou partie du Jeu ;
+   - le modifier, le traduire, l'adapter ou en tirer un autre jeu, une extension ou un produit ;
+   - l'imprimer ou le fabriquer pour le distribuer, le vendre, le louer ou en tirer un revenu ;
+   - contourner le mot de passe ou le chiffrement, ou publier le contenu déchiffré ;
+   - retirer ou modifier les mentions de droits ;
+   - utiliser le Jeu pour entraîner ou alimenter un système d'intelligence artificielle, ou en
+     extraire le contenu par fouille de textes et de données. Le titulaire s'oppose à cette fouille
+     au sens de l'article L. 122-5-3 du Code de la propriété intellectuelle.
+
+4. Exceptions
+   Cette licence ne retire aucun droit que la loi accorde malgré l'avis du titulaire, comme la
+   courte citation. Elle ne retire pas non plus aux utilisateurs de GitHub les droits que les
+   conditions d'utilisation de GitHub leur donnent sur un dépôt public, c'est-à-dire l'afficher et
+   le dupliquer (« fork ») au sein de GitHub. Aucun autre usage n'en découle.
+
+5. Éléments de tiers
+   Les composants cités dans THIRD-PARTY.txt gardent leur propre licence. La présente licence ne
+   porte que sur les éléments dont le titulaire détient les droits.
+
+6. Garantie et responsabilité
+   Le Jeu est un prototype gratuit, fourni en l'état, sans garantie de fonctionnement ni de
+   conservation des parties, dans les limites permises par la loi.
+
+7. Fin de la permission et droit applicable
+   Tout usage contraire à cette licence met fin immédiatement à la permission de l'article 2 et peut
+   constituer une contrefaçon. Le droit français s'applique, sans priver un consommateur des
+   protections obligatoires de son pays. Le texte français fait foi.
+
+8. Demander une autorisation
+   Écrire au titulaire par son profil GitHub : https://github.com/elias75015
+
+--------------------------------------------------------------------------------
+RESUMEN EN ESPAÑOL (el texto francés es el que tiene validez)
+Copyright (c) 2022-2026 Elias Couppé. Todos los derechos reservados.
+Se puede jugar gratis, en privado y sin fines comerciales, en el sitio oficial, si se ha recibido
+acceso. Sin permiso escrito, está prohibido copiar, republicar, distribuir, modificar, adaptar o
+vender todo o parte del juego. Los componentes de terceros conservan sus licencias
+(THIRD-PARTY.txt).
+
+ENGLISH NOTICE (the French text prevails)
+Copyright (c) 2022-2026 Elias Couppé. All rights reserved.
+This is proprietary work, not open source. Invited players may play it for free, privately and
+non-commercially, on the official site. No other copying, redistribution, modification, adaptation
+or commercial use is allowed without prior written permission. Third-party components keep their own
+licences (THIRD-PARTY.txt).

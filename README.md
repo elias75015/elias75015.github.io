@@ -2,7 +2,8 @@
 
 ### Licence ###
 - Le jeu `deux-maillots/` est sous licence GNU AGPL v3 ou ultérieure : voir [LICENSE](deux-maillots/LICENSE), et [THIRD-PARTY.txt](deux-maillots/THIRD-PARTY.txt) pour les composants et données tiers.
-- Le reste du dépôt n'est pas couvert par cette licence.
+- Le jeu `globetrotters/` est sous licence propriétaire, tous droits réservés, © 2022-2026 Elias Couppé : voir [LICENSE.txt](globetrotters/LICENSE.txt), et [THIRD-PARTY.txt](globetrotters/THIRD-PARTY.txt) pour les composants tiers. Ce n'est pas un logiciel libre.
+- Le reste du dépôt n'est couvert par aucune de ces deux licences.
 
 ### TODO ###
 - ajout automatique snippet javascript pour lien ESP/FR fin article
