@@ -2,22 +2,22 @@
 <html lang="fr"><head><meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; connect-src 'self' wss://broker.emqx.io:8084 wss://broker.hivemq.com:8884 wss://mqtt.eclipseprojects.io:443; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
-<title>CityFogWalk Paris</title>
-<meta name="description" content="Traversez Paris à pied, d’un monument à l’autre, dans une ville cachée par le brouillard. Seul ou en duel.">
+<title>CityFogWalk</title>
+<meta name="description" content="Traversez Paris, Londres, Rome, Rio et dix autres villes à pied, d’un monument à l’autre, dans le brouillard. Seul ou jusqu’à cinq.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icone-192.png" type="image/png">
 <link rel="apple-touch-icon" href="icone-180.png">
 <meta name="apple-mobile-web-app-title" content="CityFogWalk">
 <meta name="theme-color" content="#143b34">
 <meta property="og:type" content="website">
-<meta property="og:title" content="CityFogWalk Paris">
-<meta property="og:description" content="Traversez Paris à pied, dans le brouillard. Seul ou en duel.">
+<meta property="og:title" content="CityFogWalk">
+<meta property="og:description" content="Quatorze villes à traverser à pied, dans le brouillard. Seul ou jusqu’à cinq.">
 <meta property="og:url" content="https://elias75015.github.io/cityfogwalk/">
 <meta property="og:image" content="https://elias75015.github.io/cityfogwalk/icone-512.png">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap">
 <style>
-:root{color-scheme:dark;--fog:#143b34;--fog2:#0d2a25;--ink:#f6efdd;--plaque:#12439b;--bord:#0c5a3c;--or:#ffc94d;--p1:#d8322f;--p2:#2f7fe0;--cond:"Barlow Condensed","Arial Narrow",sans-serif}
+:root{color-scheme:dark;--fog:#143b34;--fog2:#0d2a25;--ink:#f6efdd;--plaque:#12439b;--bord:#0c5a3c;--or:#ffc94d;--cond:"Barlow Condensed","Arial Narrow",sans-serif}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%;margin:0}
 body{background:var(--fog);color:var(--ink);font:16px/1.45 Barlow,system-ui,sans-serif;overflow:hidden;-webkit-user-select:none;user-select:none;overscroll-behavior:none}
@@ -34,6 +34,8 @@ a{color:inherit}
 .plaque small{display:block;font-size:14px;font-weight:500;text-transform:none;letter-spacing:.02em}
 .plaque b{display:block;font-size:26px;font-weight:600;overflow-wrap:break-word}
 .plaque i{display:block;font:500 14px var(--cond);text-transform:none}
+[data-ville=londres] .plaque{background:#fbfbf7;color:#1b1b1b;border-color:#1b1b1b;border-width:3px;box-shadow:0 3px 8px #0007}[data-ville=londres] .plaque small{color:#b3121d;font-weight:600}
+[data-ville=rome] .plaque{background:#f1ece0;color:#2a2622;border-color:#8d877b;box-shadow:inset 0 0 0 1.5px #2a262270,0 3px 8px #0007}
 /* affichage en jeu */
 #hud{position:fixed;inset:0;pointer-events:none}
 .vue{position:absolute;left:0;right:0;padding:10px 12px;display:flex;flex-direction:column;align-items:center;gap:6px}
@@ -44,7 +46,7 @@ a{color:inherit}
 #outils button{width:48px;height:48px;padding:0;background:#0d2a25e6;font-size:15px}
 #outils button svg{display:block;margin:auto}
 #credit{position:fixed;left:8px;bottom:6px;font-size:13px;background:#0d2a25b0;border-radius:5px;padding:1px 7px;pointer-events:auto}
-#msg{position:absolute;left:16px;right:16px;top:58%;text-align:center;font:600 19px var(--cond);text-shadow:0 1px 5px #000,0 0 2px #000}
+#msg{position:absolute;left:12px;right:68px;margin:auto;width:fit-content;top:66%;text-align:center;font:600 19px/1.3 var(--cond);background:#0d2a25e6;border-radius:10px;padding:8px 14px}#msg:empty{display:none}
 #compte{position:absolute;inset:0;display:grid;place-items:center;font:700 130px var(--cond);text-shadow:0 4px 24px #000a}
 /* panneaux */
 .pan{position:fixed;inset:0;overflow-y:auto;display:grid;place-items:center;padding:16px;background:#0d2a2566}
@@ -66,20 +68,29 @@ label.o input{width:22px;height:22px;accent-color:var(--or);flex:none}
 .seg input{position:absolute;opacity:0;pointer-events:none}
 .seg label:has(:checked){background:var(--ink);color:#1c2b27}
 .seg label:has(:focus-visible){outline:3px solid var(--or)}
+details>summary{cursor:pointer;font-weight:600;min-height:40px;display:flex;align-items:center;justify-content:space-between}summary::after{content:'+';font-size:24px;line-height:1}[open]>summary::after{content:'−'}details>div{display:grid;gap:14px;padding-top:4px}
 .note{font-size:14px;color:#c9d8cf}
-#code{font:700 46px var(--cond);letter-spacing:.14em;text-align:center}
+#code{font:700 clamp(34px,11vw,46px) var(--cond);letter-spacing:.1em;text-align:center;-webkit-user-select:text;user-select:text}
+.bavatar{display:flex;align-items:center;gap:12px;text-align:left;width:100%;padding:6px 14px 6px 8px}.bavatar span{flex:1}.bavatar small{font-weight:500;color:#c9d8cf}
+.avpetit{position:static;width:46px;height:54px;flex:none}
+#galerie{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:8px}
+#galerie button{display:grid;justify-items:center;gap:2px;padding:8px 4px;font-size:15px;line-height:1.15;background:#e9dcc0;color:#1c2b27;align-content:start}#galerie canvas{position:static;width:96px;height:96px}
+#galerie [aria-pressed=true]{outline:4px solid var(--or);outline-offset:-1px;background:#fff6df}
+#avatars{background:#0d2a25d0}#avatars .go{position:sticky;bottom:0}
+.dep label{display:contents}#sv{font-weight:600}
+#sgens{list-style:none;margin:0;padding:0;display:grid;gap:4px}#sgens li{display:flex;align-items:center;gap:10px;background:#1b4a41;border-radius:10px;padding:2px 12px 2px 6px;min-height:44px}#sgens canvas{position:static;width:44px;height:52px;flex:none}#sgens b{font-weight:600;overflow-wrap:anywhere}#sgens span{margin-left:auto;font-size:14px;color:#c9d8cf;text-align:right}#sgens .libre{background:none;border:1px dashed #3d7568;color:#c9d8cf;justify-content:center}
+#reglages,#plMenu,#plSalon,#sreg{display:grid;gap:14px}.rond{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:7px;border:1.5px solid #fff}
 #pts{font:700 76px/1 var(--cond);color:var(--or)}
 table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
-td,th{padding:6px 4px;text-align:right;border-top:1px solid #2c5a50}th{font-weight:500}tr>:first-child{text-align:left}
+td,th{padding:6px 4px;text-align:right;border-top:1px solid #2c5a50}th{font-weight:500}tr>:first-child{text-align:left}td{white-space:nowrap}
 #fin{place-items:end center;background:none;pointer-events:none}#fin .carte{pointer-events:auto;gap:10px}
 progress{width:100%;accent-color:var(--or)}
 @media(prefers-reduced-motion:no-preference){.plaque.neuf{animation:pose .22s ease-out}@keyframes pose{from{transform:translateY(-8px);opacity:.3}}}
 </style></head><body>
-<canvas id="c" aria-label="Carte de Paris sous le brouillard"></canvas>
+<canvas id="c" aria-label="Carte de la ville sous le brouillard"></canvas>
 
 <div id="hud" hidden>
   <div class="vue" id="v0"><div class="plaque" id="pl0"><small></small><b></b><i></i></div><div class="info" id="in0"></div></div>
-  <div class="vue" id="v1" hidden><div class="plaque" id="pl1"><small></small><b></b><i></i></div><div class="info" id="in1"></div></div>
   <div id="msg" role="status"></div><div id="compte"></div>
   <div id="outils">
     <button id="bplus" aria-label="Zoomer"><svg width="22" height="22" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M11 3v16M3 11h16"/></svg></button>
@@ -91,34 +102,51 @@ progress{width:100%;accent-color:var(--or)}
 <div id="credit">© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>, <a href="https://overturemaps.org" target="_blank" rel="noopener">Overture Maps</a></div>
 
 <div class="pan" id="menu"><div class="carte">
-  <h1 class="plaque"><small>Paris</small><b>CityFogWalk</b></h1>
+  <h1 class="plaque"><small id="hville">Paris</small><b>CityFogWalk</b></h1>
   <p>Rejoignez l'arrivée à pied. La ville est dans le brouillard, seuls 150 m autour de vous se dévoilent.</p>
-  <div id="charge"><p class="note" id="chtxt">Chargement du plan de Paris…</p><progress id="bar" max="100" value="0"></progress></div>
-  <div class="dep"><span class="pt"></span><select id="sa" aria-label="Départ"></select><span class="pt b"></span><select id="sb" aria-label="Arrivée"></select></div>
-  <div class="rang"><button id="bmix">Autre trajet au hasard</button></div>
-  <div class="seg" role="radiogroup" aria-label="Mode de jeu"><label><input type="radio" name="mode" value="solo" checked>Solo</label><label><input type="radio" name="mode" value="local">Duel, même écran</label><label><input type="radio" name="mode" value="ligne">Duel à distance</label></div>
-  <p class="note" id="aide"></p>
+  <div id="plMenu"><div id="reglages">
+    <div id="charge"><p class="note" id="chtxt">Chargement du plan…</p><progress id="bar" max="100" value="0"></progress></div>
+    <select id="sv" aria-label="Ville"></select>
+    <div class="dep"><span class="pt"></span><select id="sa" aria-label="Départ"></select><span class="pt b"></span><select id="sb" aria-label="Arrivée"></select></div>
+    <button id="bmix" type="button">Autre trajet au hasard</button>
+    <details><summary>Vitesse, score et options</summary><div>
+    <fieldset><legend>Vitesse de marche</legend><div class="seg"><label><input type="radio" name="vit" value="1">x1</label><label><input type="radio" name="vit" value="1.5" checked>x1,5</label><label><input type="radio" name="vit" value="2">x2</label></div></fieldset>
+    <fieldset><legend>Score</legend><div class="seg"><label><input type="radio" name="score" value="mix" checked>Temps et distance</label><label><input type="radio" name="score" value="temps">Temps</label><label><input type="radio" name="score" value="dist">Distance</label></div></fieldset>
+    <fieldset><legend>Options</legend>
+      <label class="o"><input type="checkbox" id="oplaque" checked>Plaque de la voie, du parc ou de la place</label>
+      <label class="o"><input type="checkbox" id="ocroise" checked>Voies croisées aux intersections</label>
+      <label class="o"><input type="checkbox" id="orepere" checked>Stations de métro et monuments sur la carte</label>
+      <label class="o"><input type="checkbox" id="obous">Boussole vers l'arrivée (plus facile)</label></fieldset></div></details>
+  </div></div>
+  <button class="bavatar" type="button"><canvas class="avpetit"></canvas><span class="avnom"></span><small>Changer</small></button>
+  <div class="seg" role="radiogroup" aria-label="Mode de jeu"><label><input type="radio" name="mode" value="solo" checked>Solo</label><label><input type="radio" name="mode" value="salon">Salon, 1 à 5 joueurs</label></div>
+  <p class="note" id="aide" role="status"></p>
   <button class="go" id="bgo" disabled>Partir</button>
-  <div class="rang" id="ligne" hidden><input type="text" id="ecode" maxlength="6" placeholder="Code reçu" aria-label="Code du duel" autocomplete="off" autocapitalize="characters"><button id="bjoin">Rejoindre</button></div>
-  <fieldset><legend>Score</legend><div class="seg"><label><input type="radio" name="score" value="mix" checked>Temps et distance</label><label><input type="radio" name="score" value="temps">Temps</label><label><input type="radio" name="score" value="dist">Distance</label></div></fieldset>
-  <fieldset><legend>Options</legend>
-    <label class="o"><input type="checkbox" id="oplaque" checked>Plaque de la voie, du parc ou de la place</label>
-    <label class="o"><input type="checkbox" id="ocroise" checked>Voies croisées aux intersections</label>
-    <label class="o"><input type="checkbox" id="orepere" checked>Stations de métro et monuments sur la carte</label>
-    <label class="o"><input type="checkbox" id="obous">Boussole vers l'arrivée (plus facile)</label></fieldset>
+  <div class="rang" id="ligne" hidden><input type="text" id="ecode" placeholder="Code reçu" aria-label="Code du salon" autocomplete="off" autocapitalize="characters" spellcheck="false"><button id="bjoin">Rejoindre</button></div>
   <div class="rang"><button id="instGo" type="button">Installer l’appli</button><button id="instShare" type="button">Partager l’appli</button></div>
   <p class="note"><a href="../jeux/">Les autres jeux d’Elias</a></p>
 </div></div>
 
 <div class="pan" id="salon" hidden><div class="carte">
-  <h2>Duel à distance</h2><p id="stxt"></p><div id="code"></div>
-  <button id="binv" hidden>Envoyer l'invitation</button>
-  <button class="go" id="bstart" disabled>Lancer le duel</button><button id="bleave">Retour</button>
+  <h2>Salon</h2><div id="code"></div><p id="stxt" role="status"></p>
+  <button id="binv">Envoyer l’invitation</button>
+  <ul id="sgens"></ul>
+  <input type="text" id="snom" maxlength="16" placeholder="Votre nom" aria-label="Votre nom" autocomplete="nickname">
+  <button class="bavatar" type="button"><canvas class="avpetit"></canvas><span class="avnom"></span><small>Changer</small></button>
+  <div id="sreg"><p class="note" id="sres"></p><div id="plSalon"></div></div>
+  <p class="note" id="strajet"></p>
+  <button class="go" id="bstart" hidden>Lancer la partie</button><button id="bleave">Quitter le salon</button>
+</div></div>
+
+<div class="pan" id="avatars" hidden><div class="carte">
+  <h2>Votre avatar</h2><p class="note">L’écharpe et l’anneau au sol gardent votre couleur de joueur.</p>
+  <div class="seg" role="radiogroup" aria-label="Genre"><label><input type="radio" name="genre" value="m">Masculin</label><label><input type="radio" name="genre" value="f">Féminin</label></div>
+  <div id="galerie"></div><button class="go" id="bavok" type="button">C’est bon</button>
 </div></div>
 
 <div class="pan" id="fin" hidden><div class="carte">
   <h2 id="ftitre"></h2><div id="pts"></div><table id="ftab"></table><p class="note" id="fnote"></p>
   <div class="rang"><button class="go" id="bre">Rejouer ce trajet</button><button id="bmenu">Nouveau trajet</button></div>
 </div></div>
-<script src="graphe.js"></script><script src="carte.js"></script><script src="relais.js"></script><script src="jeu.js"></script><script src="installer.js"></script>
+<script src="villes.js"></script><script src="graphe.js"></script><script src="avatars.js"></script><script src="carte.js"></script><script src="relais.js"></script><script src="salon.js"></script><script src="jeu.js"></script><script src="installer.js"></script>
 </body></html>

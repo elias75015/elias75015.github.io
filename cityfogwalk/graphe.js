@@ -1,6 +1,6 @@
 // Graphe piéton : chargement, itinéraires, déplacement du personnage. Unités : mètres.
 "use strict";
-const V=20, RAYON=150;           // vitesse de marche dans le jeu (m/s) et rayon dévoilé
+const V=20, RAYON=150;           // vitesse de marche x1 (m/s), multipliée par p.vit, et rayon dévoilé
 const G={};
 function abs(d){const o=new Float32Array(d.length);let x=0,y=0;for(let i=0;i<d.length;i+=2){x+=d[i];y+=d[i+1];o[i]=x/2;o[i+1]=y/2}return o}
 function initGraphe(j){
@@ -14,7 +14,7 @@ function initGraphe(j){
     return{u,v,cl,nm,z,a,p,c,len:c[c.length-1]}});
   G.poi=j.poi.map(([nom,x,y,s,z])=>({nom,x:x/2,y:y/2,s,z:abs(z)}));
   G.metro=j.metro.map(([nom,x,y])=>({nom,x:x/2,y:y/2}));
-  G.paris=abs(j.paris);
+  G.bord=j.paris.map(abs);
   // index spatial des arêtes, mailles de 100 m
   G.grid=new Map();
   G.e.forEach((e,i)=>{const s=new Set();for(let d=0;;d+=40){const q=ptAt(e,Math.min(d,e.len));s.add(key(q.x,q.y));if(d>=e.len)break}
@@ -59,7 +59,7 @@ function choisir(n,p){let b=null;const cur=G.e[p.e];
   for(const ei of G.adj[n]){const e=G.e[ei];let s=attrait(n,ei,p.inp);if(ei===p.e){if(p.ent&&p.ent[0]*p.inp[0]+p.ent[1]*p.inp[1]>.8)s-=.55}else if(e.nm&&e.nm===cur.nm)s+=.12;if(!b||s>b.s)b={s,ei}}
   return b}
 function avancer(p,dt){
-  let r=V*dt,g=0;p.bouge=false;if(p.inp)p.auto=null;if(!p.inp){p.ent=null;if(!p.auto){p.s=0;return}}
+  let r=V*(p.vit||1)*dt,g=0;p.bouge=false;if(p.inp)p.auto=null;if(!p.inp){p.ent=null;if(!p.auto){p.s=0;return}}
   while(r>1e-4&&g++<60){
     if(p.auto){const a=p.auto[0];if(!a){p.auto=null;break}
       if(p.e!==a.e){p.e=a.e;p.t=a.de}
@@ -98,6 +98,13 @@ function prolonger(p,nm){
   while(l<400){const q=ptAt(G.e[ei],av?G.e[ei].len:0),dir=av?[q.tx,q.ty]:[-q.tx,-q.ty];let b=null,autre=false;
     for(const f of G.adj[n]){if(f===ei)continue;const k=G.e[f];if(k.nm!==nm){if(k.nm&&k.cl<6)autre=true;continue}const s=attrait(n,f,dir);if(s>.4&&(!b||s>b.s))b={s,f}}
     if(!b||autre&&l>25)break;ei=b.f;const k=G.e[ei];av=k.u===n;p.auto.push({e:ei,de:av?0:k.len,a:av?k.len:0});l+=k.len;n=av?k.v:k.u}}
+// endroits où les rues franchissent le contour d'un lieu : c'est là que se trace la ligne d'arrivée
+function franchissements(z){
+  const l=[];let a=1e9,b=1e9,c=-1e9,d=-1e9;for(let i=0;i<z.length;i+=2){a=Math.min(a,z[i]);c=Math.max(c,z[i]);b=Math.min(b,z[i+1]);d=Math.max(d,z[i+1])}
+  const vus=new Set();for(let i=Math.floor(a/100)-1;i<=c/100+1;i++)for(let j=Math.floor(b/100)-1;j<=d/100+1;j++)for(const e of G.grid.get(key(i*100,j*100))||[])vus.add(e);
+  for(const ei of vus){const e=G.e[ei];let q0=ptAt(e,0),d0=dansPoly(z,q0.x,q0.y);
+    for(let t=0;t<e.len;){const u=Math.min(e.len,t+3),q=ptAt(e,u),dd=dansPoly(z,q.x,q.y);if(dd!==d0){const m=ptAt(e,(t+u)/2);if(!l.some(o=>Math.hypot(o.x-m.x,o.y-m.y)<12))l.push({x:m.x,y:m.y,a:Math.atan2(m.ty,m.tx)})}d0=dd;t=u}}
+  return l}
 const lieu=e=>G.names[e.nm||e.z];
 // voies différentes de la voie courante atteignables à moins de `max` mètres
 function croisees(p,max){

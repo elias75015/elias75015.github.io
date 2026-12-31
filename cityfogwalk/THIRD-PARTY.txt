@@ -1,15 +1,17 @@
 CityFogWalk : composants et données tiers
 
-data/            Plan et graphe piéton de Paris, tirés d'Overture Maps, version 2026-12-16.0. https://overturemaps.org
+data/            Plans et graphes piétons des quatorze villes, tirés d'Overture Maps, version 2026-12-16.0. https://overturemaps.org
                  (c) les contributeurs d'OpenStreetMap, https://www.openstreetmap.org/copyright
                  Sources des tronçons et des bâtiments : OpenStreetMap, TomTom, Microsoft ML Buildings.
                  Limites administratives : OpenStreetMap et Esri Community Maps (CC BY 4.0).
                  Cette base dérivée est mise à disposition sous licence ODbL 1.0 : https://opendatacommons.org/licenses/odbl/1-0/
-                 Modifié : découpage à la commune, trottoirs rattachés aux rues, simplification, regroupement en blocs de 2 km.
+                 Modifié : découpage à la commune ou aux districts centraux, trottoirs rattachés aux rues, simplification, regroupement en blocs de 2 km.
 mqtt.min.js      MQTT.js 5.14.1, fichier officiel non modifié, licence MIT. https://github.com/mqttjs/MQTT.js/tree/v5.14.1
 Polices Barlow et Barlow Condensed   (c) The Barlow Project Authors, licence SIL OFL 1.1, servies par Google Fonts.
 
-Les duels à distance passent par les relais MQTT publics d'EMQX, de HiveMQ et de la fondation Eclipse, sans garantie de service.
+Lieux des villes autres que Paris : choix et noms tirés de Wikidata (CC0). https://www.wikidata.org
+
+Les salons passent par les relais MQTT publics d'EMQX, de HiveMQ et de la fondation Eclipse, sans garantie de service.
 
 
 TEXTES DES LICENCES DE MQTT.JS ET DE SES DÉPENDANCES

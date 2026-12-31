@@ -3,7 +3,8 @@
 {
 const el = id => document.getElementById(id), ua = navigator.userAgent, LIEN = location.origin + location.pathname;
 const ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1), android = !ios && /Android/.test(ua);
-let invite = null, fait = false;
+let invite = null, fait = false, ville = 'paris';
+try { ville = JSON.parse(localStorage.getItem('cfw-ville')) || ville; } catch {}
 const texte = (id, t) => { el(id).textContent = t; el(id).hidden = !t; };
 function peindre() {
   const [titre, etapes, note] = fait ? ['C’est installé', [], 'L’icône CityFogWalk apparaît sur votre écran d’accueil en quelques secondes.']
@@ -21,10 +22,10 @@ el('installer').addEventListener('click', async () => {
   const d = invite; invite = null; if (d) { try { await d.prompt(); if ((await d.userChoice).outcome === 'accepted') fait = true; } catch {} } peindre();
 });
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); invite = e; peindre(); });
-addEventListener('appinstalled', () => { fait = true; peindre(); navigator.serviceWorker?.ready.then(r => r.active?.postMessage('tout-garder')).catch(() => {}); });
+addEventListener('appinstalled', () => { fait = true; peindre(); navigator.serviceWorker?.ready.then(r => r.active?.postMessage({garder:ville})).catch(() => {}); });
 el('partager').addEventListener('click', async e => {
   const b = e.currentTarget, dire = t => { b.textContent = t; setTimeout(() => { b.textContent = 'Partager ce lien'; }, 2500); };
-  if (navigator.share) { try { await navigator.share({title:'CityFogWalk', text:'Traversez Paris à pied, dans le brouillard', url:LIEN}); return; } catch (x) { if (x.name === 'AbortError') return; } }
+  if (navigator.share) { try { await navigator.share({title:'CityFogWalk', text:'Quatorze villes à traverser à pied, dans le brouillard', url:LIEN}); return; } catch (x) { if (x.name === 'AbortError') return; } }
   try { await navigator.clipboard.writeText(LIEN); dire('Lien copié'); } catch { dire(LIEN.replace('https://', '')); }
 });
 peindre();
