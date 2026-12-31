@@ -19,7 +19,7 @@
 <meta property="og:description" content="Deux clubs s’affichent, trouve un joueur passé par les deux. Seul, en duel ou entre amis.">
 <meta property="og:url" content="https://elias75015.github.io/deux-maillots/">
 <meta property="og:image" content="https://elias75015.github.io/deux-maillots/icone-512.png">
-<script src="installer.js?3"></script>
+<script src="installer.js?4"></script>
 <script src="compteur.js"></script>
 <meta name="claude:search" content="Jeu de quiz football en français : deux clubs s'affichent, il faut trouver un joueur passé par les deux. Parties de 10 rounds de 30 secondes, quatre niveaux de facile à hardcore, un mode solo autour d'un seul club, un type de partie nationalité et club, nombre de réponses possibles affiché. En ligne avec code ou lien : un mode duel à deux, classique ou bluff, et un mode salon de 2 à 5 joueurs, où les joueurs choisissent les clubs à tour de rôle. Terrain vert, maillots dessinés, chrono dans le rond central. Du même genre que les grilles de foot quotidiennes.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
@@ -88,7 +88,7 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:tra
     <div id="online" hidden><h2>Jouer en ligne</h2><div class="modes"><button class="main" id="goNet" type="button">Mode duel<span>2 joueurs, classique ou bluff</span></button><button class="main" id="goSalon" type="button">Mode salon<span>2 à 5 joueurs</span></button></div><button class="alt" id="resume" type="button" hidden></button></div>
     <h2 id="solo" hidden>Jouer seul</h2>
     <div class="levels" id="levels" hidden></div>
-    <div id="inst"><button class="alt" id="instGo" type="button" hidden>Installer l’appli</button><button class="alt" id="instShare" type="button">Partager l’appli</button></div>
+    <div id="inst"><button class="alt" id="instGo" type="button">Installer l’appli</button><button class="alt" id="instShare" type="button">Partager l’appli</button></div>
     <p class="note" id="note" hidden></p>
     <p class="note" id="cpt" hidden>Le nombre de visites et de parties est compté de façon anonyme avec GoatCounter, sans cookie. Ni les prénoms, ni les scores, ni les messages ne sont transmis.</p>
     <p class="note" id="lic">Logiciel libre sous licence AGPL v3, hors données et drapeaux. <a href="https://github.com/elias75015/elias75015.github.io/tree/master/deux-maillots" target="_blank" rel="noopener">Voir le code source</a></p>
@@ -386,35 +386,6 @@ body.typing .bar{padding-block:0}body.typing .vs{padding-bottom:0}body.typing .v
     <ol class="recap" id="recap"></ol>
   </div>
 </main>
-
-<style>
-#appli{position:fixed;inset:0;z-index:6;overflow-y:auto;background:var(--panel)}
-#appli .pitch{padding:0 0 24px}
-#appli .top{display:flex;align-items:center;gap:16px;margin-top:6px}
-#appli img{width:84px;height:84px;border-radius:19px;flex:none}
-#appli h1{font-size:clamp(32px,9vw,52px)}
-#appli .top p{margin:4px 0 0;font-size:17px}
-#appli .body{display:grid;gap:14px;padding-block:22px 36px;max-width:560px}
-#appli .body p{margin:0}
-#appli h2{font-size:26px}
-#appSteps{margin:0;padding:0;list-style:none;counter-reset:n;display:grid;gap:12px}
-#appSteps li{counter-increment:n;display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:center;font-size:18px}
-#appSteps li::before{content:counter(n);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--card);color:#1a1a00;font:700 20px/1 "Barlow Condensed",sans-serif}
-#appHint{color:var(--soft);font-size:15px}
-</style>
-<section id="appli" role="dialog" aria-modal="true" aria-labelledby="appT" hidden>
-  <div class="pitch"><div class="wrap">
-    <div class="bar"><button class="back" id="appX" type="button">Jouer sans installer</button></div>
-    <div class="top"><img src="icone-192.png" alt="" width="84" height="84"><div><h1 id="appT">Installe le jeu</h1><p>Gratuit, sans compte. Jouable seul même sans réseau.</p></div></div>
-  </div></div>
-  <div class="wrap body">
-    <button class="main" id="appGo" type="button" hidden>Installer</button>
-    <h2 id="appH"></h2>
-    <ol id="appSteps"></ol>
-    <p id="appHint" role="status"></p>
-    <button class="alt" id="appShare" type="button">Partager l’appli</button>
-  </div>
-</section>
 
 <style>
 .tcb{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0;border:0;background:none;color:#fff;font:600 18px "Barlow Condensed",sans-serif;white-space:nowrap}

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Installer Compomine</title>
+<meta name="description" content="Devinez les minéraux d’un objet, puis trouvez sur la carte les pays qui les produisent.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icone-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icone-180.png">
+<meta name="apple-mobile-web-app-title" content="Compomine">
+<meta name="theme-color" content="#1d6f86" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="#0b2c38" media="(prefers-color-scheme:dark)">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Installer Compomine">
+<meta property="og:description" content="Devinez les minéraux d’un objet, puis trouvez sur la carte les pays qui les produisent.">
+<meta property="og:image" content="https://elias75015.github.io/compomine/icone-512.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:#1d6f86;--carte:#fff;--encre:#17272e;--doux:#53656d;--btn:#d5dfe2;--go:#d93a20;--goi:#fff;}
+@media(prefers-color-scheme:dark){:root{--bg:#0b2c38;--carte:#12222a;--encre:#eef4f5;--doux:#a7b8bf;--btn:#2c424c;--go:#d93a20;--goi:#fff;}}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;min-height:100vh;display:grid;place-items:center;padding:16px;background:var(--bg);color:var(--encre);font:17px/1.45 Barlow,system-ui,sans-serif}
+main{width:min(440px,100%);background:var(--carte);border-radius:16px;padding:22px 20px;display:grid;gap:14px}
+img{display:block;border-radius:22px}h1,h2{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:600;line-height:1.05;margin:0}h1{font-size:38px}h2{font-size:24px}
+p,ol{margin:0}ol{padding-left:24px;display:grid;gap:8px}.note{font-size:15px;color:var(--doux)}
+button,.b{display:grid;place-items:center;min-height:50px;padding:10px 16px;border:0;border-radius:10px;font:600 17px/1.2 Barlow,system-ui,sans-serif;text-align:center;text-decoration:none;color:inherit;background:var(--btn);cursor:pointer}
+.go{background:var(--go);color:var(--goi)}:focus-visible{outline:3px solid var(--encre);outline-offset:3px}
+</style></head><body><main>
+<img src="icone-192.png" alt="" width="88" height="88"><h1>Installer Compomine</h1>
+<p>Le jeu s’ouvre depuis l’écran d’accueil, en plein écran, et fonctionne sans réseau.</p>
+<button class="go" id="installer" type="button" hidden>Installer</button>
+<a class="b go" id="chrome" hidden>Ouvrir dans Chrome pour installer</a>
+<h2 id="titre" hidden></h2><ol id="etapes" hidden></ol><p class="note" id="note" role="status" hidden></p>
+<button id="partager" type="button">Partager ce lien</button><a class="b" href="./">Jouer sans installer</a>
+</main><script src="installer-page.js"></script></body></html>

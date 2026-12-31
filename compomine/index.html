@@ -82,10 +82,6 @@ select{font:600 16px Barlow,system-ui,sans-serif;min-height:44px;width:100%;padd
 .atlas .obj{grid-template-columns:minmax(0,1fr)}.atlas #dessin,.atlas #carotte{display:none}#fiche>.act:first-child{margin:0 0 10px}
 .obj svg,.recap svg{background:#cfe0e4;border:4px solid #cfe0e4;border-radius:10px}
 #objet{padding-top:calc(8px + env(safe-area-inset-top,0px))}
-#appli{position:fixed;inset:0;z-index:20;overflow:auto;background:var(--mer);display:grid;padding:16px}
-#appli>div{margin:auto;width:min(440px,100%);background:var(--bg);border-radius:10px;padding:24px 20px;display:grid;gap:14px}
-#appli img{width:96px;height:96px;border-radius:22px}#appli h1{font-size:40px}#appli h2{font-size:24px}
-#appli ol{margin:0;padding-inline-start:24px;display:grid;gap:8px}
 @media(min-width:860px){#objet{padding-top:18px}}
 </style></head><body>
 <div id="app">
@@ -97,9 +93,6 @@ select{font:600 16px Barlow,system-ui,sans-serif;min-height:44px;width:100%;padd
  <section id="fiche"></section>
 </div>
 <div id="voile"><div id="boite"><h1>Compomine</h1><p id="charge">Chargement des mines…</p></div></div>
-<div id="appli" role="dialog" aria-modal="true" aria-labelledby="appT" hidden><div><img src="icone-192.png" alt="" width="96" height="96"><h1 id="appT">Installer Compomine</h1><p>Le jeu s’ouvre depuis l’écran d’accueil, en plein écran, et fonctionne sans réseau.</p>
-<button class="fort" id="appGo" type="button" hidden>Installer</button><h2 id="appH"></h2><ol id="appSteps"></ol><p class="petit" id="appHint"></p>
-<div class="act"><button id="appShare" type="button">Partager le lien</button><button id="appX" type="button">Jouer sans installer</button></div></div></div>
 <script src="installer.js"></script>
 <script src="d3.min.js"></script><script src="topojson-client.min.js"></script><script src="objets.js"></script><script src="icones.js"></script>
 <script src="jeu.js"></script>
