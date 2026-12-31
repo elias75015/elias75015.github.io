@@ -27,23 +27,26 @@ function ptAt(e,t){ // point et tangente (sens u→v) à t mètres
   return{x:p[2*k-2]+dx*f,y:p[2*k-1]+dy*f,tx:dx/l,ty:dy/l}}
 function dansPoly(z,x,y){let r=false;for(let i=0,j=z.length-2;i<z.length;j=i,i+=2)
   if((z[i+1]>y)!==(z[j+1]>y)&&x<(z[j]-z[i])*(y-z[i+1])/(z[j+1]-z[i+1])+z[i])r=!r;return r}
-function proche(x,y,max){ // arête la plus proche d'un point
-  let b=null;const vu=new Set();
+function proches(x,y,max){ // point le plus proche sur chaque arête à moins de `max` mètres, du plus près au plus loin
+  const l=[],vu=new Set();
   for(let i=-1;i<2;i++)for(let j=-1;j<2;j++)for(const ei of G.grid.get(key(x+i*100,y+j*100))||[]){
-    if(vu.has(ei))continue;vu.add(ei);const e=G.e[ei],p=e.p;
+    if(vu.has(ei))continue;vu.add(ei);const e=G.e[ei],p=e.p;let b=null;
     for(let k=1;k<e.c.length;k++){const ax=p[2*k-2],ay=p[2*k-1],dx=p[2*k]-ax,dy=p[2*k+1]-ay,l=dx*dx+dy*dy||1,f=Math.max(0,Math.min(1,((x-ax)*dx+(y-ay)*dy)/l)),d=Math.hypot(ax+dx*f-x,ay+dy*f-y);
-      if(d<(b?b.d:max))b={d,e:ei,t:e.c[k-1]+f*Math.sqrt(l)}}}
-  return b}
-// Dijkstra. src : [[nœud, distance]…]. Rend {d, n, arêtes:[[e,sens]…]} ou null.
+      if(d<(b?b.d:max))b={d,e:ei,t:e.c[k-1]+f*Math.sqrt(l)}}
+    if(b)l.push(b)}
+  return l.sort((a,b)=>a.d-b.d)}
+// Dijkstra. src : [[nœud, distance]…]. Rend {d, n, l:[[arête,sens]…], src} vers le premier nœud accepté par `but`, ou null.
+// Sans `but`, rend une fonction qui donne ce même résultat pour n'importe quel nœud.
 function chemin(src,but,ok){
   const D=new Float64Array(G.n).fill(Infinity),P=new Int32Array(G.n).fill(-1),fait=new Uint8Array(G.n),h=[];
   const push=(d,n)=>{let i=h.length;h.push([d,n]);while(i){const q=(i-1)>>1;if(h[q][0]<=h[i][0])break;[h[q],h[i]]=[h[i],h[q]];i=q}};
   const pop=()=>{const r=h[0],l=h.pop();if(h.length){h[0]=l;let i=0;for(;;){let a=2*i+1;if(a>=h.length)break;if(a+1<h.length&&h[a+1][0]<h[a][0])a++;if(h[a][0]>=h[i][0])break;[h[a],h[i]]=[h[i],h[a]];i=a}}return r};
   for(const[n,d]of src)if(d<D[n]){D[n]=d;push(d,n)}
+  const vers=n=>{if(!fait[n])return null;const l=[];let m=n;while(P[m]>=0){const e=G.e[P[m]],s=e.v===m?1:-1;l.push([P[m],s]);m=s>0?e.u:e.v}return{d:D[n],n,l:l.reverse(),src:m}};
   while(h.length){const[d,n]=pop();if(fait[n])continue;fait[n]=1;
-    if(but(n)){const l=[];let m=n;while(P[m]>=0){const e=G.e[P[m]],s=e.v===m?1:-1;l.push([P[m],s]);m=s>0?e.u:e.v}return{d,n,l:l.reverse(),src:m}}
+    if(but&&but(n))return vers(n);
     for(const ei of G.adj[n]){const e=G.e[ei],m=e.u===n?e.v:e.u;if(fait[m]||ok&&!ok(m))continue;const nd=d+e.len;if(nd<D[m]){D[m]=nd;P[m]=ei;push(nd,m)}}}
-  return null}
+  return but?null:vers}
 // ---------- déplacement
 function placer(n){const ei=G.adj[n][0],e=G.e[ei],p={e:ei,t:e.u===n?0:e.len,s:0,inp:null,auto:null,dist:0,h:1,hx:0,hy:1,bouge:false,trace:[]};maj(p);return p}
 function maj(p){const q=ptAt(G.e[p.e],p.t);p.x=q.x;p.y=q.y;if(p.s){p.hx=q.tx*p.s;p.hy=q.ty*p.s;if(Math.abs(p.hx)>.2)p.h=Math.sign(p.hx)}}
@@ -56,7 +59,7 @@ function attrait(n,ei,inp,reste=18,x0=G.x[n],y0=G.y[n],prof=0){
   if(b===-1){const dx=G.x[m]-x0,dy=G.y[m]-y0,d=Math.hypot(dx,dy)||1;b=(dx*inp[0]+dy*inp[1])/d-.6}
   return b}
 function choisir(n,p){let b=null;const cur=G.e[p.e];
-  for(const ei of G.adj[n]){const e=G.e[ei];let s=attrait(n,ei,p.inp);if(ei===p.e){if(p.ent&&p.ent[0]*p.inp[0]+p.ent[1]*p.inp[1]>.8)s-=.55}else if(e.nm&&e.nm===cur.nm)s+=.12;if(!b||s>b.s)b={s,ei}}
+  for(const ei of G.adj[n]){const e=G.e[ei];let s=attrait(n,ei,p.inp);if(ei===p.e){if(p.ent&&p.ent[0]*p.inp[0]+p.ent[1]*p.inp[1]>.8)s-=.55}else if(e.cl===8)s-=cur.cl===8&&s<.6?2:.2;else if(e.nm&&e.nm===cur.nm)s+=.12;if(!b||s>b.s)b={s,ei}}
   return b}
 function avancer(p,dt){
   let r=V*(p.vit||1)*dt,g=0;p.bouge=false;if(p.inp)p.auto=null;if(!p.inp){p.ent=null;if(!p.auto){p.s=0;return}}
@@ -83,20 +86,25 @@ function avancer(p,dt){
     const f=G.e[p.e],m=Math.min(r,p.s>0?f.len-p.t:p.t);p.t+=p.s*m;r-=m;p.dist+=m;if(m)p.bouge=true;
   }
   maj(p)}
-// itinéraire automatique vers un point dévoilé
+// Itinéraire automatique vers un point dévoilé. Le point touché peut tomber sur l'autre côté d'une rue tracée en deux voies :
+// on compare toutes les voies voisines du doigt, longueur à marcher comprise, au lieu de prendre la plus proche à tout prix.
 function allerA(p,x,y,vu){
-  const c=proche(x,y,45);if(!c)return false;const e=G.e[p.e],f=G.e[c.e];
-  if(c.e===p.e){p.auto=[{e:p.e,de:p.t,a:c.t}];return true}
-  const r=chemin([[e.u,p.t],[e.v,e.len-p.t],],n=>n===f.u||n===f.v,n=>vu(G.x[n],G.y[n]));if(!r)return false;
-  const l=[{e:p.e,de:p.t,a:r.src===e.u?0:e.len}];for(const[ei,s]of r.l)l.push({e:ei,de:s>0?0:G.e[ei].len,a:s>0?G.e[ei].len:0});
-  if(l.length>1&&l[l.length-1].e===c.e){l[l.length-1].a=c.t}else l.push({e:c.e,de:r.n===f.u?0:f.len,a:c.t});
-  p.auto=l;return true}
+  const e=G.e[p.e],l=proches(x,y,45).slice(0,16);if(!l.length)return false;
+  const vers=chemin([[e.u,p.t],[e.v,e.len-p.t]],null,n=>vu(G.x[n],G.y[n]));let b=null;
+  for(const c of l){const f=G.e[c.e];
+    if(c.e===p.e){const m=Math.abs(c.t-p.t)+2.5*c.d;if(!b||m<b.m)b={m,c,r:null}}
+    else for(const[n,reste]of[[f.u,c.t],[f.v,f.len-c.t]]){const r=vers(n);if(r){const m=r.d+reste+2.5*c.d;if(!b||m<b.m)b={m,c,r}}}}
+  if(!b)return false;const{c,r}=b;
+  if(!r){p.auto=[{e:p.e,de:p.t,a:c.t}];return true}
+  const f=G.e[c.e],q=[{e:p.e,de:p.t,a:r.src===e.u?0:e.len}];for(const[ei,s]of r.l)q.push({e:ei,de:s>0?0:G.e[ei].len,a:s>0?G.e[ei].len:0});
+  if(q.length>1&&q[q.length-1].e===c.e)q[q.length-1].a=c.t;else q.push({e:c.e,de:r.n===f.u?0:f.len,a:c.t});
+  p.auto=q;return true}
 // prolonge le trajet automatique dans la même voie jusqu'au carrefour suivant
 function prolonger(p,nm){
   if(!p.auto||!p.auto.length)return;let a=p.auto[p.auto.length-1],e=G.e[a.e],av=a.a>=a.de,l=0;
   a.a=av?e.len:0;let n=av?e.v:e.u,ei=a.e;
   while(l<400){const q=ptAt(G.e[ei],av?G.e[ei].len:0),dir=av?[q.tx,q.ty]:[-q.tx,-q.ty];let b=null,autre=false;
-    for(const f of G.adj[n]){if(f===ei)continue;const k=G.e[f];if(k.nm!==nm){if(k.nm&&k.cl<6)autre=true;continue}const s=attrait(n,f,dir);if(s>.4&&(!b||s>b.s))b={s,f}}
+    for(const f of G.adj[n]){if(f===ei||G.e[f].cl===8)continue;const k=G.e[f];if(k.nm!==nm){if(k.nm&&k.cl<6)autre=true;continue}const s=attrait(n,f,dir);if(s>.4&&(!b||s>b.s))b={s,f}}
     if(!b||autre&&l>25)break;ei=b.f;const k=G.e[ei];av=k.u===n;p.auto.push({e:ei,de:av?0:k.len,a:av?k.len:0});l+=k.len;n=av?k.v:k.u}}
 const lieu=e=>G.names[e.nm||e.z];
 // voies différentes de la voie courante atteignables à moins de `max` mètres
