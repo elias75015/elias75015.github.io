@@ -17,7 +17,7 @@ const MANCHES = 5;
 // Réglages par niveau : cases proposées en phase 1, erreurs offertes par phase, erreurs avant un indice gratuit.
 const AIDES = {facile:{cases:10, offert:3, indice:1}, moyen:{cases:18, offert:2, indice:2}, difficile:{cases:30, offert:1, indice:2}};
 // Objets réservés au niveau difficile, même avec peu de composants.
-const TECHNIQUES = new Set('couronne horloge filtre combustible soudure irm lfp guitare avion condensateur fraise satellite epee sr71 turbine solairespatial voyager sofc sodium lampe aube disquedur cdte cigs tactile cdrw dvd peltier jwst cube apollo thermoc thermok rayonsx reformage sprinkler nicd nimh vrfb nas ybco bscco iter ferrite varistance mlcc echographe saw laserdiode nuit gammacam tep transfo aiguillage longeron photo mumetal kovar soupape controle lambda sonar galinstan tig pemfc monel helice conteneur granduit pcd boue kanthal babbitt caractere speculum ligne navette papierpeint laque bleucobalt jaunecad rougecad outremer ouraline'.split(' '));
+const TECHNIQUES = new Set('couronne horloge filtre combustible soudure irm lfp guitare avion condensateur fraise satellite epee sr71 turbine solairespatial voyager sofc sodium lampe aube disquedur cdte cigs tactile cdrw dvd peltier jwst cube apollo thermoc thermok rayonsx reformage sprinkler nicd nimh vrfb nas ybco bscco iter ferrite varistance mlcc echographe saw laserdiode nuit gammacam tep transfo aiguillage longeron photo mumetal kovar soupape controle lambda sonar galinstan tig pemfc monel helice conteneur granduit pcd boue kanthal babbitt caractere speculum ligne navette papierpeint laque bleucobalt jaunecad rougecad outremer ouraline radium curiosity transistor laservert batterieordi spiral postegalene hubble camerathermique capsuleglenn qled fusible62 zebra concorde edison lumierenoire lhc detatouage pesepersonne souffleur flechette pileauditive'.split(' '));
 const COURANTS = ['coal','gold','copper','silver','iron','zinc','nickel','lead','tin','chromium','aluminium','titanium','manganese','magnesium','diamond','graphite','silica','salt','sulfur','phosphate','potash','gypsum','kaolin','feldspar','talc','bentonite','barite'].map(k => MINERAUX.findIndex(m => m.k === k));
 const STRATES = ['#b3412c','#e08a1e','#7faf4a','#4a86a0','#5a4f8f','#8f3f66'];
 const CLE = 'compomine-3';
@@ -62,11 +62,12 @@ function vivier(niv) {
   const commun = o => !TECHNIQUES.has(o.id);
   if (niv === 'facile') return OBJETS.filter(o => commun(o) && o.m.length <= 2 && o.m.every(k => COURANTS.includes(IDX[k])));
   if (niv === 'moyen') return OBJETS.filter(o => commun(o) && o.m.length <= 4);
-  return OBJETS.filter(o => o.m.length <= 6 && (o.m.length >= 5 || o.m.length > 1 && (TECHNIQUES.has(o.id) || o.m.some(k => Object.keys(prod[IDX[k]]).length <= 14))));
+  return OBJETS.filter(o => o.m.length <= 6 && (o.m.length >= 5 || TECHNIQUES.has(o.id) || o.m.length > 1 && o.m.some(k => Object.keys(prod[IDX[k]]).length <= 14)));
 }
 function tirer(niv) {
-  const tous = vivier(niv), neufs = tous.filter(o => !vus.includes(o.id)), v = neufs.length >= 12 ? neufs : tous;
+  const tous = vivier(niv), neufs = tous.filter(o => !vus.includes(o.id));
   for (let t = 0; t < 500; t++) {
+    const v = neufs.length >= 12 && t < 250 ? neufs : tous; // les objets restants peuvent être tous à un seul composant
     const suite = d3.shuffle(v.slice()).slice(0, MANCHES);
     if (suite.filter(o => o.m.length === 1).length > (niv === 'facile' ? 2 : 1)) continue; // pas trop d'objets à un seul composant
     if (niv === 'facile' || repartir(suite.flatMap(o => o.m.map(k => IDX[k])), new Set())) return suite.sort((a, b) => a.m.length - b.m.length).map(o => o.id);
@@ -74,7 +75,7 @@ function tirer(niv) {
   throw Error('Aucune partie possible');
 }
 function commencer(niveau) {
-  const suite = tirer(niveau); vus = vus.concat(suite).slice(-90);
+  const suite = tirer(niveau); vus = vus.concat(suite).slice(-150);
   partie = {niveau, suite, manches:[nouvelleManche(suite[0], niveau)], usage:{}};
   atlas = null; choix = null; dernier = ''; garder(); fermer(); tout(); recadrer();
 }
@@ -265,8 +266,7 @@ function accueil() {
   <p>Mines : ${lien(ICMM, 'ICMM Global Mining Dataset, version 2')} (novembre 2026, © ICMM 2026, licence ${lien('https://creativecommons.org/licenses/by/4.0/deed.fr', 'CC BY 4.0')}), modifié : sites sans mine et fiches de confiance « très faible » retirés, minéraux regroupés et traduits, quelques fiches corrigées, ${mines.filter(x => !x[6]).length} mines ajoutées une par une, d’après Wikidata (CC0), Wikipédia, Mindat et Waymarking, avec un lien sur chaque fiche.</p>
   <p>La carte ne montre pas toutes les mines du monde. L’ICMM garde 4 402 sites hors de sa version publique pour des raisons de licence. Les carrières, les petites mines artisanales et la plupart des sites fermés manquent. Certaines mines affichées peuvent être à l’arrêt ou en projet. Le charbon représente plus de la moitié des points.</p>
   <p>Les minéraux d’un objet sont ses constituants principaux, sans les combustibles ni le carbone des aciers.</p>
-  <p>Fond de carte : Natural Earth, via world-atlas.</p></details>
-  <p class="petit">Visites comptées de façon anonyme avec GoatCounter, sans cookie.</p>`);
+  <p>Fond de carte : Natural Earth, via world-atlas.</p></details>`);
   if ($('reprendre')) $('reprendre').onclick = () => { atlas = null; fermer(); tout(); };
   $('aCarte').onclick = ouvrirAtlas;
   if (window.installation) installation($('boite'));
