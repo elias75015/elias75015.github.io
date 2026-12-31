@@ -16,6 +16,6 @@
 Chaque page publique charge `common/js/compteur.js` (GoatCounter, sans cookie). Toute nouvelle page, ou toute page de jeu republiée depuis une autre source, doit garder :
 
 - `<script src="../common/js/compteur.js" defer></script>` dans `<head>` ;
-- `https://deux-maillots.goatcounter.com/count` dans `connect-src` (Content-Security-Policy).
+- `https://elias75015.goatcounter.com/count` et l'adresse de l'appli, par exemple `https://elias-compomine.goatcounter.com/count`, dans `connect-src` (Content-Security-Policy). La liste des noms est en tête de `compteur.js` ; une nouvelle appli est à y ajouter.
 
 Exceptions : `admin/` n'est pas compté, `deux-maillots/index.html` a son propre `compteur.js`.
