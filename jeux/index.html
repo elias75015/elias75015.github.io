@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<!-- Globetrotters n'est pas référencé par les moteurs de recherche : cette page, qui y mène, ne l'est pas non plus -->
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Les jeux d’Elias</title>
+<meta name="description" content="Globetrotters, Deux maillots et Compomine : trois jeux à ouvrir ou à installer sur le téléphone.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icone-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icone-180.png">
+<meta name="apple-mobile-web-app-title" content="Jeux">
+<meta name="theme-color" content="#114b63">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Les jeux d’Elias">
+<meta property="og:description" content="Globetrotters, Deux maillots et Compomine.">
+<meta property="og:url" content="https://elias75015.github.io/jeux/">
+<meta property="og:image" content="https://elias75015.github.io/jeux/apercu.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="jeux.css">
+<script src="jeux.js" defer></script>
+</head>
+<body>
+<header><h1>Les jeux d’Elias</h1><button id="partager" type="button">Partager</button></header>
+<main>
+
+<section class="ciel">
+  <svg class="globe" viewBox="0 0 400 400" aria-hidden="true">
+    <g fill="none" stroke="#fff" stroke-width="5">
+      <circle cx="200" cy="200" r="190"/><ellipse cx="200" cy="200" rx="72" ry="190"/><ellipse cx="200" cy="200" rx="142" ry="190"/>
+      <path d="M200 10v380M10 200h380M38 100h324M38 300h324"/>
+    </g>
+    <path id="route" d="M52 176Q120 20 212 104T352 92" fill="none" stroke="#f1b80a" stroke-width="6" stroke-linecap="round" stroke-dasharray="2 15"/>
+    <circle cx="52" cy="176" r="10" fill="#f1b80a"/>
+    <circle class="pion" r="21" fill="#f1b80a" stroke="#114b63" stroke-width="8"/>
+  </svg>
+  <div class="texte">
+    <h2><a href="../globetrotters/">Globetrotters</a></h2>
+    <p>Un jeu de société en ligne, à plusieurs et chacun son tour.</p>
+    <p class="note">Il faut le mot de passe pour entrer.</p>
+    <span class="jouer" aria-hidden="true">Jouer</span>
+  </div>
+</section>
+
+<section class="pelouse">
+  <svg class="rond" viewBox="0 0 400 170" aria-hidden="true"><g fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="5"><ellipse cx="200" cy="85" rx="194" ry="80"/></g></svg>
+  <svg class="maillot" viewBox="84 90 344 344" aria-hidden="true">
+    <path d="M226 104Q256 140 286 104L330 122 412 186 374 246 338 220 344 408Q256 420 168 408L176 220 138 246 100 186 184 122Z" fill="#fff"/>
+    <path d="M226 104Q240 122 256 122V414Q210 414 168 408L176 220 138 246 100 186 184 122Z" fill="#ffe11a"/>
+    <path d="M226 104Q256 140 286 104L330 122 412 186 374 246 338 220 344 408Q256 420 168 408L176 220 138 246 100 186 184 122ZM256 122V414" fill="none" stroke="#07331b" stroke-width="12" stroke-linejoin="round"/>
+  </svg>
+  <div class="texte">
+    <h2><a href="../deux-maillots/">Deux maillots</a></h2>
+    <p>Deux clubs s’affichent, trouve un joueur passé par les deux. Seul, en duel ou entre amis.</p>
+    <span class="jouer" aria-hidden="true">Jouer</span>
+    <a class="inst" href="../deux-maillots/#installer">Installer<span class="lu"> Deux maillots</span></a>
+  </div>
+</section>
+
+<section class="terre">
+  <svg class="strates" viewBox="0 0 1200 260" preserveAspectRatio="none" aria-hidden="true">
+    <path fill="#8a4a22" d="M0 40C200 0 380 70 620 44S1010 10 1200 48V260H0Z"/>
+    <path fill="#e0a85a" d="M0 84C220 50 400 116 640 88S1020 56 1200 92V260H0Z"/>
+    <path fill="#f0cf8e" d="M0 122C220 96 420 150 660 122S1040 100 1200 128V260H0Z"/>
+    <path fill="#d93a20" d="M0 164C240 140 420 186 680 160S1040 146 1200 166V260H0Z"/>
+    <path fill="#1d6f86" d="M0 186C240 164 420 208 680 182S1040 168 1200 188V260H0Z"/>
+    <path fill="#2b130a" d="M0 226C240 206 440 240 700 220S1040 212 1200 228V260H0Z"/>
+  </svg>
+  <svg class="forage" viewBox="0 0 120 520" aria-hidden="true">
+    <g fill="none" stroke="#07331b" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M18 108 54 8h12l36 100M30 76h60M42 42h36M30 76l48-34M90 76 42 42"/></g>
+    <path d="M6 108h108" stroke="#07331b" stroke-width="10" stroke-linecap="round"/>
+    <g stroke="#2b130a" stroke-width="4">
+      <path fill="#c98b4b" d="M42 113h36v70H42z"/><path fill="#8fa3a8" d="M42 183h36v44H42z"/><path fill="#f1b80a" d="M42 227h36v26H42z"/>
+      <path fill="#c98b4b" d="M42 253h36v60H42z"/><path fill="#2f9e8f" d="M42 313h36v38H42z"/><path fill="#f3dcae" d="M42 351h36v58H42z"/><path fill="#d93a20" d="M42 409h36v40H42z"/>
+      <path fill="#dfe7e9" d="M40 449h40l-8 30H48z"/>
+    </g>
+  </svg>
+  <div class="texte">
+    <h2><a href="../compomine/">Compomine</a></h2>
+    <p>De quels minéraux est fait cet objet, et quels pays les extraient ? Cinq manches, trois niveaux.</p>
+    <span class="jouer" aria-hidden="true">Jouer</span>
+    <a class="inst" href="../compomine/#installer">Installer<span class="lu"> Compomine</span></a>
+  </div>
+</section>
+</main>
+
+<footer><button id="installer" type="button">Mettre cette page sur l’écran d’accueil</button></footer>
+
+<dialog id="guide" aria-labelledby="guideTitre">
+  <h2 id="guideTitre"></h2><ol id="guideEtapes"></ol><button id="guideFermer" type="button">Fermer</button>
+</dialog>
+</body>
+</html>
