@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; connect-src 'self' wss://broker.emqx.io:8084 wss://broker.hivemq.com:8884 wss://mqtt.eclipseprojects.io:443; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>CityFogWalk Paris</title>
+<meta name="description" content="Traversez Paris à pied, d’un monument à l’autre, dans une ville cachée par le brouillard. Seul ou en duel.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icone-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icone-180.png">
+<meta name="apple-mobile-web-app-title" content="CityFogWalk">
+<meta name="theme-color" content="#143b34">
+<meta property="og:type" content="website">
+<meta property="og:title" content="CityFogWalk Paris">
+<meta property="og:description" content="Traversez Paris à pied, dans le brouillard. Seul ou en duel.">
+<meta property="og:url" content="https://elias75015.github.io/cityfogwalk/">
+<meta property="og:image" content="https://elias75015.github.io/cityfogwalk/icone-512.png">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:dark;--fog:#143b34;--fog2:#0d2a25;--ink:#f6efdd;--plaque:#12439b;--bord:#0c5a3c;--or:#ffc94d;--p1:#d8322f;--p2:#2f7fe0;--cond:"Barlow Condensed","Arial Narrow",sans-serif}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--fog);color:var(--ink);font:16px/1.45 Barlow,system-ui,sans-serif;overflow:hidden;-webkit-user-select:none;user-select:none;overscroll-behavior:none}
+canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none;display:block}
+button,select,input{font:600 16px Barlow,sans-serif;color:inherit}
+button{cursor:pointer;border:0;border-radius:10px;min-height:44px;padding:8px 16px;background:#24564c}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+button:disabled{opacity:.5;cursor:default}
+.go{background:var(--or);color:#2b2205}
+[hidden]{display:none!important}
+a{color:inherit}
+/* plaque émaillée */
+.plaque{display:inline-block;background:var(--plaque);color:#fff;border:4px solid var(--bord);border-radius:5px;box-shadow:inset 0 0 0 1.5px #ffffffd0,inset 0 10px 18px #ffffff1f,0 3px 8px #0007;padding:5px 16px 8px;text-align:center;font-family:var(--cond);font-weight:600;line-height:1.05;text-transform:uppercase;max-width:100%}
+.plaque small{display:block;font-size:14px;font-weight:500;text-transform:none;letter-spacing:.02em}
+.plaque b{display:block;font-size:26px;font-weight:600;overflow-wrap:break-word}
+.plaque i{display:block;font:500 14px var(--cond);text-transform:none}
+/* affichage en jeu */
+#hud{position:fixed;inset:0;pointer-events:none}
+.vue{position:absolute;left:0;right:0;padding:10px 12px;display:flex;flex-direction:column;align-items:center;gap:6px}
+.vue .plaque b{font-size:clamp(20px,5.6vw,28px)}
+.info{white-space:pre-wrap;font:600 15px var(--cond);background:#0d2a25d9;border-radius:8px;padding:4px 10px;display:flex;gap:12px;flex-wrap:wrap;justify-content:center;font-variant-numeric:tabular-nums}
+#cible{font-weight:500}
+#outils{position:absolute;right:10px;bottom:34px;display:flex;flex-direction:column;gap:8px;pointer-events:auto}
+#outils button{width:48px;height:48px;padding:0;background:#0d2a25e6;font-size:15px}
+#outils button svg{display:block;margin:auto}
+#credit{position:fixed;left:8px;bottom:6px;font-size:13px;background:#0d2a25b0;border-radius:5px;padding:1px 7px;pointer-events:auto}
+#msg{position:absolute;left:16px;right:16px;top:58%;text-align:center;font:600 19px var(--cond);text-shadow:0 1px 5px #000,0 0 2px #000}
+#compte{position:absolute;inset:0;display:grid;place-items:center;font:700 130px var(--cond);text-shadow:0 4px 24px #000a}
+/* panneaux */
+.pan{position:fixed;inset:0;overflow-y:auto;display:grid;place-items:center;padding:16px;background:#0d2a2566}
+.carte{width:min(480px,100%);background:var(--fog2);border-radius:16px;padding:18px;display:grid;gap:14px;box-shadow:0 12px 40px #0008}
+h1,h2{margin:0;font-weight:600;line-height:1.05}
+h1{justify-self:center}h1 b{font-size:42px!important}
+.carte p{margin:0}
+.dep{display:grid;grid-template-columns:18px minmax(0,1fr);gap:8px 10px;align-items:center}
+.pt{width:16px;height:16px;border-radius:50%;background:#bff3e0;box-shadow:0 0 12px 3px #bff3e080}
+.pt.b{background:var(--or);box-shadow:0 0 12px 3px #ffc94d90}
+select,input[type=text]{width:100%;min-height:44px;background:#1b4a41;border:1px solid #3d7568;border-radius:10px;padding:6px 10px}
+.rang{display:flex;gap:8px;flex-wrap:wrap}.rang>*{flex:1 1 130px}
+fieldset{border:0;padding:0;margin:0;display:grid;gap:2px}
+legend{font-weight:600;padding:0 0 4px}
+label.o{display:flex;gap:10px;align-items:center;min-height:36px;cursor:pointer}
+label.o input{width:22px;height:22px;accent-color:var(--or);flex:none}
+.seg{display:flex;background:#1b4a41;border-radius:10px;padding:3px}
+.seg label{flex:1;text-align:center;border-radius:8px;padding:9px 4px;cursor:pointer;font-weight:600;font-size:15px}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg label:has(:checked){background:var(--ink);color:#1c2b27}
+.seg label:has(:focus-visible){outline:3px solid var(--or)}
+.note{font-size:14px;color:#c9d8cf}
+#appli{z-index:5;background:var(--fog)}#appli img{border-radius:22px}#appli h2{font:600 24px var(--cond)}#appli ol{margin:0;padding-left:24px;display:grid;gap:8px}
+#code{font:700 46px var(--cond);letter-spacing:.14em;text-align:center}
+#pts{font:700 76px/1 var(--cond);color:var(--or)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+td,th{padding:6px 4px;text-align:right;border-top:1px solid #2c5a50}th{font-weight:500}tr>:first-child{text-align:left}
+#fin{place-items:end center;background:none;pointer-events:none}#fin .carte{pointer-events:auto;gap:10px}
+progress{width:100%;accent-color:var(--or)}
+@media(prefers-reduced-motion:no-preference){.plaque.neuf{animation:pose .22s ease-out}@keyframes pose{from{transform:translateY(-8px);opacity:.3}}}
+</style></head><body>
+<canvas id="c" aria-label="Carte de Paris sous le brouillard"></canvas>
+
+<div id="hud" hidden>
+  <div class="vue" id="v0"><div class="plaque" id="pl0"><small></small><b></b><i></i></div><div class="info" id="in0"></div></div>
+  <div class="vue" id="v1" hidden><div class="plaque" id="pl1"><small></small><b></b><i></i></div><div class="info" id="in1"></div></div>
+  <div id="msg" role="status"></div><div id="compte"></div>
+  <div id="outils">
+    <button id="bplus" aria-label="Zoomer"><svg width="22" height="22" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M11 3v16M3 11h16"/></svg></button>
+    <button id="bmoins" aria-label="Dézoomer"><svg width="22" height="22" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M3 11h16"/></svg></button>
+    <button id="bcarte" aria-label="Voir toute la zone dévoilée">Carte</button>
+    <button id="bquit" aria-label="Quitter la partie">Fin</button>
+  </div>
+</div>
+<div id="credit">© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>, <a href="https://overturemaps.org" target="_blank" rel="noopener">Overture Maps</a></div>
+
+<div class="pan" id="menu"><div class="carte">
+  <h1 class="plaque"><small>Paris</small><b>CityFogWalk</b></h1>
+  <p>Rejoignez l'arrivée à pied. La ville est dans le brouillard, seuls 150 m autour de vous se dévoilent.</p>
+  <div id="charge"><p class="note" id="chtxt">Chargement du plan de Paris…</p><progress id="bar" max="100" value="0"></progress></div>
+  <div class="dep"><span class="pt"></span><select id="sa" aria-label="Départ"></select><span class="pt b"></span><select id="sb" aria-label="Arrivée"></select></div>
+  <div class="rang"><button id="bmix">Autre trajet au hasard</button></div>
+  <div class="seg" role="radiogroup" aria-label="Mode de jeu"><label><input type="radio" name="mode" value="solo" checked>Solo</label><label><input type="radio" name="mode" value="local">Duel, même écran</label><label><input type="radio" name="mode" value="ligne">Duel à distance</label></div>
+  <p class="note" id="aide"></p>
+  <button class="go" id="bgo" disabled>Partir</button>
+  <div class="rang" id="ligne" hidden><input type="text" id="ecode" maxlength="6" placeholder="Code reçu" aria-label="Code du duel" autocomplete="off" autocapitalize="characters"><button id="bjoin">Rejoindre</button></div>
+  <fieldset><legend>Score</legend><div class="seg"><label><input type="radio" name="score" value="mix" checked>Temps et distance</label><label><input type="radio" name="score" value="temps">Temps</label><label><input type="radio" name="score" value="dist">Distance</label></div></fieldset>
+  <fieldset><legend>Options</legend>
+    <label class="o"><input type="checkbox" id="oplaque" checked>Plaque de la voie, du parc ou de la place</label>
+    <label class="o"><input type="checkbox" id="ocroise" checked>Voies croisées aux intersections</label>
+    <label class="o"><input type="checkbox" id="orepere" checked>Stations de métro et monuments sur la carte</label>
+    <label class="o"><input type="checkbox" id="obous">Boussole vers l'arrivée (plus facile)</label></fieldset>
+  <div class="rang"><button id="instGo" type="button">Installer l’appli</button><button id="instShare" type="button">Partager l’appli</button></div>
+  <p class="note"><a href="../jeux/">Les autres jeux d’Elias</a></p>
+</div></div>
+
+<div class="pan" id="salon" hidden><div class="carte">
+  <h2>Duel à distance</h2><p id="stxt"></p><div id="code"></div>
+  <button id="binv" hidden>Envoyer l'invitation</button>
+  <button class="go" id="bstart" disabled>Lancer le duel</button><button id="bleave">Retour</button>
+</div></div>
+
+<div class="pan" id="fin" hidden><div class="carte">
+  <h2 id="ftitre"></h2><div id="pts"></div><table id="ftab"></table><p class="note" id="fnote"></p>
+  <div class="rang"><button class="go" id="bre">Rejouer ce trajet</button><button id="bmenu">Nouveau trajet</button></div>
+</div></div>
+<div class="pan" id="appli" role="dialog" aria-modal="true" aria-labelledby="appT" hidden><div class="carte"><img src="icone-192.png" alt="" width="96" height="96"><h1 id="appT" style="justify-self:start;font:600 38px/1.05 var(--cond)">Installer CityFogWalk</h1><p>Le jeu s’ouvre depuis l’écran d’accueil, en plein écran. Il fonctionne sans réseau, sauf le duel à distance.</p>
+<button class="go" id="appGo" type="button" hidden>Installer</button><h2 id="appH"></h2><ol id="appSteps"></ol><p class="note" id="appHint"></p>
+<div class="rang"><button id="appShare" type="button">Partager l’appli</button><button id="appX" type="button">Jouer sans installer</button></div></div></div>
+<script src="graphe.js"></script><script src="carte.js"></script><script src="relais.js"></script><script src="jeu.js"></script><script src="installer.js"></script>
+</body></html>
