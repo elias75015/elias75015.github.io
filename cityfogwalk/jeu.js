@@ -39,7 +39,7 @@ for(const i of['oplaque','ocroise','orepere','obous'])$(i).addEventListener('cha
 
 // ---------- avatar : tiré au sort à la première visite, puis retenu
 let avatar=mem.get('avatar',null);if(!Number.isInteger(avatar)||avatar<0||avatar>=AVATARS){avatar=2+(Math.random()*(AVATARS-2)|0);mem.set('avatar',avatar)}
-const portrait=(c,av,coul,t=0,bouge=false)=>{const d=Math.min(3,devicePixelRatio||1),w=c.clientWidth||+c.dataset.w,h=c.clientHeight||+c.dataset.h;if(c.width!==Math.round(w*d)){c.width=w*d;c.height=h*d}const g=c.getContext('2d'),s=h/(av>>1===2?78:av>>1===4||av>>1===9?66:60)*d;g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,c.width,c.height);g.setTransform(s,0,0,s,c.width/2,h*d-8*s);perso(g,0,0,{h:1,bouge},t,coul,'',av)};
+const portrait=(c,av,coul,t=0,bouge=false)=>{const d=Math.min(3,devicePixelRatio||1),w=c.clientWidth||+c.dataset.w,h=c.clientHeight||+c.dataset.h;if(c.width!==Math.round(w*d)){c.width=w*d;c.height=h*d}const g=c.getContext('2d'),s=h/(hautAvatar(av)+8)*d;g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,c.width,c.height);g.setTransform(s,0,0,s,c.width/2,h*d-8*s);perso(g,0,0,{h:1,bouge},t,coul,'',av)};
 $('galerie').append(...METIERS.map((_,k)=>{const b=document.createElement('button'),c=document.createElement('canvas'),n=document.createElement('span');b.type='button';b.append(c,n);b.onclick=()=>choisirAvatar(k*2+(radio('genre')==='f'?1:0));return b}));
 function choisirAvatar(a){avatar=a;mem.set('avatar',a);peindreAvatar();Salon.identite()}
 const maCouleur=()=>COULEURS[Math.max(0,Salon.place())];
