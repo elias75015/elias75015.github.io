@@ -1,6 +1,6 @@
 /* Une seule coupe de paysage : le ciel (Globetrotters), le mur du musée (GeoPainter), la pelouse (Deux maillots), le sous-sol (Compomine). */
-:root{--ciel:#114b63;--mur:#7b1e24;--herbe:#13803f;--herbe2:#107339;--sol:#4a2314;--fond:#2b130a;--or:#f1b80a;--titre:'Barlow Condensed','Arial Narrow',sans-serif;--marge:max(20px,calc((100vw - 1080px)/2))}
-@media(prefers-color-scheme:dark){:root{--ciel:#0a2f40;--mur:#571318;--herbe:#0d5a2c;--herbe2:#0b4f27;--sol:#341608}}
+:root{--ciel:#114b63;--mur:#7b1e24;--pierre:#eadfc8;--ombre:#a8946f;--herbe:#13803f;--herbe2:#107339;--sol:#4a2314;--fond:#2b130a;--or:#f1b80a;--titre:'Barlow Condensed','Arial Narrow',sans-serif;--marge:max(20px,calc((100vw - 1080px)/2))}
+@media(prefers-color-scheme:dark){:root{--ciel:#0a2f40;--mur:#571318;--pierre:#b5a78a;--ombre:#6b5c41;--herbe:#0d5a2c;--herbe2:#0b4f27;--sol:#341608}}
 *{box-sizing:border-box}
 body{margin:0;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;background:var(--fond);color:#fff;font:500 17px/1.45 Barlow,system-ui,sans-serif;-webkit-text-size-adjust:100%}
 header{display:flex;justify-content:space-between;align-items:center;gap:16px;background:var(--ciel);padding:calc(16px + env(safe-area-inset-top,0px)) var(--marge) 0;position:relative;z-index:2}
@@ -27,13 +27,17 @@ section h2 a:focus-visible{outline:0}section h2 a:focus-visible::after{outline:4
 .lu{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 svg{display:block;pointer-events:none}
 
-.ciel{background:var(--ciel);min-height:300px}
+.ciel{background:var(--ciel);min-height:300px;overflow:hidden}
 .globe{position:absolute;right:var(--marge);bottom:-150px;width:440px}
 .pion{offset-path:path("M52 176Q120 20 212 104T352 92");offset-distance:100%;animation:voyage 3.2s cubic-bezier(.5,0,.2,1) .3s backwards}
 @keyframes voyage{from{offset-distance:0}}
 
-.musee{min-height:300px;background:var(--mur);border-bottom:10px solid #3a0d10}
-.tableau{position:absolute;right:calc(var(--marge) + 50px);bottom:22px;width:320px}
+/* le globe se couche derrière la corniche du musée ; les marches descendent sur la pelouse */
+.musee{min-height:360px;padding-block:72px 60px;background:var(--mur)}
+.musee::before,.musee::after{content:"";position:absolute;left:0;right:0}
+.musee::before{top:0;height:40px;background:linear-gradient(var(--pierre) 0 12px,var(--ombre) 12px 16px,#0000 16px 30px,var(--pierre) 30px 36px,#0004 36px),repeating-linear-gradient(90deg,var(--pierre) 0 14px,var(--ombre) 14px 24px)}
+.musee::after{bottom:0;height:30px;background:linear-gradient(var(--pierre) 0 7px,var(--ombre) 7px 10px,var(--pierre) 10px 17px,var(--ombre) 17px 20px,var(--pierre) 20px 27px,var(--ombre) 27px)}
+.tableau{position:absolute;right:calc(var(--marge) + 50px);bottom:44px;width:320px}
 
 .pelouse{min-height:300px;background:repeating-linear-gradient(90deg,var(--herbe) 0 80px,var(--herbe2) 80px 160px)}
 .rond{position:absolute;right:calc(var(--marge) + 20px);bottom:24px;width:400px}
@@ -56,13 +60,13 @@ dialog button{background:var(--ciel);width:100%;border:0}
   .texte{width:100%}
   .ciel p{max-width:22ch}.musee p,.pelouse p{max-width:23ch}.terre p{max-width:23ch}
   .globe{width:230px;right:-64px;bottom:-84px}.pion{offset-distance:55%}
-  .musee{min-height:0;padding-bottom:36px}.tableau{width:150px;right:-26px;bottom:64px}
+  .musee{min-height:0;padding-block:64px 62px}.tableau{width:142px;right:6px;bottom:84px}
   .pelouse{min-height:0;padding-bottom:36px;background-size:auto;background:repeating-linear-gradient(90deg,var(--herbe) 0 49px,var(--herbe2) 49px 98px)}
   .rond{width:230px;right:-70px;bottom:40px}.maillot{width:128px;right:-14px;bottom:78px}
   .terre{padding-bottom:180px}.strates{height:160px}
   .forage{width:84px;right:14px;top:-80px}
 }
 @media(max-width:359px){
-  .globe{right:-120px;bottom:-110px}.rond{display:none}.maillot{width:96px;right:-20px;bottom:64px}.tableau{width:112px;right:-24px;bottom:50px}.musee p,.pelouse p{max-width:19ch}.forage{right:0;width:72px;top:-69px}
+  .globe{right:-120px;bottom:-110px}.rond{display:none}.maillot{width:96px;right:-20px;bottom:64px}.tableau{width:116px;right:4px;bottom:96px}.musee p,.pelouse p{max-width:19ch}.forage{right:0;width:72px;top:-69px}
 }
 @media(prefers-reduced-motion:reduce){.pion{animation:none}.jouer{transition:none}}
