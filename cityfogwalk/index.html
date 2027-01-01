@@ -2,7 +2,7 @@
 <!-- CityFogWalk. Copyright (C) 2026 elias75015. SPDX-License-Identifier: AGPL-3.0-or-later
      Logiciel libre, sans aucune garantie. Texte : LICENSE. Composants et données tiers : THIRD-PARTY.txt -->
 <html lang="fr"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; connect-src 'self' wss://broker.emqx.io:8084 wss://broker.hivemq.com:8884 wss://mqtt.eclipseprojects.io:443 https://elias75015.goatcounter.com/count https://elias-cityfogwalk.goatcounter.com/count; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; font-src 'self'; img-src 'self'; connect-src 'self' wss://broker.emqx.io:8084 wss://broker.hivemq.com:8884 wss://mqtt.eclipseprojects.io:443 https://elias75015.goatcounter.com/count https://elias-cityfogwalk.goatcounter.com/count; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>CityFogWalk</title>
 <meta name="description" content="Traversez Paris, Londres, Rome, Tokyo, New York et dix-neuf autres villes à pied, d’un monument à l’autre, dans le brouillard. Seul ou jusqu’à cinq.">
@@ -17,8 +17,22 @@
 <meta property="og:url" content="https://elias75015.github.io/cityfogwalk/">
 <meta property="og:image" content="https://elias75015.github.io/cityfogwalk/icone-512.png">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap">
+<link rel="preload" href="polices/barlow-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="polices/barlow-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="polices/barlow-condensed-600.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+@font-face{font-family:"Barlow";font-weight:400;font-display:swap;src:url(polices/barlow-400-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Barlow";font-weight:400;font-display:swap;src:url(polices/barlow-400.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Barlow";font-weight:500;font-display:swap;src:url(polices/barlow-500-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Barlow";font-weight:500;font-display:swap;src:url(polices/barlow-500.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Barlow";font-weight:600;font-display:swap;src:url(polices/barlow-600-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Barlow";font-weight:600;font-display:swap;src:url(polices/barlow-600.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Barlow Condensed";font-weight:500;font-display:swap;src:url(polices/barlow-condensed-500-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Barlow Condensed";font-weight:500;font-display:swap;src:url(polices/barlow-condensed-500.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Barlow Condensed";font-weight:600;font-display:swap;src:url(polices/barlow-condensed-600-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Barlow Condensed";font-weight:600;font-display:swap;src:url(polices/barlow-condensed-600.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Barlow Condensed";font-weight:700;font-display:swap;src:url(polices/barlow-condensed-700-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Barlow Condensed";font-weight:700;font-display:swap;src:url(polices/barlow-condensed-700.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 :root{color-scheme:dark;--fog:#143b34;--fog2:#0d2a25;--ink:#f6efdd;--plaque:#12439b;--bord:#0c5a3c;--or:#ffc94d;--cond:"Barlow Condensed","Arial Narrow",sans-serif}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%;margin:0}
@@ -107,7 +121,7 @@ td,th{padding:6px 4px;text-align:right;border-top:1px solid #2c5a50}th{font-weig
 #fsucces{display:grid;gap:8px;max-height:max(130px,20vh);overflow-y:auto;background:#1b4a41;border-radius:10px;padding:10px 12px}#fsucces h3{margin:0;font-size:17px;color:var(--or)}.sgagne{display:flex;gap:12px;align-items:center}.sgagne>div{display:grid}.sgagne b{font-weight:600}.sgagne small{font-size:14px;line-height:1.3;color:#dbe6df}.sgagne>canvas{position:static;flex:none;border-radius:6px}.sgagne>.medaille{margin:4px}.slot{font-weight:600}
 progress{width:100%;accent-color:var(--or)}
 @media(prefers-reduced-motion:no-preference){.plaque.neuf{animation:pose .22s ease-out}@keyframes pose{from{transform:translateY(-8px);opacity:.3}}}
-</style><script src="../common/js/compteur.js" defer></script></head><body>
+</style><script src="../common/js/compteur.js" async></script></head><body>
 <canvas id="c" aria-label="Carte de la ville sous le brouillard"></canvas>
 
 <div id="hud" hidden>
@@ -191,5 +205,5 @@ progress{width:100%;accent-color:var(--or)}
   <button id="fmoins" aria-label="Dézoomer la carte"><svg width="22" height="22" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M3 11h16"/></svg></button>
   <button id="ftout" aria-label="Revoir tout le trajet" hidden><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8V3h5M14 3h5v5M19 14v5h-5M8 19H3v-5"/></svg></button>
 </div></div>
-<script src="villes.js"></script><script src="graphe.js"></script><script src="avatars.js"></script><script src="vignettes.js"></script><script src="succes.js"></script><script src="carte.js"></script><script src="relais.js"></script><script src="salon.js"></script><script src="jeu.js"></script><script src="installer.js"></script>
+<script src="villes.js?v=20"></script><script src="graphe.js?v=20"></script><script src="avatars.js?v=20"></script><script src="vignettes.js?v=20"></script><script src="succes.js?v=20"></script><script src="carte.js?v=20"></script><script src="relais.js?v=20"></script><script src="salon.js?v=20"></script><script src="jeu.js?v=20"></script><script src="installer.js?v=20"></script>
 </body></html>

@@ -4,7 +4,7 @@
 {
 const $=i=>document.getElementById(i),cv=$('c'),x=cv.getContext('2d');
 const COULEURS=['#d8322f','#2f7fe0','#f08a1c','#9b4fd0','#16b3a3'],km=m=>m<1000?Math.round(m)+' m':(m/1000).toFixed(2).replace('.',',')+' km',mmss=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
-let J=null,W=0,H=0,dpr=1,zoom=1,vueCarte=false,pret=false,fond=new Fond(),hit=[],last=0;
+let J=null,peint=-99,W=0,H=0,dpr=1,zoom=1,vueCarte=false,pret=false,fond=new Fond(),hit=[],last=0;
 const mem={get(k,d){try{return JSON.parse(localStorage.getItem('cfw-'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('cfw-'+k,JSON.stringify(v))}catch{}}};
 self.CFW={mem};Succes.lire();
 const radio=n=>document.querySelector(`input[name=${n}]:checked`).value;
@@ -23,11 +23,11 @@ function charger(id){
   const n=++demande,F=fiche(id),base=`data/${id}/`;pret=false;for(const b of['bgo','bmix'])$(b).disabled=true;
   $('charge').hidden=$('bar').hidden=false;$('bar').value=0;$('chtxt').textContent=`Chargement du plan : ${F[1]}…`;demandee=id;$('hville').textContent=$('vnom').textContent=F[1];vignette($('vmini'),id);document.body.dataset.ville=id;
   const p=(async()=>{try{
-    const[g,d]=await Promise.all([lire(base+'graphe.json',o=>{if(n===demande){$('bar').value=Math.min(99,o/F[4]/1e4);$('chtxt').textContent=`Chargement du plan : ${F[1]}… ${(o/1e6).toFixed(1).replace('.',',')} Mo`}}),fetch(base+'dalles.json').then(r=>{if(!r.ok)throw 0;return r.json()})]);
+    const[g,d]=await Promise.all([lire(base+'plan.json',o=>{if(n===demande){$('bar').value=Math.min(99,o/F[4]/1e4);$('chtxt').textContent=`Chargement du plan : ${F[1]}… ${(o/1e6).toFixed(1).replace('.',',')} Mo`}}),fetch(base+'dalles.json').then(r=>{if(!r.ok)throw 0;return r.json()})]);
     if(n!==demande)return false;
     Dalles.ville(base,d);initGraphe(g);ville=id;enCours=null;pret=true;demo=null;$('charge').hidden=true;for(const b of['bgo','bmix'])$(b).disabled=false;
     const o=G.poi.map((p,i)=>[p.nom,i]).sort((a,b)=>a[0].localeCompare(b[0],'fr'));for(const s of[$('sa'),$('sb')])s.replaceChildren(...o.map(([n,i])=>new Option(n,i)));
-    hasard();garder();return true;
+    hasard();garder();dispatchEvent(new Event('plan-pret'));return true;
   }catch(e){if(n===demande){enCours=null;$('chtxt').textContent=`Le plan n’a pas pu être chargé. Vérifiez la connexion, puis touchez « ${$('bmix').textContent} ».`;$('bar').hidden=true;$('bmix').disabled=false}return false}})();
   enCours={id,p};return p}
 // Appli installée : le plan entier de la ville choisie est gardé pour jouer sans réseau. Un visiteur ne garde que les quartiers traversés.
@@ -168,7 +168,7 @@ cv.addEventListener('pointerup',e=>{const d=pince.get(e.pointerId);pince.delete(
 cv.addEventListener('pointercancel',e=>pince.delete(e.pointerId));addEventListener('blur',()=>pince.clear());
 
 // ---------- boucle
-function taille(){W=innerWidth;H=innerHeight;dpr=Math.min(2.5,devicePixelRatio||1);cv.width=W*dpr;cv.height=H*dpr}
+function taille(){W=innerWidth;H=innerHeight;dpr=Math.min(2.5,devicePixelRatio||1);cv.width=W*dpr;cv.height=H*dpr;peint=-99}
 addEventListener('resize',taille);taille();
 function simuler(dt,t){
   if(J.phase==='compte'){const r=3-(t-J.fc)/1000;$('compte').textContent=r>0?Math.ceil(r):'';if(r<=0){J.phase='jeu';J.t0=t;msg(`Rejoignez : ${J.B.nom}`,4000)}}
@@ -216,14 +216,14 @@ function vue(h,t,dt){
     for(const d of doigts.values())if(d.g){x.fillStyle='#0d2a2555';x.strokeStyle='#ffffffb0';x.lineWidth=2;x.beginPath();x.arc(d.x,d.y,46,0,7);x.fill();x.stroke();x.fillStyle='#ffffffd0';const l=Math.hypot(d.X-d.x,d.Y-d.y),m=Math.min(1,46/l);x.beginPath();x.arc(d.x+(d.X-d.x)*m,d.y+(d.Y-d.y)*m,20,0,7);x.fill()}
   }
   x.restore()}
-let demo=null;
+let demo=null; // le décor du menu bouge lentement : 20 images par seconde suffisent et laissent le téléphone charger
 function accueil(t){ // derrière le menu : une clairière dans le brouillard
   x.setTransform(dpr,0,0,dpr,0,0);x.fillStyle=COUL.brume;x.fillRect(0,0,W,H);if(!pret||$('sa').value==='')return;
   demo=demo||{f:new Fond(),c:[{x:0,y:0}]};const p=G.poi[+$('sa').value],s=Math.max(1,Math.max(W,H)/700),T=t/1000;
   const X=p.x+Math.cos(T*.05)*30,Y=p.y+Math.sin(T*.05)*30;demo.c=[-1.5,0,1.5].flatMap(a=>[-1,1].map(b=>({x:p.x+a*150,y:p.y+b*150})));
-  demo.f.dessiner(x,X,Y,W,H,s,dpr,()=>true);brouillard(x,demo.c,X,Y,W,H,s,T,1);lumiere(x,W/2+(p.x-X)*s,H/2+(p.y-Y)*s,0,T,'191,243,224')}
+  demo.f.dessiner(x,X,Y,W,H,s,dpr,()=>true,false,true);brouillard(x,demo.c,X,Y,W,H,s,T,1);lumiere(x,W/2+(p.x-X)*s,H/2+(p.y-Y)*s,0,T,'191,243,224')}
 function boucle(t){const dt=Math.min(.1,(t-last)/1000||0);last=t;
-  if(!J)tempsMini();if(!J||!pret)accueil(t);else{if(!J.bout||J.type==='salon')simuler(dt,t);if(J)vue(H,t,dt);if(J&&!J.bout){plaque(J.J[0]);info(J.J[0])}}
+  if(!J)tempsMini();if(!J||!pret){if(t-peint>48){peint=t;accueil(t)}}else{if(!J.bout||J.type==='salon')simuler(dt,t);if(J)vue(H,t,dt);if(J&&!J.bout){plaque(J.J[0]);info(J.J[0])}}
   if(!$('avatars').hidden){const c=$('galerie').children[avatar>>1]?.firstChild;if(c&&!calme)portrait(c,avatar,maCouleur(),t/1000,true)}
   requestAnimationFrame(boucle)}
 const calme=matchMedia('(prefers-reduced-motion:reduce)').matches;

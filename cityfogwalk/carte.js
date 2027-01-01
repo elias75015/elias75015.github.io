@@ -5,19 +5,19 @@ const COUL={sol:'#e9dcc0',g:'#b9cf8e',f:'#9dbf7c',s:'#d5c08c',p:'#f4ead3',w:'#7f
 let BASE='data/paris/'; // dossier de la ville affichée
 const Blocs=new Map(); // un fichier par bloc de 2 km, chargé une seule fois
 function bloc(i,j){const k=Math.floor(i/2)+'_'+Math.floor(j/2);let b=Blocs.get(k);if(!b){b=fetch(BASE+'b_'+k+'.json').then(r=>{if(!r.ok)throw 0;return r.json()});b.catch(()=>Blocs.delete(k));Blocs.set(k,b)}return b}
-const Dalles={m:new Map(),dispo:new Set(),v:0,ville(base,l){BASE=base;Blocs.clear();this.m=new Map();this.dispo=new Set(l);this.v++}};
+const Dalles={m:new Map(),dispo:new Set(),v:0,att:0,ville(base,l){BASE=base;Blocs.clear();this.m=new Map();this.dispo=new Set(l);this.v++}};
 function dalle(i,j){const k=i+'_'+j;if(!Dalles.dispo.has(k))return null;const M=Dalles.m;let d=M.get(k);
-  if(!d){M.set(k,d={});bloc(i,j).then(b=>{const o=b[k];
+  if(!d){M.set(k,d={});Dalles.att++;bloc(i,j).then(b=>{const o=b[k];
     for(const l of'gfspwb')if(o[l]){let P=new Path2D();d[l]=[P];for(const pol of o[l]){if(l==='w')d.w.push(P=new Path2D()); /* eau : un tracé par étendue, car la mer et ses baies se recouvrent */ for(const a of pol){let x=0,y=0;for(let n=0;n<a.length;n+=2){x+=a[n];y+=a[n+1];n?P.lineTo(x/2,y/2):P.moveTo(x/2,y/2)}P.closePath()}}if(l!=='w')d[l]=P}
     for(const l of'rl')if(o[l]){const m=new Map();for(const[w,a]of o[l]){let P=m.get(w);if(!P)m.set(w,P=new Path2D());let x=0,y=0;for(let n=0;n<a.length;n+=2){x+=a[n];y+=a[n+1];n?P.lineTo(x/2,y/2):P.moveTo(x/2,y/2)}}d[l]=[...m].sort((a,b)=>a[0]-b[0])}
     if(o.t){const P=d.t=new Path2D();let x=0,y=0;for(let n=0;n<o.t.length;n+=2){x+=o.t[n];y+=o.t[n+1];P.moveTo(x/2+2.6,y/2);P.arc(x/2,y/2,2.6,0,7)}}
-    d.ok=true;Dalles.v++}).catch(()=>{setTimeout(()=>M.delete(k),4000)})}
+    d.ok=true;Dalles.v++}).catch(()=>{setTimeout(()=>M.delete(k),4000)}).finally(()=>Dalles.att--)}
   return d.ok?d:null}
 // Fond mis en cache dans un canevas plus grand que la vue, redessiné seulement quand on en sort
 function Fond(){this.c=document.createElement('canvas');this.k=null;this.m=null}
-Fond.prototype.dessiner=function(x,cx,cy,w,h,s,dpr,vu,pince){ // cx,cy centre en m ; w,h en px css ; s px css par m ; pince : zoom aux doigts en cours, la netteté attend la fin du geste
+Fond.prototype.dessiner=function(x,cx,cy,w,h,s,dpr,vu,pince,groupe){ // cx,cy centre en m ; w,h en px css ; s px css par m ; pince : zoom aux doigts en cours, la netteté attend la fin du geste ; groupe : attendre toutes les dalles demandées plutôt que redessiner à chacune
   const k=this.k,M=1.35;
-  const sale=!k||this.m!==Dalles.m||Math.abs(k.s/s-1)>.25||k.w!==w||k.h!==h||k.dpr!==dpr||Math.abs(cx-k.cx)*k.s>w*(M-1)/2||Math.abs(cy-k.cy)*k.s>h*(M-1)/2||(k.v!==Dalles.v||k.s!==s&&!pince)&&performance.now()-k.t>250;
+  const sale=!k||this.m!==Dalles.m||Math.abs(k.s/s-1)>.25||k.w!==w||k.h!==h||k.dpr!==dpr||Math.abs(cx-k.cx)*k.s>w*(M-1)/2||Math.abs(cy-k.cy)*k.s>h*(M-1)/2||(k.v!==Dalles.v&&!(groupe&&Dalles.att)||k.s!==s&&!pince)&&performance.now()-k.t>250;
   if(sale){
     const c=this.c,W=Math.ceil(w*M*dpr),H=Math.ceil(h*M*dpr);if(c.width!==W||c.height!==H){c.width=W;c.height=H}
     const g=c.getContext('2d',{alpha:false}),z=s*dpr,X0=cx-W/z/2,Y0=cy-H/z/2,X1=cx+W/z/2,Y1=cy+H/z/2,D=[];

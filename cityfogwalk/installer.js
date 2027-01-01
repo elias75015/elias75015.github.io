@@ -14,5 +14,16 @@ document.getElementById('instShare').onclick = async e => {
   if (navigator.share) { try { await navigator.share({title:'CityFogWalk', text:'Vingt-cinq villes à traverser à pied, dans le brouillard', url:PAGE}); return; } catch (x) { if (x.name === 'AbortError') return; } }
   try { await navigator.clipboard.writeText(PAGE); dire('Lien copié'); } catch { dire(PAGE.replace('https://', '')); }
 };
-if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+// Le service worker télécharge tout le jeu : il attend que le premier plan soit prêt (ou 15 s) pour ne pas le ralentir.
+// Il garde ensuite les plans que cette première visite vient de lire sans lui.
+if ('serviceWorker' in navigator) {
+  let fait = false;
+  const inscrire = async () => {
+    if (fait) return; fait = true;
+    const seul = !navigator.serviceWorker.controller;
+    try { const e = await navigator.serviceWorker.register('sw.js'); if (!seul) return void await e.update();
+      const r = await navigator.serviceWorker.ready; r.active.postMessage({lus:performance.getEntriesByType('resource').map(e => e.name).filter(u => u.includes('/cityfogwalk/data/'))}); } catch {}
+  };
+  addEventListener('plan-pret', () => setTimeout(inscrire, 1500), {once:true}); setTimeout(inscrire, 15000);
+}
 }

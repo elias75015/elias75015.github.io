@@ -4,26 +4,28 @@
 const V=20, RAYON=150;           // vitesse de marche x1 (m/s), multipliée par p.vit, et rayon dévoilé
 const G={};
 function abs(d){const o=new Float32Array(d.length);let x=0,y=0;for(let i=0;i<d.length;i+=2){x+=d[i];y+=d[i+1];o[i]=x/2;o[i+1]=y/2}return o}
-function initGraphe(j){
-  const n=j.nodes.length/2;G.n=n;G.names=j.names;G.x=new Float32Array(n);G.y=new Float32Array(n);
-  for(let i=0;i<n;i++){G.x[i]=j.nodes[2*i]/2;G.y[i]=j.nodes[2*i+1]/2}
-  G.adj=Array.from({length:n},()=>[]);
-  G.e=j.edges.map(([u,v,cl,nm,z,a,d],i)=>{
-    const p=abs(d),c=new Float32Array(p.length/2);
+// Une voie. Son tracé `p` et ses distances cumulées `c` ne sont calculés qu'au premier besoin : une ville compte jusqu'à 115 000 voies.
+class Voie{
+  constructor(u,v,cl,nm,z,a,o,k,len){this.u=u;this.v=v;this.cl=cl;this.nm=nm;this.z=z;this.a=a;this.o=o;this.k=k;this.len=len;this._p=this._c=null}
+  get p(){if(this._p)return this._p;const k=this.k,p=this._p=new Float32Array(2*k+4),D=G.d;let x=G.x[this.u],y=G.y[this.u],o=this.o;p[0]=x;p[1]=y;
+    for(let i=2;i<2*k+2;i+=2){x+=D[o++]/2;y+=D[o++]/2;p[i]=x;p[i+1]=y}p[2*k+2]=G.x[this.v];p[2*k+3]=G.y[this.v];return p}
+  get c(){if(this._c)return this._c;const p=this.p,c=this._c=new Float32Array(p.length/2);
     for(let k=1;k<c.length;k++)c[k]=c[k-1]+Math.hypot(p[2*k]-p[2*k-2],p[2*k+1]-p[2*k-1]);
     if(c[c.length-1]<.01)c[c.length-1]=.01; // une voie de longueur nulle ne se franchissait jamais
-    G.adj[u].push(i);if(v!==u)G.adj[v].push(i);
-    return{u,v,cl,nm,z,a,p,c,len:c[c.length-1]}});
+    return c}
+}
+function initGraphe(j){ // j : plan.json, produit par compacter.js
+  const n=j.n.length/2,E=j.e,D=j.e.d,m=E.u.length,hyp=(a,b)=>Math.hypot(a,b);G.n=n;G.names=j.names;G.d=D;const X=G.x=new Float32Array(n),Y=G.y=new Float32Array(n);
+  for(let i=0,x=0,y=0;i<n;i++){X[i]=(x+=j.n[2*i])/2;Y[i]=(y+=j.n[2*i+1])/2}
+  G.adj=Array.from({length:n},()=>[]);G.e=new Array(m);
+  for(let i=0,u=0,o=0;i<m;i++){u+=E.u[i];const v=u+E.v[i],k=E.k[i],x0=o;let l=0,x=X[u],y=Y[u]; // longueur arrondie comme dans `c`
+    for(let q=0;q<k;q++){const dx=D[o++]/2,dy=D[o++]/2;x+=dx;y+=dy;l=Math.fround(l+hyp(dx,dy))}
+    l=Math.fround(l+hyp(X[v]-x,Y[v]-y));G.adj[u].push(i);if(v!==u)G.adj[v].push(i);
+    G.e[i]=new Voie(u,v,E.cl[i],E.nm[i],E.z[i],E.a[i],x0,k,l<.01?Math.fround(.01):l)}
   G.poi=j.poi.map(([nom,x,y,s,z])=>({nom,x:x/2,y:y/2,s,z:abs(z)}));
   G.metro=j.metro.map(([nom,x,y])=>({nom,x:x/2,y:y/2}));
-  G.sites=(j.sites||[]).map(([nom,x,y,c])=>({nom,x:x/2,y:y/2,c})); // points touristiques : c = catégorie (voir carte.js)
-  G.bord=j.paris.map(abs);
-  // index spatial des arêtes, mailles de 100 m
-  G.grid=new Map();
-  G.e.forEach((e,i)=>{const s=new Set();for(let d=0;;d+=40){const q=ptAt(e,Math.min(d,e.len));s.add(key(q.x,q.y));if(d>=e.len)break}
-    for(const k of s){let a=G.grid.get(k);if(!a)G.grid.set(k,a=[]);a.push(i)}});
-}
-const key=(x,y)=>Math.floor(x/100)*1000+Math.floor(y/100);
+  G.sites=j.sites.map(([nom,x,y,c])=>({nom,x:x/2,y:y/2,c})); // points touristiques : c = catégorie (voir carte.js)
+  G.bord=j.bord.map(abs)}
 function ptAt(e,t){ // point et tangente (sens u→v) à t mètres
   const c=e.c,p=e.p;let k=1;while(k<c.length-1&&c[k]<t)k++;
   const l=c[k]-c[k-1]||1,f=Math.max(0,Math.min(1,(t-c[k-1])/l)),dx=p[2*k]-p[2*k-2],dy=p[2*k+1]-p[2*k-1];
@@ -31,9 +33,9 @@ function ptAt(e,t){ // point et tangente (sens u→v) à t mètres
 function dansPoly(z,x,y){let r=false;for(let i=0,j=z.length-2;i<z.length;j=i,i+=2)
   if((z[i+1]>y)!==(z[j+1]>y)&&x<(z[j]-z[i])*(y-z[i+1])/(z[j+1]-z[i+1])+z[i])r=!r;return r}
 function proches(x,y,max){ // point le plus proche sur chaque arête à moins de `max` mètres, du plus près au plus loin
-  const l=[],vu=new Set();
-  for(let i=-1;i<2;i++)for(let j=-1;j<2;j++)for(const ei of G.grid.get(key(x+i*100,y+j*100))||[]){
-    if(vu.has(ei))continue;vu.add(ei);const e=G.e[ei],p=e.p;let b=null;
+  const l=[],X=G.x,Y=G.y;
+  for(let ei=0;ei<G.e.length;ei++){const e=G.e[ei],r=e.len+max;if(Math.abs(X[e.u]-x)>r||Math.abs(Y[e.u]-y)>r)continue; // trop loin, quel que soit son tracé
+    const p=e.p;let b=null;
     for(let k=1;k<e.c.length;k++){const ax=p[2*k-2],ay=p[2*k-1],dx=p[2*k]-ax,dy=p[2*k+1]-ay,l=dx*dx+dy*dy||1,f=Math.max(0,Math.min(1,((x-ax)*dx+(y-ay)*dy)/l)),d=Math.hypot(ax+dx*f-x,ay+dy*f-y);
       if(d<(b?b.d:max))b={d,e:ei,t:e.c[k-1]+f*Math.sqrt(l)}}
     if(b)l.push(b)}

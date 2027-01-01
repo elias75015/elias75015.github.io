@@ -10,7 +10,8 @@ data/            Plans et graphes piétons des vingt-trois villes, tirés d'Over
                  Cette base dérivée est mise à disposition sous licence ODbL 1.0 : https://opendatacommons.org/licenses/odbl/1-0/
                  Modifié : découpage à la commune ou aux districts centraux, trottoirs rattachés aux rues, simplification, regroupement en blocs de 2 km.
 mqtt.min.js      MQTT.js 5.14.1, fichier officiel non modifié, licence MIT. https://github.com/mqttjs/MQTT.js/tree/v5.14.1
-Polices Barlow et Barlow Condensed   (c) The Barlow Project Authors, licence SIL OFL 1.1, servies par Google Fonts.
+Polices Barlow et Barlow Condensed   (c) The Barlow Project Authors, licence SIL OFL 1.1 (polices/OFL.txt), fichiers de Google Fonts non modifiés.
+                 https://github.com/jpt/barlow
 
 Lieux des villes autres que Paris : choix et noms tirés de Wikidata (CC0). https://www.wikidata.org
 
