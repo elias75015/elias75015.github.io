@@ -145,3 +145,4 @@ html{overscroll-behavior-x:none}#feuille{overflow-x:hidden;overscroll-behavior:c
 .suite summary,.regle-plus summary{min-height:44px;padding:10px 0;cursor:pointer;font:700 17px/1.4 "Alegreya Sans",sans-serif}
 .suite{border-top:1px solid #7c847155}.suite summary{color:#4c6138}.regle-plus{border-top:1px solid #ffffff30}.regle-plus+p{margin-top:16px}
 .visite{background:#ffe9bd;color:var(--texte);border-radius:10px;padding:12px 16px;margin:12px 0 16px}.visite p{margin:0 0 8px}.visite .et{font-weight:700}.visite .rang:empty{display:none}.visite .nu{color:inherit}
+.barre small{display:block;font-size:15px}.barre .nu{flex:none}
