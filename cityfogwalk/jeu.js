@@ -60,10 +60,14 @@ $('bavok').onclick=()=>{$('avatars').hidden=true;peindreAvatar()};
 $('bsucces').onclick=()=>{$('succes').hidden=false;Succes.page();$('succes').scrollTop=0};$('bsretour').onclick=()=>{$('succes').hidden=true};
 $('otout').checked=Succes.tout();
 $('otout').onchange=async()=>{mem.set('toutouvert',$('otout').checked);tirer();peindreAvatar();Salon.identite();if(!Succes.villeOuverte(demandee)&&await charger(maVille()))Salon.reglage()};
-// bouton « Jouer » d'un succès : ville, départ, arrivée et avatar déjà choisis
-async function preparer(s){$('succes').hidden=true;$('menu').scrollTop=0;if(s.av>=0&&avatar>>1!==s.av)choisirAvatar(s.av*2+(avatar&1));
-  if(s.ville&&!await choisirVille(s.ville))return;if(s.a){const i=G.poi.findIndex(p=>p.nom===s.a),k=G.poi.findIndex(p=>p.nom===s.b);if(i>=0&&k>=0){$('sa').value=i;$('sb').value=k}}
-  $('aide').textContent=`${s.nom} : ${Succes.phrase(s)}`}
+// bouton « Jouer » d'une mission : ville, avatar et trajet sont choisis, puis la partie commence aussitôt
+let appel=0;
+async function mission(s){const n=++appel,v=Succes.villePour(s);if(!v)return;$('succes').hidden=true;$('menu').scrollTop=0;if(s.av>=0&&avatar>>1!==s.av)choisirAvatar(s.av*2+(avatar&1));
+  $('aide').textContent=`${s.nom} : ${Succes.phrase(s)}`;if(!await choisirVille(v)||n!==appel||J||Salon.z)return;
+  const o=opts();mem.set('opts',o);if(s.id==='pole-position')o.vit=2;const t=Succes.trajetPour(s,o.vit);if(t){$('sa').value=t[0];$('sb').value=t[1]}else hasard();mode();lancer(+$('sa').value,+$('sb').value,o,s)}
+function lancer(a,b,o,s){nouvelle(a,b,o,'solo');if(!s)return;J.mission=s;msg(`${s.nom} : ${Succes.phrase(s)}${s.a?'':` Rejoignez : ${J.B.nom}.`} Le chrono part à votre premier pas.`,9000)}
+// mission abandonnée : l'itinéraire idéal reste caché, et l'arrivée aussi si elle n'a pas été dévoilée en chemin
+const cachee=()=>!!(J.mission&&J.abandon[0]),arriveeCachee=()=>cachee()&&!vu(J.B.x,J.B.y);
 function compter(fini){const p=J.J[0],q=J.fini[0],o=J.o;return Succes.trajet({fini,ville,A:J.A.nom,B:J.B.nom,av:p.av>>1,d:q?q.d:p.dist,t:q?.t,s:q?.s,par:J.par,vit:J.vit,o,chaud:!!p.chaud,n:J.J.length,trace:p.trace,h:new Date().getHours(),record:J.type==='solo'?mem.get(`rec-${ville}-${J.A.nom}-${J.B.nom}-${o.score}-${J.vit}`,0):0})}
 // Temps minimum du trajet choisi : le plus court chemin, marché sans arrêt à la vitesse choisie. Le chemin n'est recalculé que si le trajet change.
 const plusCourt=(a,b)=>{const A=G.poi[a],B=G.poi[b];return chemin([[A.s,0]],n=>dansPoly(B.z,G.x[n],G.y[n]))};
@@ -110,16 +114,16 @@ function tableau(){
   const cle=J.J.map((_,i)=>etatJ(i)+(f[i]?.s??'')).join()+Salon.hote();if(J.cle===cle)return;J.cle=cle;
   tb.replaceChildren();const lig=(c,coul,th)=>{const r=tb.insertRow();c.forEach((v,i)=>{const e=document.createElement(i&&!th?'td':'th');if(i===0&&coul){const s=document.createElement('i');s.className='rond';s.style.background=coul;e.append(s)}e.append(v);r.append(e)})};
   const q=f[0];$('pts').hidden=!q||!seul;if(q)$('pts').textContent=q.s+' pts';
-  if(seul){$('ftitre').textContent=q?`Arrivé : ${J.B.nom}`:'Partie abandonnée';
+  if(seul){$('ftitre').textContent=q?`Arrivé : ${J.B.nom}`:J.mission?'Mission abandonnée':'Partie abandonnée';
     if(q){const k=`rec-${ville}-${J.A.nom}-${J.B.nom}-${J.o.score}-${J.vit}`,r=mem.get(k,0);if(q.s>r)mem.set(k,q.s);lig(['Temps',mmss(q.t)]);lig(['Distance parcourue',km(q.d)]);lig(['Plus court chemin',km(J.par)]);if(J.J[0].chaud)lig(['Aide chaud-froid',`−${COUT} pts`]);lig(['Votre record',Math.max(r,q.s)+' pts'])}
-    else{lig(['Distance parcourue',km(J.J[0].dist)]);lig(['Plus court chemin',km(J.par)])}}
+    else{lig(['Distance parcourue',km(J.J[0].dist)]);if(!cachee())lig(['Plus court chemin',km(J.par)])}}
   else{const l=J.J.map((p,i)=>({p,i,q:f[i],e:etatJ(i)})).sort((a,b)=>(b.q?b.q.s:-1)-(a.q?a.q.s:-1)||(a.q&&b.q?a.q.t-b.q.t:0)),reste=l.filter(z=>z.e==='route').length;
     const t=l[0].q,ex=l.filter(z=>z.q&&z.q.s===t?.s&&z.q.t===t.t);
     $('ftitre').textContent=reste?(reste===1?'Encore un joueur en route':`Encore ${reste} joueurs en route`):!t?'Personne n’est arrivé':ex.length>1?'Égalité en tête !':l[0].i===0?'Vous gagnez !':`${l[0].p.nom} gagne`;
     lig(['Joueur','Score','Temps','Distance'],null,true);for(const z of l)lig([z.i?z.p.nom:z.p.nom+' (vous)',...(z.q?[z.q.s,mmss(z.q.t),km(z.q.d)]:[{abandon:'abandon',parti:'parti',route:'en route'}[z.e],'–','–'])],z.p.coul);
     lig(['Plus court chemin','','',km(J.par)]);const c=l.filter(z=>z.q&&z.p.chaud).map(z=>z.i?z.p.nom:'vous');if(c.length){lig([`Aide chaud-froid, −${COUT} pts : ${c.join(', ')}`]);tb.rows[tb.rows.length-1].cells[0].colSpan=4}}
-  $('fnote').textContent=J.type==='salon'&&!Salon.hote()?'La personne qui a créé le salon ouvre la partie suivante.':seul?'Sur la carte : votre trace en couleur, le plus court chemin en pointillés dorés.':'Sur la carte : les traces de chacun, le plus court chemin en pointillés dorés.';
-  $('bre').hidden=J.type==='salon'&&!Salon.hote();$('bre').textContent=J.type==='salon'?(tousFinis()?'Nouvelle partie':'Arrêter pour tous'):'Rejouer ce trajet';$('bmenu').textContent=J.type==='salon'?'Quitter le salon':'Nouveau trajet'}
+  $('fnote').textContent=cachee()?'L’itinéraire idéal reste caché'+(arriveeCachee()?', l’arrivée aussi':'')+'. À vous de trouver !':J.type==='salon'&&!Salon.hote()?'La personne qui a créé le salon ouvre la partie suivante.':seul?'Sur la carte : votre trace en couleur, le plus court chemin en pointillés dorés.':'Sur la carte : les traces de chacun, le plus court chemin en pointillés dorés.';
+  $('bre').hidden=J.type==='salon'&&!Salon.hote();$('bre').textContent=J.type==='salon'?(tousFinis()?'Nouvelle partie':'Arrêter pour tous'):cachee()?'Réessayer':'Rejouer ce trajet';$('bmenu').textContent=J.type==='salon'?'Quitter le salon':'Nouveau trajet'}
 $('bgo').onclick=()=>{if(!pret||!trajetOk())return;const o=opts();mem.set('opts',o);if(radio('mode')==='salon')Salon.creer();else nouvelle(+$('sa').value,+$('sb').value,o,'solo')};
 // ---------- aide chaud-froid : le premier appui coûte COUT points, ensuite elle se coupe et se rallume sans frais dans la même partie
 // p.chaud : aide payée (compte comme une aide pour les succès) ; p.chaudOn : affichée en ce moment
@@ -136,7 +140,7 @@ function habillerChaud(){const p=J.J[0],b=$('bchaud'),on=!!p.chaudOn;p.ct=-1;b.h
 function chauffer(p){if(!p.chaudOn)return;const c=chaleur(p);if(Math.abs(c-p.ct)<.0008)return;p.ct=c;const s=$('hud').style;s.setProperty('--ch',teinte(c));s.setProperty('--cp',c)}
 $('bchaud').onclick=()=>{if(!J||J.bout)return;const p=J.J[0],neuf=!p.chaud;p.chaud=true;p.chaudOn=!p.chaudOn;habillerChaud();if(neuf)msg(`Chaud-froid activé, −${COUT} points. Rouge : vous brûlez. Bleu : vous êtes loin.`,5000)};
 let sur=0;const confirmer=(b,t)=>{if(Date.now()-sur<3000){sur=0;return true}sur=Date.now();if(b){const a=b.textContent;b.textContent=t;setTimeout(()=>{if(b.textContent===t)b.textContent=a},3000)}else msg(t,3000);return false};
-$('bre').onclick=()=>{if(J.type==='salon'){if(tousFinis()||confirmer($('bre'),'Touchez encore pour arrêter'))Salon.rouvrir()}else nouvelle(J.a,J.b,J.o,'solo')};
+$('bre').onclick=()=>{if(J.type==='salon'){if(tousFinis()||confirmer($('bre'),'Touchez encore pour arrêter'))Salon.rouvrir()}else lancer(J.a,J.b,J.o,J.mission)};
 const menu=()=>{J=null;$('fin').hidden=$('salon').hidden=$('hud').hidden=true;$('menu').hidden=false;$('menu').scrollTop=0;peindreAvatar();Succes.resume()};
 $('bmenu').onclick=()=>{if(J.type==='salon')Salon.quitter();menu();if(pret)hasard();retour()};
 $('bquit').onclick=()=>{if(!confirmer(null,'Touchez encore « Fin » pour arrêter la partie.'))return;J.abandon[0]=true;J.gains=compter(false);bilan();if(J.type==='salon')Salon.envoyer()};
@@ -204,24 +208,24 @@ function traces(px,py){const N=J.J.length;J.J.forEach((q,k)=>{const l=[],Z=q.tra
   x.strokeStyle='#0d2a25a0';x.lineWidth=N>1?5:6;x.stroke();x.strokeStyle=q.coul;x.lineWidth=N>1?3.2:4;x.stroke()})}
 function info(p){$('in0').textContent=`Vers ${J.B.nom}   ${mmss(temps(0))}   ${km(p.dist)}`}
 function vue(h,t,dt){
-  const p=J.J[0],bas=J.bout?basFin():0;let cx=p.x,cy=p.y,s=Math.max(.8,Math.min(2.4,Math.min(W,h)/320))*zoom;
-  if(vueCarte){let a=1e9,b=1e9,c=-1e9,d=-1e9;const pr=J.bout?[J.A,J.B,...J.centres]:J.centres;for(const q of pr){a=Math.min(a,q.x);b=Math.min(b,q.y);c=Math.max(c,q.x);d=Math.max(d,q.y)}
+  const p=J.J[0],bas=J.bout?basFin():0,cache=J.bout&&cachee(),sansB=J.bout&&arriveeCachee();let cx=p.x,cy=p.y,s=Math.max(.8,Math.min(2.4,Math.min(W,h)/320))*zoom;
+  if(vueCarte){let a=1e9,b=1e9,c=-1e9,d=-1e9;const pr=J.bout?[J.A,...(sansB?[]:[J.B]),...J.centres]:J.centres;for(const q of pr){a=Math.min(a,q.x);b=Math.min(b,q.y);c=Math.max(c,q.x);d=Math.max(d,q.y)}
     const hh=Math.max(120,h-bas-(J.bout?20:130));s=J.bout?Math.min((W-180)/(c-a+60),(hh-90)/(d-b+60),s):Math.min(W/(c-a+360),hh/(d-b+360),s);cx=(a+c)/2;cy=(b+d)/2+(J.bout?bas/2:-35)/s;
     if(J.bout){J.cadre={a,b,c,d,s};cx+=25/s; /* place des boutons de zoom, à droite */if(J.cf)({x:cx,y:cy,s}=J.cf);$('ftout').hidden=!J.cf}}
   const c=p.cam,f=J.bout&&pince.size&&J.cf?1:1-Math.exp(-dt*(vueCarte!==c.vc&&(c.vc=vueCarte,c.tr=t+700)||t<c.tr?7:14));c.s=c.s?c.s*Math.pow(s/c.s,f):s;if(Math.abs(c.s/s-1)<.004)c.s=s;c.x+=(cx-c.x)*f;c.y+=(cy-c.y)*f;cx=c.x;cy=c.y;s=c.s;p.vue={x:cx,y:cy,s};
   x.save();x.setTransform(dpr,0,0,dpr,0,0);
   const T=t/1000,px=X=>W/2+(X-cx)*s,py=Y=>h/2+(Y-cy)*s,dans=(X,Y)=>X>-60&&Y>-60&&X<W+60&&Y<h+60;
-  fond.dessiner(x,cx,cy,W,h,s,dpr,J.bout?()=>true:(a,b)=>J.cel.has(a+'_'+b),J.bout&&pince.size>1);
+  fond.dessiner(x,cx,cy,W,h,s,dpr,J.bout&&!cache?()=>true:(a,b)=>J.cel.has(a+'_'+b),J.bout&&pince.size>1);
   const noms=[]; // boîtes des noms déjà écrits : un point touristique n'affiche le sien que s'il reste de la place
   if(J.o.repere&&s>.45){for(const m of G.metro){const X=px(m.x),Y=py(m.y);if(dans(X,Y)&&vu(m.x,m.y))noms.push(repere(x,m.nom,X,Y,true))}
     for(const m of G.poi){const X=px(m.x),Y=py(m.y);if(m!==J.A&&m!==J.B&&dans(X,Y)&&vu(m.x,m.y))noms.push(repere(x,m.nom,X,Y,false))}}
   if(J.o.tour!==false&&s>.45)touristiques(x,G.sites.filter(m=>dans(px(m.x),py(m.y))&&vu(m.x,m.y)),px,py,noms);
-  if((J.bout||Math.hypot(J.B.x-p.x,J.B.y-p.y)<1500)&&s>.12)ligneArrivee(x,J.B.z,px,py);
-  brouillard(x,J.centres,cx,cy,W,Math.ceil(h),s,T,J.bout?.6:1);
+  if(!sansB&&(J.bout||Math.hypot(J.B.x-p.x,J.B.y-p.y)<1500)&&s>.12)ligneArrivee(x,J.B.z,px,py);
+  brouillard(x,J.centres,cx,cy,W,Math.ceil(h),s,T,J.bout&&!cache?.6:1);
   if(vueCarte&&!J.bout||J.bout&&J.J.length===1)traces(px,py);
-  if(J.bout){x.strokeStyle='#ffc94d';x.lineWidth=J.J.length>1?9:3;x.setLineDash(J.J.length>1?[3,7]:[7,6]);x.beginPath();for(const[ei,sg]of J.ideal){const P=G.e[ei].p,n=P.length/2;for(let k=0;k<n;k++){const m=sg>0?k:n-1-k;x.lineTo(px(P[2*m]),py(P[2*m+1]))}}x.stroke();x.setLineDash([])}
+  if(J.bout&&!cache){x.strokeStyle='#ffc94d';x.lineWidth=J.J.length>1?9:3;x.setLineDash(J.J.length>1?[3,7]:[7,6]);x.beginPath();for(const[ei,sg]of J.ideal){const P=G.e[ei].p,n=P.length/2;for(let k=0;k<n;k++){const m=sg>0?k:n-1-k;x.lineTo(px(P[2*m]),py(P[2*m+1]))}}x.stroke();x.setLineDash([])}
   if(J.bout&&J.J.length>1)traces(px,py);
-  for(const[q,rgb]of[[J.A,'191,243,224'],[J.B,'255,201,77']]){const d=J.bout?0:Math.hypot(q.x-p.x,q.y-p.y),X=px(q.x),Y=py(q.y);lumiere(x,X,Y,d,T,rgb);if(J.bout||d<PORTEE&&vu(q.x,q.y)){x.font='700 14px "Barlow Condensed",sans-serif';const m=x.measureText(q.nom).width/2+6;repere(x,q.nom,J.bout?Math.max(Math.min(X,0)+m,Math.min(Math.max(X,W-60)-m,X)):X,Y+18,false)}}
+  for(const[q,rgb]of[[J.A,'191,243,224'],[J.B,'255,201,77']]){if(q===J.B&&sansB)continue;const d=J.bout?0:Math.hypot(q.x-p.x,q.y-p.y),X=px(q.x),Y=py(q.y);lumiere(x,X,Y,d,T,rgb);if(J.bout||d<PORTEE&&vu(q.x,q.y)){x.font='700 14px "Barlow Condensed",sans-serif';const m=x.measureText(q.nom).width/2+6;repere(x,q.nom,J.bout?Math.max(Math.min(X,0)+m,Math.min(Math.max(X,W-60)-m,X)):X,Y+18,false)}}
   hit=[];
   if(!J.bout){
     if(J.o.croise&&!vueCarte){if(t-(p.tc||0)>120){p.tc=t;p.cr=croisees(p,38)}const haut=$('v0').offsetHeight,pl=[{x:px(p.x)-13,y:py(p.y)-48,w:26,h:52}];
@@ -242,6 +246,6 @@ function boucle(t){const dt=Math.min(.1,(t-last)/1000||0);last=t;
   if(!$('avatars').hidden){const c=$('galerie').children[avatar>>1]?.firstChild;if(c&&!calme)portrait(c,avatar,maCouleur(),t/1000,true)}
   requestAnimationFrame(boucle)}
 const calme=matchMedia('(prefers-reduced-motion:reduce)').matches;
-self.CFW={get J(){return J},get pret(){return pret},get ville(){return ville},get charge(){return !!enCours},get demandee(){return demandee},maVille,choisirVille,preparer,retour,get avatar(){return avatar},$,mem,radio,opts,appliquer,charger,nouvelle,points,arrivee,devoiler,temps,tableau,tousFinis,menu,mode,portrait,peindreAvatar,trajetOk,COULEURS,msg,km,fiche}; // pour salon.js et les tests
+self.CFW={get J(){return J},get pret(){return pret},get ville(){return ville},get charge(){return !!enCours},get demandee(){return demandee},maVille,choisirVille,mission,ecart,plusCourt,retour,get avatar(){return avatar},$,mem,radio,opts,appliquer,charger,nouvelle,points,arrivee,devoiler,temps,tableau,tousFinis,menu,mode,portrait,peindreAvatar,trajetOk,COULEURS,msg,km,fiche}; // pour salon.js et les tests
 addEventListener('DOMContentLoaded',async()=>{peindreAvatar();Succes.resume();if(ancien)$('aide').textContent='Nouveau : des missions débloquent les villes et les avatars, secrets au départ. Pour tout garder ouvert, cochez « Tout débloquer » dans « Vitesse, score et options ».';document.fonts?.ready.then(peindreAvatar);requestAnimationFrame(boucle);const v=Salon.reprendre();if(v!=='')await charger(v||maVille())});
 }

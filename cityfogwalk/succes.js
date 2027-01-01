@@ -188,6 +188,30 @@ function trajet(q){
   if(q.fini){ajouter(E.tr,cle(q),400);if(q.av===24)E.cb[cle(q)]=Math.min(q.t,E.cb[cle(q)]??1e9)}
   ecrire();return{s:gagnes,l:SEUILS.map((_,l)=>l).slice(avant+1).filter(lotOuvert)}}
 
+// ---------- bouton « Jouer » : une ville et un trajet qui permettent vraiment de réussir la mission
+// v : villes possibles et nombre de lieux utiles dans chacune ; a, b : départ et arrivée ; min, max : plus court chemin en mètres. Sans entrée ici : trajet au hasard.
+const PLAN={
+  supporter:{v:{paris:1,marseille:1,alger:1,belfast:1,bordeaux:1,caen:1,casablanca:1,edimbourg:1,naples:1,nice:1,nouvelleorleans:1,rennes:1,rio:1,sarajevo:1,seville:1,tokyo:1},a:STADE,b:STADE},
+  'balle-de-match':{b:/^Stade Roland-Garros$/},'baguette-encore-chaude':{min:2000,max:2800,t:120},'vraie-pizza':{a:/^Pizzeria /,min:2000,max:2800,t:120},flaneur:{max:1600},
+  'trois-chefs-d-oeuvre':{a:/Reina Sofía/,b:/Thyssen/},'ville-qui-ne-dort-jamais':{b:/^Times Square$/},'pole-position':{min:3000,max:5000},'garde-de-nuit':{min:3000,max:5000},
+  'ville-aux-cent-clochers':{a:/^Abbaye Royale aux Hommes$/,b:/^Abbaye aux Dames$/},'quatre-cultes':{a:/^Pont latin$/,b:/^Palais de la Présidence$/},'cinq-palais':{b:/^Palais /},
+  'grand-chelem':{v:{paris:1,londres:1,newyork:1}},'maillot-sec':{v:{marseille:1,rio:1},b:PLAGE},
+  'vie-de-chateau':{v:{marseille:1,rome:1,edimbourg:3,naples:5,caen:1,belfast:1,nice:1,orleans:1,seville:1},b:CHATEAU},
+  'tournee-des-operas':{v:{paris:2,lyon:1,newyork:1,londres:1,marseille:1,rome:1,belfast:1,nice:1,rennes:1},b:OPERA},
+  'premier-magistrat':{v:{paris:1,londres:1,bordeaux:1,edimbourg:1,belfast:1,rennes:1,praia:1,sarajevo:1,seoul:1},b:MAIRIE}};
+const dejaFini=()=>{const l=Object.keys(E.cb).map(k=>k.split('|')).filter(k=>villeOuverte(k[0]));return l.find(k=>k[0]===C().demandee)||l[0]}; // trajet à refaire avec le cambrioleur
+// ville à charger, ou rien si toutes celles qui conviennent sont encore secrètes
+function villePour(s){const ici=C().demandee;if(s.ville)return villeOuverte(s.ville)?s.ville:null;if(s.id==='course-poursuite')return dejaFini()?.[0]||ici;const v=PLAN[s.id]?.v;if(!v)return ici;
+  const l=Object.keys(v).filter(k=>villeOuverte(k)&&(E.e[s.id]||[]).filter(x=>x.startsWith(k)).length<v[k]);return l.includes(ici)?ici:l[0]||null}
+// [départ, arrivée] dans la ville chargée, ou rien : au hasard
+function trajetPour(s,vit){const P=G.poi,rang=n=>P.findIndex(p=>p.nom===n),paire=(a,b)=>a>=0&&b>=0?[a,b]:null;
+  if(s.a)return paire(rang(s.a),rang(s.b));if(s.id==='course-poursuite'){const k=dejaFini();return k&&paire(rang(k[1]),rang(k[2]))}
+  const R=PLAN[s.id];if(!R)return null;const fait=E.e[s.id]||[],val=LIEUX[s.id],tous=P.map((_,i)=>i),A=tous.filter(i=>!R.a||R.a.test(P[i].nom));let B=tous.filter(i=>!R.b||R.b.test(P[i].nom));
+  if(val&&R.b)B=B.filter(i=>{const x=val({ville:C().ville,B:P[i].nom,av:s.av,s:1000});return x&&!fait.includes(x)});
+  const min=R.min||0,max=Math.min(R.max||1e9,R.t?R.t*V*vit*.95:1e9),l=[];for(const a of A)for(const b of B)if(a!==b){const d=C().ecart(a,b);if(d>=500&&d<=max&&d>=min*.6)l.push([a,b,d,Math.random()])}
+  l.sort((p,q)=>p[3]-q[3]);if(!R.min&&!R.max){const q=l.find(p=>p[2]>=1000&&p[2]<=5000)||l[0];return q?q.slice(0,2):null}
+  for(const q of l.slice(0,60)){const d=C().plusCourt(q[0],q[1])?.d;if(d>=min&&d<=max)return q.slice(0,2)}return null}
+
 // ---------- affichage
 const cree=(t,c,...q)=>{const e=document.createElement(t);if(c)e.className=c;e.append(...q);return e};
 const nomAv=k=>nomAvatar(k*2+(C().avatar&1)).split(',')[0],petit=s=>s[0].toLowerCase()+s.slice(1),grand=s=>s[0].toUpperCase()+s.slice(1),nomVille=v=>C().fiche(v)[1];
@@ -213,7 +237,7 @@ function ligne(s){const fait=!!E.f[s.id],li=cree('li',fait?'fait':''),t=cree('di
   li.append(cree('i','medaille'),t);
   if(!fait&&COMPTE[s.id]){const[n,but,u]=COMPTE[s.id](),p=cree('progress');p.max=but;p.value=Math.min(n,but);const v=u?String(Math.floor(n*10)/10).replace('.',','):n;p.setAttribute('aria-label','Progression');t.append(cree('span','savance',p,`${v} sur ${but}${u?' '+u:''}`))}
   if(s.gain!==-1)t.append(cree('span','sgain',texteGain(s)));
-  if(!fait&&(s.ville||s.av>=0)&&(!s.ville||villeOuverte(s.ville))&&(s.av<0||avatarOuvert(s.av))){const b=cree('button','','Jouer');b.type='button';b.setAttribute('aria-label','Jouer : '+s.nom);b.onclick=()=>C().preparer(s);li.append(b)}
+  if(!fait&&(s.ville||s.av>=0)&&(s.av<0||avatarOuvert(s.av))&&villePour(s)){const b=cree('button','','Jouer');b.type='button';b.setAttribute('aria-label','Jouer : '+s.nom);b.onclick=()=>C().mission(s);li.append(b)}
   return li}
 function page(){lire();const n=total(),max=SUCCES.length,suiv=SEUILS.findIndex((v,l)=>l&&n<v),l=el('sliste');
   el('stotal').textContent=`${n} sur ${max}`;el('sbarre').max=max;el('sbarre').value=n;el('sreste').textContent=suiv<0?'Tous les lots sont ouverts.':`Encore ${SEUILS[suiv]-n} mission${SEUILS[suiv]-n>1?'s':''} pour ouvrir le lot ${suiv}.`;
@@ -234,4 +258,4 @@ function villes(){lire();const g=el('vgrille');g.replaceChildren();
     if(ok)b.append(cree('span','vmed',...S.map(q=>cree('i',E.f[q.id]?'medaille fait':'medaille'))));if(ok){b.lastChild.setAttribute('aria-label',`${S.filter(q=>E.f[q.id]).length} missions réussies sur ${S.length}`);b.lastChild.setAttribute('role','img');b.onclick=()=>C().choisirVille(v)}else b.disabled=true;
     b.setAttribute('aria-pressed',v===C().demandee);g.append(b);vignette(c,v,!ok)}}
 addEventListener('DOMContentLoaded',()=>{for(const b of document.querySelectorAll('input[name=sfiltre]'))b.onchange=()=>{filtre=b.value;page()};const r=el('scherche');r.oninput=()=>chercher(r.value);r.onkeydown=e=>{if(e.key==='Enter')r.blur()}});
-return{get E(){return E},lire,trajet,total,lotOuvert,avatarOuvert,villeOuverte,tout,annoncer,page,resume,villes,phrase}})();
+return{get E(){return E},lire,trajet,total,lotOuvert,avatarOuvert,villeOuverte,tout,annoncer,page,resume,villePour,trajetPour,villes,phrase}})();
