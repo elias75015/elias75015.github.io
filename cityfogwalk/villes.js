@@ -24,4 +24,5 @@ const VILLES=[["paris","Paris","France",98,4.2,15],
 ["santander","Santander","Espagne",37,1.01,3],
 ["sarajevo","Sarajevo","Bosnie-Herzégovine",54,0.87,3],
 ["seoul","Séoul","Corée du Sud",72,4.76,12],
+["seville","Séville","Espagne",85,2.72,7],
 ["tokyo","Tokyo","Japon",100,6.39,24]];

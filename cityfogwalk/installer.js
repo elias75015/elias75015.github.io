@@ -11,7 +11,7 @@ addEventListener('appinstalled', () => { bouton.hidden = true; toutGarder(); });
 bouton.onclick = async () => { const d = demande; demande = null; if (d) await d.prompt(); else location.href = PAGE; };
 document.getElementById('instShare').onclick = async e => {
   const b = e.currentTarget, dire = t => { b.textContent = t; setTimeout(() => { b.textContent = 'Partager l’appli'; }, 2500); };
-  if (navigator.share) { try { await navigator.share({title:'CityFogWalk', text:'Vingt-quatre villes à traverser à pied, dans le brouillard', url:PAGE}); return; } catch (x) { if (x.name === 'AbortError') return; } }
+  if (navigator.share) { try { await navigator.share({title:'CityFogWalk', text:'Vingt-cinq villes à traverser à pied, dans le brouillard', url:PAGE}); return; } catch (x) { if (x.name === 'AbortError') return; } }
   try { await navigator.clipboard.writeText(PAGE); dire('Lien copié'); } catch { dire(PAGE.replace('https://', '')); }
 };
 if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
