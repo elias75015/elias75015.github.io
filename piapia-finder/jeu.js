@@ -220,8 +220,8 @@ const place=()=>{const b=$('#jeu .bas'),p=$('#jeu .page');if(b&&p)p.style.paddin
 const index=()=>`<ol class="liste">${S.carnet.map((c,i)=>`<li><button data-fiche="${i}" class="${c.ok?'fait':''}"><b>${i+1}</b><span>${c.ok?'✓ ':''}${esc(c.ok||S.niv===0?E[c.id].fr:resume(E[c.id].d))}</span>${noteP(c)}</button></li>`).join('')}</ol>`;
 const resume=t=>{t=t.split(/[.]/)[0];return t.length>70?t.slice(0,68).replace(/[ ,]+\S*$/,'')+'…':t};
 function feuille(h){$('#contenu').innerHTML=h;const d=$('#feuille');if(!d.open)d.showModal();d.scrollTop=0}
-const ouvrirCarnet=()=>feuille(`<h2>Votre carnet</h2>${index()}`);
-function ouvrirFiche(i){feuille(`<button class="nu" data-a="carnet">← Toutes les pages</button>${fiche(S.carnet[i],i)}<div class="rang" style="margin-top:12px"><button data-fiche="${(i+9)%10}">← Page ${(i+9)%10+1}</button><button data-fiche="${(i+1)%10}">Page ${(i+1)%10+1} →</button></div>`)}
+const ouvrirCarnet=()=>feuille(`<h2>Votre carnet</h2>${index()}<p class="credit">Dans une page, balayez vers la gauche ou la droite pour passer à la suivante ou à la précédente.</p>`);
+function ouvrirFiche(i){feuille(`<button class="nu" data-a="carnet">← Toutes les pages</button><div id="pg" data-n="${i}">${fiche(S.carnet[i],i)}</div><div class="rang" style="margin-top:12px"><button data-fiche="${(i+9)%10}">← Page ${(i+9)%10+1}</button><button data-fiche="${(i+1)%10}">Page ${(i+1)%10+1} →</button></div>`)}
 const regles=()=>feuille(`<h2>Comment on joue</h2><p>Votre carnet décrit dix oiseaux. Trouvez-les et photographiez-les en dix expéditions au plus.</p><p><b>1. Préparer.</b> Lisez le carnet, choisissez une saison, touchez la carte, puis un seul milieu. Écartez deux doigts sur la carte pour l’agrandir : les points de couleur sont des lieux précis. Si aucun de vos oiseaux n’y vit à cette saison, l’expédition est gâchée.</p><p><b>2. Repérer.</b> Pour chaque oiseau présent, quatre indices : nids, cris, silhouettes, scènes, plumes, œufs ou traces. Un seul vient d’un oiseau de votre carnet. Vos notes sur le sujet s’affichent en bas de l’écran. La punaise garde une note dans l’onglet « Épinglées », et le numéro ouvre la page entière.</p><p><b>3. Photographier.</b> Parmi quatre oiseaux, choisissez la photo et la page du carnet qui vont ensemble.</p><p><b>En cas d’erreur</b>, l’oiseau s’échappe, mais vous pourrez le retrouver lors d’une autre expédition.</p><p><b>Score.</b> Chaque oiseau rapporte 10 points par étoile. Les étoiles comptent sa rareté dans l’espace et l’année, ses sosies et les notes illisibles. Carnet complet : 10 % de plus par expédition économisée.</p><p>Un oiseau compte comme présent s’il séjourne au moins un mois entier de la saison et s’il est régulièrement observé dans le département. Le jeu simplifie : il raisonne par département et par milieu, pas au kilomètre près.</p><p>À la fin, ou si vous arrêtez avant, le jeu donne toutes les solutions. Vos scores et vos journaux sont gardés dans « Mes parties ».</p><p>Dans la nature, on n’approche pas d’un nid et on ne touche pas aux œufs.</p>`);
 function sources(){
   const n=Object.keys(CRED).length;
@@ -400,6 +400,17 @@ document.addEventListener('click',ev=>{
   else if(D.choix){S.cur.sel=D.choix;const k=son;if(S.cur.type==='cri'&&S.cur.etape==='indice'){document.querySelectorAll('[data-choix]').forEach(x=>{const o=x===b;x.setAttribute('aria-pressed',o);x.closest('.son').classList.toggle('choisi',o)});$('[data-a=valider]').disabled=false;garder()}else{garder();rafraichir()}}
   else if(D.page){S.cur.pg=+D.page;garder();const hors=!b.closest('#notes');rafraichir();const l=$('.nliste'),q=$('.nliste .pris');if(hors&&q)l.scrollTop=q.offsetTop-l.offsetTop-4}
 });
+// balayage latéral : tourner les pages du carnet
+{const f=$('#feuille');let g=null;
+f.addEventListener('touchstart',e=>{const pg=$('#pg'),t=e.touches[0];g=pg&&e.touches.length===1&&pg.contains(e.target)&&t.clientX>22&&t.clientX<innerWidth-22?{pg,x:t.clientX,y:t.clientY,sens:0,dx:0}:null},{passive:true});
+f.addEventListener('touchmove',e=>{if(!g)return;const t=e.touches[0],dx=t.clientX-g.x,dy=t.clientY-g.y;
+  if(e.touches.length>1){g.pg.style.transform='';g=null;return}
+  if(!g.sens&&Math.hypot(dx,dy)>9)g.sens=Math.abs(dx)>Math.abs(dy)*1.3?1:2;
+  if(g.sens===1){if(e.cancelable)e.preventDefault();g.dx=dx;g.pg.style.transform=`translateX(${dx}px)`}},{passive:false});
+const fin=ev=>{if(!g)return;const {pg,dx,sens}=g;g=null;if(sens!==1)return;
+  if(ev.type==='touchend'&&Math.abs(dx)>60){const v=dx<0?1:-1;ouvrirFiche((+pg.dataset.n+v+10)%10);$('#pg').className=v>0?'depuis-d':'depuis-g'}
+  else{pg.style.transition='transform .18s';pg.style.transform='';setTimeout(()=>pg.style.transition='',200)}};
+f.addEventListener('touchend',fin);f.addEventListener('touchcancel',fin)}
 $('#feuille').addEventListener('click',e=>{if(e.target.id==='feuille')e.target.close()});
 function demarrer(h){
   try{S=h?.S??JSON.parse(localStorage.getItem(CLE))}catch(e){}
