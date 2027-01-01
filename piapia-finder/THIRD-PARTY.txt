@@ -386,3 +386,45 @@ son_bernache_cravant.mp3 : British Library, CC BY 4.0, https://commons.wikimedia
 vol_bernache_cravant.png : Christoph Moning, CC BY 4.0, https://www.inaturalist.org/photos/608118149
 photo_sarcelle.jpg : Phil James, CC BY 4.0, https://www.inaturalist.org/photos/605976339
 son_sarcelle.mp3 : British Library, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Eurasian_Teal_(Anas_crecca)_(W1CDR0001378_BD3).ogg
+photo_pouillot_veloce.jpg : Gonzalo Ganda Álvarez, CC BY 4.0, https://www.inaturalist.org/photos/608711314
+son_pouillot_veloce.mp3 : British Library, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Chiffchaff_(Phylloscopus_collybita)_(W1CDR0001497_BD9).ogg
+nid_pouillot_veloce.jpg : Ivan Medenica, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Phylloscopus_collybita_nest.jpg
+oeuf_pouillot_veloce.jpg : Roger Culos, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Phylloscopus_collybita_collybita_MHNT.ZOO.2010.11.202.17.jpg
+photo_rousserolle.jpg : Ian Ballam, CC BY 4.0, https://www.inaturalist.org/photos/640756483
+son_rousserolle.mp3 : British Library, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Reed_Warbler_(Acrocephalus_scirpaceus)_(W1CDR0001533_BD12).ogg
+nid_rousserolle.jpg : Industrees, CC0, https://commons.wikimedia.org/wiki/File:Een_nest_van_de_kleine_karekiet_(Acrocephalus_scirpaceus)_in_vegetatie_van_de_riet-associatie_(Typho-Phragmitetum).jpg
+oeuf_rousserolle.jpg : Roger Culos, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Acrocephalus_scirpaceus_scirpaceus_MHNT.ZOO.2010.11.200.21.jpg
+photo_serin_cini.jpg : saydelah, CC BY 4.0, https://www.inaturalist.org/photos/609947782
+son_serin_cini.mp3 : Marie-Lan Taÿ Pamart, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Serinus_serinus_-_European_Serin_XC471334.mp3
+nid_serin_cini.jpg : Daniel Alonso, CC0, https://commons.wikimedia.org/wiki/File:Serinus_serinus_Nest_with_eggs.jpg
+oeuf_serin_cini.jpg : Roger Culos, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Serinus_serinus_MHNT.ZOO.2010.11.223.1.jpg
+photo_linotte.jpg : David Pereira, CC BY 4.0, https://www.inaturalist.org/photos/614296183
+son_linotte.mp3 : Nefronus, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Carduelis_cannabina_singing.flac
+nid_linotte.jpg : Ensahequ, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Nido_di_fanello_(Carduelis_cannabina).jpg
+oeuf_linotte.jpg : Didier Descouens, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Carduelis_cannabina_cannabina_MHNT_223_St_Mor%C3%A9.jpg
+photo_petit_duc.jpg : Diego González Dopico, CC BY 4.0, https://www.inaturalist.org/photos/544831014
+son_petit_duc.mp3 : Alexander Kürthy, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Otus_scops_-_Eurasian_Scops_Owl_XC481631.mp3
+oeuf_petit_duc.jpg : Roger Culos, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Otus_scops_MHNT.ZOO.2010.11.156.4.jpg
+photo_caille.jpg : Вячеслав Юсупов, CC BY 4.0, https://www.inaturalist.org/photos/80521238
+son_caille.mp3 : British Library, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Common_Quail_(Coturnix_coturnix)_(W1CDR0001390_BD1).ogg
+oeuf_caille.jpg : Roger Culos, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Coturnix_coturnix_confisa_MHNT.ZOO.2010.11.7.1.jpg
+photo_tourterelle_bois.jpg : SteveM4560, CC BY 4.0, https://www.inaturalist.org/photos/667657748
+son_tourterelle_bois.mp3 : British Library, CC BY 4.0, https://commons.wikimedia.org/wiki/File:European_Turtle_Dove_(Streptopelia_turtur)_(W_STREPTOPELIA_TURTUR_R2_C3).ogg
+oeuf_tourterelle_bois.jpg : Roger Culos, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Streptopelia_turtur_arenicola_MHNT.ZOO.2010.11.232.59.jpg
+vol_tourterelle_bois.png : Denis Forzy, CC BY 4.0, https://www.inaturalist.org/photos/659083968
+photo_tarier_pres.jpg : Ian Ballam, CC BY 4.0, https://www.inaturalist.org/photos/640756607
+oeuf_tarier_pres.jpg : Roger Culos, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Saxicola_rubetra_MHNT.ZOO.2010.11.192.1.jpg
+photo_traquet_motteux.jpg : Mathew Robinson, CC0, https://www.inaturalist.org/photos/637565203
+son_traquet_motteux.mp3 : British Library, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Northern_Wheatear_(Oenanthe_oenanthe)_(W1CDR0001421_BD16).ogg
+oeuf_traquet_motteux.jpg : Roger Culos, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Oenanthe_oenanthe_oenanthe_MHNT.ZOO.2010.11.192.21.jpg
+photo_rougequeue_blanc.jpg : harry beaman, CC BY 4.0, https://www.inaturalist.org/photos/641573597
+son_rougequeue_blanc.mp3 : British Library, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Common_Redstart_(Phoenicurus_phoenicurus)_(W1CDR0001505_BD3).ogg
+oeuf_rougequeue_blanc.jpg : Roger Culos, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Phoenicurus_phoenicurus_phoenicurus_MHNT.ZOO.2010.11.194.1.jpg
+photo_milan_noir.jpg : David Pereira, CC BY 4.0, https://www.inaturalist.org/photos/630658717
+son_milan_noir.mp3 : Anne Ndung'u, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Milvus_migrans_-_Black_Kite_XC365863.mp3
+vol_milan_noir.png : nbasargin, CC BY 4.0, https://www.inaturalist.org/photos/655025683
+photo_becassine.jpg : Phil James, CC BY 4.0, https://www.inaturalist.org/photos/608132412
+son_becassine.mp3 : British Library, CC BY 4.0, https://commons.wikimedia.org/wiki/File:Common_Snipe_(Gallinago_gallinago)_(W_GALLINAGO_GALLINAGO_R3_C5).ogg
+oeuf_becassine.jpg : Roger Culos, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Gallinago_gallinago_gallinago_MHNT.ZOO.2010.11.110.8.jpg
+plume_becassine.jpg : Holly Hodges, CC BY 4.0, https://www.inaturalist.org/photos/605138600
+vol_becassine.png : Ryan F. Mandelbaum, CC BY 4.0, https://www.inaturalist.org/photos/618447876
