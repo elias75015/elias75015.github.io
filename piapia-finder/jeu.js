@@ -406,19 +406,19 @@ document.addEventListener('click',ev=>{
 // Seuls transform et opacity changent, pour que le téléphone anime des images déjà dessinées, sans refaire la page.
 const calme=matchMedia('(prefers-reduced-motion:reduce)'),PERSP=1500;
 let pret={};
-function monter(n){const o=document.createElement('div');o.className='feuillet';o.dataset.n=n;o.innerHTML=fiche(S.carnet[n],n).replace('planche entre','planche')+'<i class="ombre"></i>';return o}
+function monter(n){const o=document.createElement('div');o.className='feuillet';o.dataset.n=n;o.innerHTML=fiche(S.carnet[n],n).replace('planche entre','planche')+'<i class="nuance"></i>';return o}
 function preparer(){pret={};(window.requestIdleCallback||(f=>setTimeout(f,120)))(()=>{const pg=$('#pg');if(!pg||$('#livre.tourne'))return;for(const d of[1,9]){const n=(+pg.dataset.n+d)%10,o=pret[n]=monter(n);o.querySelectorAll('img').forEach(i=>i.decode?.().catch(()=>{}))}})}
 // angle qui place le bord libre à d pixels du bord droit d'une page de largeur w
 function angle(d,w){let a=0,b=90;for(let i=0;i<14;i++){const m=(a+b)/2,r=m*Math.PI/180;if(w*(1-Math.cos(r))*PERSP/(PERSP-w*Math.sin(r))<d)a=m;else b=m}return a}
 function feuillet(v){ // v=1 : la page lue se lève et découvre la suivante ; v=-1 : la précédente se rabat dessus
   const pg=$('#pg'),livre=$('#livre'),f=$('#feuille'),n=(+pg.dataset.n+v+10)%10,y=f.scrollTop,H=f.clientHeight,w=livre.clientWidth,o=pret[n]||monter(n);
-  if(!pg.querySelector('.ombre'))pg.insertAdjacentHTML('beforeend','<i class="ombre"></i>');
+  if(!pg.querySelector('.nuance'))pg.insertAdjacentHTML('beforeend','<i class="nuance"></i>');
   pg.querySelector('.entre')?.classList.remove('entre');o.inert=true;o.style.marginTop=y+'px';o.style.maxHeight=H+'px';pg.style.maxHeight=y+H+'px'; // on n'anime que ce qui tient à l'écran
-  const haut=v>0?pg:o,bas=v>0?o:pg,oh=haut.querySelector('.ombre'),ob=bas.querySelector('.ombre');haut.style.zIndex=2;
+  const haut=v>0?pg:o,bas=v>0?o:pg,oh=haut.querySelector('.nuance'),ob=bas.querySelector('.nuance');haut.style.zIndex=2;
   const tr=p=>`rotateY(${-angle(p*w,w)}deg)`,leve=p=>v>0?p:1-p;let p=0;
   const pose=q=>{p=q;const a=leve(q);haut.style.transform=tr(a);oh.style.opacity=a*.35;ob.style.opacity=(1-a)*.3};
   pose(0);livre.style.perspectiveOrigin=`100% ${y+H/2-livre.offsetTop}px`;livre.classList.add('tourne');livre.append(o);
-  const nettoie=e=>{e.style.cssText='';e.inert=false;e.querySelector('.ombre').style.opacity=''};
+  const nettoie=e=>{e.style.cssText='';e.inert=false;e.querySelector('.nuance').style.opacity=''};
   const fin=()=>{livre.classList.remove('tourne');livre.style.perspectiveOrigin=''};
   const range=()=>{o.remove();nettoie(o);nettoie(pg);fin()};
   const garde=()=>{pg.remove();pg.id='';nettoie(pg);nettoie(o);o.id='pg';fin();$('#rang').innerHTML=voisines(n);f.scrollTop=0;preparer()};
