@@ -339,3 +339,31 @@ vol_rollier.png : Charles J. Sharp, CC BY-SA 4.0, https://commons.wikimedia.org/
 photo_gorgebleue.jpg : Pierre-Marie Epiney, CC BY-SA 2.0, https://commons.wikimedia.org/wiki/File:Gorgebleue_%C3%A0_miroir_Cyanecula_svecica_aDSC_4063_(51104716281).jpg
 son_gorgebleue.mp3 : Vladimir Yu. Arkhipov, Arkhivov, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Luscinia_svecica.ogg
 oeuf_gorgebleue.jpg : Roger Culos, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Luscinia_svecica_namnetum_MHNT.ZOO.2010.11.193.11.jpg
+photo_mouette_tridactyle.jpg : Paul Lewis, CC BY 4.0, https://www.inaturalist.org/photos/655546455
+son_mouette_tridactyle.mp3 : British Library, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Kittiwake_(Rissa_tridactyla)_(W1CDR0001389_BD30).ogg
+photo_fulmar.jpg : Anne Thomson, CC BY 4.0, https://www.inaturalist.org/photos/667236349
+son_fulmar.mp3 : British Library, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Northern_Fulmar_(Fulmarus_glacialis)_(W1CDR0001409_BD2).ogg
+vol_fulmar.png : olmagon, CC BY 4.0, https://www.inaturalist.org/photos/678526044
+photo_guillemot.jpg : Caroline Kane, CC BY 4.0, https://www.inaturalist.org/photos/648573518
+son_guillemot.mp3 : British Library, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Common_Guillemot_(Uria_aalge)_(W1CDR0001424_BD6).ogg
+photo_cormoran_huppe.jpg : Martin Maitz, CC BY 4.0, https://www.inaturalist.org/photos/622915372
+photo_chocard.jpg : Andrew Bazdyrev, CC BY 4.0, https://www.inaturalist.org/photos/749150234
+vol_chocard.png : Tom Field, CC BY 4.0, https://www.inaturalist.org/photos/700149588
+photo_niverolle.jpg : Lukas Zangl, CC BY 4.0, https://www.inaturalist.org/photos/705171387
+photo_accenteur_alpin.jpg : ANGEL MARCOS LUENGO BELLO, CC BY 4.0, https://www.inaturalist.org/photos/610416834
+photo_cassenoix.jpg : Кучкаев Марат, CC BY 4.0, https://www.inaturalist.org/photos/721255419
+son_cassenoix.mp3 : Zdeněk Vermouzek, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Nucifraga_caryocatactes_-_Spotted_Nutcracker_XC249299.mp3
+trace_cassenoix.jpg : Katrin Simon, CC BY 4.0, https://www.inaturalist.org/photos/725856611
+photo_hirondelle_rochers.jpg : Diego González Dopico, CC BY 4.0, https://www.inaturalist.org/photos/652945455
+vol_hirondelle_rochers.png : saydelah, CC BY 4.0, https://www.inaturalist.org/photos/624529845
+photo_martinet_ventre_blanc.jpg : José Antonio León Mangado, CC0, https://www.inaturalist.org/photos/530183798
+vol_martinet_ventre_blanc.png : euqirneto, CC BY 4.0, https://www.inaturalist.org/photos/718573210
+photo_petit_gravelot.jpg : Zeynel Cebeci, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Charadrius_dubius_-_Little_ringed_plover_05.jpg
+photo_chevalier_guignette.jpg : Óscar Sampedro, CC BY 4.0, https://www.inaturalist.org/photos/617854102
+photo_harle_bievre.jpg : Helen Bovill, CC BY 4.0, https://www.inaturalist.org/photos/604513509
+photo_tarin.jpg : Paul Lewis, CC BY 4.0, https://www.inaturalist.org/photos/606186417
+photo_pinson_nord.jpg : Lukas Zangl, CC BY 4.0, https://www.inaturalist.org/photos/604776160
+photo_grive_litorne.jpg : Anna L, CC BY 4.0, https://www.inaturalist.org/photos/605163205
+photo_bernache_cravant.jpg : SkippingShoe, CC BY 4.0, https://www.inaturalist.org/photos/615001502
+vol_bernache_cravant.png : Christoph Moning, CC BY 4.0, https://www.inaturalist.org/photos/608118149
+photo_sarcelle.jpg : Phil James, CC BY 4.0, https://www.inaturalist.org/photos/605976339
