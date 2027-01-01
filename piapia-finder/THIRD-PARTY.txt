@@ -346,24 +346,43 @@ son_fulmar.mp3 : British Library, CC BY-SA 4.0, https://commons.wikimedia.org/wi
 vol_fulmar.png : olmagon, CC BY 4.0, https://www.inaturalist.org/photos/678526044
 photo_guillemot.jpg : Caroline Kane, CC BY 4.0, https://www.inaturalist.org/photos/648573518
 son_guillemot.mp3 : British Library, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Common_Guillemot_(Uria_aalge)_(W1CDR0001424_BD6).ogg
+oeuf_guillemot.jpg : Roger Culos, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Uria_aalge_aalge_MHNT.ZOO.2010.11.144.26.jpg
 photo_cormoran_huppe.jpg : Martin Maitz, CC BY 4.0, https://www.inaturalist.org/photos/622915372
+son_cormoran_huppe.mp3 : Stanislas Wroza, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Cormoran_hupp%C3%A9_-_Gulosus_aristotelis.wav
 photo_chocard.jpg : Andrew Bazdyrev, CC BY 4.0, https://www.inaturalist.org/photos/749150234
+son_chocard.mp3 : Pascal Christe, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Pyrrhocorax_graculus_-_Alpine_Chough_XC589717.mp3
+oeuf_chocard.jpg : Roger Culos, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Pyrrhocorax_graculus_graculus_MHNT.ZOO.2010.11.171.3.jpg
 vol_chocard.png : Tom Field, CC BY 4.0, https://www.inaturalist.org/photos/700149588
 photo_niverolle.jpg : Lukas Zangl, CC BY 4.0, https://www.inaturalist.org/photos/705171387
+oeuf_niverolle.jpg : Roger Culos, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Montifringilla_nivalis_nivalis_MHNT.ZOO.2010.11.210.8.jpg
 photo_accenteur_alpin.jpg : ANGEL MARCOS LUENGO BELLO, CC BY 4.0, https://www.inaturalist.org/photos/610416834
 photo_cassenoix.jpg : Кучкаев Марат, CC BY 4.0, https://www.inaturalist.org/photos/721255419
 son_cassenoix.mp3 : Zdeněk Vermouzek, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Nucifraga_caryocatactes_-_Spotted_Nutcracker_XC249299.mp3
 trace_cassenoix.jpg : Katrin Simon, CC BY 4.0, https://www.inaturalist.org/photos/725856611
 photo_hirondelle_rochers.jpg : Diego González Dopico, CC BY 4.0, https://www.inaturalist.org/photos/652945455
+nid_hirondelle_rochers.jpg : Ivan Medenica, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Ptyonoprogne_rupestris_nest.jpg
 vol_hirondelle_rochers.png : saydelah, CC BY 4.0, https://www.inaturalist.org/photos/624529845
 photo_martinet_ventre_blanc.jpg : José Antonio León Mangado, CC0, https://www.inaturalist.org/photos/530183798
+son_martinet_ventre_blanc.mp3 : tsilianidis saky, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Tachymarptis_melba_-_Alpine_Swift_XC483586.mp3
+oeuf_martinet_ventre_blanc.jpg : Didier Descouens, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Tachymarptis_melba_MHNT_ZOO_2010_11_159_RdN_Mekn%C3%A8s.jpg
 vol_martinet_ventre_blanc.png : euqirneto, CC BY 4.0, https://www.inaturalist.org/photos/718573210
 photo_petit_gravelot.jpg : Zeynel Cebeci, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Charadrius_dubius_-_Little_ringed_plover_05.jpg
+oeuf_petit_gravelot.jpg : Roger Culos, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Charadrius_dubius_curonicus_MHNT.ZOO.2010.11.109.10.jpg
 photo_chevalier_guignette.jpg : Óscar Sampedro, CC BY 4.0, https://www.inaturalist.org/photos/617854102
+son_chevalier_guignette.mp3 : British Library, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Common_Sandpiper_(Actitis_hypoleucos)_(W1CDR0001405_BD3).ogg
+oeuf_chevalier_guignette.jpg : Didier Descouens, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Actitis_hypoleucos_MHNT.jpg
 photo_harle_bievre.jpg : Helen Bovill, CC BY 4.0, https://www.inaturalist.org/photos/604513509
 photo_tarin.jpg : Paul Lewis, CC BY 4.0, https://www.inaturalist.org/photos/606186417
+son_tarin.mp3 : British Library, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Eurasian_Siskin_(Carduelis_spinus)_(W1CDR0001494_BD4).ogg
+oeuf_tarin.jpg : Didier Descouens, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Carduelis_spinus_MHNT.ZOO.2010.11_Anvers.jpg
 photo_pinson_nord.jpg : Lukas Zangl, CC BY 4.0, https://www.inaturalist.org/photos/604776160
+son_pinson_nord.mp3 : Alexander Kurthy, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Fringilla_montifringilla_-_Brambling_XC108349.mp3
 photo_grive_litorne.jpg : Anna L, CC BY 4.0, https://www.inaturalist.org/photos/605163205
+son_grive_litorne.mp3 : Alexander Kürthy, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Turdus_pilaris_-_Fieldfare_XC403028.mp3
+nid_grive_litorne.jpg : Gerbil, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Turdus_pilaris_nest_(2017).JPG
+oeuf_grive_litorne.jpg : Roger Culos, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Turdus_pilaris_MHNT.ZOO.2010.11.186.29.jpg
 photo_bernache_cravant.jpg : SkippingShoe, CC BY 4.0, https://www.inaturalist.org/photos/615001502
+son_bernache_cravant.mp3 : British Library, CC BY 4.0, https://commons.wikimedia.org/wiki/File:Brent_Goose_(Branta_bernicla)_(W_BRANTA_BERNICLA_R1_C11).ogg
 vol_bernache_cravant.png : Christoph Moning, CC BY 4.0, https://www.inaturalist.org/photos/608118149
 photo_sarcelle.jpg : Phil James, CC BY 4.0, https://www.inaturalist.org/photos/605976339
+son_sarcelle.mp3 : British Library, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Eurasian_Teal_(Anas_crecca)_(W1CDR0001378_BD3).ogg
