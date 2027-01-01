@@ -73,6 +73,11 @@ a{color:inherit}
 #outils{position:absolute;right:10px;bottom:34px;display:flex;flex-direction:column;gap:8px;pointer-events:auto}
 #outils button{width:48px;height:48px;padding:0;background:#0d2a25e6;font-size:15px}
 #outils button svg{display:block;margin:auto}
+/* aide chaud-froid : liseré au bord de l'écran, jauge fine sous les infos, bouton */
+#cadre,#jauge{display:none}.chaud #cadre{display:block;position:absolute;inset:0;box-shadow:inset 0 0 0 4px var(--ch),inset 0 0 14px 4px var(--ch)}
+.chaud #jauge{display:block;position:relative;width:min(240px,70%);height:8px;border-radius:4px;background:var(--palette);box-shadow:0 0 0 2px #0d2a25d9}
+#jauge i{position:absolute;top:-4px;left:calc(var(--cp)*100%);width:6px;height:16px;margin-left:-3px;border-radius:3px;background:#fff;border:1.5px solid #0d2a25}
+#outils #bchaud small{display:block;font:600 13px/1 var(--cond)}#bchaud:has(small:not([hidden])) svg{height:24px}#bchaud .merc{opacity:.45}.chaud #bchaud{box-shadow:inset 0 0 0 4px var(--ch)}.chaud #bchaud .merc{opacity:1;stroke:var(--ch)}
 #credit{position:fixed;left:8px;bottom:6px;font-size:13px;background:#0d2a25b0;border-radius:5px;padding:1px 7px;pointer-events:auto}
 #msg{position:absolute;left:12px;right:68px;margin:auto;width:fit-content;top:66%;text-align:center;font:600 19px/1.3 var(--cond);background:#0d2a25e6;border-radius:10px;padding:8px 14px}#msg:empty{display:none}
 #compte{position:absolute;inset:0;display:grid;place-items:center;font:700 130px var(--cond);text-shadow:0 4px 24px #000a}
@@ -132,9 +137,11 @@ progress{width:100%;accent-color:var(--or)}
 <canvas id="c" aria-label="Carte de la ville sous le brouillard"></canvas>
 
 <div id="hud" hidden>
-  <div class="vue" id="v0"><div class="plaque" id="pl0"><small></small><b></b><i></i></div><div class="info" id="in0"></div></div>
+  <div class="vue" id="v0"><div class="plaque" id="pl0"><small></small><b></b><i></i></div><div class="info" id="in0"></div><div id="jauge"><i></i></div></div>
+  <div id="cadre"></div>
   <div id="msg" role="status"></div><div id="compte"></div>
   <div id="outils">
+    <button id="bchaud"><svg width="20" height="28" viewBox="0 0 20 28" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 15.5V5a4 4 0 0 1 8 0v10.5a6.5 6.5 0 1 1-8 0z"/><path class="merc" d="M10 20V8" stroke-width="3.5" stroke-linecap="round"/><circle class="merc" cx="10" cy="20.5" r="2"/></svg><small>−100</small></button>
     <button id="bplus" aria-label="Zoomer"><svg width="22" height="22" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M11 3v16M3 11h16"/></svg></button>
     <button id="bmoins" aria-label="Dézoomer"><svg width="22" height="22" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M3 11h16"/></svg></button>
     <button id="bcarte" aria-label="Voir toute la zone dévoilée">Carte</button>
@@ -160,7 +167,7 @@ progress{width:100%;accent-color:var(--or)}
       <label class="o"><input type="checkbox" id="ocroise" checked>Voies croisées aux intersections</label>
       <label class="o"><input type="checkbox" id="orepere" checked>Stations de métro et monuments sur la carte</label>
       <label class="o"><input type="checkbox" id="otour" checked>Points touristiques sur la carte</label>
-      <label class="o"><input type="checkbox" id="obous">Boussole vers l'arrivée (plus facile)</label></fieldset>
+      <label class="o"><input type="checkbox" id="ochaud" checked>Bouton chaud-froid en jeu (l’activer coûte 100 points)</label></fieldset>
     <fieldset><legend>Déblocages</legend><label class="o"><input type="checkbox" id="otout">Tout débloquer : tous les avatars et toutes les villes</label></fieldset></div></details>
   </div></div>
   <button class="bavatar" type="button"><canvas class="avpetit"></canvas><span class="avnom"></span><small>Changer</small></button>
@@ -212,5 +219,5 @@ progress{width:100%;accent-color:var(--or)}
   <button id="fmoins" aria-label="Dézoomer la carte"><svg width="22" height="22" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M3 11h16"/></svg></button>
   <button id="ftout" aria-label="Revoir tout le trajet" hidden><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8V3h5M14 3h5v5M19 14v5h-5M8 19H3v-5"/></svg></button>
 </div></div>
-<script src="villes.js?v=22"></script><script src="graphe.js?v=22"></script><script src="avatars.js?v=22"></script><script src="vignettes.js?v=22"></script><script src="succes.js?v=22"></script><script src="carte.js?v=22"></script><script src="relais.js?v=22"></script><script src="salon.js?v=22"></script><script src="jeu.js?v=22"></script><script src="installer.js?v=22"></script>
+<script src="villes.js?v=23"></script><script src="graphe.js?v=23"></script><script src="avatars.js?v=23"></script><script src="vignettes.js?v=23"></script><script src="succes.js?v=23"></script><script src="carte.js?v=23"></script><script src="relais.js?v=23"></script><script src="salon.js?v=23"></script><script src="jeu.js?v=23"></script><script src="installer.js?v=23"></script>
 </body></html>

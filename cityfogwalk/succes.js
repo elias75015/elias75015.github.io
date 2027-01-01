@@ -170,7 +170,7 @@ const TEST={
   'droit-au-but':q=>q.par>=1000&&q.detour<.02,'bon-eleve':q=>q.s>=900,'chef-de-gare':q=>deux(q,GARE),'nuit-au-musee':q=>deux(q,MUSEE),'aller-retour':q=>E.tr.includes(`${q.ville}|${q.B}|${q.A}`),
   'sans-plaques':q=>!q.o.plaque,'trois-chefs-d-oeuvre':q=>dans(q,'Musée du Prado','Musée Thyssen-Bornemisza',"Musée national centre d'art Reina Sofía"),'vraie-pizza':q=>/^Pizzeria /.test(q.A)&&q.par>=2000&&q.t<120,
   'en-bande':q=>q.n>1,'ville-qui-ne-dort-jamais':q=>q.B==='Times Square'&&(q.h>=22||q.h<6),'course-poursuite':q=>q.t<E.cb[cle(q)],'presque-parfait':q=>q.s>=950,'grande-traversee':q=>q.par>=8000,
-  'joue-la-encore':q=>q.record>0&&q.s>q.record,'pole-position':q=>q.vit===2&&q.par>=3000&&q.detour<.05,'a-l-aveugle':q=>!q.o.plaque&&!q.o.croise&&!q.o.repere&&q.o.tour===false&&!q.o.bous,
+  'joue-la-encore':q=>q.record>0&&q.s>q.record,'pole-position':q=>q.vit===2&&q.par>=3000&&q.detour<.05,'a-l-aveugle':q=>!q.o.plaque&&!q.o.croise&&!q.o.repere&&q.o.tour===false&&!q.chaud,
   'ville-aux-cent-clochers':q=>new Set(lieux().filter(m=>EGLISE.test(m.nom)&&proche(q,m)).map(m=>m.nom)).size>=10,
   'quatre-cultes':q=>dans(q,'Mosquée de Gazi Husrev-bey','Vieille synagogue','Cathédrale du Cœur-de-Jésus','Cathédrale orthodoxe'),'garde-de-nuit':q=>q.par>=3000&&q.h<6,'sans-faute':q=>q.o.score==='mix'&&q.s>=990};
 function reussi(s,q){
