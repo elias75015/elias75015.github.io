@@ -142,3 +142,6 @@ html{overscroll-behavior-x:none}#feuille{overflow-x:hidden;overscroll-behavior:c
 #livre.tourne .planche{box-shadow:none}#livre.tourne .nuance{display:block;position:absolute;inset:0;background:#10262c;opacity:0;pointer-events:none;will-change:opacity}
 #livre.tourne .entre,#livre.pose .entre{animation:none}
 .aide{margin:0 0 10px;font-size:16px}
+.suite summary,.regle-plus summary{min-height:44px;padding:10px 0;cursor:pointer;font:700 17px/1.4 "Alegreya Sans",sans-serif}
+.suite{border-top:1px solid #7c847155}.suite summary{color:#4c6138}.regle-plus{border-top:1px solid #ffffff30}.regle-plus+p{margin-top:16px}
+.visite{background:#ffe9bd;color:var(--texte);border-radius:10px;padding:12px 16px;margin:12px 0 16px}.visite p{margin:0 0 8px}.visite .et{font-weight:700}.visite .rang:empty{display:none}.visite .nu{color:inherit}
