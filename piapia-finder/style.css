@@ -78,6 +78,8 @@ button:disabled{opacity:.45;cursor:default}
 .zoom{position:absolute;right:8px;top:8px;display:grid;gap:6px}
 .zoom button{width:46px;padding:0;font:700 24px/1 "Alegreya Sans";box-shadow:0 2px 6px #0005;display:grid;place-items:center}
 .zoom svg{fill:none;stroke:currentColor;stroke-width:2}.cadre:not(:has(.zoome)) .tout{display:none}
+.legende{margin:10px 0;font:400 15px/1.3 "Alegreya Sans",sans-serif}.legende ul{list-style:none;margin:6px 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:5px 12px}
+.legende li{display:flex;gap:8px;align-items:center}.legende i{flex:none;width:13px;height:13px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px #0004}.legende small{font-size:14px}
 .saisons{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:12px 0}
 .saisons button{padding:8px 2px;font-size:16px}.saisons small{display:block;font-size:13px}
 .saisons [aria-pressed=true]{background:#ffd27a;font-weight:700}
