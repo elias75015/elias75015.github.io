@@ -1,0 +1,341 @@
+Piapia Finder : données et médias tiers
+
+Carte              IGN Admin Express, Licence ouverte, via https://github.com/gregoiredavid/france-geojson. Cours d'eau : Natural Earth, domaine public.
+Lieux              Coordonnées Wikidata, CC0.
+Présence           Règles calculées à partir des totaux d'observations de GBIF.org (1er janvier 2027), jeux sous licence CC0 et CC BY, listés dans « Sources et crédits ».
+Statuts            Liste rouge UICN des oiseaux de France métropolitaine, 2016.
+Tailles des œufs   British Trust for Ornithology, BTO BirdFacts.
+Polices            Alegreya, Alegreya Sans et Mynerve, licence SIL OFL 1.1, servies par Google Fonts.
+
+Photos et sons (dossier media/) : fichiers de Wikimedia Commons, recadrés, réduits ou raccourcis. Les versions modifiées des fichiers CC BY-SA restent sous la même licence.
+photo_mesange_charbonniere.jpg : Frank Vassen from Brussels, Belgium, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Great_tit_(Parus_major),_Parc_de_Woluw%C3%A9,_Brussels_(13042792905).jpg
+son_mesange_charbonniere.mp3 : Benoît Van Hecke, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Parus_major_-_Great_Tit_XC527981.mp3
+nid_mesange_charbonniere.jpg : OhWeh, CC BY-SA 2.5, https://commons.wikimedia.org/wiki/File:Kohlmeise_Parus_major_Eier_in_Nest-Nistkasten-001.jpg
+oeuf_mesange_charbonniere.jpg : Roger Culos, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Parus_major_major_MHNT.ZOO.2010.11.181.37.jpg
+photo_mesange_bleue.jpg : Sławek Staszczuk, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Parus_caeruleus1.jpg
+son_mesange_bleue.mp3 : British Library, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Blue_Tit_(Cyanistes_caeruleus)_(W1CDR0001535_BD30).ogg
+nid_mesange_bleue.jpg : Société d'histoire locale et de protection du patrimoine de Villejuif, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Cyanistes_caeruleus_nests_with_eggs_2024_03.jpg
+oeuf_mesange_bleue.jpg : Roger Culos, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Cyanistes_caeruleus_caeruleus_MHNT.ZOO.2010.11.181.36.jpg
+photo_rougegorge.jpg : Francis C. Franklin, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Erithacus_rubecula_with_cocked_head.jpg
+son_rougegorge.mp3 : British Library, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:European_Robin_(Erithacus_rubecula)_(W1CDR0001425_BD16).ogg
+nid_rougegorge.jpg : Lukas Large from Stourbridge, United Kingdom, CC BY-SA 2.0, https://commons.wikimedia.org/wiki/File:Continental_redbreast_nest_-_Erithacus_rubecula_(10380784923).jpg
+photo_merle.jpg : Kahvilokki, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:20190722_Turdus_Merula_02.jpg
+son_merle.mp3 : British Library, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Common_Blackbird_(Turdus_merula)_(W1CDR0001425_BD22).ogg
+nid_merle.jpg : Przemek Pietrak, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Turdus_merula_(nest_with_eggs).jpg
+oeuf_merle.jpg : Roger Culos, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Turdus_merula_merula_MHNT.ZOO.2010.11.186.11.jpg
+photo_moineau.jpg : Rhododendrites, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:House_sparrow_male_in_Prospect_Park_(53532).jpg
+son_moineau.mp3 : British Library, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:House_Sparrows_(Passer_domesticus)_(W1CDR0001537_BD13).ogg
+oeuf_moineau.jpg : Didier Descouens, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Passer_domesticus_domesticus_MHNT.ZOO.2010.11.208.jpg
+photo_pinson.jpg : Gilles San Martin from Namur, Belgium, CC BY-SA 2.0, https://commons.wikimedia.org/wiki/File:Fringilla_coelebs_(5577610542).jpg
+son_pinson.mp3 : British Library, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Chaffinch_(Fringilla_coelebs)_(W1CDR0001527_BD14).ogg
+nid_pinson.jpg : Sciencia58, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Buchfink_Nest_-_Nest_of_chaffinch_-_Fringilla_coelebs_1.jpg
+photo_chardonneret.jpg : Pierre Dalous, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Carduelis_carduelis_(2012).jpg
+son_chardonneret.mp3 : British Library, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:European_Goldfinch_(Carduelis_carduelis)_(W1CDR0001491_BD15).ogg
+oeuf_chardonneret.jpg : Didier Descouens, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Carduelis_carduelis_carduelis_MHNT_223_Lamb%C3%A9zellec.jpg
+plume_chardonneret.jpg : Abalg, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Carduelis_carduelis_feathers.jpg
+photo_verdier.jpg : Martin Kunz, CC BY 4.0, https://commons.wikimedia.org/wiki/File:Chloris_chloris_(profile).jpg
+son_verdier.mp3 : Vladimir Yu. Arkhipov, Arkhivov, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Carduelis_chloris.ogg
+oeuf_verdier.jpg : Didier Descouens, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Chloris_chloris_chloris_MHNT_223_Gouvieux.jpg
+photo_troglodyte.jpg : Alexis Lours, CC BY 4.0, https://commons.wikimedia.org/wiki/File:Eurasian_wren_(Troglodytes_troglodytes).jpg
+son_troglodyte.mp3 : Grantus4504, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Troglodytes_troglodytes_song.ogg
+oeuf_troglodyte.jpg : Roger Culos, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Troglodytes_troglodytes_troglodytes_MHNT.ZOO.2010.11.183.17.jpg
+photo_accenteur.jpg : Smalljim, CC BY 3.0, https://commons.wikimedia.org/wiki/File:Dunnock_crop2.jpg
+son_accenteur.mp3 : British Library, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Dunnock_(Prunella_modularis)_(W1CDR0001422_BD6).ogg
+oeuf_accenteur.jpg : Roger Culos, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Prunella_modularis_modularis_MHNT.ZOO.2010.11.185.13.jpg
+photo_etourneau.jpg : marsupium photography, CC BY-SA 2.0, https://commons.wikimedia.org/wiki/File:Common_Starling,_Blyth_(12598795653).jpg
+son_etourneau.mp3 : British Library, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Common_Starling_(Sturnus_vulgaris)_(W1CDR0001431_BD8).ogg
+oeuf_etourneau.jpg : Didier Descouens, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Sturnus_vulgaris_MHNT.ZOO.2010.11.215.Courtalain28.jpg
+photo_pie.jpg : Alexis Lours, CC BY 4.0, https://commons.wikimedia.org/wiki/File:Eurasian_magpie_2024_03_03_02.jpg
+son_pie.mp3 : Oona Räisänen ( Mysid ), Public domain, https://commons.wikimedia.org/wiki/File:Pica_pica.ogg
+nid_pie.jpg : Frankie Fouganthin, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Pica_pica_nest_in_Stockholm.jpg
+oeuf_pie.jpg : Roger Culos, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Pica_pica_pica_MHNT.ZOO.2010.11.169.1.jpg
+plume_pie.jpg : Andy Mabbett, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Pica_pica_(Eurasian_Magpie)_tail_feather_-_2026-05-08_-_Andy_Mabbett.jpg
+photo_corneille.jpg : Alexis Lours, CC BY 4.0, https://commons.wikimedia.org/wiki/File:Carrion_crow_2022_04_05_05_02.jpg
+son_corneille.mp3 : British Library, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Carrion_Crow_(Corvus_corone)_(W1CDR0001425_BD18).ogg
+oeuf_corneille.jpg : Roger Culos, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Corvus_corone_corone_MHNT.ZOO.2010.11.173.1.jpg
+vol_corneille.png : Marie-Lan Taÿ Pamart, CC BY 4.0, https://commons.wikimedia.org/wiki/File:Corvus_corone_in_flight_JdP_20191213_t160752.jpg
+photo_geai.jpg : Luc Viatour, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Garrulus_glandarius_1_Luc_Viatour.jpg
+son_geai.mp3 : Vladimir Yu. Arkhipov, Arkhivov, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Garrulus_glandarius_iphigenia.ogg
+oeuf_geai.jpg : Didier Descouens, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Garrulus_glandarius_rufitergum_MHNT_232_Weymouth.jpg
+plume_geai.jpg : S. Seyfert ( Stse 08:51, 5 March 2006 (UTC)), CC BY 2.5, https://commons.wikimedia.org/wiki/File:Garrulus_glandarius_feathers.jpg
+photo_grive_musicienne.jpg : Charles J. Sharp, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Song_thrush_(Turdus_philomelos_philomelos).jpg
+son_grive_musicienne.mp3 : Benoît Van Hecke, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Turdus_philomelos_-_Song_Thrush_XC527483.mp3
+nid_grive_musicienne.jpg : Soldier of Wasteland, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Song_Thrush_(Turdus_philomelos)_-_5_eggs_in_nest.jpg
+oeuf_grive_musicienne.jpg : Didier Descouens, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Turdus_philomelos_MHNT_ZOO_2010_11_187_Courtalain.jpg
+trace_grive_musicienne.jpg : Rosser1954, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Song_Thrush_anvil,_Chapel_Finian,_Dumfries_%26_Galloway.jpg
+photo_sittelle.jpg : Frank Vassen, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Nuthatch_(Sitta_europaea),_Parc_de_Woluw%C3%A9,_Brussels.jpg
+son_sittelle.mp3 : British Library, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Eurasian_Nuthatch_(Sitta_europaea)_(W1CDR0001520_BD24).ogg
+oeuf_sittelle.jpg : Roger Culos, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Sitta_europaea_MHNT.ZOO.2010.11.183.1.jpg
+photo_pic_epeiche.jpg : Bengt Nyman from Vaxholm, Sweden, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Dendrocopos_major_EM1B2679_(35219263071).jpg
+son_pic_epeiche.mp3 : Sander Pieterse, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:XC47350_-_Grote_Bonte_Specht_-_Dendrocopos_major.ogg
+nid_pic_epeiche.jpg : Rosser1954, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Nesting_hole_of_Dendrocopos_major,_beech_tree,_Lainshaw_Woods,_Stewarton,_Ayrshire.jpg
+plume_pic_epeiche.jpg : MichaelMaggs, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Feather_of_%27Dendrocopos_major%27_(Great_Spotted_Woodpecker).jpg
+photo_pic_vert.jpg : Alexis Lours, CC BY 4.0, https://commons.wikimedia.org/wiki/File:Green_woodpecker_Franconville_2022_01_21_2.jpg
+son_pic_vert.mp3 : British Library, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Green_Woodpecker_(Picus_viridis)_(W1CDR0001497_BD6).ogg
+photo_pic_noir.jpg : Иван Везенковић, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Black_Woodpecker_Dryocopus_martius.jpg
+son_pic_noir.mp3 : Alexander Kürthy, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Dryocopus_martius_spring_call_kuikuikuikui.ogg
+trace_pic_noir.jpg : Elektrolyt, CC0, https://commons.wikimedia.org/wiki/File:Dryocopus_martius_feeding_hole.jpg
+photo_huppe.jpg : Keta, CC BY-SA 2.5, https://commons.wikimedia.org/wiki/File:Upupa_epops_Madrid_02.jpg
+son_huppe.mp3 : Vladimir Yu. Arkhipov, Arkhivov, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Upupa_epops.ogg
+plume_huppe.jpg : Daniel Capilla, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Common_Hoopoe_Feather_(Upupa_epops).jpg
+photo_martin_pecheur.jpg : Charles J. Sharp, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Common_kingfisher_(Alcedo_atthis_ispida)_female.jpg
+son_martin_pecheur.mp3 : Marie-Lan Taÿ Pamart, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Alcedo_atthis_-_Common_Kingfisher_XC476785.mp3
+oeuf_martin_pecheur.jpg : Didier Descouens, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Alcedo_atthis_MHNT_ZOO_2010_11_160_Arcy-sur-Cure.jpg
+photo_guepier.jpg : Петро Катеринич, CC BY 4.0, https://commons.wikimedia.org/wiki/File:%D0%91%D0%B4%D0%B6%D0%BE%D0%BB%D0%BE%D1%97%D0%B4%D0%BA%D0%B0_%D0%B7%D0%B2%D0%B8%D1%87%D0%B0%D0%B9%D0%BD%D0%B0_%D0%B0%D0%B1%D0%BE_%D1%89%D1%83%D1%80%D0%BA%D0%B0_%D1%94%D0%B2%D1%80%D0%BE%D0%BF%D0%B5%D0%B9%D1%81%D1%8C%D0%BA%D0%B0.jpg
+son_guepier.mp3 : Beeld en Geluid, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Bijeneter_-_SoundCloud_-_Beeld_en_Geluid.ogg
+oeuf_guepier.jpg : Didier Descouens, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Merops_apiaster_MHNT_ZOO_2010_11_160_Saintes-Maries-de-la-Mer.jpg
+vol_guepier.png : Charles J. Sharp, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:European_bee-eater_(Merops_apiaster)_in_flight.jpg
+photo_hirondelle_rustique.jpg : Andreas Trepte, CC BY-SA 2.5, https://commons.wikimedia.org/wiki/File:Rauchschwalbe_Hirundo_rustica.jpg
+son_hirondelle_rustique.mp3 : Jonathon Jongsma, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Hirundo_rustica_-_Barn_Swallow_-_XC83449.ogg
+nid_hirondelle_rustique.jpg : Ježofska, CC0, https://commons.wikimedia.org/wiki/File:Hirundo_rustica_rustica_nest_in_the_stable.JPG
+oeuf_hirondelle_rustique.jpg : Didier Descouens, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Hirundo_rustica_MHNT.jpg
+vol_hirondelle_rustique.png : Ferran Pestaña from Barcelona, España, CC BY-SA 2.0, https://commons.wikimedia.org/wiki/File:Hirundo_rustica_-Barcelona,_Spain_-flying-8.jpg
+photo_hirondelle_fenetre.jpg : Andrey Butko, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Delichon_urbicum_10.jpg
+son_hirondelle_fenetre.mp3 : This image is created by user Justin Jansen at Waarneming.nl , a source of nature observat, CC BY 3.0, https://commons.wikimedia.org/wiki/File:Delichon_urbicum_contact_call.ogg
+nid_hirondelle_fenetre.jpg : Rob Farrow, CC BY-SA 2.0, https://commons.wikimedia.org/wiki/File:House_Martin_(Delichon_urbicum)_in_nest_-_geograph.org.uk_-_6920449.jpg
+oeuf_hirondelle_fenetre.jpg : Didier Descouens, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Delichon_urbicum_MHNT.jpg
+vol_hirondelle_fenetre.png : Sean, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Delichon_urbicum_-Ireland_-flying-8.jpg
+photo_martinet.jpg : Alexis Lours, CC BY 4.0, https://commons.wikimedia.org/wiki/File:Common_Swift_2025_07_18_02_(cropped).jpg
+son_martinet.mp3 : Jugrü, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Mauersegler.ogg
+oeuf_martinet.jpg : Didier Descouens, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Apus_apus_MHNT_ZOO_2011_11_159_Le_Louvres_Paris.jpg
+vol_martinet.png : S. Seyfert, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Apus_apus_inflight.jpg
+photo_coucou.jpg : GabrielBuissart, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Cuculus_canorus2.jpg
+son_coucou.mp3 : Vladimir Yu. Arkhipov, Arkhivov, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Cuculus_canorus.ogg
+photo_tourterelle.jpg : xulescu_g, CC BY-SA 2.0, https://commons.wikimedia.org/wiki/File:Streptopelia_decaocto,_H%C4%83rman,_Rom%C3%A2nia_(34881606270).jpg
+son_tourterelle.mp3 : Warper up, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:%D0%9A%D0%BE%D0%BB%D1%8C%D1%87%D0%B0%D1%82%D0%B0%D1%8F_%D0%93%D0%BE%D1%80%D0%BB%D0%B8%D1%86%D0%B0.ogg
+photo_pigeon_ramier.jpg : Tristan Ferne from UK, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Columba_palumbus_-garden_post-8.jpg
+son_pigeon_ramier.mp3 : Oona Räisänen ( Mysid ), Public domain, https://commons.wikimedia.org/wiki/File:Columba_palumbus_birdsong.ogg
+nid_pigeon_ramier.jpg : Rasbak, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Houtduifnest_(Columba_palumbus).jpg
+plume_pigeon_ramier.jpg : Daniel Capilla, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Common_Wood_Pigeon_Feather_(Columba_palumbus)_02.jpg
+photo_buse.jpg : caroline legg, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Common_Buzzard_by_caroline_legg_(cropped).jpg
+oeuf_buse.jpg : Roger Culos, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Buteo_buteo_MHNT.ZOO.2010.11.89.1.jpg
+plume_buse.jpg : Daniel Capilla, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Common_Buzzard_Feather_(Buteo_buteo).jpg
+vol_buse.png : Charles J. Sharp, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Common_buzzard_(Buteo_buteo_buteo)_in_flight.jpg
+photo_faucon_crecerelle.jpg : Andreas Trepte, CC BY-SA 2.5, https://commons.wikimedia.org/wiki/File:Common_kestrel_falco_tinnunculus.jpg
+son_faucon_crecerelle.mp3 : Marie-Lan Taÿ Pamart, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Falco_tinnunculus_-_Common_Kestrel_XC485216.mp3
+oeuf_faucon_crecerelle.jpg : Roger Culos, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Falco_tinnunculus_alexandri_MHNT.ZOO.2010.11.94.6.jpg
+vol_faucon_crecerelle.png : Scarabinol, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Turmfalke_(Falco_tinnunculus)_beim_R%C3%BCttelflug_(2).jpg
+photo_milan_royal.jpg : Noel Reynolds, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Milvus_milvus_Jura.jpg
+son_milan_royal.mp3 : Pascal Christe, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Milvus_milvus_-_Red_Kite_XC518958.mp3
+oeuf_milan_royal.jpg : Roger Culos, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Milvus_milvus_MHNT.ZOO.2010.11.80.15.jpg
+vol_milan_royal.png : Reinhold Möller Ermell, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Rotmilan_(Milvus_milvus)_im_Flug-20260711-RM-154454.jpg
+photo_faucon_pelerin.jpg : Georges Lignier (georges.lignier@wanadoo.fr), CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Faucon_pelerin_7_mai.jpg
+oeuf_faucon_pelerin.jpg : Roger Culos, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Falco_peregrinus_MHNT.ZOO.2010.11.102.1.jpg
+vol_faucon_pelerin.png : john581, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Falco_peregrinus_in_flight_(17659253649).jpg
+photo_balbuzard.jpg : El Golli Mohamed, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Balbuzard_pecheur_Lac_de_Tunis.jpg
+son_balbuzard.mp3 : British Library, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Osprey_(Pandion_haliaetus)_(W1CDR0001434_BD8).ogg
+nid_balbuzard.jpg : Quadell, CC BY 3.0, https://commons.wikimedia.org/wiki/File:Pandion_haliaetus_nest.jpg
+oeuf_balbuzard.jpg : Roger Culos, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Pandion_haliaetus_MHNT.ZOO.2010.11.93.9.jpg
+vol_balbuzard.png : Peter Massas, CC BY-SA 2.0, https://commons.wikimedia.org/wiki/File:Pandion_haliaetus_-Sandy_Hook,_New_Jersey,_USA_-flying-8.jpg
+photo_effraie.jpg : User:Alun Williams333, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Tyto_alba_tylluan_wen_detail.jpg
+son_effraie.mp3 : British Library, CC BY 4.0, https://commons.wikimedia.org/wiki/File:Barn_Owl_(Tyto_alba)_(W_TYTO_ALBA_R1_C16).ogg
+oeuf_effraie.jpg : Roger Culos, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Tyto_alba_guttata_MHNT.ZOO.2010.11.154.8.jpg
+photo_hulotte.jpg : Chrumps, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Strix_aluco_aluco.jpg
+son_hulotte.mp3 : Jugrü, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Waldkauz.ogg
+oeuf_hulotte.jpg : Roger Culos, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Strix_aluco_sylvatica_MHNT.ZOO.2010.11.153.6.jpg
+photo_cheveche.jpg : Frank Vassen from Brussels, Belgium, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Athene_noctua,_Ambula,_Montenegro_1.jpg
+son_cheveche.mp3 : Nikolaos Sarikakis, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Athene_noctua_-_Little_Owl_XC309481.mp3
+trace_cheveche.jpg : Rasbak, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Athene_noctua_bird_pellets,_steenuil_braakballen.jpg
+photo_grand_duc.jpg : Marton Berntsen, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Hubro_(Bubo_bubo).JPG
+son_grand_duc.mp3 : Mirko Tomasi, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Bubo_bubo_-_Eurasian_Eagle-Owl_XC461330.mp3
+oeuf_grand_duc.jpg : Roger Culos, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Bubo_bubo_bubo_MHNT.ZOO.2010.11.157.1.jpg
+plume_grand_duc.jpg : BirdingInSpain, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Eagle_Owl,_Bubo_bubo,_primary_feather.jpg
+trace_grand_duc.jpg : Martin Lindner, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Eagle_Owl_Pellet.jpg
+photo_heron.jpg : A.Savin, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Baden-Baden_10-2015_img14_Hector_Berlioz_Park_Grey_heron.jpg
+son_heron.mp3 : British Library, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Grey_Heron_(Ardea_cinerea)_(W_ARDEA_CINEREA_R1_C19).ogg
+trace_heron.jpg : Mike Krüger, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Trittsiegel-Graureiher_Mike_Kr%C3%BCger_191105.jpg
+photo_aigrette.jpg : El Golli Mohamed, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Aigrette_garzette_au_lac_sud_de_Tunis_(site_RAMSAR).jpg
+son_aigrette.mp3 : Joost van Bruggen, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Egretta_garzetta_-_Little_Egret_XC432219.mp3
+photo_cigogne.jpg : Carlos Delgado, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Ciconia_ciconia_-_01.jpg
+son_cigogne.mp3 : Jugrü, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Klapperstorch.ogg
+photo_flamant.jpg : El Golli Mohamed, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Flamant_rose_Thyna009.jpg
+son_flamant.mp3 : Joost van Bruggen, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Phoenicopterus_roseus_-_Greater_Flamingo_XC432217.mp3
+vol_flamant.png : Yathin S Krishnappa, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Phoenicopterus_roseus_solo_flight_(Walvis_bay).jpg
+photo_grue.jpg : Andreas Eichler, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:2017.07.04.-01-Wendisch_Rietz--Kranich.jpg
+son_grue.mp3 : Wikimalte, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Grus_grus_hunneberget.ogg
+oeuf_grue.jpg : Roger Culos, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Grus_grus_MHNT.ZOO.2010.11.65.5.jpg
+vol_grue.png : מינוזיג - MinoZig, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Grus_grus_in_flight,_Israel.jpg
+photo_colvert.jpg : Rolf Dietrich Brecher from Germany, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Anas_platyrhynchos_(mixed_pair)_(32428014687).jpg
+son_colvert.mp3 : British Library, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Mallard_(Anas_platyrhynchos)_(W1CDR0001518_BD17).ogg
+oeuf_colvert.jpg : Roger Culos, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Anas_platyrhynchos_MHNT.ZOO.2010.11.18.6.jpg
+plume_colvert.jpg : Böhringer Friedrich, CC BY-SA 2.5, https://commons.wikimedia.org/wiki/File:Stockente_(Feder),_Anas_platyrhynchos_2.JPG
+photo_foulque.jpg : Alexis Lours, CC BY 4.0, https://commons.wikimedia.org/wiki/File:Fulica_atra_Georges-Valbon_01.jpg
+son_foulque.mp3 : Joost van Bruggen, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Fulica_atra_-_Eurasian_Coot_XC432890.mp3
+oeuf_foulque.jpg : Roger Culos, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Fulica_atra_MHNT.ZOO.2010.11.67.11.jpg
+photo_gallinule.jpg : Alexis Lours, CC BY 4.0, https://commons.wikimedia.org/wiki/File:Common_moorhen_(Gallinula_chloropus)_France.jpg
+son_gallinule.mp3 : Joost van Bruggen, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Gallinula_chloropus_-_Common_Moorhen_XC432931.mp3
+oeuf_gallinule.jpg : Roger Culos, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Gallinula_chloropus_MHNT.ZOO.2010.11.67.1.jpg
+photo_grebe_huppe.jpg : caroline legg, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Great_Crested_Grebe_(52909695022).jpg
+son_grebe_huppe.mp3 : British Library, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Great_Crested_Grebe_(Podiceps_cristatus)_(W1CDR0001488_BD4).ogg
+photo_mouette_rieuse.jpg : Andreas Trepte, CC BY-SA 2.5, https://commons.wikimedia.org/wiki/File:Lachm%C3%B6we_Chroicocephalus_ridibundus.jpg
+son_mouette_rieuse.mp3 : British Library, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Black-headed_Gulls_(Larus_ridibundus)_(W1CDR0001402_BD19).ogg
+oeuf_mouette_rieuse.jpg : Roger Culos, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Chroicocephalus_ridibundus_MHNT.ZOO.2010.11.128.1.jpg
+vol_mouette_rieuse.png : Charles J. Sharp, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Black-headed_gull_(Chroicocephalus_ridibundus)_in_flight.jpg
+photo_goeland_argente.jpg : Kulac, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Larus_argentatus01.jpg
+son_goeland_argente.mp3 : British Library, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Herring_Gull_(Larus_argentatus)_(W1CDR0001420_BD12).ogg
+oeuf_goeland_argente.jpg : Roger Culos, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Larus_argentatus_argenteus_MHNT.ZOO.2010.11.122.16.jpg
+plume_goeland_argente.jpg : Blood Red Sandman, CC BY 4.0, https://commons.wikimedia.org/wiki/File:Herring_gull_(Larus_argentatus)_feather,_Oban,_July_2020.jpg
+photo_sterne.jpg : Alexis Lours, CC BY 4.0, https://commons.wikimedia.org/wiki/File:Common_tern_2025_07_08_08.jpg
+son_sterne.mp3 : Mdf assumed (based on copyright claims)., CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Sterna-hirundo-002.ogg
+photo_macareux.jpg : Charles J. Sharp, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Puffin_(Fratercula_arctica).jpg
+son_macareux.mp3 : British Library, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Atlantic_Puffin_(Fratercula_arctica)_(W1CDR0001416_BD3).ogg
+vol_macareux.png : Charles J. Sharp, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Puffin_(Fratercula_arctica)_in_flight.jpg
+photo_fou.jpg : Andreas Trepte, CC BY-SA 2.5, https://commons.wikimedia.org/wiki/File:Morus_bassanus_adu.jpg
+son_fou.mp3 : British Library, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Northern_Gannet_(Morus_bassanus)_(W1CDR0001422_BD11).ogg
+oeuf_fou.jpg : Roger Culos, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Morus_bassanus_MHNT.ZOO.2010.11.45.1.jpg
+photo_gypaete.jpg : Francesco Veronesi from Italy, CC BY-SA 2.0, https://commons.wikimedia.org/wiki/File:Bearded_Vulture_-_Catalan_Pyrenees_-_Spain_(25098398432).jpg
+vol_gypaete.png : BirdingInSpain, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Lammergeier_or_Bearded_Vulture,_Gypaetus_barbatus._In_flight.jpg
+photo_aigle_royal.jpg : Jarkko Järvinen, CC BY-SA 2.0, https://commons.wikimedia.org/wiki/File:Maakotka_(Aquila_chrysaetos)_by_Jarkko_J%C3%A4rvinen.jpg
+son_aigle_royal.mp3 : British Library, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Golden_Eagle_(Aquila_chrysaetos)_(W1CDR0001387_BD6).ogg
+nid_aigle_royal.jpg : Karunakar Rayker from India, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Golden_Eagle_Nest_(Aquila_chrysaetos)_(2309773350).jpg
+oeuf_aigle_royal.jpg : Roger Culos, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Aquila_chrysaetos_chrysaetos_MHNT.ZOO.2010.11.92.2.jpg
+photo_vautour_fauve.jpg : Markel Olano, goierritarra1, CC BY-SA 2.0, https://commons.wikimedia.org/wiki/File:Gyps_fulvus_-Basque_Country-8.jpg
+son_vautour_fauve.mp3 : Thomas SIGNEAU, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Buitre_leonado_(Gyps_fulvus).wav
+oeuf_vautour_fauve.jpg : Roger Culos, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Gyps_fulvus_MHNT.ZOO.2010.11.77.5.jpg
+photo_rossignol.jpg : Warrieboy, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Luscinia_megarhynchos_-_Common_nightingale_-_Nachtegaal.jpg
+son_rossignol.mp3 : British Library, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Common_Nightingale_(Luscinia_megarhynchos)_(W1CDR0001376_BD18).ogg
+oeuf_rossignol.jpg : Roger Culos, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Luscinia_megarhynchos_megarhynchos_MHNT.ZOO.2010.11.193.2.jpg
+photo_loriot.jpg : Michel Idre from Plaisance du Touch, France, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Loriot_d%27Europe_by_Michel_Idre.jpg
+son_loriot.mp3 : Andreas Plank, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Pirol_N%C3%A4he_Dahme-Mark_(Andreas_Plank,_21.05.2011).ogg
+nid_loriot.jpg : J.M.Garg, CC BY 3.0, https://commons.wikimedia.org/wiki/File:Eurasian_Golden_Oriole_(Oriolus_oriolus)_nest_W_IMG_9566.jpg
+oeuf_loriot.jpg : Didier Descouens, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Oriolus_oriolus_Egg_-_Foret_de_la_Mamora_Maroc_(MNHT.ZOO.2010.11.232).jpg
+photo_alouette.jpg : El Golli Mohamed, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Alouette_des_champs_Zaghouan001.jpg
+son_alouette.mp3 : British Library, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Eurasian_Skylark_(Alauda_arvensis)_(W1CDR0001421_BD2).ogg
+nid_alouette.jpg : Matthias Buschmann (M.Buschmann), CC BY-SA 2.5, https://commons.wikimedia.org/wiki/File:Alauda_arvensis_nest.jpg
+oeuf_alouette.jpg : Didier Descouens, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Alauda_arvensis_MHNT.jpg
+photo_vanneau.jpg : Andreas Trepte, CC BY-SA 2.5, https://commons.wikimedia.org/wiki/File:Northern-Lapwing-Vanellus-vanellus.jpg
+son_vanneau.mp3 : British Library, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Northern_Lapwing_(Vanellus_vanellus)_(W1CDR0001471_BD4).ogg
+nid_vanneau.jpg : Rasbak, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Kievitsnest_(Vanellus_vanellus).jpg
+oeuf_vanneau.jpg : Didier Descouens, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Vanellus_vanellus_MHNT.jpg
+vol_vanneau.png : Charles J. Sharp, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Northern_lapwing_(Vanellus_vanellus)_in_flight_France.jpg
+photo_bergeronnette.jpg : Jac. Janssen from BAARLO LB, NL, CC BY 2.0, https://commons.wikimedia.org/wiki/File:20180415_015_Winterswijk_Witte_kwikstaart_(40785272624).jpg
+son_bergeronnette.mp3 : Pascal Christe, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Motacilla_alba_-_White_Wagtail_XC466458.mp3
+oeuf_bergeronnette.jpg : Roger Culos, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Motacilla_alba_alba_MHNT.ZOO.2010.11.203.27.jpg
+photo_lagopede.jpg : Jan Frode Haugseth, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Rock_Ptarmigan_(Lagopus_Muta).jpg
+son_lagopede.mp3 : British Library, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Ptarmigan_(Lagopus_mutus)_(W1CDR0001418_BD38).ogg
+nid_lagopede.jpg : Valugi, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Lagopus_muta_nest.jpg
+oeuf_lagopede.jpg : Roger Culos, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Lagopus_muta_helveticus_MHNT.ZOO.2010.11.5.2.jpg
+photo_mesange_huppee.jpg : Carlos Delgado, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Lophophanes_cristatus_-_01.jpg
+son_mesange_huppee.mp3 : British Library, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Crested_Tit_(Lophophanes_cristatus)_(W1CDR0001462_BD1).ogg
+oeuf_mesange_huppee.jpg : Roger Culos, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Lophophanes_cristatus_MHNT.ZOO.2010.11.181.1.jpg
+photo_mesange_longue_queue.jpg : Rhododendrites, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Long-tailed_tit_(74940).jpg
+son_mesange_longue_queue.mp3 : Jonathon Jongsma, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Aegithalos_caudatus_-_Long-tailed_Tit_-_XC114614.ogg
+oeuf_mesange_longue_queue.jpg : Roger Culos, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Aegithalos_caudatus_MHNT.ZOO.2010.11.180.1.jpg
+photo_roitelet_huppe.jpg : Francis C. Franklin, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Goldcrest_1.jpg
+son_roitelet_huppe.mp3 : British Library, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Goldcrest_(Regulus_regulus)_(W1CDR0001500_BD19).ogg
+oeuf_roitelet_huppe.jpg : Didier Descouens, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Regulus_regulus_regulus_MHNT.ZOO.2010.11.207.jpg
+photo_grimpereau.jpg : Charles J. Sharp, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Short-toed_treecreeper_(Certhia_brachydactyla_brachydactyla).jpg
+son_grimpereau.mp3 : Marie-Lan Taÿ Pamart, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Certhia_brachydactyla_-_Short-toed_Treecreeper_XC475244.mp3
+oeuf_grimpereau.jpg : Roger Culos, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Certhia_brachydactyla_MHNT.ZOO.2010.11.184.17.jpg
+photo_tarier_patre.jpg : Alun Williams333, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Saxicola_rubicola_clochdar_y_cerrig.jpg
+son_tarier_patre.mp3 : Joost van Bruggen, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Saxicola_rubicola_-_European_Stonechat_XC432235.mp3
+photo_rougequeue_noir.jpg : El Golli Mohamed, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Rougequeue_noir_Douga006.jpg
+son_rougequeue_noir.mp3 : British Library, CC BY 4.0, https://commons.wikimedia.org/wiki/File:Black_Redstart_(Phoenicurus_ochruros)_(W1CDR0000253_BD17).ogg
+nid_rougequeue_noir.jpg : Michael Apel, CC BY 2.5, https://commons.wikimedia.org/wiki/File:Phoenicurus_ochruros_nest.jpg
+oeuf_rougequeue_noir.jpg : Roger Culos, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Phoenicurus_ochruros_gibraltariensis_MHNT.ZOO.2010.11.194.14.jpg
+photo_butor.jpg : Francesco Veronesi from Italy, CC BY-SA 2.0, https://commons.wikimedia.org/wiki/File:Eurasian_Bittern_-_Torrile_-_Italy_4528_(15409347121).jpg
+son_butor.mp3 : British Library, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Eurasian_Bittern_(Botaurus_stellaris)_(W_BOTAURUS_STELLARIS_R1_C1).ogg
+oeuf_butor.jpg : Roger Culos, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Botaurus_stellaris_MHNT.ZOO.2010.11.50.8.jpg
+vol_butor.png : Charles J. Sharp, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Great_bittern_(Botaurus_stellaris)_in_flight_Vadu_2.jpg
+photo_fauvette_tete_noire.jpg : photo taken by Jakub Stančo ,, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Sylvia_atricapilla_male_2.jpg
+son_fauvette_tete_noire.mp3 : British Library, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Blackcap_(Sylvia_atricapilla)_(W1CDR0001539_BD11).ogg
+nid_fauvette_tete_noire.jpg : Martin Lindner, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Sylvia_atricapilla_nest_Glockengrund.jpg
+oeuf_fauvette_tete_noire.jpg : Roger Culos, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Sylvia_atricapilla_atricapilla_MHNT.ZOO.2010.11.196.11.jpg
+photo_engoulevent.jpg : P.Taszynski, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Caprimulgus_europaeus_g.JPG
+son_engoulevent.mp3 : British Library, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:European_Nightjar_(Caprimulgus_europaeus)_(W1CDR0001526_BD23).ogg
+nid_engoulevent.jpg : Nottsexminer, CC BY-SA 2.0, https://commons.wikimedia.org/wiki/File:Caprimulgus_europaeus_-Beldibi,_Mugla,_Turkey_-two_eggs_in_a_nest-8_(3).jpg
+oeuf_engoulevent.jpg : Didier Descouens, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Caprimulgus_europaeus_MHNT_ZOO_2010_11_159_RdN_Monjoire.jpg
+photo_bouvreuil.jpg : Francis Franklin, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Bullfinch_male.jpg
+son_bouvreuil.mp3 : British Library, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Bullfinch_(Pyrrhula_pyrrhula)_(W1CDR0001509_BD14).ogg
+oeuf_bouvreuil.jpg : Roger Culos, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Pyrrhula_pyrrhula_pileata_MHNT.ZOO.2010.11.222.22.jpg
+photo_grosbec.jpg : Martin Mecnarowski ( http://www.photomecan.eu/ ), CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Coccothraustes_coccothraustes_1_(Martin_Mecnarowski).jpg
+son_grosbec.mp3 : SanoAK: Alexander Kürthy, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Coccothraustes_coccothraustes_hawfinch_song_and_call.ogg
+oeuf_grosbec.jpg : Didier Descouens, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Coccothraustes_coccothraustes_MHNT.ZOO.2010.11_Gouvieux.jpg
+photo_perruche.jpg : Charles J. Sharp, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Rose-ringed_parakeet_(Psittacula_krameri_borealis)_male_Jaipur.jpg
+son_perruche.mp3 : Marie-Lan Taÿ Pamart, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Psittacula_krameri_-_Rose-ringed_Parakeet_XC553257.mp3
+photo_bruant_jaune.jpg : Ómar Runólfsson, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Emberiza_citrinella_-Midtjylland,_Denmark_-male-8.jpg
+son_bruant_jaune.mp3 : British Library, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Yellowhammer_(Emberiza_citrinella)_(W1CDR0001422_BD1).ogg
+oeuf_bruant_jaune.jpg : Didier Descouens, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Emberiza_citrinella_MHNT.ZOO.2010.11.216_Le_Monetier05.jpg
+photo_grand_tetras.jpg : Simon Bailey, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Tetrao_urogallus,_Glenfeshie,_Scotland_1.jpg
+son_grand_tetras.mp3 : British Library, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Western_Capercaillie_(Tetrao_urogallus)_(W1CDR0001418_BD47).ogg
+photo_choucas.jpg : Darkone, CC BY-SA 2.5, https://commons.wikimedia.org/wiki/File:Dohle_(Corvus_monedula)_d1.jpg
+son_choucas.mp3 : QWerk, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:European_Jackdaw%27s_croaking.ogg
+oeuf_choucas.jpg : Roger Culos, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Coloeus_monedula_MHNT.ZOO.2010.11.172.3.jpg
+photo_cincle.jpg : Alun Williams333, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Cinclus_cinclus_bronwen_y_dwr.jpg
+son_cincle.mp3 : British Library, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:European_Dipper_(Cinclus_cinclus)_(W1CDR0001383_BD8).ogg
+nid_cincle.jpg : Joris Egger, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Nest_der_Wasseramsel_(Cinclus_cinclus)_unter_einer_Br%C3%BCcke_(Aufnahme_1).JPG
+oeuf_cincle.jpg : Roger Culos, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Cinclus_cinclus_MHNT.ZOO.2010.11.185.1.jpg
+photo_bergeronnette_ruisseaux.jpg : gailhampshire from Cradley, Malvern, U.K, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Grey_Wagtail_Motacilla_cinerea_(39682090233).jpg
+son_bergeronnette_ruisseaux.mp3 : Sudipto Roy, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Motacilla_cinerea_-_Grey_Wagtail_XC128136.ogg
+photo_hirondelle_rivage.jpg : Axel Strauß, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Riparia_riparia.jpg
+son_hirondelle_rivage.mp3 : Pascal Christe, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Riparia_riparia_-_Sand_Martin_XC487832.mp3
+nid_hirondelle_rivage.jpg : Abc10, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Riparia_riparia_nests_in_Uusimaa,_Finland_May_2012.jpg
+oeuf_hirondelle_rivage.jpg : Didier Descouens, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Riparia_riparia_MHNT.jpg
+vol_hirondelle_rivage.png : Original: Nigel Wedge PNG (crop and transparent background): Paolo Villa, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Riparia_riparia_-_Markinch,_Fife,_Scotland_-_flying_(transparent_background).png
+photo_tichodrome.jpg : Imran Shah from Islamabad, Pakistan, CC BY-SA 2.0, https://commons.wikimedia.org/wiki/File:Wallcreeper_(Tichodroma_muraria)_(27844633078).jpg
+oeuf_tichodrome.jpg : Roger Culos, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Tichodroma_muraria_MHNT.ZOO.2010.11.184.1.jpg
+photo_crave.jpg : Alun Williams333, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Bran_goesgoch_Pyrrhocorax_pyrrhocorax.jpg
+son_crave.mp3 : British Library, CC BY 4.0, https://commons.wikimedia.org/wiki/File:Chough_(Pyrrhocorax_pyrrhocorax)_(W_PYRRHOCORAX_PYRRHOCORAX_R1_C17).ogg
+oeuf_crave.jpg : Roger Culos, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Pyrrhocorax_pyrrhocorax_erythroramphus_MHNT.ZOO.2010.11.171.6.jpg
+vol_crave.png : Andrew, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Pyrrhocorax_pyrrhocorax_-Penwith_-Cornwall_-flying-8.jpg
+photo_pingouin.jpg : neekoh.fi, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Razorbill_with_a_nice_catch.jpg
+son_pingouin.mp3 : British Library, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Razorbill_(Alca_torda)_(W1CDR0001424_BD7).ogg
+oeuf_pingouin.jpg : Didier Descouens, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Alca_torda_MHNT_%C3%8Ele_Rouzic.jpg
+photo_epervier.jpg : Hajotthu, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Sperber_(Accipiter_nisus)_male_-20200308_(2).JPG
+son_epervier.mp3 : Jan Cibulka, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Accipiter_nisus_-_Eurasian_Sparrowhawk_XC380491.mp3
+oeuf_epervier.jpg : Didier Descouens, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Accipiter_nisus_MHNT.jpg
+vol_epervier.png : Christian Knoch, CC BY-SA 2.0 de, https://commons.wikimedia.org/wiki/File:Accipiter_nisus_-in_flight-8.jpg
+photo_circaete.jpg : Zeynel Cebeci, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Circaetus_gallicus_-_Short-toed_snake-eagle%C4%B1_02-1.jpg
+son_circaete.mp3 : Benoît Van Hecke, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Circaetus_gallicus_-_Short-toed_Snake_Eagle_XC545832.mp3
+oeuf_circaete.jpg : Roger Culos, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Circaetus_gallicus_MHNT.ZOO.2010.11.87.5.jpg
+plume_circaete.jpg : BirdingInSpain, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Short-toed_Eagle,_Circaetus_gallicus,_primary_feather.jpg
+photo_busard_roseaux.jpg : Pierre-Marie Epiney, CC BY-SA 2.0, https://commons.wikimedia.org/wiki/File:Busard_des_roseaux_Circus_aeruginosus_DSC_3073-p_(48841507981).jpg
+son_busard_roseaux.mp3 : Sternanita2, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Call_circus_aeruginosus.ogg
+oeuf_busard_roseaux.jpg : Roger Culos, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Circus_aeruginosus_MHNT.ZOO.2010.11.82.5.jpg
+vol_busard_roseaux.png : Shino jacob koottanad, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Western_marsh_harrier_(Circus_aeruginosus)_flight.jpg
+photo_grande_aigrette.jpg : Calibas, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Ardea_alba4.jpg
+son_grande_aigrette.mp3 : Jonathon Jongsma, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Ardea_alba_-_Great_Egret_XC131650.ogg
+oeuf_grande_aigrette.jpg : Roger Culos, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Ardea_alba_MHNT.ZOO.2010.11.52.2.jpg
+vol_grande_aigrette.png : Charles J. Sharp, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Great_egret_(Ardea_alba)_in_flight_Dobruja.jpg
+photo_garde_boeufs.jpg : iNaturalist.org (Patrick Le Mao), CC0, https://commons.wikimedia.org/wiki/File:Bubulcus_ibis_(Linnaeus,_1758)_5938046541_(3).jpg
+photo_spatule.jpg : Andreas Trepte, CC BY-SA 2.5, https://commons.wikimedia.org/wiki/File:Eurasian_Spoonbill.jpg
+oeuf_spatule.jpg : Roger Culos, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Platalea_leucorodia_MHNT.ZOO.2010.11.61.1.jpg
+vol_spatule.png : Charles J. Sharp, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Eurasian_spoonbill_(Platalea_leucorodia)_in_flight_Hasarlic.jpg
+photo_echasse.jpg : Kingshuk Mondal, CC BY 4.0, https://commons.wikimedia.org/wiki/File:Black-winged_stilt_(Himantopus_himantopus)_at_Jawai_Dam,_Rajasthan,_India_02.jpg
+son_echasse.mp3 : Ashahar alias Krishna Khan, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Black-winged_stilt_(Himantopus_himantopus_himantopus).ogg
+nid_echasse.jpg : Daniel Capilla, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Himantopus_himantopus_nest_and_eggs.JPG
+photo_avocette.jpg : El Golli Mohamed, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Avocette_%C3%A9l%C3%A9gante_Thyna019.jpg
+son_avocette.mp3 : British Library, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Avocet_(Recurvirostra_avosetta)_(W1CDR0001419_BD20).ogg
+oeuf_avocette.jpg : Didier Descouens, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Recurvirostra_avosetta_MHNT.JPG
+vol_avocette.png : Lip Kee, CC BY-SA 2.0, https://commons.wikimedia.org/wiki/File:Recurvirostra_avosetta_flying1.jpg
+photo_huitrier.jpg : Andreas Trepte, CC BY-SA 2.5, https://commons.wikimedia.org/wiki/File:Haematopus_ostralegus_He.jpg
+son_huitrier.mp3 : Olivier Grimm, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Haematopus_ostralegus_-_Eurasian_Oystercatcher_XC561038.mp3
+nid_huitrier.jpg : John Haslam, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Haematopus_ostralegus_-Dornoch_-Scotland_-nest_and_egg-8.jpg
+oeuf_huitrier.jpg : Didier Descouens, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Haematopus_ostralegus_MHNT.jpg
+photo_tadorne.jpg : Aiwok, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Tadorna_tadorna_1.JPG
+son_tadorne.mp3 : British Library, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Common_Shelduck_(Tadorna_tadorna)_(W1CDR0001430_BD7).ogg
+oeuf_tadorne.jpg : Roger Culos, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Tadorna_tadorna_MHNT.ZOO.2010.11.19.3.jpg
+photo_cygne.jpg : Geni, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Mute_Swan_Emsworth2.JPG
+son_cygne.mp3 : Joost van Bruggen, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Cygnus_olor_-_Mute_Swan_XC434964.mp3
+oeuf_cygne.jpg : Roger Culos, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Cygnus_olor_MHNT.ZOO.2010.11.11.2.jpg
+photo_cormoran.jpg : MPF, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:2021-05-05_Phalacrocorax_carbo_carbo,_Killingworth_Lake,_Northumberland_1-2.jpg
+son_cormoran.mp3 : Sonothèque ADVL, CC0, https://commons.wikimedia.org/wiki/File:Cormor%C3%A1n_grande_(Phalacrocorax_carbo).mp3
+oeuf_cormoran.jpg : Roger Culos, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Phalacrocorax_carbo_MHNT.ZOO.2010.11.46.1.jpg
+photo_courlis.jpg : Andreas Trepte, CC BY-SA 2.5, https://commons.wikimedia.org/wiki/File:Eurasian_Curlew.jpg
+son_courlis.mp3 : British Library, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Eurasian_Curlew_(Numenius_arquata)_(W1CDR0001389_BD26).ogg
+oeuf_courlis.jpg : Didier Descouens, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Numenius_arquata_MHNT.jpg
+photo_moyen_duc.jpg : Luis nunes alberto, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Asio_otus11.JPG
+oeuf_moyen_duc.jpg : Roger Culos, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Asio_otus_otus_MHNT.ZOO.2010.11.155.3.jpg
+photo_outarde.jpg : Francesco Veronesi from Italy, CC BY-SA 2.0, https://commons.wikimedia.org/wiki/File:Tetrax_tetrax,_Castuera,_Estremadura,_Spain_3.jpg
+oeuf_outarde.jpg : Roger Culos, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Tetrax_tetrax_MHNT.ZOO.2010.11.72.1.jpg
+photo_perdrix_rouge.jpg : Arturo Nikolai, CC BY-SA 2.0, https://commons.wikimedia.org/wiki/File:AlectorisRufa.jpg
+oeuf_perdrix_rouge.jpg : Roger Culos, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Alectoris_rufa_MHNT.ZOO.2010.11.5.9.jpg
+photo_pie_grieche.jpg : Pierre Dalous, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Red-backed_Shrike_(Lanius_collurio).jpg
+son_pie_grieche.mp3 : Marie-Lan Taÿ Pamart, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Lanius_collurio_-_Red-backed_Shrike_XC493745.mp3
+oeuf_pie_grieche.jpg : Didier Descouens, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Lanius_collurio_MHNT.ZOO.2010.11.214.Le_Mon%C3%AAtier-les-Bains.jpg
+photo_rollier.jpg : Saeed Davari, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Coracias_garrulus_in_Shirahmad_wildlife_refuge_of_Sabzevar_001.jpg
+oeuf_rollier.jpg : Didier Descouens, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Coracias_garrulus_MHNT_ZOO_2010_11_161_Seville_HdB.jpg
+vol_rollier.png : Charles J. Sharp, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:European_roller_(Coracias_garrulus)_in_flight.jpg
+photo_gorgebleue.jpg : Pierre-Marie Epiney, CC BY-SA 2.0, https://commons.wikimedia.org/wiki/File:Gorgebleue_%C3%A0_miroir_Cyanecula_svecica_aDSC_4063_(51104716281).jpg
+son_gorgebleue.mp3 : Vladimir Yu. Arkhipov, Arkhivov, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Luscinia_svecica.ogg
+oeuf_gorgebleue.jpg : Roger Culos, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Luscinia_svecica_namnetum_MHNT.ZOO.2010.11.193.11.jpg

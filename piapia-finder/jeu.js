@@ -1,0 +1,357 @@
+{
+const {SP,CRED,MED}=window.DATA,G=window.GEO,R=window.RECITS,TX=window.TEXTES,$=s=>document.querySelector(s);
+SP.forEach(s=>s.fr=s.fr.replace(/'/g,'’'));
+const E=Object.fromEntries(SP.map(s=>[s.id,s]));
+const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const hasard=a=>a[Math.floor(Math.random()*a.length)];
+const melange=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const SAISONS={P:['Printemps','mars à mai'],E:['Été','juin à août'],A:['Automne','sept. à nov.'],H:['Hiver','déc. à fév.']};
+const MILIEUX={V:'Ville',C:'Champs et villages',F:'Forêt',R:'Bord de rivière',E:'Étang, lac ou marais',L:'Côte et estuaire',S:'Lagune',K:'Falaise marine',M:'Haute montagne',G:'Gorges et falaises'};
+const RUB={d:'Je le reconnais à',t:'Taille',h:'Où il vit',q:'Où et quand en France',r:'Ce qu’il mange',n:'Son nid',o:'Ses œufs',v:'Sa voix',w:'En vol',b:'Ses habitudes',pl:'Sa plume',tr:'Ses traces',fx:'À ne pas confondre'};
+const RUBTYPE={nid:'n',oeuf:'o',cri:'v',vol:'w',comportement:'b',plume:'pl',trace:'tr'};
+const NOMTYPE={nid:'Ce nid est celui',oeuf:'Cet œuf est celui',cri:'Cette voix est celle',vol:'Cette silhouette est celle',comportement:'Cette scène décrit le comportement',plume:'Cette plume est celle',trace:'Cet indice vient'};
+const STATUT={LC:'Préoccupation mineure',NT:'Quasi menacé',VU:'Vulnérable',EN:'En danger',CR:'En danger critique',NA:'Non évalué (espèce introduite)'};
+const NIV=[{n:'Débutant',t:'Des oiseaux surtout communs. Le carnet est complet et donne leur nom.',q:[5,3,2],cache:0},{n:'Amateur',t:'Plus d’espèces localisées. Les noms sont masqués et deux notes illisibles par page.',q:[3,3,4],cache:2},{n:'Expert',t:'Beaucoup d’oiseaux rares. Noms masqués, quatre notes illisibles par page.',q:[1,3,6],cache:4}];
+// Indices qu'aucune description ne permet de départager : jamais proposés ensemble
+const PAREILS={oeuf:['gorgebleue butor outarde roitelet_huppe avocette rossignol perdrix_rouge','engoulevent choucas crave grosbec fauvette_tete_noire','cincle rougequeue_noir moyen_duc circaete grande_aigrette','epervier faucon_crecerelle faucon_pelerin grimpereau bruant_jaune pie_grieche','cincle rougequeue_noir moyen_duc perruche circaete tichodrome hirondelle_rivage rollier epervier martin_pecheur guepier hirondelle_fenetre martinet hulotte effraie grand_duc vautour_fauve pic_vert pic_noir aigle_royal cigogne busard_roseaux tadorne cygne cormoran mesange_longue_queue','grande_aigrette garde_boeufs aigrette spatule cormoran cygne heron etourneau accenteur merle butor colvert tadorne grebe_huppe fou','roitelet_huppe grimpereau mesange_huppee mesange_longue_queue sittelle troglodyte mesange_bleue mesange_charbonniere hirondelle_rustique chardonneret verdier tichodrome gorgebleue bergeronnette spatule bouvreuil','fauvette_tete_noire moineau bergeronnette alouette pie_grieche gorgebleue bruant_jaune pinson','bouvreuil tarier_patre chardonneret verdier etourneau accenteur grive_musicienne pinson','grosbec bruant_jaune loriot pinson merle corneille pie choucas crave geai','avocette huitrier echasse courlis vanneau mouette_rieuse goeland_argente outarde engoulevent grue','butor gallinule foulque perdrix_rouge tadorne colvert grue outarde grand_tetras cygne cormoran','engoulevent grue grand_tetras perdrix_rouge','pingouin goeland_argente courlis avocette huitrier corneille crave','epervier buse milan_royal balbuzard busard_roseaux circaete','martin_pecheur guepier hirondelle_fenetre martinet hulotte effraie grand_duc vautour_fauve','troglodyte sittelle mesange_bleue mesange_charbonniere hirondelle_rustique milan_royal loriot verdier chardonneret gallinule foulque moineau aigle_royal buse','merle pie corneille geai','chardonneret verdier pinson','mouette_rieuse goeland_argente vanneau','buse milan_royal aigle_royal balbuzard','faucon_crecerelle faucon_pelerin','etourneau accenteur grive_musicienne','moineau bergeronnette alouette grue','fou aigle_royal','effraie hulotte grand_duc colvert'],nid:['hirondelle_rivage martin_pecheur guepier','huitrier vanneau mouette_rieuse echasse','fauvette_tete_noire merle rougegorge','engoulevent vanneau huitrier echasse','cygne foulque grue','rougequeue_noir rougegorge','perruche pic_epeiche sittelle pic_vert','mesange_bleue mesange_charbonniere','sittelle pic_epeiche','tourterelle pigeon_ramier','balbuzard aigle_royal cigogne','merle grive_musicienne','faucon_pelerin faucon_crecerelle grand_duc vautour_fauve','foulque grebe_huppe','corneille pigeon_ramier','vanneau mouette_rieuse lagopede alouette'],cri:['mesange_huppee mesange_longue_queue roitelet_huppe','roitelet_huppe grimpereau mesange_longue_queue','butor cygne','engoulevent hirondelle_rivage','bouvreuil grosbec pinson','choucas corneille crave','crave choucas geai','cincle bergeronnette_ruisseaux','grande_aigrette aigrette garde_boeufs heron','garde_boeufs cormoran spatule pingouin','cormoran pingouin fou','epervier faucon_crecerelle faucon_pelerin','avocette huitrier echasse','huitrier pic_vert','courlis huitrier','tadorne colvert cygne','moyen_duc grand_duc hulotte butor tourterelle','fauvette_tete_noire merle rossignol rougegorge gorgebleue','gorgebleue rossignol grive_musicienne','bruant_jaune verdier pinson','tarier_patre rougequeue_noir pie_grieche fauvette_tete_noire','cincle troglodyte accenteur','mouette_rieuse goeland_argente','pic_epeiche sittelle','geai corneille aigrette heron','heron cigogne','fou grebe_huppe corneille geai','rougegorge accenteur chardonneret verdier alouette troglodyte','merle rossignol grive_musicienne loriot','rougegorge merle rossignol alouette'],vol:['grande_aigrette aigrette heron butor','hirondelle_rivage hirondelle_rustique hirondelle_fenetre martinet','crave corneille choucas','busard_roseaux buse circaete milan_royal aigle_royal','epervier faucon_crecerelle','spatule cigogne grue flamant','cormoran grue cigogne cygne','avocette echasse','buse aigle_royal','grue flamant','faucon_pelerin faucon_crecerelle','goeland_argente mouette_rieuse','aigrette heron','vautour_fauve gypaete aigle_royal'],comportement:['hulotte grand_duc','aigrette heron grande_aigrette garde_boeufs','spatule avocette flamant tadorne','faucon_crecerelle circaete','martin_pecheur balbuzard sterne','pic_noir pic_epeiche','crave choucas','hirondelle_fenetre hirondelle_rivage','perruche moineau','roitelet_huppe mesange_huppee mesange_bleue','grosbec bouvreuil','alouette bruant_jaune','fauvette_tete_noire rossignol','tarier_patre pie_grieche rollier','pingouin macareux fou','epervier faucon_pelerin'],plume:['circaete buse'],trace:['effraie hulotte grand_duc cheveche']};
+const pareils=(t,a,b)=>a===b||(PAREILS[t]||[]).some(g=>{g=g.split(' ');return g.includes(a)&&g.includes(b)});
+const PROPRE=new Set('V'.split(''));
+
+/* ---------- présence ---------- */
+function present(id,s,b,dep,nom){
+  return E[id].p.some(([ss,bb,dd])=>{
+    if(!ss.includes(s)||!bb.includes(b))return false;
+    if(dd[0]==='@')return dd.split(' ').some(x=>nom.includes(x.slice(1).replace(/'/g,'’')));
+    if(dd[0]==='='&&!dd.slice(1).split(' ').includes(dep))return false;
+    const g=E[id].g?.[s];
+    if(g===undefined)return !dd||(dd[0]==='-'?!dd.slice(1).split(' ').includes(dep):dd.split(' ').includes(dep));
+    return !g||(g[0]==='-'?!g.slice(1).split(' ').includes(dep):g.split(' ').includes(dep));
+  });
+}
+const LX=G.lieux.map(([nom,type,b,x,y,dep])=>({nom:nom.replace(/'/g,'’'),type,b,x,y,dep}));
+const RV=G.rivieres.map(([nom,x,y,dep])=>({nom:/^[AEIOUY]/.test(nom)?'Bords de l’'+nom:({Rhône:1,Rhin:1,Doubs:1,Lot:1,Tarn:1,Cher:1,'Gave de Pau':1}[nom]?'Bords du ':'Bords de la ')+nom,type:'riviere',riv:nom,b:'R',x,y,dep}));
+const km=(a,x,y)=>Math.hypot((a.x-x)*G.K,a.y-y)*111.2;
+const RAYON={V:55,F:45,E:45,L:35,S:40,K:45,M:40,G:45,R:30};
+function sorties(x,y,dep){
+  const out=[],pris=new Set();
+  const v=LX.filter(l=>l.type==='ville').sort((a,b)=>km(a,x,y)-km(b,x,y))[0];
+  const add=l=>{if(l&&!pris.has(l.nom)){pris.add(l.nom);out.push({...l,km:Math.round(km(l,x,y))})}};
+  for(const b of 'VRFESLKMG'){
+    const c=(b==='R'?RV:LX.filter(l=>l.b===b&&l.type!=='parc')).map(l=>[km(l,x,y),l]).filter(a=>a[0]<RAYON[b]).sort((a,b)=>a[0]-b[0])[0];
+    if(c)add(c[1]);
+  }
+  if(v)out.splice(1,0,{nom:'Champs autour '+deLieu(v.nom),type:'champs',ville:v.nom,b:'C',x,y,dep,km:0});
+  LX.filter(l=>l.type==='parc').map(l=>[km(l,x,y),l]).filter(a=>a[0]<60).sort((a,b)=>a[0]-b[0]).slice(0,2).forEach(a=>add(a[1]));
+  return out;
+}
+const deLieu=n=>/^Le /.test(n)?'du '+n.slice(3):/^La /.test(n)?'de '+n:/^[AEIOUYÉÈ]/.test(n)?'d’'+n:'de '+n;
+const dansDep=(x,y)=>{const px=(x-G.X0)*G.K*G.S,py=(G.Y1-y)*G.S;let m=null;for(const el of document.querySelectorAll('#carte path.d')){const pt=$('#carte').createSVGPoint();pt.x=px;pt.y=py;if(el.isPointInFill(pt))return el.dataset.c}return m};
+
+/* ---------- difficulté ---------- */
+// Part des couples lieu + saison où l'espèce peut être rencontrée
+const TOUS=[...LX,...RV.filter((_,i)=>i%6===0),...LX.filter(l=>l.type==='ville').map(l=>({...l,b:'C',nom:'Champs'}))];
+for(const s of SP){let n=0;for(const l of TOUS)for(const k of 'PEAH')if(present(s.id,k,l.b,l.dep,l.nom))n++;s.cov=n/TOUS.length/4;s.rare=s.cov>.22?1:s.cov>.09?2:s.cov>.03?3:4}
+const etoiles=c=>Math.min(6,E[c.id].rare+(E[c.id].f.length>1?1:0)+(c.cache.length>2?1:0));
+const points=c=>etoiles(c)*10;
+
+/* ---------- partie ---------- */
+const CLE='piapia-v1';let S=null,vue='accueil',carte={s:'P',x:null,y:null,dep:null,v:[0,0,1000]};
+const garder=()=>{try{localStorage.setItem(CLE,JSON.stringify(S))}catch(e){}};
+function tirage(niv){
+  const cfg=NIV[niv];
+  for(let k=0;k<300;k++){
+    const ids=[...melange(SP.filter(s=>s.rare===1)).slice(0,cfg.q[0]),...melange(SP.filter(s=>s.rare===2)).slice(0,cfg.q[1]),...melange(SP.filter(s=>s.rare>2)).slice(0,cfg.q[2])].map(s=>s.id);
+    if(ids.length<10)continue;
+    if(couverture(ids)<=7&&ids.every(id=>types(id,ids).length))return melange(ids).map(id=>{
+      const vis=types(id,ids).map(t=>RUBTYPE[t]),garde=new Set(melange(vis).slice(0,cfg.cache>2?2:3));
+      const c=melange('t h q r n o v w b pl tr fx'.split(' ').filter(r=>E[id][r]&&!garde.has(r)&&r!=='h')).slice(0,cfg.cache);
+      return{id,cache:c,ok:false}});
+  }
+}
+function couverture(ids){let reste=new Set(ids),n=0;while(reste.size&&n<11){let best=[];for(const l of TOUS)for(const k of 'PEAH'){const t=[...reste].filter(i=>present(i,k,l.b,l.dep,l.nom));if(t.length>best.length)best=t}if(!best.length)return 99;best.forEach(i=>reste.delete(i));n++}return n}
+const scene=(id,s)=>(E[id].sc.find(x=>!s||x[0].includes(s))||[])[1];
+const a=(t,id,s)=>t==='comportement'?!!scene(id,s):!!(MED[id]&&MED[id][t==='cri'?'son':t]);
+function leurres(t,id,ids,s){return SP.map(s=>s.id).filter(o=>!ids.includes(o)&&a(t,o,s)&&!pareils(t,o,id)&&!ids.some(c=>pareils(t,o,c)))}
+// indices que le texte du carnet ne suffit pas à reconnaître : jamais à deviner, seulement en leurre
+const LEURRESEUL={oeuf:'fou mesange_charbonniere mesange_bleue moineau pic_vert pic_noir martin_pecheur coucou flamant grue buse gypaete vautour_fauve loriot lagopede mesange_huppee mesange_longue_queue perruche grand_tetras choucas bergeronnette_ruisseaux hirondelle_rivage crave pingouin epervier busard_roseaux spatule echasse tadorne outarde perdrix_rouge rollier cygne cormoran grande_aigrette butor'.split(' '),vol:['corneille','mouette_rieuse'],cri:['mesange_bleue','foulque','gallinule'],nid:['rougegorge'],plume:['goeland_argente']};
+function types(id,ids,s){return Object.keys(RUBTYPE).filter(t=>!(LEURRESEUL[t]||[]).includes(id)&&a(t,id,s)&&E[id][RUBTYPE[t]]&&leurres(t,id,ids,s).length>=3)}
+const ids=()=>S.carnet.map(c=>c.id),page=id=>S.carnet.findIndex(c=>c.id===id);
+const score=()=>{const b=S.carnet.filter(c=>c.ok).reduce((t,c)=>t+points(c),0),eco=S.carnet.every(c=>c.ok)?10-S.exp.length:0;return{b,eco,t:Math.round(b*(1+eco/10))}};
+function recit(l,s){
+  const zone=l.b==='M'?'mont':TX.zc[l.dep]||'oc',propre=l.riv?TX.riv[l.riv]:TX.lieu[l.nom],P=[hasard(TX.climat[zone][s])];
+  if(l.b==='C')P.push(l.type==='parc'&&propre?propre+' '+{P:'Les talus sont en fleurs et les insectes de retour.',E:'Les foins sont faits, et l’herbe coupée attire du monde.',A:'Les premiers labours commencent et les baies mûrissent dans les haies.',H:'Les parcelles sont vides, et l’on voit loin entre les arbres nus.'}[s]:(!l.ville?`Le chemin file entre deux haies, dans le ${l.nom.replace(/^P/,'p')}. `:hasard([`Vous quittez ${l.ville} à vélo. Après les dernières maisons, les champs commencent.`,`À la sortie ${deLieu(l.ville)}, vous laissez la route pour un chemin entre deux parcelles.`])+' ')+TX.pays[TX.zp[l.dep]||'openfield'][s]);
+  else{
+    P.push(propre?propre:hasard(R.milieu[l.b]).replace('{lieu}',l.nom));
+    P.push(l.b==='F'?TX.bois[TX.zb[l.dep]||'ouest'][s]:TX.msais[l.b][s]);
+  }
+  return P.map(maj);
+}
+function partir(l){
+  const s=carte.s,f=melange(S.carnet.filter(c=>!c.ok&&present(c.id,s,l.b,l.dep,l.nom)).map(c=>c.id)),n=f.length;
+  const compte=x=>maj(x.replaceAll('{n}',['zéro','un','deux','trois','quatre','cinq','six','sept','huit','neuf','dix'][n]));
+  S.exp.push({lieu:l.nom,b:l.b,s,dep:l.dep,res:[],n});
+  S.cur={file:f,k:0,etape:n?'intro':'rate',txt:[...recit(l,s),n?compte(hasard(R.compte[n===1?1:'n'])):hasard(R.rate)]};
+  vue='exp';garder();rendre(true);
+}
+const maj=t=>t.replace(/(^|[.!?] )([a-zàéèêô])/g,(m,p,c)=>p+c.toUpperCase());
+function proches(liste,id,exp){ // les faux amis d'abord, puis les oiseaux présents au même endroit
+  const n=o=>(E[id].f.includes(o)||E[o].f.includes(id)?2.2:0)+(present(o,exp.s,exp.b,exp.dep,exp.lieu)?1:0)+Math.random();
+  return liste.map(o=>[n(o),o]).sort((x,y)=>y[0]-x[0]).map(x=>x[1]);
+}
+function lancerIndice(){
+  const c=S.cur,e=S.exp.at(-1),id=c.file[c.k],p=S.carnet[page(id)];
+  let T=types(id,ids(),e.s).filter(t=>!p.cache.includes(RUBTYPE[t]));
+  if('AH'.includes(e.s)&&T.some(t=>!'nid oeuf'.includes(t)))T=T.filter(t=>t!=='nid'&&t!=='oeuf');
+  const vus=(p.vus||[]);const neufs=T.filter(t=>!vus.includes(t)&&t!==c.type);c.type=hasard(neufs.length?neufs:T);p.vus=[...vus,c.type];
+  c.choix=melange([id,...proches(leurres(c.type,id,ids(),e.s),id,e).slice(0,3)]);c.sel=null;c.etape='indice';c.txt=[hasard(R.indice[c.type])];nt().r=null;
+  garder();rendre(true);
+}
+function valider(){
+  const c=S.cur,e=S.exp.at(-1),id=c.file[c.k];
+  if(c.etape==='indice'){
+    c.juste=c.sel===id;
+    if(!c.juste)e.res.push({id,ok:false});
+    c.etape='rindice';c.txt=[hasard(c.juste?R.piste:R.fuite)];
+  }else{
+    c.juste=c.sel===id&&c.pg===page(id);e.res.push({id,ok:c.juste});
+    if(c.juste){S.carnet[page(id)].ok=true;S.carnet[page(id)].exp=S.exp.length}
+    c.etape='rphoto';c.txt=[hasard(c.juste?R.bravo:R.flou)];
+  }
+  garder();rendre(true);
+}
+function lancerPhoto(){
+  const c=S.cur,e=S.exp.at(-1),id=c.file[c.k];
+  c.choix=melange([id,...proches(SP.map(s=>s.id).filter(o=>!ids().includes(o)&&MED[o]?.photo),id,e).slice(0,3)]);c.sel=null;c.pg=null;c.etape='photo';nt().r=null;garder();rendre(true);
+}
+function suivant(){
+  const c=S.cur;
+  if(c.k+1<c.file.length){c.k++;lancerIndice();return}
+  const e=S.exp.at(-1),n=e.res.filter(r=>r.ok).length;
+  c.etape='retour';c.txt=[R.soir[e.b]+' '+hasard(n===e.res.length?R.retour.tout:n?R.retour.peu:R.retour.rien)];garder();rendre(true);
+}
+function rentrer(){S.cur=null;vue=S.exp.length>=10||S.carnet.every(c=>c.ok)?'bilan':'camp';if(vue==='bilan')S.fin=true;garder();rendre(true)}
+
+/* ---------- dessins ---------- */
+const TEINTE={P:['#f9dcc0','#bfe0dc','#6ba36b','#3f7d55'],E:['#ffe3a1','#a8dbe6','#a8a24a','#5f7f3a'],A:['#f3c9a5','#d5d9d6','#c77b3b','#7c4a2c'],H:['#e9e4ea','#c5d8e4','#dfe9ee','#7c98a6']};
+function decor(b,s,cl='decor',w=800,h=260){
+  const [c0,c1,c2,c3]=TEINTE[s],id='g'+b+s+w;let f='';
+  const colline=(y,c,d=0)=>`<path d="M0 ${y}Q${w*.2} ${y-40+d} ${w*.42} ${y}T${w*.8} ${y-10}T${w} ${y-16}V${h}H0Z" fill="${c}"/>`;
+  const arbre=(x,y,r,c)=>`<path d="M${x} ${y}v${-r*.9}" stroke="#4a3527" stroke-width="${r*.13}"/>`+(s==='H'&&c!=='p'?`<path d="M${x} ${y-r*.7}l${-r*.5} ${-r*.7}M${x} ${y-r*.8}l${r*.5} ${-r*.8}M${x} ${y-r*.8}v${-r}" stroke="#4a3527" stroke-width="${r*.07}"/>`:`<path d="M${x-r*.75} ${y-r*.9}q${-r*.2} ${-r*.9} ${r*.75} ${-r}q${r*.95} ${r*.1} ${r*.75} ${r}q${-r*.75} ${r*.45} ${-r*1.5} 0Z" fill="${c==='p'?'#2c5b4a':c}"/>`);
+  const sapin=(x,y,r)=>`<path d="M${x} ${y-r*2.2}l${r*.7} ${r*2.2}h${-r*1.4}Z" fill="#23493f"/>`;
+  const eau=(y)=>`<path d="M0 ${y}H${w}V${h}H0Z" fill="#4d98ab"/><path d="M${w*.1} ${y+22}h${w*.22}M${w*.5} ${y+38}h${w*.3}M${w*.25} ${y+62}h${w*.2}" stroke="#d9f0f2" stroke-width="3" stroke-linecap="round" opacity=".7"/>`;
+  const roseaux=(x0,n)=>Array.from({length:n},(_,i)=>`<path d="M${x0+i*11} ${h}q${i%2?5:-4} -60 ${i%3*4} ${-90-i%4*14}" stroke="${s==='H'?'#a58a5c':c3}" stroke-width="4" fill="none"/><path d="M${x0+i*11+i%3*4} ${h-88-i%4*14}v-20" stroke="#6b4428" stroke-width="8" stroke-linecap="round"/>`).join('');
+  if(b==='V')f=colline(190,c2)+`<path d="M0 ${h}V150h70v-30l45-34 45 34v50h60v-60h90v40h40l0-84 24-44 24 44v84h60v-50l55-38 55 38v50h70v-80h80v60h62v106Z" fill="#35525c"/><path d="M95 150h16v22H95zM255 128h16v22h-16zM300 128h16v22h-16zM560 140h16v22h-16zM690 110h16v22h-16z" fill="#ffd27a"/>`+arbre(60,h,46,c3)+arbre(440,h,54,c3);
+  if(b==='C')f=colline(170,c2)+colline(205,c3)+`<path d="M0 ${h}L330 200h40L210 ${h}ZM420 ${h}L400 200h34L620 ${h}Z" fill="${s==='H'?'#fff':c2}" opacity=".75"/><path d="M560 200v-42l38-26 38 26v42Z" fill="#e9dfcf"/><path d="M552 160l46-32 46 32Z" fill="#8d4433"/>`+arbre(690,214,44,c3)+arbre(120,206,34,c3);
+  if(b==='F')f=colline(150,c2)+[40,130,230,330,450,540,650,750].map((x,i)=>arbre(x,210+i%3*14,70+i%2*18,i%3?c3:c2)).join('')+`<path d="M0 226Q400 196 ${w} 230V${h}H0Z" fill="${c3}"/>`;
+  if(b==='R')f=colline(160,c2)+arbre(90,190,60,c3)+arbre(180,186,46,c2)+arbre(700,186,64,c3)+eau(182)+`<path d="M0 ${h}V226q120 -24 240 ${h-226}Z" fill="${c3}"/>`+`<path d="M420 206q90 -14 190 0q-90 16 -190 0Z" fill="#e9d29a"/>`;
+  if(b==='E')f=colline(160,c2)+arbre(610,172,40,c3)+eau(168)+roseaux(10,16)+roseaux(660,13);
+  if(b==='L')f=`<path d="M0 150H${w}V${h}H0Z" fill="#5a9fb3"/><path d="M0 186Q260 160 480 196T${w} 190V${h}H0Z" fill="#dcc08a"/><path d="M60 222q140 -18 260 4M430 236q120 -14 250 0" stroke="#8fbcc4" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M600 150v-52l10-8 10 8v52Z" fill="#fff"/><path d="M600 112h20v14h-20z" fill="#c8432b"/>`;
+  if(b==='S')f=`<path d="M0 158H${w}V${h}H0Z" fill="#8cc3c4"/><path d="M0 158h${w}v8H0Z" fill="${c2}"/><path d="M90 204q150 -16 300 0q-150 18 -300 0ZM480 226q130 -14 270 0q-140 18 -270 0Z" fill="#efe9dc"/><path d="M650 158l34-34 34 34Z" fill="#fff"/>`+roseaux(8,6);
+  if(b==='K')f=`<path d="M0 150H${w}V${h}H0Z" fill="#3f8ca4"/><path d="M0 74Q140 60 250 84L300 110 286 170 330 196 318 ${h}H0Z" fill="#d9d2c3"/><path d="M0 74Q140 60 250 84L300 110 260 116 0 96Z" fill="${s==='H'?'#9aa77b':c3}"/><path d="M470 190l34-58 30 14 26 44Z" fill="#b9b1a2"/><path d="M110 120v60M190 130l-10 76M250 140v50" stroke="#aba28f" stroke-width="5"/>`;
+  if(b==='M')f=`<path d="M0 190L150 60l90 70L390 20l130 118 90-62L${w} 190V${h}H0Z" fill="#7f95a5"/><path d="M390 20l60 54-34 10-26-18-30 24-30-16ZM150 60l38 30-30 12-36-8ZM610 76l38 24-30 10-34-10Z" fill="#fff"/><path d="M0 200Q300 160 ${w} 206V${h}H0Z" fill="${s==='H'?'#f3f8fa':c2}"/>`+(s==='H'?'':'<path d="M120 226l26-20 30 20ZM560 232l34-26 30 26Z" fill="#8d989c"/>');
+  if(b==='G')f=`<path d="M0 30H190L230 90 214 150 268 190 250 ${h}H0ZM${w} 20H590L556 84 580 140 530 186 548 ${h}H${w}Z" fill="#d8c3a0"/><path d="M0 30H190L230 90 90 84 0 92ZM${w} 20H590L556 84 680 76 ${w} 90Z" fill="${c3}"/><path d="M60 110h120M40 160h150M630 110h130M610 160h170" stroke="#b39a74" stroke-width="6" stroke-linecap="round"/><path d="M250 ${h}Q400 190 300 176H480Q560 200 548 ${h}Z" fill="#4d98ab"/>`;
+  const neige=s==='H'?`<g fill="#fff" opacity=".85">${Array.from({length:26},(_,i)=>`<circle cx="${i*137%w}" cy="${i*71%h}" r="${2+i%3}"/>`).join('')}</g>`:'';
+  return `<svg class="${cl}" viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><linearGradient id="${id}" x2="0" y2="1"><stop stop-color="${c1}"/><stop offset=".75" stop-color="${c0}"/></linearGradient><path d="M0 0H${w}V${h}H0Z" fill="url(#${id})"/><circle cx="${w*.68}" cy="76" r="26" fill="#fff6dc"/>${f}${neige}</svg>`;
+}
+const affiche=`<svg viewBox="0 0 800 560" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"><defs><linearGradient id="ac" x2="0" y2="1"><stop stop-color="#8ec5cf"/><stop offset=".55" stop-color="#f8dcb2"/><stop offset=".7" stop-color="#f6b67d"/></linearGradient><linearGradient id="ae" x2="0" y2="1"><stop stop-color="#f3bd8c"/><stop offset=".35" stop-color="#4d98a8"/><stop offset="1" stop-color="#0c3f4d"/></linearGradient><linearGradient id="ad" x2=".3" y2="1"><stop stop-color="#33b4d8"/><stop offset="1" stop-color="#0d6f9f"/></linearGradient></defs>
+<path d="M0 0H800V560H0Z" fill="url(#ac)"/><circle cx="330" cy="318" r="44" fill="#fff3d6"/><path d="M0 330Q130 280 270 322T560 306 800 326V400H0Z" fill="#a9b9a4"/><path d="M0 356Q160 318 300 350T800 340V410H0Z" fill="#5f8f86"/><path class="pres" d="M30 352c-26-50 14-82 46-70 20-34 76-18 70 20 34 10 30 46 6 52Z" fill="#2f6b62"/><path d="M640 346c-30-60 22-110 70-92 40-30 100 0 90 50v46Z" fill="#2f6b62"/>
+<path d="M0 372H800V560H0Z" fill="url(#ae)"/><path d="M290 388h80M276 408h110M300 430h64M310 452h42" stroke="#fff0d0" stroke-width="5" stroke-linecap="round" opacity=".85"/><path d="M150 392q110 -16 230 0q-110 20 -230 0Z" fill="#ead39f" opacity=".9"/>
+<g class="pres"><path d="M60 560q-10-120 14-190M92 560q6-110-10-170M126 560q-4-90 16-150" stroke="#0b3a3f" stroke-width="7" fill="none"/><path d="M75 366v-44M82 388v-40M143 408v-36" stroke="#5b3723" stroke-width="15" stroke-linecap="round"/></g>
+<g class="perche"><path d="M800 250Q660 300 470 470" stroke="#3a281f" stroke-width="20" fill="none" stroke-linecap="round"/><path d="M640 342q-20 40-64 52" stroke="#3a281f" stroke-width="9" fill="none" stroke-linecap="round"/>
+<g transform="translate(560 150) rotate(-6)"><path d="M92 190l34 66-26 8-34-58Z" fill="#0b5d88"/><path d="M6 78C2 24 54 6 88 26c26 16 30 44 44 72 18 40 6 98-38 112-46 10-76-34-78-74Z" fill="#e8743a"/><path d="M34 30C66 2 112 22 118 62c26 34 34 92 4 144-20-20-34-60-34-92C70 108 36 76 34 30Z" fill="url(#ad)"/><path d="M14 62C18 20 60 2 92 22c16 12 18 30 12 44C80 46 46 44 14 62Z" fill="#1487b5"/><path d="M12 64L-86 84 14 88Z" fill="#1d2529"/><path d="M14 88L-70 86 16 92Z" fill="#a34a2a"/><path d="M18 92q24 14 52 2q-10 24-46 16Z" fill="#fff8ea"/><path d="M84 66q20 8 14 30q-18-2-22-18Z" fill="#fff8ea"/><path d="M26 66q26-14 50 2q-24 18-50 8Z" fill="#e8743a"/><circle cx="34" cy="62" r="8" fill="#10191c"/><circle cx="31" cy="59" r="2.6" fill="#fff"/><path d="M52 30l6 4M68 26l6 5M84 32l5 5M62 42l6 4M80 46l6 4" stroke="#8fe2f4" stroke-width="4" stroke-linecap="round"/><path d="M100 88c12 30 16 58 8 88" stroke="#7fdcf2" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M66 208l-6 22M84 210l2 20" stroke="#c6412a" stroke-width="7" stroke-linecap="round"/></g></g></svg>`;
+
+const ICONES={d:'<circle cx="10" cy="10" r="6"/><path d="M15 15l6 6"/>',t:'<path d="M2 15L15 2l7 7L9 22ZM7 10l3 3M10 7l2 2M13 4l3 3M4 13l2 2"/>',h:'<path d="M12 22v-8M12 14C5 15 4 8 8 7c0-6 8-6 8 0 4 1 3 8-4 7ZM5 22h14"/>',q:'<path d="M12 21c-4-5-6-8-6-11a6 6 0 0 1 12 0c0 3-2 6-6 11Z"/><circle cx="12" cy="10" r="2"/>',r:'<path d="M3 16c3-5 5-5 7 0s5 3 5-2-2-7 1-9 5 1 4 3M18 7h.1"/>',n:'<path d="M2 12c1 6 5 8 10 8s9-2 10-8M2 12c6 3 14 3 20 0M5 16c5 2 9 2 14 0M7 11c0-5 5-5 5 1M12 12c0-5 5-5 5-1"/>',o:'<path d="M12 3c4 0 7 6 7 10a7 7 0 0 1-14 0c0-4 3-10 7-10Z"/>',v:'<path d="M4 10v4h3l5 4V6L7 10ZM15 9c2 2 2 4 0 6M18 6c4 4 4 8 0 12"/>',w:'<path d="M2 8c5-2 8 0 10 5 2-5 5-7 10-5-4 1-6 4-7 8l-3 3-3-3C8 12 6 9 2 8Z"/>',b:'<path d="M2 12c5-8 15-8 20 0-5 8-15 8-20 0Z"/><circle cx="12" cy="12" r="3"/>',pl:'<path d="M5 21L17 7M7 18C4 9 11 3 20 3c1 9-4 16-13 15ZM10 15l6-1M13 11l5-1"/>',tr:'<path d="M12 21V9M12 12L6 5M12 12l6-7M12 12V3M12 17l-3 3"/>',fx:'<path d="M3 9h18M3 15h18M17 4L7 20"/>',st:'<path d="M5 21V4h12l-2 4 2 4H5"/>',carnet:'<path d="M6 3h13v18H6ZM6 7H3M6 12H3M6 17H3M10 8h5M10 12h5"/>'};
+
+/* ---------- écrans ---------- */
+const etNom=(c,i)=>c.ok||S.niv===0?E[c.id].fr:`Oiseau n° ${i+1}`;
+const noteP=c=>`<span class="pts" aria-label="difficulté ${etoiles(c)} sur 6">${'★'.repeat(etoiles(c))} ${points(c)} pts</span>`;
+const credit=(id,k)=>{const c=CRED[id+'/'+k];return c?`<a href="${esc(c.p)}" target="_blank" rel="noopener">${esc(c.a)}</a>, ${esc(c.l)}`:''};
+const ic=(k,t=24)=>`<svg class="ic" viewBox="0 0 24 24" width="${t}" height="${t}" aria-hidden="true">${ICONES[k]}</svg>`;
+const mm=e=>e.oz?` Environ ${e.oz[0]} × ${e.oz[1]} mm${e.oz[2]?', mesuré sur la photo':''}.`:'';
+const note=(e,k)=>esc(e[k])+(k==='o'?mm(e):'');
+const cachee=(c,k)=>!c.ok&&c.cache.includes(k);
+const efface=k=>`<span class="tache" role="img" aria-label="note effacée par l’eau">${{t:'plus grand qu’un',q:'de mars à octobre dans'}[k]||'quelques mots illisibles ici'}</span>`;
+// Œuf dessiné à la même échelle sur toutes les pages : 1 mm = 1,15 px
+function oeufEchelle(e){
+  if(!e.oz)return '';const k=1.15,l=e.oz[0]*k,w=e.oz[1]*k,L=Math.max(l,40),h=w+26;
+  return `<svg class="ech" viewBox="-3 -3 ${L+6} ${h}" width="${L+6}" height="${h}" role="img" aria-label="Œuf de ${e.oz[0]} sur ${e.oz[1]} millimètres, dessiné à l’échelle"><path d="M0 ${w/2}C0 ${w*.13} ${l*.2} 0 ${l*.42} 0C${l*.74} 0 ${l} ${w*.24} ${l} ${w/2}S${l*.74} ${w} ${l*.42} ${w}C${l*.2} ${w} 0 ${w*.87} 0 ${w/2}Z"/><path class="r" d="M0 ${w+8}v5h${10*k}v-5"/><text x="${10*k+5}" y="${w+15}">1 cm</text></svg>`;
+}
+const epingle=(c,i,k)=>{const o=(c.ep||[]).includes(k);return `<button class="ep" data-ep="${i}.${k}" aria-pressed="${o}" aria-label="${o?'Détacher':'Épingler'} : ${RUB[k]}, page ${i+1}"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9 3h6l-1 6 4 4v2H6v-2l4-4ZM12 15v6"/></svg></button>`};
+function fiche(c,i,libre){
+  const e=E[c.id],nom=libre||c.ok||S.niv===0,x=c.ok&&c.exp?S.exp[c.exp-1]:null;
+  const f=(c.ok||libre)&&MED[c.id]?.photo?`<figure><img src="${MED[c.id].photo}" alt="${esc(e.fr)}"><figcaption>${x?`Observé : ${SAISONS[x.s][0].toLowerCase()}, ${esc(x.lieu)}`:esc(e.fr)}</figcaption></figure>`:'';
+  const r=Object.keys(RUB).filter(k=>e[k]).map(k=>{const m=!libre&&cachee(c,k);return `<div class="obs">${ic(k)}<dt>${RUB[k]}</dt>${libre||c.ok||m?'':epingle(c,i,k)}<dd>${m?efface(k):(k==='o'?oeufEchelle(e):'')+note(e,k)}</dd></div>`}).join('');
+  return `<article class="planche entre"><header><p class="num-pl">${libre?'Guide des oiseaux':`Planche ${i+1}`}<span>${'★'.repeat(libre?e.rare:etoiles(c))}</span></p><h2>${nom?esc(e.fr):'Espèce à déterminer'}</h2><p class="lat">${nom?esc(e.la):'Nom et photo à compléter sur le terrain'}</p></header>${f}<dl>${r}${nom?`<div class="obs">${ic('st')}<dt>Statut des nicheurs en France</dt><dd class="imp">${STATUT[e.st]} (UICN, 2016)</dd></div>`:''}</dl></article>`+(nom?`<p class="credit">Sources : ${e.src.map(s=>`<a href="${esc(s[1])}" target="_blank" rel="noopener">${esc(s[0])}</a>`).join(', ')}.${f?' Photo : '+credit(c.id,'photo')+'.':''}</p>`:'');
+}
+/* ---------- notes sous la main ---------- */
+// Pendant les indices : la rubrique utile de toutes les pages restantes, côte à côte, et les notes épinglées
+const nt=()=>S.nt||(S.nt={o:true,r:null});
+const COURT={d:'Signes distinctifs',t:'Taille',h:'Milieu',q:'Où et quand',r:'Régime',n:'Nid',o:'Œufs',v:'Voix',w:'En vol',b:'Habitudes',pl:'Plume',tr:'Traces',fx:'Sosies'};
+function notes(){
+  const c=S.cur,N=nt(),photo=c.etape==='photo',auto=photo?'d':RUBTYPE[c.type],r=N.r||auto,P=S.carnet.map((x,i)=>[x,i]).filter(([x])=>!x.ok),nb=P.reduce((t,[x])=>t+(x.ep||[]).length,0);
+  const ligne=(x,i,k,titre)=>`<li class="${photo&&c.pg===i?'pris':''}"><button class="pg" ${photo?`data-page="${i}" aria-label="Choisir la page ${i+1}" aria-pressed="${c.pg===i}"`:`data-fiche="${i}" aria-label="Ouvrir la page ${i+1}"`}>${i+1}</button><p>${S.niv===0?`<b>${esc(E[x.id].fr)}</b> `:''}${titre?`<em>${COURT[k]}.</em> `:''}${cachee(x,k)?efface(k):note(E[x.id],k)}</p>${cachee(x,k)?'':epingle(x,i,k)}</li>`;
+  const l=r==='ep'?P.flatMap(([x,i])=>(x.ep||[]).map(k=>ligne(x,i,k,true))):P.filter(([x])=>E[x.id][r]).map(([x,i])=>ligne(x,i,r));
+  const ordre=[auto,...Object.keys(RUB).filter(k=>k!==auto&&P.some(([x])=>E[x.id][k]))];
+  const fl='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 15l7-7 7 7"/></svg>';
+  return N.o?`<section id="notes" class="ouvert" aria-label="Vos notes"><div class="onglets"><button data-notes="ep" aria-pressed="${r==='ep'}">Épinglées${nb?` (${nb})`:''}</button>${ordre.map(k=>`<button data-notes="${k}" aria-pressed="${r===k}">${COURT[k]}</button>`).join('')}</div><button class="tir" data-notes="o" aria-expanded="true" aria-label="Replier les notes">${fl}</button><ul class="nliste">${l.join('')||'<li><p>Rien d’épinglé pour l’instant. Touchez la punaise à côté d’une note pour la garder ici.</p></li>'}</ul></section>`:`<section id="notes"><button class="tir" data-notes="o" aria-expanded="false"><span>${ic('carnet',22)} Vos notes : ${r==='ep'?'épinglées':COURT[r].toLowerCase()}</span>${fl}</button></section>`;
+}
+function majNotes(haut){const n=$('#notes');if(!n)return;const y=haut?0:n.querySelector('.nliste')?.scrollTop||0,x=haut===2?0:n.querySelector('.onglets')?.scrollLeft||0;n.outerHTML=notes();const m=$('#notes');if(m.querySelector('.nliste')){m.querySelector('.nliste').scrollTop=y;m.querySelector('.onglets').scrollLeft=x}place()}
+const place=()=>{const b=$('#jeu .bas'),p=$('#jeu .page');if(b&&p)p.style.paddingBottom=b.offsetHeight+24+'px'};
+const index=()=>`<ol class="liste">${S.carnet.map((c,i)=>`<li><button data-fiche="${i}" class="${c.ok?'fait':''}"><b>${i+1}</b><span>${c.ok?'✓ ':''}${esc(c.ok||S.niv===0?E[c.id].fr:resume(E[c.id].d))}</span>${noteP(c)}</button></li>`).join('')}</ol>`;
+const resume=t=>{t=t.split(/[.]/)[0];return t.length>70?t.slice(0,68).replace(/[ ,]+\S*$/,'')+'…':t};
+function feuille(h){$('#contenu').innerHTML=h;const d=$('#feuille');if(!d.open)d.showModal();d.scrollTop=0}
+const ouvrirCarnet=()=>feuille(`<h2>Votre carnet</h2>${index()}`);
+function ouvrirFiche(i){feuille(`<button class="nu" data-a="carnet">← Toutes les pages</button>${fiche(S.carnet[i],i)}<div class="rang" style="margin-top:12px"><button data-fiche="${(i+9)%10}">← Page ${(i+9)%10+1}</button><button data-fiche="${(i+1)%10}">Page ${(i+1)%10+1} →</button></div>`)}
+const regles=()=>feuille(`<h2>Comment on joue</h2><p>Votre carnet décrit dix oiseaux. Trouvez-les et photographiez-les en dix expéditions au plus.</p><p><b>1. Préparer.</b> Lisez le carnet, choisissez une saison, touchez la carte, puis un seul milieu. Écartez deux doigts sur la carte pour l’agrandir : les points de couleur sont des lieux précis. Si aucun de vos oiseaux n’y vit à cette saison, l’expédition est gâchée.</p><p><b>2. Repérer.</b> Pour chaque oiseau présent, quatre indices : nids, cris, silhouettes, scènes, plumes, œufs ou traces. Un seul vient d’un oiseau de votre carnet. Vos notes sur le sujet s’affichent en bas de l’écran. La punaise garde une note dans l’onglet « Épinglées », et le numéro ouvre la page entière.</p><p><b>3. Photographier.</b> Parmi quatre oiseaux, choisissez la photo et la page du carnet qui vont ensemble.</p><p><b>En cas d’erreur</b>, l’oiseau s’échappe, mais vous pourrez le retrouver lors d’une autre expédition.</p><p><b>Score.</b> Chaque oiseau rapporte 10 points par étoile. Les étoiles comptent sa rareté dans l’espace et l’année, ses sosies et les notes illisibles. Carnet complet : 10 % de plus par expédition économisée.</p><p>Un oiseau compte comme présent s’il séjourne au moins un mois entier de la saison et s’il est régulièrement observé dans le département. Le jeu simplifie : il raisonne par département et par milieu, pas au kilomètre près.</p><p>Dans la nature, on n’approche pas d’un nid et on ne touche pas aux œufs.</p>`);
+function sources(){
+  const n=Object.keys(CRED).length;
+  feuille(`<h2>Sources et crédits</h2><p>Les textes des fiches sont rédigés pour le jeu d’après les fiches d’<a href="https://www.oiseaux.net" target="_blank" rel="noopener">Oiseaux.net</a>, les cahiers d’habitats de l’INPN (Muséum national d’Histoire naturelle) des plans d’action publics et des livrets naturalistes sur les traces et les pelotes. Les plumes sont décrites d’après la photo créditée. Les œufs photographiés viennent presque tous de la collection du Muséum de Toulouse.</p><p>Tailles des œufs : valeurs typiques publiées par le British Trust for Ornithology (<a href="https://www.bto.org/understanding-birds/birdfacts" target="_blank" rel="noopener">BTO BirdFacts</a>). Le trait de 1 cm affiché sur les photos reprend l’échelle gravée par le Muséum. Il est posé au niveau du support : l’œuf, plus proche de l’objectif, paraît un peu trop grand, jusqu’à 20 % pour les plus gros. Il sert à comparer des ordres de grandeur. Trois espèces sans valeur publiée par le BTO ont été mesurées sur la photo, et la fiche le signale.</p><p>Récits de voyage : textes écrits pour le jeu. Les cours d’eau des préfectures ont été contrôlés avec Wikidata.</p><p> Chaque fiche donne ses liens.</p><p>Statuts : <a href="https://uicn.fr/wp-content/uploads/2016/09/Tableau-Liste-rouge-Oiseaux-de-France-métropolitaine.pdf" target="_blank" rel="noopener">liste rouge UICN des oiseaux de France métropolitaine, 2016</a>, catégorie des nicheurs.</p><p>Carte : IGN Admin Express (Licence ouverte) via <a href="https://github.com/gregoiredavid/france-geojson" target="_blank" rel="noopener">france-geojson</a>. Fleuves : Natural Earth, domaine public. Parcs, forêts et lacs : coordonnées Wikidata, CC0.</p><p>Présence : saisons et milieux viennent des fiches. Les départements sont corrigés par les totaux d’observations de <a href="https://www.gbif.org" target="_blank" rel="noopener">GBIF</a> (interrogé le 1er janvier 2027, 39 millions d’observations d’oiseaux en France de 2014 à 2025, sous licence CC0 ou CC BY), rapportés au nombre total d’observations du département et de la saison. Principaux jeux : <a href="https://doi.org/10.15468/aomfnb" target="_blank" rel="noopener">eBird</a>, <a href="https://doi.org/10.15468/db5mw8" target="_blank" rel="noopener">Oiseaux des Jardins</a>, <a href="https://doi.org/10.15468/2pbhz4" target="_blank" rel="noopener">Faune Occitanie</a>, <a href="https://doi.org/10.15468/mag1qr" target="_blank" rel="noopener">Sigogne</a>, <a href="https://doi.org/10.15468/ocucid" target="_blank" rel="noopener">STOC-EPS</a>, <a href="https://doi.org/10.15468/sp9mjx" target="_blank" rel="noopener">Faune-France</a>. Le milieu ne figure pas dans ces totaux.</p><h3>${n} photos et sons, tous sous licence libre</h3><p>Fichiers de Wikimedia Commons, recadrés ou raccourcis. Les silhouettes sont tirées des photos indiquées. Chaque fichier garde sa licence d’origine.</p>${['photo','son','nid','oeuf','plume','vol','trace'].map(k=>{const l=SP.filter(s=>CRED[s.id+'/'+k]);return l.length?`<details><summary style="min-height:44px;padding:10px 0">${{photo:'Photos',son:'Cris et chants',nid:'Nids',oeuf:'Œufs',plume:'Plumes',vol:'Silhouettes en vol',trace:'Traces'}[k]} (${l.length})</summary><ul class="sources">${l.map(s=>`<li>${esc(s.fr)} : ${credit(s.id,k)}</li>`).join('')}</ul></details>`:''}).join('')}`);
+}
+const guide=()=>feuille(`<h2>Les ${SP.length} oiseaux du jeu</h2><p>Attention, ce guide donne les réponses.</p><ol class="liste">${SP.map(s=>`<li><button data-guide="${s.id}"><b>${'★'.repeat(s.rare)}</b><span>${esc(s.fr)}</span><span class="pts">${{1:'courant',2:'assez courant',3:'localisé',4:'rare'}[s.rare]}</span></button></li>`).join('')}</ol>`);
+
+/* ---------- carte : zoom et étiquettes ---------- */
+const departs=()=>{const l=sorties(carte.x,carte.y,carte.dep);return carte.lieu?[...l.filter(o=>o.nom===carte.lieu),...l.filter(o=>o.nom!==carte.lieu)]:l};
+const PROP=G.H/G.W,vb=()=>`${carte.v[0].toFixed(1)} ${carte.v[1].toFixed(1)} ${carte.v[2].toFixed(1)} ${(carte.v[2]*PROP).toFixed(1)}`;
+const pos=l=>[(l.x-G.X0)*G.K*G.S,(G.Y1-l.y)*G.S];
+const GRANDES='Paris Lyon Marseille Toulouse Bordeaux Nantes Lille Strasbourg Rennes Nice Dijon Limoges Clermont-Ferrand Montpellier Tours Ajaccio Brest Caen Reims Grenoble'.split(' ');
+const PTS=LX.map(l=>({l,p:pos(l),r:l.type==='ville'?(GRANDES.indexOf(l.nom)+1||40):l.type==='parc'?60:50})).sort((a,b)=>a.r-b.r);
+const TEINTEB={V:'#1d2b2e',C:'#6d6a14',R:'#1b6d86',F:'#1f5a3a',E:'#1b6d86',L:'#0f5f8a',S:'#a8456a',K:'#4b4f8f',M:'#6a5140',G:'#9a5a1e'};
+function etiquettes(){
+  const g=$('#etiq'),sv=$('#carte');if(!g)return;
+  const [x,y,w]=carte.v,u=w/(sv.clientWidth||360),z=G.W/w,pris=[],out=[];
+  for(const {l,p:[a,b],r} of PTS){
+    if(a<x||a>x+w||b<y||b>y+w*PROP)continue;
+    const ville=l.type==='ville';if(ville?(z<1.6&&r>20):z<1.9)continue;
+    const nom=z>=(ville?1:2.6),f=(ville&&r<=20?13:12.5)*u,long=l.nom.length*f*.5;
+    let X,bo,libre=false;
+    for(X of [a+8*u,a-8*u-long]){bo=[X-2*u,b-f*.7,X+long+2*u,b+f*.55];libre=bo[0]>x&&bo[2]<x+w&&!pris.some(q=>bo[0]<q[2]&&bo[2]>q[0]&&bo[1]<q[3]&&bo[3]>q[1]);if(libre)break}
+    if(ville&&!libre)continue;
+    const choisi=l.nom===carte.lieu;
+    out.push(ville?`<circle cx="${a.toFixed(1)}" cy="${b.toFixed(1)}" r="${3*u}" fill="#1d2b2e" stroke="#fff" stroke-width="${u}"/>`:`<circle cx="${a.toFixed(1)}" cy="${b.toFixed(1)}" r="${(choisi?8:5.5)*u}" fill="${TEINTEB[l.b]}" stroke="#fff" stroke-width="${1.6*u}"/>`);
+    pris.push([a-5*u,b-5*u,a+5*u,b+5*u]);if(nom&&libre){pris.push(bo);out.push(`<text x="${X.toFixed(1)}" y="${(b+f*.33).toFixed(1)}" font-size="${f.toFixed(2)}" stroke-width="${(3*u).toFixed(2)}"${ville?'':` fill="${TEINTEB[l.b]}"`}>${esc(l.nom)}</text>`)}
+  }
+  if(carte.x!=null){const [a,b]=pos(carte);out.push(`<g transform="translate(${a} ${b}) scale(${.42*u})"><path d="M0 0C-8-22-26-34-26-56A26 26 0 0 1 26-56C26-34 8-22 0 0Z" fill="#b93a16" stroke="#fff" stroke-width="5"/><circle cy="-56" r="9" fill="#fff"/></g>`)}
+  g.innerHTML=out.join('');
+}
+let prevu=0;
+function cadrer(x,y,w){
+  w=Math.min(G.W,Math.max(G.W/9,w));const h=w*PROP;
+  carte.v=[Math.min(G.W-w,Math.max(0,x)),Math.min(G.H-h,Math.max(0,y)),w];
+  const sv=$('#carte');if(!sv)return;sv.setAttribute('viewBox',vb());sv.classList.toggle('zoome',w<G.W-1);
+  cancelAnimationFrame(prevu);prevu=requestAnimationFrame(etiquettes);
+}
+// fx, fy : point de la carte (0 à 1) qui doit rester en place
+function zoomer(k,fx=.5,fy=.5){
+  if(!k)return cadrer(0,0,G.W);
+  const [x,y,w]=carte.v,n=Math.min(G.W,Math.max(G.W/9,w/k));cadrer(x+(w-n)*fx,y+(w-n)*PROP*fy,n);
+}
+let glisse=false;
+function brancherCarte(){
+  const sv=$('#carte');if(!sv)return;etiquettes();
+  let d=null;const rel=t=>{const r=sv.getBoundingClientRect();return[(t.clientX-r.left)/r.width,(t.clientY-r.top)/r.height]};
+  const prise=T=>{const a=rel(T[0]),b=T[1]?rel(T[1]):a;d={n:T.length,m:[(a[0]+b[0])/2,(a[1]+b[1])/2],e:Math.hypot(a[0]-b[0],a[1]-b[1]),v:[...carte.v]}};
+  const bouge=(T)=>{
+    const a=rel(T[0]),b=T[1]?rel(T[1]):a,m=[(a[0]+b[0])/2,(a[1]+b[1])/2],e=Math.hypot(a[0]-b[0],a[1]-b[1]),[x,y,w]=d.v;
+    if(!d.parti&&d.n===1&&Math.hypot(m[0]-d.m[0],m[1]-d.m[1])*sv.clientWidth<7)return;d.parti=true;glisse=true;
+    const n=d.n>1&&d.e?Math.min(G.W,Math.max(G.W/9,w*d.e/e)):w;
+    cadrer(x+d.m[0]*w-m[0]*n,y+(d.m[1]*w-m[1]*n)*PROP,n);
+  };
+  sv.addEventListener('touchstart',e=>{const T=[...e.touches].slice(0,2);if(T.length>1)e.preventDefault();if(T.length===1)glisse=false;prise(T)},{passive:false});
+  sv.addEventListener('touchmove',e=>{const T=[...e.touches].slice(0,2);if(!d||T.length!==d.n)prise(T);if(T.length>1||carte.v[2]<G.W-1){if(e.cancelable)e.preventDefault();bouge(T)}},{passive:false});
+  sv.addEventListener('touchend',e=>{const T=[...e.touches].slice(0,2);if(T.length)prise(T);else{if(glisse&&e.cancelable)e.preventDefault();d=null;setTimeout(()=>glisse=false,60)}},{passive:false});
+  sv.addEventListener('pointerdown',e=>{if(e.pointerType==='touch')return;glisse=false;if(carte.v[2]>=G.W-1)return;prise([e]);const mv=q=>bouge([q]),up=()=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up);d=null;setTimeout(()=>glisse=false,60)};addEventListener('pointermove',mv);addEventListener('pointerup',up)});
+  sv.addEventListener('wheel',e=>{if(!e.ctrlKey&&!e.metaKey)return;e.preventDefault();zoomer(Math.exp(-e.deltaY*.01),...rel(e))},{passive:false});
+  // Safari : empêche l'agrandissement de la page
+  sv.addEventListener('gesturestart',e=>e.preventDefault());
+}
+addEventListener('resize',()=>{etiquettes();place()});
+
+const V={
+accueil(){return `<section class="affiche">${affiche}<div><h1>Piapia Finder</h1><p>Dix oiseaux, dix expéditions, un carnet.</p></div></section><div class="page">${S&&!S.fin?`<p><button class="fort" data-a="reprendre">Reprendre la partie (${S.carnet.filter(c=>c.ok).length} trouvés, ${10-S.exp.length} départs restants)</button></p>`:''}<h2>${S&&!S.fin?'Ou commencer un nouveau carnet':'Choisissez votre carnet'}</h2><div class="niveaux">${NIV.map((n,i)=>`<button data-niv="${i}"><b>${n.n}</b>${n.t}</button>`).join('')}</div><div class="rang"><button class="nu" data-a="regles">Comment on joue</button><button class="nu" data-a="guide">Guide des oiseaux</button><button class="nu" data-a="sources">Sources et crédits</button>${window.LIENS||''}</div></div>`},
+camp(){const t=S.carnet.filter(c=>c.ok).length;return `<div class="page entre"><div class="barre"><button class="nu" data-a="accueil">← Accueil</button><span>${NIV[S.niv].n}</span></div><h2>Votre carnet</h2><p>${t} ${t>1?'oiseaux trouvés':'oiseau trouvé'} sur 10. Il vous reste ${10-S.exp.length} expédition${10-S.exp.length>1?'s':''}. Touchez une page pour lire vos notes.</p>${index()}${S.exp.length?`<h3>Journal</h3>${journal()}`:''}<p><button class="nu" data-a="finir">Terminer la partie maintenant</button></p></div><div class="bas"><div><button class="fort" data-a="carte">Préparer une expédition</button></div></div>`},
+carte(){
+  const t=TEINTE[carte.s],pt=carte.x!=null?[(carte.x-G.X0)*G.K*G.S,(G.Y1-carte.y)*G.S]:null;
+  const l=pt?departs():[];
+  return `<div class="page"><div class="barre"><button class="nu" data-a="camp">← Carnet</button><span>Expédition ${S.exp.length+1} sur 10</span></div><h2>Où et quand partir ?</h2><div class="saisons">${Object.entries(SAISONS).map(([k,[n,m]])=>`<button data-saison="${k}" aria-pressed="${k===carte.s}">${n}<small>${m}</small></button>`).join('')}</div><div class="cadre"><svg id="carte" class="${carte.v[2]<G.W?'zoome':''}" viewBox="${vb()}" role="img" aria-label="Carte de France. Touchez un point pour choisir un lieu. Écartez deux doigts pour agrandir.">${Object.entries(G.dep).map(([c,[n,d]])=>`<path class="d" data-c="${c}" d="${d}" fill="${c===carte.dep?'#ffd27a':carte.s==='H'?'#eef3f4':t[2]}"/>`).join('')}<path class="riv" d="${G.riv}"/><g id="etiq" pointer-events="none"></g></svg><div class="zoom"><button data-zoom="1.8" aria-label="Agrandir la carte">+</button><button data-zoom=".55" aria-label="Réduire la carte">−</button><button data-zoom="0" aria-label="Voir toute la France" class="tout">${'<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg>'}</button></div></div><div id="sorties">${pt?`<h3 style="margin-top:16px">${esc(G.dep[carte.dep][0])} (${carte.dep})</h3><p>Choisissez un seul milieu. Le départ est définitif.</p><div class="sorties">${l.map((o,i)=>`<button data-sortie="${i}" class="${o.nom===carte.lieu?'choisi':''}">${decor(o.b,carte.s,'',260,260)}<span><b>${esc(o.nom)}</b><small>${MILIEUX[o.b]}${o.km?`, à ${o.km} km`:''}</small></span></button>`).join('')}</div>`:'<p>Touchez la carte pour choisir votre point de départ. Écartez deux doigts pour l’agrandir et voir les noms des lieux.</p>'}</div></div><div class="bas"><div><button data-a="ouvrir">Relire le carnet</button></div></div>`},
+exp(){
+  const c=S.cur,e=S.exp.at(-1),id=c.file[c.k],n=c.file.length,rec=`<div class="recit entre">${c.txt.map(t=>`<p>${esc(t)}</p>`).join('')}</div>`;
+  const tete=`${decor(e.b,e.s,'intro rate retour'.includes(c.etape)?'decor':'decor bande')}<div class="page"><div class="barre"><span>${esc(e.lieu)}, ${SAISONS[e.s][0].toLowerCase()}</span>${'intro rate retour'.includes(c.etape)?'':`<span class="court">Oiseau ${c.k+1} sur ${n}</span>`}</div>`;
+  const bas=(h,lire=true)=>`</div><div class="bas">${lire===2?notes():''}<div>${lire?'<button data-a="ouvrir">Carnet</button>':''}${h}</div></div>`;
+  if(c.etape==='intro')return tete+rec+bas('<button class="fort" data-a="indice">Ouvrir l’œil</button>');
+  if(c.etape==='rate')return tete+rec+bas('<button class="fort" data-a="rentrer">Rentrer</button>');
+  if(c.etape==='retour')return tete+rec+`<ul class="journal">${e.res.map(r=>`<li>${r.ok?'✓ '+esc(E[r.id].fr)+' photographié':'Un oiseau s’est échappé'}</li>`).join('')}</ul>`+bas(`<button class="fort" data-a="rentrer">${S.carnet.every(x=>x.ok)||S.exp.length>=10?'Faire le bilan':'Rentrer au camp'}</button>`,false);
+  if(c.etape==='indice')return tete+rec+`<h3>${R.question[c.type]}</h3>${choix(c.type,c.choix,c.sel)}`+bas(`<button class="fort" data-a="valider" ${c.sel?'':'disabled'}>Suivre cette piste</button>`,2);
+  if(c.etape==='rindice'){
+    const s=E[c.sel],k=c.type==='cri'?'son':c.type,cr=credit(c.sel,k);
+    return tete+`<div class="verdict ${c.juste?'oui':''}"><h3>${c.juste?'C’est un oiseau de votre carnet':'Mauvaise piste'}</h3>${c.juste?'':`<p>${NOMTYPE[c.type]} ${duNom(s)}, qui n’est pas dans votre carnet.</p><p>${esc(s[RUBTYPE[c.type]]||'')}</p>`}${cr?`<p class="credit">${c.type==='cri'?'Enregistrement':'Image'} : ${c.juste?'auteur affiché une fois l’oiseau trouvé':cr}</p>`:''}</div>${c.juste?'':vignette(c.type,c.sel)}`+rec+bas(c.juste?'<button class="fort" data-a="photo">Lever l’appareil</button>':`<button class="fort" data-a="suivant">${c.k+1<n?'Oiseau suivant':'Finir la journée'}</button>`);
+  }
+  if(c.etape==='photo')return tete+rec+`<h3>1. Lequel photographiez-vous ?</h3>${choix('photo',c.choix,c.sel)}<h3>2. À quelle page du carnet correspond-il ?</h3><div class="num">${S.carnet.map((x,i)=>`<button data-page="${i}" ${x.ok?'disabled':''} class="${c.pg===i?'choisi':''}" aria-pressed="${c.pg===i}" aria-label="page ${i+1}">${i+1}</button>`).join('')}</div>`+bas(`<button class="fort" data-a="valider" ${c.sel&&c.pg!=null?'':'disabled'}>Déclencher</button>`,2);
+  if(c.etape==='rphoto'){
+    const s=E[c.sel],bon=c.sel===id;
+    return tete+`<div class="verdict ${c.juste?'oui':''}"><h3>${c.juste?esc(s.fr)+', +'+points(S.carnet[page(id)])+' points':'L’oiseau s’est échappé'}</h3><p>${c.juste?esc(s.d)+(s.fx?'</p><p><b>À ne pas confondre.</b> '+esc(s.fx):''):bon?'La photo était la bonne, mais pas la page du carnet.':`Cette photo montre ${leNom(s)}, qui n’est pas dans votre carnet. ${esc(s.d)}`}</p></div>${c.juste||!bon?`<div class="planche photo"><figure><img src="${MED[c.sel].photo}" alt="${esc(s.fr)}"><figcaption>${esc(s.fr)}, <i>${esc(s.la)}</i></figcaption></figure></div><p class="credit">Photo : ${credit(c.sel,'photo')}${c.juste&&credit(id,c.type==='cri'?'son':c.type)?`. ${c.type==='cri'?'Son':'Indice'} : ${credit(id,c.type==='cri'?'son':c.type)}`:''}</p>`:''}`+rec+bas(`<button class="fort" data-a="suivant">${c.k+1<n?'Oiseau suivant':'Finir la journée'}</button>`);
+  }
+},
+bilan(){const s=score(),t=S.carnet.filter(c=>c.ok).length;return `${decor('R',S.exp.at(-1)?.s||'P')}<div class="page entre"><h2>${t===10?'Carnet complet':'Fin de la partie'}</h2><p class="bilan">${s.t} <span style="font-size:.35em">points</span></p><p>${t} oiseau${t>1?'x':''} sur 10 en ${S.exp.length} expédition${S.exp.length>1?'s':''}, carnet ${NIV[S.niv].n.toLowerCase()}.${s.eco?` ${s.b} points d’oiseaux, plus ${s.eco*10} % pour ${s.eco} expédition${s.eco>1?'s':''} économisée${s.eco>1?'s':''}.`:''}</p><p class="recit">${R.finale[t===10?'complet':t>=5?'bon':'faible']}</p><h3>Les oiseaux de ce carnet</h3><ol class="liste">${S.carnet.map((c,i)=>`<li><button data-guide="${c.id}" class="${c.ok?'fait':''}"><b>${i+1}</b><span>${c.ok?'✓ ':''}${esc(E[c.id].fr)}</span>${noteP(c)}</button></li>`).join('')}</ol><h3>Journal</h3>${journal()}</div><div class="bas"><div><button class="fort" data-a="accueil">Nouveau carnet</button></div></div>`}
+};
+const F=new Set('mesange_charbonniere mesange_bleue corneille grive_musicienne sittelle huppe hirondelle_rustique hirondelle_fenetre tourterelle buse effraie hulotte cheveche aigrette cigogne grue foulque gallinule mouette_rieuse sterne alouette bergeronnette pie mesange_huppee mesange_longue_queue fauvette_tete_noire perruche bergeronnette_ruisseaux hirondelle_rivage grande_aigrette spatule echasse avocette outarde perdrix_rouge pie_grieche gorgebleue'.split(' '));
+const duNom=s=>F.has(s.id)?'de la '+esc(s.fr):/^[AEIOUÉH]/.test(s.fr)&&!['heron','moyen_duc'].includes(s.id)?'de l’'+esc(s.fr):'du '+esc(s.fr);
+const leNom=s=>(F.has(s.id)?'une ':'un ')+esc(s.fr);
+const regle=id=>E[id].ech?`<span class="regle" style="width:${E[id].ech*100}%"><i>1 cm</i></span>`:'';
+const vignette=(t,id)=>t==='comportement'||t==='cri'?'':`<div class="grille"><div class="carte ${t==='vol'?'ombre':t==='photo'?'':'entier'}"><img src="${MED[id][t]}" alt="">${t==='oeuf'?regle(id):''}</div></div>`;
+function choix(t,l,sel){
+  const L='ABCD';
+  if(t==='cri')return `<div class="grille texte">${l.map((o,i)=>`<div class="son ${sel===o?'choisi':''}"><button class="ecoute" data-son="${o}" aria-label="Écouter la voix ${L[i]}"><svg viewBox="0 0 24 24"><path d="M6 3l15 9-15 9Z" fill="#fff"/></svg></button><div class="onde"><i></i></div><button data-choix="${o}" aria-pressed="${sel===o}">Voix ${L[i]}</button></div>`).join('')}</div>`;
+  if(t==='comportement')return `<div class="grille texte">${l.map((o,i)=>`<button class="carte mot ${sel===o?'choisi':''}" data-choix="${o}" aria-pressed="${sel===o}"><span class="l">${L[i]}</span>${esc(scene(o,S.exp.at(-1).s)||scene(o))}</button>`).join('')}</div>`;
+  return `<div class="grille">${l.map((o,i)=>`<button class="carte ${t==='vol'?'ombre':t==='photo'||t==='nid'||t==='trace'?'':t==='oeuf'?'entier noir':'entier'} ${sel===o?'choisi':''}" data-choix="${o}" aria-pressed="${sel===o}" aria-label="Choix ${L[i]}"><img src="${MED[o][t]}" alt="" loading="eager">${t==='oeuf'?regle(o):''}<span class="l">${L[i]}</span></button>`).join('')}</div>`;
+}
+const journal=()=>`<ol class="journal">${S.exp.map((e,i)=>`<li><b>${i+1}. ${esc(e.lieu)}</b>, ${SAISONS[e.s][0].toLowerCase()}. ${e.n?`${e.res.filter(r=>r.ok).length} trouvé${e.res.filter(r=>r.ok).length>1?'s':''} sur ${e.n} présent${e.n>1?'s':''}.`:'Expédition gâchée.'}</li>`).join('')}</ol>`;
+
+function rendre(haut){arret();$('#jeu').innerHTML=V[vue]();brancherCarte();place();if(haut)scrollTo(0,0)}
+// même écran : on garde la position de la page et des notes
+function rafraichir(){const y=scrollY,a=$('.nliste')?.scrollTop||0,b=$('.onglets')?.scrollLeft||0;rendre();if($('.nliste')){$('.nliste').scrollTop=a;$('.onglets').scrollLeft=b}scrollTo(0,y)}
+/* ---------- sons ---------- */
+let son=null;
+function arret(){if(son){son.pause();son=null}document.querySelectorAll('.onde i').forEach(i=>i.style.width=0)}
+function jouer(b){
+  const id=b.dataset.son,meme=son&&son.dataset.id===id&&!son.paused;arret();if(meme)return;
+  son=new Audio(MED[id].son);son.dataset.id=id;const i=b.parentNode.querySelector('i'),moi=son;
+  son.ontimeupdate=()=>{if(moi.duration)i.style.width=100*moi.currentTime/moi.duration+'%'};
+  son.play().catch(()=>{i.parentNode.textContent='Son indisponible ici'});
+}
+/* ---------- actions ---------- */
+const A={reprendre(){vue=S.cur?'exp':S.fin?'bilan':'camp';rendre(true)},regles,guide,sources,accueil(){vue='accueil';rendre(true)},camp(){vue='camp';rendre(true)},carte(){vue='carte';rendre(true)},ouvrir:ouvrirCarnet,carnet:ouvrirCarnet,indice:lancerIndice,valider,photo:lancerPhoto,suivant,rentrer,finir(){feuille('<h2>Terminer maintenant ?</h2><p>Le score sera calculé avec les oiseaux déjà trouvés.</p><div class="rang"><button class="fort" data-a="finirOui">Terminer</button><button data-a="fermer">Continuer à jouer</button></div>')},finirOui(){$('#feuille').close();S.fin=true;vue='bilan';garder();rendre(true)},fermer(){$('#feuille').close()}};
+const voirSorties=()=>$('#sorties').scrollIntoView({behavior:'smooth',block:'nearest'});
+document.addEventListener('click',ev=>{
+  const sv=ev.target.closest('#carte');
+  if(sv){
+    if(glisse){glisse=false;return}
+    const r=sv.getBoundingClientRect(),[vx,vy,vw]=carte.v,u=vw/r.width;let px=vx+(ev.clientX-r.left)*u,py=vy+(ev.clientY-r.top)*u,d=ev.target.dataset.c;carte.lieu=null;
+    const q=G.W/vw>=1.9&&PTS.filter(o=>o.l.type!=='ville').map(o=>[Math.hypot(o.p[0]-px,o.p[1]-py)/u,o]).sort((a,b)=>a[0]-b[0])[0];
+    if(q&&q[0]<20){const l=q[1].l;carte.lieu=l.nom;carte.dep=l.dep;carte.x=l.x;carte.y=l.y;rafraichir();voirSorties();return}
+    if(!d){let m=45;for(const el of sv.querySelectorAll('path.d')){const b=el.getBBox(),q=Math.hypot(Math.max(b.x-px,0,px-b.x-b.width),Math.max(b.y-py,0,py-b.y-b.height));if(q<m){m=q;d=el.dataset.c}}}
+    if(d){carte.dep=d;carte.x=px/(G.K*G.S)+G.X0;carte.y=G.Y1-py/G.S;rafraichir();voirSorties()}return}
+  const b=ev.target.closest('button');if(!b)return;const D=b.dataset;
+  if(b.id==='fermer')$('#feuille').close();
+  else if(D.a)A[D.a]();
+  else if(D.niv){S={niv:+D.niv,carnet:tirage(+D.niv),exp:[],cur:null,fin:false};vue='camp';carte={s:'P',x:null,y:null,dep:null,v:[0,0,1000]};garder();rendre(true)}
+  else if(D.fiche)ouvrirFiche(+D.fiche);
+  else if(D.guide)feuille((vue==='bilan'?'':'<button class="nu" data-a="guide">← Tous les oiseaux</button>')+fiche({id:D.guide,cache:[],ok:true},0,true));
+  else if(D.saison){carte.s=D.saison;rafraichir()}
+  else if(D.zoom!==undefined)zoomer(+D.zoom);
+  else if(D.notes){const N=nt();if(D.notes==='o')N.o=!N.o;else N.r=D.notes;garder();majNotes(1)}
+  else if(D.ep){const [i,k]=D.ep.split('.'),c=S.carnet[i],l=c.ep||[];c.ep=l.includes(k)?l.filter(x=>x!==k):[...l,k];garder();if(b.closest('#contenu'))b.outerHTML=epingle(c,+i,k);majNotes()}
+  else if(D.sortie)partir(departs()[+D.sortie]);
+  else if(D.son)jouer(b);
+  else if(D.choix){S.cur.sel=D.choix;const k=son;if(S.cur.type==='cri'&&S.cur.etape==='indice'){document.querySelectorAll('[data-choix]').forEach(x=>{const o=x===b;x.setAttribute('aria-pressed',o);x.closest('.son').classList.toggle('choisi',o)});$('[data-a=valider]').disabled=false;garder()}else{garder();rafraichir()}}
+  else if(D.page){S.cur.pg=+D.page;garder();const hors=!b.closest('#notes');rafraichir();const l=$('.nliste'),q=$('.nliste .pris');if(hors&&q)l.scrollTop=q.offsetTop-l.offsetTop-4}
+});
+$('#feuille').addEventListener('click',e=>{if(e.target.id==='feuille')e.target.close()});
+function demarrer(h){
+  try{S=h?.S??JSON.parse(localStorage.getItem(CLE))}catch(e){}
+  if(S&&(!S.carnet||S.carnet.some(c=>!E[c.id])))S=null;
+  if(h?.vue&&(S||h.vue==='accueil')){vue=h.vue;if(h.carte)carte={v:[0,0,1000],...h.carte}}
+  if(vue==='exp'&&!S?.cur)vue='accueil';rendre();
+}
+demarrer();
+window.PIAPIA={recit,RV,scene,SP,present,TOUS,tirage,types,couverture,get S(){return S},LX};
+}
