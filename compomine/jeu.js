@@ -113,8 +113,8 @@ function proposer(p) {
   if (m.phase !== 2 || m.fini || k in m.rep || bloque(k, p) || dejaDit(m.rates, k, p) || dejaDit(m.res, k, p)) return;
   if (!produit(k, p)) { m.e2++; m.rates.push([k, p]); if (m.rates.filter(r => r[0] === k).length >= AIDES[partie.niveau].indice) indicer(m, k); }
   else if (garde(k, p)) m.res.push([k, p]); // bonne réponse, mais elle rendrait la suite impossible : essai non compté
-  else { m.e2++; m.rep[k] = {p}; (partie.usage[k] = usage(k)).push({p, n:partie.manches.length}); if (suivant(m) === undefined) m.fini = 'gagne'; }
-  garder(); tout();
+  else { m.e2++; m.rep[k] = {p}; (partie.usage[k] = usage(k)).push({p, n:partie.manches.length}); if (suivant(m) === undefined) { m.fini = 'gagne'; choix = null; } }
+  garder(); tout(); if (m.fini) resultats();
 }
 function indicer(m, k) {
   if (m.ind[k]) return false;
@@ -134,7 +134,7 @@ function tout() { $('cherche').placeholder = atlas ? 'Mine ou pays' : 'Nom du pa
 function panneau() {
   document.body.classList.toggle('atlas', !!atlas);
   if (atlas) {
-    $('carotte').innerHTML = ''; $('dessin').innerHTML = ''; $('nom').textContent = 'Carte des mines';
+    $('carotte').innerHTML = ''; $('dessin').innerHTML = ''; $('nom').textContent = 'Carte des mines'; $('bInfo').hidden = $('info').hidden = true;
     const n = atlas.k === null ? mines.length : mines.filter(x => x[4].includes(atlas.k)).length;
     $('meta').innerHTML = `<span>${nf(n)} mines</span>${atlas.k === null ? '' : `<span>${Object.keys(prod[atlas.k]).length} pays producteurs</span>`}`;
     $('puces').innerHTML = `<select id="filtre" aria-label="Minéral affiché"><option value="">Tous les minéraux</option>${ordre.map(k => `<option value="${k}" ${atlas.k === k ? 'selected' : ''}>${MINERAUX[k].n}</option>`).join('')}</select>`;
@@ -146,6 +146,9 @@ function panneau() {
   $('carotte').innerHTML = STRATES.slice(0, MANCHES).map((c, i) => { const x = partie.manches[i];
     return `<i class="${i === n-1 ? 'ici' : ''}" ${x && x.phase === 2 ? `style="background:linear-gradient(90deg,${c} ${points(x)}%,var(--ligne) 0)"` : ''}></i>`; }).join('');
   $('dessin').innerHTML = dessin(o.id); $('nom').textContent = o.n;
+  const cleI = n + o.id; if ($('info').dataset.id !== cleI) { $('info').dataset.id = cleI; infoVue = false; } // replié à chaque nouvel objet
+  $('bInfo').hidden = !o.i; $('bInfo').setAttribute('aria-expanded', infoVue); $('info').hidden = !o.i || !infoVue; $('info').textContent = o.i || '';
+  $('bInfo').onclick = () => { infoVue = !infoVue; panneau(); };
   const es = m.phase === 1 ? m.e1 : m.e2, reste = Math.max(0, offert() - (es - (m.phase === 1 ? m.vus.length : trouves(m))));
   $('meta').innerHTML = `<span>Manche ${n} sur ${MANCHES}</span><span>${es} essai${es > 1 ? 's' : ''}</span>${m.fini || m.intro || !reste ? '' : `<span>${reste} erreur${reste > 1 ? 's' : ''} offerte${reste > 1 ? 's' : ''}</span>`}<span>Score ${nf(total())}</span>`;
   if (m.phase === 1) $('puces').innerHTML = `<strong class="petit">${m.vus.length} sur ${m.but.length} trouvé${m.but.length > 1 ? 's' : ''}</strong>` + m.vus.map(k => puce(k, 'ok')).join('');
@@ -154,6 +157,7 @@ function panneau() {
     $('puces').querySelectorAll('[data-k]').forEach(b => b.onclick = () => { m.actif = +b.dataset.k; choix = null; garder(); tout(); });
   }
 }
+let infoVue = false;
 const ordre = MINERAUX.map((_, k) => k).sort((a, b) => MINERAUX[a].n.localeCompare(MINERAUX[b].n, 'fr'));
 function tableau() {
   const a = document.querySelector('#puces .actif'); if (a) $('puces').scrollLeft = a.offsetLeft - $('puces').offsetLeft - 20;
@@ -177,7 +181,25 @@ const minesDe = (p, k) => mines.map((x, i) => i).filter(i => pj(mines[i][1]) ===
 const bases = (k, p) => BASES.filter(b => prod[k][p][0] & b[0]).map(b => lien(b[2], b[1])).join(', ');
 function preuve(k, p) { // d'où vient l'information « ce pays produit ce minéral »
   const ici = minesDe(p, k).slice(0, 3).map(i => mines[i]);
-  return `<p class="petit">${part1000(k, p) || prod[k][p][0] & 2 ? `Part mondiale 2024 : ${pct(k, p)}. ` : ''}Production selon ${bases(k, p)}. ${ici.length ? `Mines recensées : ${ici.map(x => x[7] ? lien(x[7], x[0]) : `${esc(x[0])} (${lien(ICMM, x[6])})`).join(', ')}. ` : ''}${mode(k)}</p>`;
+  return `<p class="petit">Production selon ${bases(k, p)}. ${ici.length ? `Mines recensées : ${ici.map(x => x[7] ? lien(x[7], x[0]) : `${esc(x[0])} (${lien(ICMM, x[6])})`).join(', ')}. ` : ''}${mode(k)}</p>`;
+}
+// Panneau affiché quand les pays sont trouvés (ou la manche abandonnée).
+function resultats() {
+  const m = manche(), o = objet(), sol = m.fini === 'gagne' ? {} : m.sol || solutions(m), n = partie.manches.length;
+  const ligne = k => { const r = m.rep[k], p = r ? r.p : sol[k], connu = part1000(k, p) || prod[k][p][0] & 2;
+    return `<div class="res"><div>${puce(k, r ? 'ok' : '')}</div><div class="pays"><b>${esc(pays.countries[p])}</b>${connu ? `<strong>${pct(k, p)}</strong>` : ""}</div>
+    ${connu ? `<div class="jauge"><i style="width:${Math.max(.5, part1000(k, p) / 10)}%"></i></div><p class="petit">de la production mondiale en 2024${r ? '' : '. Non trouvé : c’est une solution possible'}.</p>` : `<p class="petit">Nos sources citent ce pays parmi les producteurs, sans donner sa part mondiale.${r ? '' : ' Non trouvé : c’est une solution possible.'}</p>`}${preuve(k, p)}</div>`; };
+  ouvrir(`<div><h2 tabindex="-1" id="titreRes">Manche ${n} ${m.fini === 'gagne' ? 'réussie' : 'abandonnée'}</h2><p class="petit">${points(m)} points sur 100 : ${pts1(m)} sur 50 pour les composants, ${pts2(m)} sur 50 pour les pays.</p></div>
+  <div class="objRes">${dessin(o.id)}<div><h3>${esc(o.n)}</h3><p>${esc(o.t)}</p></div></div>
+  <div>${o.x ? `<p class="petit">Non demandé : ${esc(o.x)}.</p>` : ''}${sourcesObjet(o)}</div>
+  <h3>Les pays choisis</h3><div>${m.but.map(ligne).join('')}</div>
+  <div class="act colle"><button class="fort" id="rSuite">${n < MANCHES ? 'Objet suivant' : 'Voir le score'}</button><button id="rCarte">Carte</button><button id="rMenu">Menu</button></div>`);
+  $('rSuite').onclick = suite; $('rMenu').onclick = accueil; $('rCarte').onclick = () => { fermer(); choix = null; tout(); };
+  $('titreRes').focus({preventScroll:true});
+}
+function suite() {
+  if (partie.manches.length === MANCHES) return bilan();
+  partie.manches.push(nouvelleManche(partie.suite[partie.manches.length])); choix = null; dernier = ''; garder(); fermer(); tout(); recadrer();
 }
 function ouvrirAtlas() {
   const m = partie && manche(), cours = m && !m.fini;
@@ -197,7 +219,7 @@ function ficheAtlas(liste) {
     h = `<h3>${esc(pays.countries[choix])}</h3>${l.length ? `<p>${l.length} minéraux produits : ${l.map(q => `${esc(bas(q))}${part1000(q, choix) >= 1 ? ` (${pct(q, choix)})` : ''}`).join(', ')}.</p><p class="petit">Entre parenthèses, la part mondiale en 2024. Sources : ${BASES.map(b => lien(b[2], b[1])).join(', ')}.</p>` : '<p>Aucune production dans nos sources.</p>'}
     ${t.length ? `<h3>${nf(t.length)} mine${t.length > 1 ? 's' : ''}${k === null ? '' : ' : ' + bas(k)}</h3>${listeMines(t.slice(0, 40))}${t.length > 40 ? '<p class="petit">Les 40 premières. Cherchez les autres par leur nom ou sur la carte.</p>' : ''}` : '<p class="petit">Aucune mine recensée sur la carte.</p>'}`; }
   f.innerHTML = fermerA + h; f.scrollTop = 0;
-  $('bFin').onclick = () => { choix = atlas.suite; atlas = null; tout(); if (!partie) accueil(); };
+  $('bFin').onclick = () => { choix = atlas.suite; atlas = null; tout(); if (!partie) accueil(); else if (manche().fini && choix === null) resultats(); };
   f.querySelectorAll('[data-i]').forEach(b => b.onclick = () => choisir(+b.dataset.i, true)); f.querySelectorAll('[data-p]').forEach(b => b.onclick = () => choisirPays(b.dataset.p, true));
 }
 const listeMines = l => `<div class="liste">${l.map(i => `<button data-i="${i}">${esc(mines[i][0])}<span>${mines[i][4].map(bas).join(', ')}</span></button>`).join('')}</div>`;
@@ -205,24 +227,22 @@ function fiche(liste) {
   if (atlas) return ficheAtlas(liste);
   const f = $('fiche'); if (!partie) { f.innerHTML = ''; return; }
   const m = manche(), o = objet(), k = m.actif, nomK = k === null ? '' : bas(k);
-  const menu = '<button id="bMenu">Menu</button>', carte = `<button id="bCarte">Carte des mines${prixAtlas()}</button>`, compo = `<p>${esc(o.t)}</p>${o.x ? `<p class="petit">Non demandé : ${esc(o.x)}.</p>` : ''}${sourcesObjet(o)}`;
+  const menu = '<button id="bMenu">Menu</button>', carte = `<button id="bCarte">Carte des mines${prixAtlas()}</button>`;
   let h = '', actes = '';
   if (m.phase === 1) {
     h = `<h3>1. De quoi est-il fait ?</h3>${dernier || '<p>Touchez les minéraux qui composent cet objet.</p>'}`;
     actes = `<button id="bInd1">Révéler (+2)</button><button id="bStop">Abandonner</button>${menu}`;
   } else if (m.intro) {
-    h = `<h3>${m.ab1 ? 'Composition révélée' : 'Composition trouvée'} : ${pts1(m)} points sur 50</h3>${compo}`;
+    h = `<h3>${m.ab1 ? 'Composition révélée' : 'Composition trouvée'} : ${pts1(m)} points sur 50</h3><p>Trouvez maintenant un pays producteur pour chaque composant.</p>`;
     actes = `<button class="fort" id="bPhase2">Chercher les pays</button>${menu}`;
   } else if (m.fini && choix === null) {
-    const sol = m.fini === 'gagne' ? {} : m.sol || solutions(m);
-    h = `<h3>${m.fini === 'gagne' ? 'Manche réussie' : 'Manche abandonnée'} : ${points(m)} points</h3><p class="petit">Composants ${pts1(m)} sur 50, pays ${pts2(m)} sur 50.</p>
-    ${m.but.map(q => { const r = m.rep[q], p = r ? r.p : sol[q]; return `<p>${esc(court(q))}${r ? '' : ', solution possible'} : ${esc(pays.countries[p])}</p>${preuve(q, p)}`; }).join('')}`;
-    actes = `<button class="fort" id="bSuite">${partie.manches.length < MANCHES ? 'Objet suivant' : 'Voir le score'}</button>${carte}${menu}`;
+    h = `<h3>${m.fini === 'gagne' ? 'Manche réussie' : 'Manche abandonnée'} : ${points(m)} points</h3>`;
+    actes = `<button class="fort" id="bRetour">Résultats de la manche</button><button id="bSuite">${partie.manches.length < MANCHES ? 'Objet suivant' : 'Voir le score'}</button>${carte}${menu}`;
   } else {
     const p = choix, b = p && bloque(k, p), bon = m.rep[k] && m.rep[k].p === p;
     if (p !== null) {
       h = `<h3>${esc(pays.countries[p])}</h3>`;
-      if (bon) h += `<p class="verdict ok">Oui, ce pays produit : ${nomK}.</p>${preuve(k, p)}`;
+      if (bon) h += `<p class="verdict ok">Oui, ce pays produit : ${nomK}.</p>`;
       else if (k in m.rep) h += '<p>Ce composant a déjà son pays.</p>';
       else if (b) h += `<p class="verdict ko">Pays déjà utilisé à la manche ${b.n} pour : ${bas(b.k)}. Choisissez-en un autre.</p>`;
       else if (dejaDit(m.rates, k, p)) h += `<p class="verdict ko">Pas de production recensée ici : ${nomK}.</p>${minesDe(p, k).length ? '<p class="petit">Des mines y sont signalées, mais aucune production récente dans nos deux bases.</p>' : ''}`;
@@ -232,7 +252,7 @@ function fiche(liste) {
     if (m.ind[k] && !(k in m.rep)) h += `<p class="petit">Indice : ${esc(m.ind[k])}.</p>`;
     const l = usages(k).filter(u => !(m.rep[k] && m.rep[k].p === u.p));
     if (l.length && !m.fini && !(k in m.rep) && p === null) h += `<p class="petit">${unique() ? 'Pays déjà utilisés' : 'Pays déjà pris pour ce minéral'} : ${l.map(u => esc(pays.countries[u.p])).join(', ')}.</p>`;
-    if (m.fini) actes = `<button class="fort" id="bRetour">Bilan de la manche</button>${menu}`;
+    if (m.fini) actes = `<button class="fort" id="bRetour">Résultats de la manche</button>${menu}`;
     else if (k in m.rep) actes = `<button class="fort" id="bApres">Chercher : ${bas(suivant(m))}</button>${menu}`;
     else actes = `${m.ind[k] ? '' : '<button id="bIndice">Indice (+1)</button>'}${carte}<button id="bStop">Abandonner</button>${menu}`;
   }
@@ -242,12 +262,9 @@ function fiche(liste) {
   sur('bPhase2', () => { m.intro = false; garder(); tout(); recadrer(); });
   sur('bApres', () => { m.actif = suivant(m); choix = null; garder(); tout(); });
   sur('bStop', () => { const b = $('bStop'); if (!b.dataset.ok) { b.dataset.ok = 1; b.textContent = 'Confirmer l’abandon'; return; }
-    if (m.phase === 1) { m.ab1 = true; phase2(m); } else { m.sol = solutions(m); m.fini = 'abandon'; choix = null; } garder(); tout(); });
-  sur('bRetour', () => { choix = null; fiche(); dessiner(); });
-  sur('bSuite', () => {
-    if (partie.manches.length < MANCHES) { partie.manches.push(nouvelleManche(partie.suite[partie.manches.length])); choix = null; dernier = ''; garder(); tout(); recadrer(); }
-    else bilan();
-  });
+    if (m.phase === 1) { m.ab1 = true; phase2(m); } else { m.sol = solutions(m); m.fini = 'abandon'; choix = null; } garder(); tout(); if (m.fini) resultats(); });
+  sur('bRetour', () => { choix = null; tout(); resultats(); });
+  sur('bSuite', suite);
 }
 const ouvrir = h => { $('boite').innerHTML = h; $('voile').hidden = false; $('voile').scrollTop = 0; };
 const fermer = () => { $('voile').hidden = true; };
@@ -268,7 +285,7 @@ function accueil() {
   <p>Les minéraux d’un objet sont ses constituants principaux, sans les combustibles ni le carbone des aciers.</p>
   <p>Fond de carte : Natural Earth, via world-atlas.</p></details>
   <p class="petit">Visites comptées de façon anonyme avec GoatCounter, sans cookie.</p>`);
-  if ($('reprendre')) $('reprendre').onclick = () => { atlas = null; fermer(); tout(); };
+  if ($('reprendre')) $('reprendre').onclick = () => { atlas = null; fermer(); tout(); if (manche().fini) resultats(); };
   $('aCarte').onclick = ouvrirAtlas;
   if (window.installation) installation($('boite'));
   $('boite').querySelectorAll('[data-n]').forEach(b => b.onclick = () => commencer(b.dataset.n));

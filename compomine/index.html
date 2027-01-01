@@ -74,6 +74,16 @@ details{border-top:1px solid var(--ligne);padding-top:10px}summary{cursor:pointe
 #tableau b{font:700 22px/1 var(--titre);padding:8px 2px;border-radius:4px;text-align:center}
 #tableau button:disabled{opacity:1}#tableau .oui{outline:4px solid #2fae62}#tableau .faux{text-decoration:line-through;opacity:.45!important}#tableau .tol{border:2px dashed var(--ink)}
 button.puce{min-height:36px;background:var(--bg);line-height:1.1}button.puce:disabled{opacity:1}.puce.actif{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc)}
+.titre{display:flex;align-items:center;gap:2px}
+#bInfo{flex:none;width:44px;min-height:44px;padding:0;margin:-8px 0;border:0;background:none;display:grid;place-items:center}
+#bInfo span{width:24px;height:24px;border-radius:50%;border:2px solid var(--accb);color:var(--accb);font:italic 700 16px/20px Georgia,serif;text-align:center}
+#bInfo[aria-expanded=true] span{background:var(--acc);border-color:var(--acc);color:#fff}
+#info{margin-top:8px;padding:8px 10px;border-radius:6px;background:light-dark(#e9f1f3,#1d323c);font-size:15px;line-height:1.35}
+.objRes{display:grid;grid-template-columns:72px minmax(0,1fr);gap:12px;align-items:center}.objRes svg{width:72px;height:72px;display:block;background:#cfe0e4;border:4px solid #cfe0e4;border-radius:10px}
+#voile h3{font-size:22px}#titreRes{outline:0}.res{border-top:1px solid var(--ligne);padding:10px 0}
+.pays{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-top:4px;font-size:18px}.pays strong{font:700 24px/1 var(--titre);flex:none}
+.jauge{height:8px;border-radius:4px;background:var(--ligne);margin:6px 0 4px;overflow:hidden}.jauge i{display:block;height:100%;border-radius:4px;background:var(--acc)}
+.colle{position:sticky;bottom:-16px;background:var(--bg);margin:0 -20px -22px;padding:10px 20px calc(16px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--ligne);border-radius:0 0 10px 10px}
 @media(max-width:859px){#puces{flex-wrap:nowrap;overflow-x:auto;padding:3px;margin:4px -3px 0;scrollbar-width:none}#puces>*{flex:none}}
 @media(min-width:860px){#app{grid-template:auto minmax(0,1fr)/360px minmax(0,1fr)}#zone{grid-column:2;grid-row:1/3}#objet{padding:18px}#fiche{max-height:none;padding:18px;border-top:1px solid var(--ligne)}.obj{grid-template-columns:minmax(0,1fr)}.obj svg{width:150px;height:150px;margin:auto}.obj h2{font-size:34px}}
 @media(max-height:620px) and (max-width:859px){.obj svg{width:48px;height:48px}.obj{grid-template-columns:48px minmax(0,1fr)}.obj h2{font-size:22px}}
@@ -85,7 +95,7 @@ select{font:600 16px Barlow,system-ui,sans-serif;min-height:44px;width:100%;padd
 @media(min-width:860px){#objet{padding-top:18px}}
 </style><script src="../common/js/compteur.js" defer></script></head><body>
 <div id="app">
- <section id="objet" aria-live="polite"><div id="carotte" aria-hidden="true"></div><div class="obj"><div id="dessin"></div><div><h2 id="nom">Compomine</h2><div class="meta" id="meta"></div><div class="puces" id="puces"></div></div></div></section>
+ <section id="objet" aria-live="polite"><div id="carotte" aria-hidden="true"></div><div class="obj"><div id="dessin"></div><div><div class="titre"><h2 id="nom">Compomine</h2><button id="bInfo" type="button" aria-label="Qu’est-ce que c’est ?" aria-expanded="false" aria-controls="info" hidden><span>i</span></button></div><div class="meta" id="meta"></div><div class="puces" id="puces"></div></div></div><p id="info" hidden></p></section>
  <div id="zone"><canvas id="carte" aria-label="Carte du monde des mines"></canvas>
   <div id="outils"><input id="cherche" type="search" placeholder="Nom du pays" aria-label="Chercher un pays ou une mine" autocomplete="off"><button id="plus" aria-label="Agrandir la carte">+</button><button id="moins" aria-label="Réduire la carte">−</button></div>
   <div id="tableau" hidden></div>
