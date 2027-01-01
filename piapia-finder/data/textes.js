@@ -99,7 +99,7 @@ window.TEXTES={
 "Mont-de-Marsan": "À Mont-de-Marsan, la Douze et le Midou se rejoignent en plein centre, sous les platanes.",
 "Chaumont": "Le long viaduc de pierre de Chaumont enjambe la vallée de la Suize, à l’entrée de la ville.",
 "Biarritz": "À Biarritz, les vagues frappent les rochers sous les villas. Vous marchez entre le port des pêcheurs et le phare.",
-"Brest": "La rade de Brest s’ouvre sous le cours Dajot. Des oiseaux passent entre les grues et le château.",
+"Brest": "La rade de Brest s’ouvre sous le cours Dajot. Des oiseaux passent entre le port et le château.",
 "Lorient": "À Lorient, les bassins entrent jusque dans la ville. L’air sent la marée.",
 "Le Havre": "Au Havre, les rues droites aux façades de béton mènent à la plage de galets et à l’estuaire.",
 "Dunkerque": "À Dunkerque, les canaux et les bassins du port entourent le beffroi de brique.",
@@ -270,91 +270,91 @@ window.TEXTES={
 "climat": {
 "med": {
 "P": [
-"Le mistral ou la tramontane est tombé dans la nuit. L’air est doux, et le romarin est en fleur.",
-"Le soleil chauffe déjà la pierre. Les cistes s’ouvrent et les chants partent de partout."
+"Le vent est tombé dans la nuit. L’air est doux et le ciel sans un nuage.",
+"Le soleil chauffe déjà. Les chants partent de partout."
 ],
 "E": [
-"Vous partez avant l’aube : dans quelques heures, la chaleur fera taire les oiseaux. Les cigales n’ont pas encore commencé.",
-"Tout est sec et l’air sent la résine. Vous n’avez que les premières heures du jour devant vous."
+"Vous partez avant l’aube : dans quelques heures, la chaleur fera taire les oiseaux.",
+"Il n’a pas plu depuis des semaines. Vous n’avez que les premières heures du jour devant vous."
 ],
 "A": [
-"Un orage a lavé l’air hier soir. La lumière est nette et la végétation reverdit après la sécheresse.",
-"Les vendanges sont finies. L’air est encore doux, et les migrateurs longent la côte vers le sud."
+"Un orage a lavé l’air hier soir. Ce matin, la lumière est nette.",
+"L’air est encore doux. Des migrateurs passent dans le ciel, vers le sud."
 ],
 "H": [
 "Le ciel est bleu, le vent froid et sec. Les oiseaux se tiennent à l’abri, côté soleil.",
-"Il a gelé au petit matin, mais le soleil de midi réchauffe vite les murs et les talus."
+"Il a fait froid cette nuit, mais le soleil réchauffe vite l’air."
 ]
 },
 "mont": {
 "P": [
-"La neige fond sur les versants exposés. L’eau ruisselle partout et les premiers chanteurs sont à leur poste.",
-"Il a gelé cette nuit, et pourtant les primevères sont ouvertes au bord des névés."
+"L’air est encore vif. Les premiers chanteurs sont à leur poste.",
+"Il a gelé cette nuit, et pourtant les jours rallongent et les chants reprennent."
 ],
 "E": [
 "L’air est vif au lever du jour. Il fera chaud à midi, et l’orage menace en fin de journée.",
-"La rosée trempe vos chaussures. Les prés sont en fleurs et les insectes ne volent pas encore."
+"La nuit a été fraîche. Le soleil passe enfin les reliefs et tout se réveille."
 ],
 "A": [
-"Les myrtilliers ont rougi. Une première neige blanchit les plus hauts sommets.",
-"Le brouillard remplit la vallée. Au-dessus, le ciel est parfaitement dégagé."
+"Une première neige blanchit les plus hauts sommets.",
+"Le brouillard s’est déposé en contrebas. Plus haut, le ciel est parfaitement dégagé."
 ],
 "H": [
-"La neige porte sous les raquettes. Le froid est vif et le moindre son s’entend de loin.",
-"La nuit a été très froide. Le givre couvre les branches et les oiseaux économisent leurs forces."
+"Le froid est vif et le moindre son s’entend de loin.",
+"La nuit a été très froide. Les oiseaux économisent leurs forces."
 ]
 },
 "cont": {
 "P": [
-"La gelée blanche a tenu jusqu’à l’aube. Le soleil la fait fondre et les chants commencent.",
-"Les feuilles se déplient à peine. On voit encore à travers les branches, et tout le monde chante."
+"Il a gelé blanc jusqu’à l’aube. Le soleil se lève et les chants commencent.",
+"Les nuits sont encore froides, mais les bourgeons s’ouvrent et tout le monde chante."
 ],
 "E": [
-"La nuit a été lourde. Vous partez tôt, avant que l’air ne se mette à trembler au-dessus de la route.",
-"Un orage est passé hier soir. Ce matin, l’herbe est couchée et l’air sent la terre."
+"La nuit a été lourde. Vous partez tôt, avant la grosse chaleur.",
+"Un orage est passé hier soir. Ce matin, l’air est lavé."
 ],
 "A": [
 "Un brouillard épais s’est installé. Il faudra attendre la fin de la matinée pour voir loin.",
-"Les feuilles tombent après la première gelée. Des vols passent très haut, vers le sud-ouest."
+"Premier matin froid de la saison. Des vols passent très haut, vers le sud-ouest."
 ],
 "H": [
-"Il gèle depuis plusieurs jours. Le sol est dur comme de la pierre et vos pas sonnent.",
-"Une neige fine est tombée. Elle garde les traces de tous ceux qui sont passés avant vous."
+"Il gèle depuis plusieurs jours. Le sol est dur et vos pas sonnent.",
+"Le ciel est blanc, l’air glacé. Vous soufflez sur vos doigts avant de sortir les jumelles."
 ]
 },
 "sud": {
 "P": [
-"L’herbe est haute et trempée. Les prunelliers ont fini de fleurir et les chants se répondent.",
-"Il a plu une partie de la nuit. Le ciel se dégage par l’ouest et la terre fume un peu."
+"Il a plu une partie de la nuit. Le ciel se dégage par l’ouest.",
+"L’air est tiède dès le matin et les chants se répondent."
 ],
 "E": [
 "Vous partez à la fraîche. À midi, il n’y aura plus un souffle d’air et presque plus un chant.",
-"La lumière rase les coteaux. Les grillons chantent encore et la chaleur monte déjà."
+"Le ciel est déjà blanc de chaleur à l’horizon. Les oiseaux ne chanteront pas longtemps."
 ],
 "A": [
-"Le vent d’autan souffle depuis hier, doux et fatigant. Les feuilles sèches courent sur la route.",
-"La brume reste au fond de la vallée. Sur les hauteurs, l’air est tiède et limpide."
+"Le vent a soufflé du sud toute la nuit, doux et fatigant.",
+"La brume se déchire lentement et le soleil devient presque chaud."
 ],
 "H": [
-"Une gelée légère blanchit les bas-fonds. Le soleil passe à peine au-dessus des arbres.",
-"Le ciel est bas et l’air humide. Sans feuilles, les haies laissent voir ce qu’elles cachent."
+"Il a gelé un peu cette nuit. Le soleil monte à peine et sa lumière est rasante.",
+"Le ciel est bas et l’air humide. Les oiseaux restent discrets."
 ]
 },
 "oc": {
 "P": [
-"Une averse vient de passer. Les haies s’égouttent et les chants reprennent un à un.",
-"Le jour se lève tôt, sur une herbe trempée. Le vent d’ouest pousse de petits nuages."
+"Une averse vient de passer. Les chants reprennent un à un.",
+"Le jour se lève tôt. Le vent d’ouest pousse de petits nuages."
 ],
 "E": [
 "Le soleil se lève dans une légère brume. L’air est frais et la journée sera belle.",
 "Vous partez de bonne heure. Les jeunes de l’année sont partout, maladroits et bruyants."
 ],
 "A": [
-"Le vent d’ouest a décroché les premières feuilles. Entre deux averses, la lumière est superbe.",
-"Une brume légère flotte au-dessus des prés. Les toiles d’araignées sont couvertes de gouttes."
+"Le vent d’ouest s’est levé. Entre deux averses, la lumière est superbe.",
+"Une brume légère flotte encore, et les sons portent loin."
 ],
 "H": [
-"Il fait doux et gris. Le sol est gorgé d’eau et les oiseaux cherchent des vers en surface.",
+"Il fait doux et gris. Une bruine s’arrête, puis reprend.",
 "Le vent est froid et humide. Vous remontez votre col et gardez les mains dans les poches."
 ]
 }
@@ -375,7 +375,7 @@ window.TEXTES={
 "openfield": {
 "P": "Le blé vert ondule à perte de vue. Le colza fait de grands rectangles jaunes.",
 "E": "La moisson a commencé. Des chaumes blonds remplacent le blé, parcelle après parcelle.",
-"A": "On arrache les betteraves ou on sème le blé. La terre est nue jusqu’à l’horizon.",
+"A": "Le blé est semé. La terre est nue jusqu’à l’horizon.",
 "H": "La plaine est ouverte à tous les vents. Seuls un bosquet et un clocher arrêtent le regard."
 },
 "bocage": {
@@ -406,13 +406,19 @@ window.TEXTES={
 "P": "Les prairies sont en fleurs autour des fermes. Les troupeaux viennent de ressortir.",
 "E": "On fane dans les prés en pente. Les andains sèchent au soleil.",
 "A": "Les vaches pâturent le regain. Les frênes et les hêtres jaunissent le long des chemins.",
-"H": "Les prés sont vides et blancs. Les oiseaux se rassemblent près des fermes et du fumier."
+"H": "Les prés sont vides. Les oiseaux se rassemblent près des fermes et du fumier."
 },
 "plateau": {
-"P": "Le plateau alterne le blé vert, les prairies et les lisières. Les mirabelliers ou les prunelliers fleurissent.",
+"P": "Le plateau alterne le blé vert, les prairies et les lisières. Les prunelliers fleurissent.",
 "E": "Les bottes de paille rondes attendent dans les chaumes, entre deux bois.",
 "A": "Des vergers, des labours et des lisières rousses se suivent jusqu’au village voisin.",
-"H": "Le plateau est blanc de gel. Le vent fait bouger les herbes sèches au bord des fossés."
+"H": "Le plateau est nu. Le vent fait bouger les herbes sèches au bord des fossés."
+},
+"terrasses": {
+"P": "Les vergers sont en fleurs, entre des murets de pierres sèches.",
+"E": "L’herbe est déjà jaune entre les vergers et les murets de pierres sèches.",
+"A": "Les vergers perdent leurs feuilles. Il reste quelques fruits au sol, et cela se sait.",
+"H": "Les vergers sont nus. Le soleil bas réchauffe les murets de pierres sèches."
 }
 },
 "bois": {
@@ -441,7 +447,7 @@ window.TEXTES={
 "H": "La neige plie les branches des épicéas. Des cônes épluchés jonchent le sol au pied des troncs."
 },
 "est": {
-"P": "L’ail des ours ou les anémones couvrent le sol, avant que le feuillage ne prenne la lumière.",
+"P": "Les anémones couvrent le sol, avant que le feuillage ne prenne la lumière.",
 "E": "Le feuillage est dense et l’on entend les oiseaux plus qu’on ne les voit.",
 "A": "Les charmes jaunissent, les hêtres roussissent. Les faînes craquent sous les semelles.",
 "H": "Sans feuilles, la futaie est claire. On suit de loin chaque mouvement sur les troncs."
@@ -451,26 +457,32 @@ window.TEXTES={
 "E": "Le sous-bois est vert et dense. Les fougères vous arrivent à la taille.",
 "A": "Les châtaignes et les glands tombent autour de vous. Les fougères virent au brun.",
 "H": "Le houx et le lierre restent verts. Le reste du bois est nu et l’on y voit loin."
+},
+"hetraie": {
+"P": "Les hêtres ouvrent leurs premières feuilles, d’un vert presque transparent.",
+"E": "Sous les hêtres, l’ombre est fraîche et le sol presque nu.",
+"A": "Les hêtres sont cuivrés et le sol est couvert de faînes.",
+"H": "Les troncs lisses et gris se suivent à perte de vue. Sans feuilles, rien n’arrête le regard."
 }
 },
 "msais": {
 "V": {
-"P": "Les marronniers sont en fleur. On chante sur les antennes, dans les cours et jusque dans les gouttières.",
+"P": "Les arbres des places sont en fleurs. On chante sur les antennes, dans les cours et jusque dans les gouttières.",
 "E": "Les fenêtres sont ouvertes. Au-dessus des rues, le ciel ne se vide jamais longtemps.",
-"A": "Les feuilles des platanes s’entassent dans les caniveaux. Les oiseaux des campagnes se rapprochent des jardins.",
+"A": "Les feuilles mortes s’entassent dans les caniveaux. Les oiseaux des campagnes se rapprochent des jardins.",
 "H": "Il fait quelques degrés de plus en ville. Les parcs et les mangeoires attirent du monde."
 },
 "R": {
 "P": "L’eau est haute et les saules sont en chatons.",
-"E": "Le niveau a baissé. Des bancs de galets ou de sable sont à découvert, et des libellules patrouillent.",
-"A": "Les feuilles des peupliers descendent le courant.",
+"E": "Le niveau a baissé et des libellules patrouillent au-dessus de l’eau.",
+"A": "Des feuilles jaunes descendent le courant.",
 "H": "L’eau est grise et rapide. Les berges nues ne cachent plus grand-chose."
 },
 "E": {
-"P": "Les roseaux verts percent entre les tiges sèches de l’an dernier. Les grenouilles chantent.",
-"E": "Les nénuphars sont ouverts et les jeunes de l’année suivent leurs parents au bord des roseaux.",
-"A": "Des bandes de canards arrivent du nord. Les roseaux ont blondi.",
-"H": "Une fine glace borde la rive. Les oiseaux se regroupent là où l’eau reste libre."
+"P": "Les grenouilles chantent, et la végétation des rives repart.",
+"E": "Les jeunes de l’année suivent leurs parents le long de la rive.",
+"A": "Des bandes de canards arrivent du nord.",
+"H": "Les oiseaux se regroupent au large, à bonne distance des promeneurs."
 },
 "L": {
 "P": "Des migrateurs pressés se nourrissent sur l’estran avant de repartir vers le nord.",
@@ -485,22 +497,28 @@ window.TEXTES={
 "H": "Le vent froid ride l’eau. Des milliers d’oiseaux passent l’hiver ici."
 },
 "K": {
-"P": "Les corniches se remplissent. Les arméries fleurissent au bord du vide.",
-"E": "La colonie est au complet, et l’odeur monte jusqu’à vous.",
+"P": "Les oiseaux ont repris leurs places sur les corniches, au-dessus du vide.",
+"E": "Sur les corniches, les allées et venues ne s’arrêtent pas.",
 "A": "Les corniches se sont vidées. C’est au large qu’il faut chercher, à la longue-vue.",
-"H": "La houle frappe le pied de la falaise. Les oiseaux de mer se tiennent au large ou à l’abri du vent."
+"H": "Les oiseaux se tiennent au large ou à l’abri du vent."
 },
 "M": {
 "P": "Les névés reculent et les pelouses apparaissent, jaunes puis vertes.",
-"E": "Les pelouses sont en fleurs et les marmottes montent la garde.",
+"E": "Les pelouses sont en fleurs jusqu’au pied des éboulis.",
 "A": "L’herbe a roussi et les troupeaux sont redescendus.",
 "H": "Tout est blanc. Seules les parois et les crêtes balayées par le vent restent sombres."
 },
 "G": {
 "P": "Les couples défendent leurs corniches et leurs cris résonnent d’une paroi à l’autre.",
 "E": "La roche renvoie la chaleur. Dès dix heures, les courants ascendants se forment.",
-"A": "Les érables et les chênes colorent le pied de la falaise.",
+"A": "Au pied de la falaise, les arbres ont changé de couleur.",
 "H": "La paroi est froide et presque silencieuse. Le soleil bas en éclaire chaque fissure."
+},
+"Lm": {
+"P": "Des migrateurs épuisés se posent sur la côte après avoir traversé la Méditerranée.",
+"E": "Vous arrivez avant les baigneurs. La plage est encore aux oiseaux.",
+"A": "C’est la saison du grand passage. De nouveaux venus se posent chaque matin.",
+"H": "La plage est déserte. Des oiseaux venus du nord passent l’hiver ici."
 }
 },
 "zc": {
@@ -567,7 +585,6 @@ window.TEXTES={
 "23": "sud"
 },
 "zp": {
-"06": "vigne_med",
 "11": "vigne_med",
 "13": "vigne_med",
 "30": "vigne_med",
@@ -635,14 +652,15 @@ window.TEXTES={
 "81": "coteaux",
 "82": "coteaux",
 "12": "coteaux",
+"04": "terrasses",
+"06": "terrasses",
+"07": "terrasses",
+"26": "terrasses",
 "01": "pres",
-"04": "pres",
 "05": "pres",
-"07": "pres",
 "09": "pres",
 "15": "pres",
 "25": "pres",
-"26": "pres",
 "38": "pres",
 "39": "pres",
 "42": "pres",
@@ -676,15 +694,14 @@ window.TEXTES={
 "83": "med",
 "84": "med",
 "07": "med",
-"04": "med",
-"26": "med",
 "2A": "corse",
 "2B": "corse",
+"04": "mont",
 "05": "mont",
 "09": "mont",
 "15": "mont",
 "25": "mont",
-"31": "mont",
+"26": "mont",
 "38": "mont",
 "39": "mont",
 "43": "mont",
@@ -696,8 +713,8 @@ window.TEXTES={
 "74": "mont",
 "88": "mont",
 "42": "mont",
-"01": "mont",
 "90": "mont",
+"01": "est",
 "08": "est",
 "10": "est",
 "21": "est",
@@ -712,6 +729,22 @@ window.TEXTES={
 "70": "est",
 "71": "est",
 "89": "est",
-"69": "est"
+"69": "est",
+"31": "ouest"
+},
+"bl": {
+"Forêt de Chaux": "est",
+"Forêt de Chailluz": "est",
+"Forêt de Darney": "est",
+"Forêt de Mourle": "ouest",
+"Forêt des Fanges": "mont",
+"Parc naturel régional Comminges Barousse Pyrénées": "mont",
+"Parc naturel régional Haut-Languedoc": "mont",
+"Forêt de l’Aigoual": "hetraie",
+"Parc national des Cévennes": "hetraie",
+"Forêt d’Iraty": "hetraie",
+"Forêt des Arbailles": "hetraie",
+"Forêt de Saoû": "hetraie",
+"Parc naturel régional du Mont-Ventoux": "hetraie"
 }
 };

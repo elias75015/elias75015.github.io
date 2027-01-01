@@ -32,15 +32,17 @@ const LX=G.lieux.map(([nom,type,b,x,y,dep])=>({nom:nom.replace(/'/g,'’'),type,
 const RV=G.rivieres.map(([nom,x,y,dep])=>({nom:/^[AEIOUY]/.test(nom)?'Bords de l’'+nom:({Rhône:1,Rhin:1,Doubs:1,Lot:1,Tarn:1,Cher:1,'Gave de Pau':1}[nom]?'Bords du ':'Bords de la ')+nom,type:'riviere',riv:nom,b:'R',x,y,dep}));
 const km=(a,x,y)=>Math.hypot((a.x-x)*G.K,a.y-y)*111.2;
 const RAYON={V:55,F:45,E:45,L:35,S:40,K:45,M:40,G:45,R:30};
+const SANSCHAMPS=new Set(['75','92','93','94']);
 function sorties(x,y,dep){
   const out=[],pris=new Set();
-  const v=LX.filter(l=>l.type==='ville').sort((a,b)=>km(a,x,y)-km(b,x,y))[0];
+  // la ville la plus proche, du même département si possible ; pas de champs à Paris ni en petite couronne
+  const v=LX.filter(l=>l.type==='ville').sort((a,b)=>km(a,x,y)+(a.dep===dep?0:200)-km(b,x,y)-(b.dep===dep?0:200))[0];
   const add=l=>{if(l&&!pris.has(l.nom)){pris.add(l.nom);out.push({...l,km:Math.round(km(l,x,y))})}};
   for(const b of 'VRFESLKMG'){
     const c=(b==='R'?RV:LX.filter(l=>l.b===b&&l.type!=='parc')).map(l=>[km(l,x,y),l]).filter(a=>a[0]<RAYON[b]).sort((a,b)=>a[0]-b[0])[0];
     if(c)add(c[1]);
   }
-  if(v)out.splice(1,0,{nom:'Champs autour '+deLieu(v.nom),type:'champs',ville:v.nom,b:'C',x,y,dep,km:0});
+  if(v&&!SANSCHAMPS.has(dep))out.splice(1,0,{nom:'Champs autour '+deLieu(v.nom),type:'champs',ville:v.nom,b:'C',x,y,dep,km:0});
   LX.filter(l=>l.type==='parc').map(l=>[km(l,x,y),l]).filter(a=>a[0]<60).sort((a,b)=>a[0]-b[0]).slice(0,2).forEach(a=>add(a[1]));
   return out;
 }
@@ -49,7 +51,10 @@ const dansDep=(x,y)=>{const px=(x-G.X0)*G.K*G.S,py=(G.Y1-y)*G.S;let m=null;for(c
 
 /* ---------- difficulté ---------- */
 // Part des couples lieu + saison où l'espèce peut être rencontrée
-const TOUS=[...LX,...RV.filter((_,i)=>i%6===0),...LX.filter(l=>l.type==='ville').map(l=>({...l,b:'C',nom:'Champs'}))];
+const TOUS=[...LX,...RV.filter((_,i)=>i%6===0),...LX.filter(l=>l.type==='ville'&&!SANSCHAMPS.has(l.dep)).map(l=>({...l,b:'C',type:'champs',ville:l.nom,nom:'Champs autour '+deLieu(l.nom)}))];
+// Oiseaux qu'on peut rencontrer dans un milieu à une saison, hors espèces cantonnées à un ou deux sites
+const VU={};for(const l of TOUS)for(const k of 'PEAH')for(const e of SP)if(present(e.id,k,l.b,l.dep,l.nom)){const c=VU[k+l.b]||(VU[k+l.b]={});c[e.id]=(c[e.id]||0)+1}
+const plausible=(id,s,b)=>(VU[s+b]?.[id]||0)>2;
 for(const s of SP){let n=0;for(const l of TOUS)for(const k of 'PEAH')if(present(s.id,k,l.b,l.dep,l.nom))n++;s.cov=n/TOUS.length/4;s.rare=s.cov>.22?1:s.cov>.09?2:s.cov>.03?3:4}
 const etoiles=c=>Math.min(6,E[c.id].rare+(E[c.id].f.length>1?1:0)+(c.cache.length>2?1:0));
 const points=c=>etoiles(c)*10;
@@ -69,51 +74,54 @@ function tirage(niv){
   }
 }
 function couverture(ids){let reste=new Set(ids),n=0;while(reste.size&&n<11){let best=[];for(const l of TOUS)for(const k of 'PEAH'){const t=[...reste].filter(i=>present(i,k,l.b,l.dep,l.nom));if(t.length>best.length)best=t}if(!best.length)return 99;best.forEach(i=>reste.delete(i));n++}return n}
-const scene=(id,s)=>(E[id].sc.find(x=>!s||x[0].includes(s))||[])[1];
-const a=(t,id,s)=>t==='comportement'?!!scene(id,s):!!(MED[id]&&MED[id][t==='cri'?'son':t]);
-function leurres(t,id,ids,s){return SP.map(s=>s.id).filter(o=>!ids.includes(o)&&a(t,o,s)&&!pareils(t,o,id)&&!ids.some(c=>pareils(t,o,c)))}
+// scène adaptée à la saison et au milieu de l'expédition
+const scene=(id,s,b)=>(E[id].sc.find(x=>(!s||x[0].includes(s))&&(!b||!x[1]||x[1].includes(b)))||[])[2];
+const a=(t,id,s,b)=>t==='comportement'?!!scene(id,s,b):!!(MED[id]&&MED[id][t==='cri'?'son':t]);
+function leurres(t,id,ids,s,b){return SP.map(s=>s.id).filter(o=>!ids.includes(o)&&a(t,o,s,b)&&(t!=='comportement'||!b||plausible(o,s,b))&&!pareils(t,o,id)&&!ids.some(c=>pareils(t,o,c)))}
 // indices que le texte du carnet ne suffit pas à reconnaître : jamais à deviner, seulement en leurre
 const LEURRESEUL={oeuf:'fou mesange_charbonniere mesange_bleue moineau pic_vert pic_noir martin_pecheur coucou flamant grue buse gypaete vautour_fauve loriot lagopede mesange_huppee mesange_longue_queue perruche grand_tetras choucas bergeronnette_ruisseaux hirondelle_rivage crave pingouin epervier busard_roseaux spatule echasse tadorne outarde perdrix_rouge rollier cygne cormoran grande_aigrette butor'.split(' '),vol:['corneille','mouette_rieuse'],cri:['mesange_bleue','foulque','gallinule'],nid:['rougegorge'],plume:['goeland_argente']};
-function types(id,ids,s){return Object.keys(RUBTYPE).filter(t=>!(LEURRESEUL[t]||[]).includes(id)&&a(t,id,s)&&E[id][RUBTYPE[t]]&&leurres(t,id,ids,s).length>=3)}
+function types(id,ids,s,b){return Object.keys(RUBTYPE).filter(t=>!(LEURRESEUL[t]||[]).includes(id)&&a(t,id,s,b)&&E[id][RUBTYPE[t]]&&leurres(t,id,ids,s,b).length>=3)}
 const ids=()=>S.carnet.map(c=>c.id),page=id=>S.carnet.findIndex(c=>c.id===id);
-const score=()=>{const b=S.carnet.filter(c=>c.ok).reduce((t,c)=>t+points(c),0),eco=S.carnet.every(c=>c.ok)?10-S.exp.length:0;return{b,eco,t:Math.round(b*(1+eco/10))}};
+const score=(S)=>{const b=S.carnet.filter(c=>c.ok).reduce((t,c)=>t+points(c),0),eco=S.carnet.every(c=>c.ok)?10-S.exp.length:0;return{b,eco,t:Math.round(b*(1+eco/10))}};
 function recit(l,s){
   const zone=l.b==='M'?'mont':TX.zc[l.dep]||'oc',propre=l.riv?TX.riv[l.riv]:TX.lieu[l.nom],P=[hasard(TX.climat[zone][s])];
   if(l.b==='C')P.push(l.type==='parc'&&propre?propre+' '+{P:'Les talus sont en fleurs et les insectes de retour.',E:'Les foins sont faits, et l’herbe coupée attire du monde.',A:'Les premiers labours commencent et les baies mûrissent dans les haies.',H:'Les parcelles sont vides, et l’on voit loin entre les arbres nus.'}[s]:(!l.ville?`Le chemin file entre deux haies, dans le ${l.nom.replace(/^P/,'p')}. `:hasard([`Vous quittez ${l.ville} à vélo. Après les dernières maisons, les champs commencent.`,`À la sortie ${deLieu(l.ville)}, vous laissez la route pour un chemin entre deux parcelles.`])+' ')+TX.pays[TX.zp[l.dep]||'openfield'][s]);
   else{
     P.push(propre?propre:hasard(R.milieu[l.b]).replace('{lieu}',l.nom));
-    P.push(l.b==='F'?TX.bois[TX.zb[l.dep]||'ouest'][s]:TX.msais[l.b][s]);
+    P.push(l.b==='F'?TX.bois[TX.bl[l.nom]||TX.zb[l.dep]||'ouest'][s]:TX.msais[l.b==='L'&&zone==='med'?'Lm':l.b][s]);
   }
   return P.map(maj);
 }
 function partir(l){
   const s=carte.s,f=melange(S.carnet.filter(c=>!c.ok&&present(c.id,s,l.b,l.dep,l.nom)).map(c=>c.id)),n=f.length;
   const compte=x=>maj(x.replaceAll('{n}',['zéro','un','deux','trois','quatre','cinq','six','sept','huit','neuf','dix'][n]));
-  S.exp.push({lieu:l.nom,b:l.b,s,dep:l.dep,res:[],n});
+  S.exp.push({lieu:l.nom,b:l.b,s,dep:l.dep,res:[],n,ids:f});
   S.cur={file:f,k:0,etape:n?'intro':'rate',txt:[...recit(l,s),n?compte(hasard(R.compte[n===1?1:'n'])):hasard(R.rate)]};
   vue='exp';garder();rendre(true);
 }
 const maj=t=>t.replace(/(^|[.!?] )([a-zàéèêô])/g,(m,p,c)=>p+c.toUpperCase());
-function proches(liste,id,exp){ // les faux amis d'abord, puis les oiseaux présents au même endroit
-  const n=o=>(E[id].f.includes(o)||E[o].f.includes(id)?2.2:0)+(present(o,exp.s,exp.b,exp.dep,exp.lieu)?1:0)+Math.random();
+function proches(liste,id,exp){ // d'abord les oiseaux présents ici, ou au moins dans ce milieu à cette saison ; parmi eux, les faux amis
+  const n=o=>(present(o,exp.s,exp.b,exp.dep,exp.lieu)?3.6:plausible(o,exp.s,exp.b)?3:0)+(E[id].f.includes(o)||E[o].f.includes(id)?1.5:0)+Math.random();
   return liste.map(o=>[n(o),o]).sort((x,y)=>y[0]-x[0]).map(x=>x[1]);
 }
 function lancerIndice(){
   const c=S.cur,e=S.exp.at(-1),id=c.file[c.k],p=S.carnet[page(id)];
-  let T=types(id,ids(),e.s).filter(t=>!p.cache.includes(RUBTYPE[t]));
+  let T=types(id,ids(),e.s,e.b).filter(t=>!p.cache.includes(RUBTYPE[t]));if(!T.length)T=types(id,ids(),e.s,e.b);
   if('AH'.includes(e.s)&&T.some(t=>!'nid oeuf'.includes(t)))T=T.filter(t=>t!=='nid'&&t!=='oeuf');
   const vus=(p.vus||[]);const neufs=T.filter(t=>!vus.includes(t)&&t!==c.type);c.type=hasard(neufs.length?neufs:T);p.vus=[...vus,c.type];
-  c.choix=melange([id,...proches(leurres(c.type,id,ids(),e.s),id,e).slice(0,3)]);c.sel=null;c.etape='indice';c.txt=[hasard(R.indice[c.type])];nt().r=null;
+  c.choix=melange([id,...proches(leurres(c.type,id,ids(),e.s,e.b),id,e).slice(0,3)]);c.sel=null;c.etape='indice';
+  // si un candidat ne peut pas vivre ici, le récit parle d'un guide que l'on consulte, pas de quatre oiseaux sur place
+  const ici=c.choix.every(o=>o===id||plausible(o,e.s,e.b)||present(o,e.s,e.b,e.dep,e.lieu));c.txt=[hasard(!ici&&R.guide[c.type]||R.indice[c.type])];nt().r=null;
   garder();rendre(true);
 }
 function valider(){
   const c=S.cur,e=S.exp.at(-1),id=c.file[c.k];
   if(c.etape==='indice'){
     c.juste=c.sel===id;
-    if(!c.juste)e.res.push({id,ok:false});
+    if(!c.juste)e.res.push({id,ok:false,t:c.type,sel:c.sel});
     c.etape='rindice';c.txt=[hasard(c.juste?R.piste:R.fuite)];
   }else{
-    c.juste=c.sel===id&&c.pg===page(id);e.res.push({id,ok:c.juste});
+    c.juste=c.sel===id&&c.pg===page(id);e.res.push(c.juste?{id,ok:true}:{id,ok:false,t:'photo',sel:c.sel,pg:c.pg});
     if(c.juste){S.carnet[page(id)].ok=true;S.carnet[page(id)].exp=S.exp.length}
     c.etape='rphoto';c.txt=[hasard(c.juste?R.bravo:R.flou)];
   }
@@ -127,9 +135,21 @@ function suivant(){
   const c=S.cur;
   if(c.k+1<c.file.length){c.k++;lancerIndice();return}
   const e=S.exp.at(-1),n=e.res.filter(r=>r.ok).length;
-  c.etape='retour';c.txt=[R.soir[e.b]+' '+hasard(n===e.res.length?R.retour.tout:n?R.retour.peu:R.retour.rien)];garder();rendre(true);
+  c.etape='retour';c.txt=[R.soir[e.b==='L'&&TX.zc[e.dep]==='med'?'Lm':e.b]+' '+hasard(n===e.res.length?R.retour.tout:n?R.retour.peu:R.retour.rien)];garder();rendre(true);
 }
-function rentrer(){S.cur=null;vue=S.exp.length>=10||S.carnet.every(c=>c.ok)?'bilan':'camp';if(vue==='bilan')S.fin=true;garder();rendre(true)}
+function rentrer(){S.cur=null;vue=S.exp.length>=10||S.carnet.every(c=>c.ok)?'bilan':'camp';if(vue==='bilan'){S.fin=true;archiver()}garder();rendre(true)}
+/* ---------- anciennes parties et records (gardés sur l'appareil) ---------- */
+const CLEH='piapia-parties-v1';let H=[],ouverte=null;
+const lireH=()=>{try{H=JSON.parse(localStorage.getItem(CLEH))||[]}catch(e){H=[]}H=H.filter(p=>p&&p.carnet&&p.carnet.every(c=>E[c.id]))};
+const meilleur=n=>Math.max(0,...H.filter(p=>p.niv===n).map(p=>p.pts));
+function archiver(){
+  if(S.arch||!S.exp.length)return;
+  const sc=score(S).t,avant=H.some(p=>p.niv===S.niv)?meilleur(S.niv):null;
+  S.arch=true;S.rec=sc>0&&sc>(avant??0);S.avant=avant;
+  H.unshift({d:Date.now(),niv:S.niv,pts:sc,ab:!S.carnet.every(c=>c.ok)&&S.exp.length<10,exp:S.exp,carnet:S.carnet.map(({id,ok,exp,cache})=>({id,ok,exp,cache}))});
+  H=H.slice(0,200);
+  for(;;)try{localStorage.setItem(CLEH,JSON.stringify(H));break}catch(e){if(H.length<2)break;H.pop()} // mémoire pleine : on retire la plus ancienne
+}
 
 /* ---------- dessins ---------- */
 const TEINTE={P:['#f9dcc0','#bfe0dc','#6ba36b','#3f7d55'],E:['#ffe3a1','#a8dbe6','#a8a24a','#5f7f3a'],A:['#f3c9a5','#d5d9d6','#c77b3b','#7c4a2c'],H:['#e9e4ea','#c5d8e4','#dfe9ee','#7c98a6']};
@@ -202,7 +222,7 @@ const resume=t=>{t=t.split(/[.]/)[0];return t.length>70?t.slice(0,68).replace(/[
 function feuille(h){$('#contenu').innerHTML=h;const d=$('#feuille');if(!d.open)d.showModal();d.scrollTop=0}
 const ouvrirCarnet=()=>feuille(`<h2>Votre carnet</h2>${index()}`);
 function ouvrirFiche(i){feuille(`<button class="nu" data-a="carnet">← Toutes les pages</button>${fiche(S.carnet[i],i)}<div class="rang" style="margin-top:12px"><button data-fiche="${(i+9)%10}">← Page ${(i+9)%10+1}</button><button data-fiche="${(i+1)%10}">Page ${(i+1)%10+1} →</button></div>`)}
-const regles=()=>feuille(`<h2>Comment on joue</h2><p>Votre carnet décrit dix oiseaux. Trouvez-les et photographiez-les en dix expéditions au plus.</p><p><b>1. Préparer.</b> Lisez le carnet, choisissez une saison, touchez la carte, puis un seul milieu. Écartez deux doigts sur la carte pour l’agrandir : les points de couleur sont des lieux précis. Si aucun de vos oiseaux n’y vit à cette saison, l’expédition est gâchée.</p><p><b>2. Repérer.</b> Pour chaque oiseau présent, quatre indices : nids, cris, silhouettes, scènes, plumes, œufs ou traces. Un seul vient d’un oiseau de votre carnet. Vos notes sur le sujet s’affichent en bas de l’écran. La punaise garde une note dans l’onglet « Épinglées », et le numéro ouvre la page entière.</p><p><b>3. Photographier.</b> Parmi quatre oiseaux, choisissez la photo et la page du carnet qui vont ensemble.</p><p><b>En cas d’erreur</b>, l’oiseau s’échappe, mais vous pourrez le retrouver lors d’une autre expédition.</p><p><b>Score.</b> Chaque oiseau rapporte 10 points par étoile. Les étoiles comptent sa rareté dans l’espace et l’année, ses sosies et les notes illisibles. Carnet complet : 10 % de plus par expédition économisée.</p><p>Un oiseau compte comme présent s’il séjourne au moins un mois entier de la saison et s’il est régulièrement observé dans le département. Le jeu simplifie : il raisonne par département et par milieu, pas au kilomètre près.</p><p>Dans la nature, on n’approche pas d’un nid et on ne touche pas aux œufs.</p>`);
+const regles=()=>feuille(`<h2>Comment on joue</h2><p>Votre carnet décrit dix oiseaux. Trouvez-les et photographiez-les en dix expéditions au plus.</p><p><b>1. Préparer.</b> Lisez le carnet, choisissez une saison, touchez la carte, puis un seul milieu. Écartez deux doigts sur la carte pour l’agrandir : les points de couleur sont des lieux précis. Si aucun de vos oiseaux n’y vit à cette saison, l’expédition est gâchée.</p><p><b>2. Repérer.</b> Pour chaque oiseau présent, quatre indices : nids, cris, silhouettes, scènes, plumes, œufs ou traces. Un seul vient d’un oiseau de votre carnet. Vos notes sur le sujet s’affichent en bas de l’écran. La punaise garde une note dans l’onglet « Épinglées », et le numéro ouvre la page entière.</p><p><b>3. Photographier.</b> Parmi quatre oiseaux, choisissez la photo et la page du carnet qui vont ensemble.</p><p><b>En cas d’erreur</b>, l’oiseau s’échappe, mais vous pourrez le retrouver lors d’une autre expédition.</p><p><b>Score.</b> Chaque oiseau rapporte 10 points par étoile. Les étoiles comptent sa rareté dans l’espace et l’année, ses sosies et les notes illisibles. Carnet complet : 10 % de plus par expédition économisée.</p><p>Un oiseau compte comme présent s’il séjourne au moins un mois entier de la saison et s’il est régulièrement observé dans le département. Le jeu simplifie : il raisonne par département et par milieu, pas au kilomètre près.</p><p>À la fin, ou si vous arrêtez avant, le jeu donne toutes les solutions. Vos scores et vos journaux sont gardés dans « Mes parties ».</p><p>Dans la nature, on n’approche pas d’un nid et on ne touche pas aux œufs.</p>`);
 function sources(){
   const n=Object.keys(CRED).length;
   feuille(`<h2>Sources et crédits</h2><p>Les textes des fiches sont rédigés pour le jeu d’après les fiches d’<a href="https://www.oiseaux.net" target="_blank" rel="noopener">Oiseaux.net</a>, les cahiers d’habitats de l’INPN (Muséum national d’Histoire naturelle) des plans d’action publics et des livrets naturalistes sur les traces et les pelotes. Les plumes sont décrites d’après la photo créditée. Les œufs photographiés viennent presque tous de la collection du Muséum de Toulouse.</p><p>Tailles des œufs : valeurs typiques publiées par le British Trust for Ornithology (<a href="https://www.bto.org/understanding-birds/birdfacts" target="_blank" rel="noopener">BTO BirdFacts</a>). Le trait de 1 cm affiché sur les photos reprend l’échelle gravée par le Muséum. Il est posé au niveau du support : l’œuf, plus proche de l’objectif, paraît un peu trop grand, jusqu’à 20 % pour les plus gros. Il sert à comparer des ordres de grandeur. Trois espèces sans valeur publiée par le BTO ont été mesurées sur la photo, et la fiche le signale.</p><p>Récits de voyage : textes écrits pour le jeu. Les cours d’eau des préfectures ont été contrôlés avec Wikidata.</p><p> Chaque fiche donne ses liens.</p><p>Statuts : <a href="https://uicn.fr/wp-content/uploads/2016/09/Tableau-Liste-rouge-Oiseaux-de-France-métropolitaine.pdf" target="_blank" rel="noopener">liste rouge UICN des oiseaux de France métropolitaine, 2016</a>, catégorie des nicheurs.</p><p>Carte : IGN Admin Express (Licence ouverte) via <a href="https://github.com/gregoiredavid/france-geojson" target="_blank" rel="noopener">france-geojson</a>. Fleuves : Natural Earth, domaine public. Parcs, forêts et lacs : coordonnées Wikidata, CC0.</p><p>Présence : saisons et milieux viennent des fiches. Les départements sont corrigés par les totaux d’observations de <a href="https://www.gbif.org" target="_blank" rel="noopener">GBIF</a> (interrogé le 1er janvier 2027, 39 millions d’observations d’oiseaux en France de 2014 à 2025, sous licence CC0 ou CC BY), rapportés au nombre total d’observations du département et de la saison. Principaux jeux : <a href="https://doi.org/10.15468/aomfnb" target="_blank" rel="noopener">eBird</a>, <a href="https://doi.org/10.15468/db5mw8" target="_blank" rel="noopener">Oiseaux des Jardins</a>, <a href="https://doi.org/10.15468/2pbhz4" target="_blank" rel="noopener">Faune Occitanie</a>, <a href="https://doi.org/10.15468/mag1qr" target="_blank" rel="noopener">Sigogne</a>, <a href="https://doi.org/10.15468/ocucid" target="_blank" rel="noopener">STOC-EPS</a>, <a href="https://doi.org/10.15468/sp9mjx" target="_blank" rel="noopener">Faune-France</a>. Le milieu ne figure pas dans ces totaux.</p><h3>${n} photos et sons, tous sous licence libre</h3><p>Fichiers de Wikimedia Commons, recadrés ou raccourcis. Les silhouettes sont tirées des photos indiquées. Chaque fichier garde sa licence d’origine.</p>${['photo','son','nid','oeuf','plume','vol','trace'].map(k=>{const l=SP.filter(s=>CRED[s.id+'/'+k]);return l.length?`<details><summary style="min-height:44px;padding:10px 0">${{photo:'Photos',son:'Cris et chants',nid:'Nids',oeuf:'Œufs',plume:'Plumes',vol:'Silhouettes en vol',trace:'Traces'}[k]} (${l.length})</summary><ul class="sources">${l.map(s=>`<li>${esc(s.fr)} : ${credit(s.id,k)}</li>`).join('')}</ul></details>`:''}).join('')}`);
@@ -267,7 +287,7 @@ function brancherCarte(){
 addEventListener('resize',()=>{etiquettes();place()});
 
 const V={
-accueil(){return `<section class="affiche">${affiche}<div><h1>Piapia Finder</h1><p>Dix oiseaux, dix expéditions, un carnet.</p></div></section><div class="page">${S&&!S.fin?`<p><button class="fort" data-a="reprendre">Reprendre la partie (${S.carnet.filter(c=>c.ok).length} trouvés, ${10-S.exp.length} départs restants)</button></p>`:''}<h2>${S&&!S.fin?'Ou commencer un nouveau carnet':'Choisissez votre carnet'}</h2><div class="niveaux">${NIV.map((n,i)=>`<button data-niv="${i}"><b>${n.n}</b>${n.t}</button>`).join('')}</div><div class="rang"><button class="nu" data-a="regles">Comment on joue</button><button class="nu" data-a="guide">Guide des oiseaux</button><button class="nu" data-a="sources">Sources et crédits</button>${window.LIENS||''}</div></div>`},
+accueil(){return `<section class="affiche">${affiche}<div><h1>Piapia Finder</h1><p>Dix oiseaux, dix expéditions, un carnet.</p></div></section><div class="page">${S&&!S.fin?`<p><button class="fort" data-a="reprendre">Reprendre la partie (${S.carnet.filter(c=>c.ok).length} trouvés, ${10-S.exp.length} départs restants)</button></p>`:''}<h2>${S&&!S.fin?'Ou commencer un nouveau carnet':'Choisissez votre carnet'}</h2><div class="niveaux">${NIV.map((n,i)=>`<button data-niv="${i}"><b>${n.n}</b>${n.t}${H.some(p=>p.niv===i)?`<small class="record">Record : ${meilleur(i)} points</small>`:''}</button>`).join('')}</div><div class="rang">${H.length?`<button class="nu" data-a="parties">Mes parties (${H.length})</button>`:''}<button class="nu" data-a="regles">Comment on joue</button><button class="nu" data-a="guide">Guide des oiseaux</button><button class="nu" data-a="sources">Sources et crédits</button>${window.LIENS||''}</div></div>`},
 camp(){const t=S.carnet.filter(c=>c.ok).length;return `<div class="page entre"><div class="barre"><button class="nu" data-a="accueil">← Accueil</button><span>${NIV[S.niv].n}</span></div><h2>Votre carnet</h2><p>${t} ${t>1?'oiseaux trouvés':'oiseau trouvé'} sur 10. Il vous reste ${10-S.exp.length} expédition${10-S.exp.length>1?'s':''}. Touchez une page pour lire vos notes.</p>${index()}${S.exp.length?`<h3>Journal</h3>${journal()}`:''}<p><button class="nu" data-a="finir">Terminer la partie maintenant</button></p></div><div class="bas"><div><button class="fort" data-a="carte">Préparer une expédition</button></div></div>`},
 carte(){
   const t=TEINTE[carte.s],pt=carte.x!=null?[(carte.x-G.X0)*G.K*G.S,(G.Y1-carte.y)*G.S]:null;
@@ -291,7 +311,9 @@ exp(){
     return tete+`<div class="verdict ${c.juste?'oui':''}"><h3>${c.juste?esc(s.fr)+', +'+points(S.carnet[page(id)])+' points':'L’oiseau s’est échappé'}</h3><p>${c.juste?esc(s.d)+(s.fx?'</p><p><b>À ne pas confondre.</b> '+esc(s.fx):''):bon?'La photo était la bonne, mais pas la page du carnet.':`Cette photo montre ${leNom(s)}, qui n’est pas dans votre carnet. ${esc(s.d)}`}</p></div>${c.juste||!bon?`<div class="planche photo"><figure><img src="${MED[c.sel].photo}" alt="${esc(s.fr)}"><figcaption>${esc(s.fr)}, <i>${esc(s.la)}</i></figcaption></figure></div><p class="credit">Photo : ${credit(c.sel,'photo')}${c.juste&&credit(id,c.type==='cri'?'son':c.type)?`. ${c.type==='cri'?'Son':'Indice'} : ${credit(id,c.type==='cri'?'son':c.type)}`:''}</p>`:''}`+rec+bas(`<button class="fort" data-a="suivant">${c.k+1<n?'Oiseau suivant':'Finir la journée'}</button>`);
   }
 },
-bilan(){const s=score(),t=S.carnet.filter(c=>c.ok).length;return `${decor('R',S.exp.at(-1)?.s||'P')}<div class="page entre"><h2>${t===10?'Carnet complet':'Fin de la partie'}</h2><p class="bilan">${s.t} <span style="font-size:.35em">points</span></p><p>${t} oiseau${t>1?'x':''} sur 10 en ${S.exp.length} expédition${S.exp.length>1?'s':''}, carnet ${NIV[S.niv].n.toLowerCase()}.${s.eco?` ${s.b} points d’oiseaux, plus ${s.eco*10} % pour ${s.eco} expédition${s.eco>1?'s':''} économisée${s.eco>1?'s':''}.`:''}</p><p class="recit">${R.finale[t===10?'complet':t>=5?'bon':'faible']}</p><h3>Les oiseaux de ce carnet</h3><ol class="liste">${S.carnet.map((c,i)=>`<li><button data-guide="${c.id}" class="${c.ok?'fait':''}"><b>${i+1}</b><span>${c.ok?'✓ ':''}${esc(E[c.id].fr)}</span>${noteP(c)}</button></li>`).join('')}</ol><h3>Journal</h3>${journal()}</div><div class="bas"><div><button class="fort" data-a="accueil">Nouveau carnet</button></div></div>`}
+bilan(){return bilan(S,false)},
+archive(){return bilan(ouverte,true)},
+parties(){return `<div class="page entre"><div class="barre"><button class="nu" data-a="accueil">← Accueil</button></div><h2>Mes parties</h2><h3>Meilleurs scores</h3><div class="records">${NIV.map((n,i)=>{const l=H.filter(p=>p.niv===i).sort((a,b)=>b.pts-a.pts).slice(0,3);return `<section><h4>${n.n}</h4>${l.length?`<ol>${l.map(p=>`<li><b>${p.pts} points</b><small>${date(p.d)}</small></li>`).join('')}</ol>`:'<p>Aucune partie</p>'}</section>`}).join('')}</div><h3>Historique</h3><ol class="liste">${H.map((p,i)=>{const t=p.carnet.filter(c=>c.ok).length;return `<li><button data-partie="${i}"><b>${t}/10</b><span>${NIV[p.niv].n}, ${p.exp.length} expédition${p.exp.length>1?'s':''}${p.ab?', arrêtée avant la fin':''}<small>${date(p.d)}</small></span><span class="pts">${p.pts} pts</span></button></li>`}).join('')}</ol><p class="credit">Vos parties sont gardées sur cet appareil, dans ce navigateur. Effacer les données du site les supprime.</p></div>`}
 };
 const F=new Set('mesange_charbonniere mesange_bleue corneille grive_musicienne sittelle huppe hirondelle_rustique hirondelle_fenetre tourterelle buse effraie hulotte cheveche aigrette cigogne grue foulque gallinule mouette_rieuse sterne alouette bergeronnette pie mesange_huppee mesange_longue_queue fauvette_tete_noire perruche bergeronnette_ruisseaux hirondelle_rivage grande_aigrette spatule echasse avocette outarde perdrix_rouge pie_grieche gorgebleue'.split(' '));
 const duNom=s=>F.has(s.id)?'de la '+esc(s.fr):/^[AEIOUÉH]/.test(s.fr)&&!['heron','moyen_duc'].includes(s.id)?'de l’'+esc(s.fr):'du '+esc(s.fr);
@@ -301,10 +323,41 @@ const vignette=(t,id)=>t==='comportement'||t==='cri'?'':`<div class="grille"><di
 function choix(t,l,sel){
   const L='ABCD';
   if(t==='cri')return `<div class="grille texte">${l.map((o,i)=>`<div class="son ${sel===o?'choisi':''}"><button class="ecoute" data-son="${o}" aria-label="Écouter la voix ${L[i]}"><svg viewBox="0 0 24 24"><path d="M6 3l15 9-15 9Z" fill="#fff"/></svg></button><div class="onde"><i></i></div><button data-choix="${o}" aria-pressed="${sel===o}">Voix ${L[i]}</button></div>`).join('')}</div>`;
-  if(t==='comportement')return `<div class="grille texte">${l.map((o,i)=>`<button class="carte mot ${sel===o?'choisi':''}" data-choix="${o}" aria-pressed="${sel===o}"><span class="l">${L[i]}</span>${esc(scene(o,S.exp.at(-1).s)||scene(o))}</button>`).join('')}</div>`;
+  if(t==='comportement')return `<div class="grille texte">${l.map((o,i)=>`<button class="carte mot ${sel===o?'choisi':''}" data-choix="${o}" aria-pressed="${sel===o}"><span class="l">${L[i]}</span>${esc(scene(o,S.exp.at(-1).s,S.exp.at(-1).b)||scene(o,S.exp.at(-1).s)||scene(o))}</button>`).join('')}</div>`;
   return `<div class="grille">${l.map((o,i)=>`<button class="carte ${t==='vol'?'ombre':t==='photo'||t==='nid'||t==='trace'?'':t==='oeuf'?'entier noir':'entier'} ${sel===o?'choisi':''}" data-choix="${o}" aria-pressed="${sel===o}" aria-label="Choix ${L[i]}"><img src="${MED[o][t]}" alt="" loading="eager">${t==='oeuf'?regle(o):''}<span class="l">${L[i]}</span></button>`).join('')}</div>`;
 }
 const journal=()=>`<ol class="journal">${S.exp.map((e,i)=>`<li><b>${i+1}. ${esc(e.lieu)}</b>, ${SAISONS[e.s][0].toLowerCase()}. ${e.n?`${e.res.filter(r=>r.ok).length} trouvé${e.res.filter(r=>r.ok).length>1?'s':''} sur ${e.n} présent${e.n>1?'s':''}.`:'Expédition gâchée.'}</li>`).join('')}</ol>`;
+/* ---------- bilan et solutions ---------- */
+const date=d=>new Date(d).toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'}).replace(/^1 /,'1er ');
+const QUAND={P:'au printemps',E:'en été',A:'en automne',H:'en hiver'};
+const quand=s=>{const l=[...'PEAH'].filter(k=>s.includes(k)).map(k=>QUAND[k]);return l.length===4?'toute l’année':l.length>1?l.slice(0,-1).join(', ')+' et '+l.at(-1):l[0]};
+const PARTOUT=[...new Map([...TOUS.filter(l=>l.type!=='riviere'),...RV].map(l=>[l.nom+l.dep,l])).values()];
+// Où et quand trouver un oiseau : par milieu, les saisons et trois lieux du jeu
+function ou(id){
+  const M={};for(const l of PARTOUT){const t=M[l.b]||(M[l.b]={n:0,g:{}});t.n++;const k=[...'PEAH'].filter(k=>present(id,k,l.b,l.dep,l.nom)).join('');if(k)(t.g[k]||(t.g[k]=[])).push(l)}
+  return Object.entries(M).map(([b,{n,g}])=>{const x=Object.entries(g).sort((a,b)=>b[1].length-a[1].length)[0];return x&&{b,s:x[0],l:x[1],part:x[1].length/n}}).filter(Boolean).sort((a,b)=>b.l.length*b.s.length-a.l.length*a.s.length).slice(0,3).map(({b,s,l,part})=>{
+    const noms=[...new Map(l.map(x=>[x.nom,x])).values()],ex=noms.length<4?noms:[0,.4,.8].map(f=>noms[Math.floor(f*noms.length)]);
+    return `<li><b>${MILIEUX[b]}</b>, ${quand(s)}${part>.7?', presque partout':''} : ${ex.map(x=>esc(x.nom)+` (${x.dep})`).join(', ')}${noms.length>3?'…':'.'}</li>`}).join('');
+}
+// Itinéraire qui couvre le plus d'oiseaux manquants à chaque départ
+function itineraire(l){
+  let r=new Set(l),out=[];
+  while(r.size&&out.length<10){let m=null;for(const x of PARTOUT)for(const k of 'PEAH'){const t=[...r].filter(i=>present(i,k,x.b,x.dep,x.nom));if(t.length>(m?.t.length||0))m={x,k,t}}if(!m)break;m.t.forEach(i=>r.delete(i));out.push(m)}
+  return out;
+}
+const QUOI={nid:'le nid',oeuf:'l’œuf',cri:'la voix',vol:'la silhouette',comportement:'le comportement',plume:'la plume',trace:'la trace'};
+const vig=id=>`<img src="${MED[id].photo}" alt="" loading="lazy">`;
+function solution(J,e,i){
+  const pres=e.ids||J.carnet.filter(c=>!(c.ok&&c.exp<=i)&&present(c.id,e.s,e.b,e.dep,e.lieu)).map(c=>c.id),n=e.res.filter(r=>r.ok).length;
+  const l=pres.map(id=>{const r=e.res.find(r=>r.id===id),pg=J.carnet.findIndex(c=>c.id===id)+1;
+    const t=r?.ok?'Trouvé.':!r?'Vous êtes parti avant de le chercher.':!r.t?'Il s’est échappé.':r.t!=='photo'?`Échappé sur l’indice : vous avez choisi ${QUOI[r.t]} ${duNom(E[r.sel])}.`:r.sel===id?`Bonne photo, mais associée à la page ${r.pg+1}.`:`Échappé sur la photo : vous avez photographié ${leNom(E[r.sel])}.`;
+    return `<li><button data-guide="${id}">${vig(id)}<span><b>${r?.ok?'✓ ':''}${esc(E[id].fr)}</b> (page ${pg})<small>${t}</small></span></button></li>`}).join('');
+  return `<section class="sol"><h4>${i+1}. ${esc(e.lieu)}, ${SAISONS[e.s][0].toLowerCase()}</h4><p>${MILIEUX[e.b]}. ${pres.length?`${n} trouvé${n>1?'s':''} sur ${pres.length} présent${pres.length>1?'s':''}.`:'Aucun oiseau restant de votre carnet n’y était à cette saison.'}</p>${l?`<ul>${l}</ul>`:''}</section>`;
+}
+function bilan(J,ancienne){
+  const s=score(J),t=J.carnet.filter(c=>c.ok).length,pts=ancienne?J.pts:s.t,m=J.carnet.filter(c=>!c.ok),vu=id=>J.exp.some(e=>(e.ids||[]).includes(id)||e.res.some(r=>r.id===id)),it=itineraire(m.map(c=>c.id));
+  return `${decor('R',J.exp.at(-1)?.s||'P')}<div class="page entre">${ancienne?'<div class="barre"><button class="nu" data-a="parties">← Mes parties</button></div>':''}<h2>${ancienne?'Partie du '+date(J.d):t===10?'Carnet complet':'Fin de la partie'}</h2><p class="bilan">${pts} <span style="font-size:.35em">points</span></p>${!ancienne&&J.arch?`<p class="rec">${J.rec?(J.avant==null?'Premier score':'Nouveau record')+` en ${NIV[J.niv].n}${J.avant?`, devant ${J.avant} points`:''}.`:`Record en ${NIV[J.niv].n} : ${meilleur(J.niv)} points.`}</p>`:''}<p>${t} oiseau${t>1?'x':''} sur 10 en ${J.exp.length} expédition${J.exp.length>1?'s':''}, carnet ${NIV[J.niv].n.toLowerCase()}.${s.eco?` ${s.b} points d’oiseaux, plus ${s.eco*10} % pour ${s.eco} expédition${s.eco>1?'s':''} économisée${s.eco>1?'s':''}.`:''}</p>${ancienne?'':`<p class="recit">${R.finale[t===10?'complet':t>=5?'bon':'faible']}</p>`}${J.exp.length?`<h3>Vos expéditions, avec les solutions</h3>${J.exp.map((e,i)=>solution(J,e,i)).join('')}`:''}${m.length?`<h3>Où trouver les oiseaux manquants</h3>${m.map(c=>`<section class="sol"><ul><li><button data-guide="${c.id}">${vig(c.id)}<span><b>${esc(E[c.id].fr)}</b> (page ${J.carnet.indexOf(c)+1})<small>${vu(c.id)?'Présent lors d’une expédition, mais échappé ou non cherché.':'Jamais présent lors de vos expéditions.'}</small></span></button></li></ul><ul class="ou">${ou(c.id)}</ul></section>`).join('')}<section class="sol"><h4>Un itinéraire possible</h4><p>${it.length>1?`${it.length} expéditions suffisaient`:'Une expédition suffisait'} pour ${m.length>1?`ces ${m.length} oiseaux`:'cet oiseau'} :</p><ol class="ou">${it.map(o=>`<li><b>${esc(o.x.nom)}</b> (${o.x.dep}), ${QUAND[o.k]} : ${o.t.map(i=>esc(E[i].fr)).join(', ')}.</li>`).join('')}</ol></section>`:''}<h3>Le carnet</h3><ol class="liste">${J.carnet.map((c,i)=>`<li><button data-guide="${c.id}" class="${c.ok?'fait':''}"><b>${i+1}</b><span>${c.ok?'✓ ':''}${esc(E[c.id].fr)}</span>${noteP(c)}</button></li>`).join('')}</ol></div><div class="bas"><div>${ancienne?'<button data-a="parties">Mes parties</button>':'<button data-a="parties">Mes parties</button><button class="fort" data-a="accueil">Nouveau carnet</button>'}</div></div>`;
+}
 
 function rendre(haut){arret();$('#jeu').innerHTML=V[vue]();brancherCarte();place();if(haut)scrollTo(0,0)}
 // même écran : on garde la position de la page et des notes
@@ -319,7 +372,7 @@ function jouer(b){
   son.play().catch(()=>{i.parentNode.textContent='Son indisponible ici'});
 }
 /* ---------- actions ---------- */
-const A={reprendre(){vue=S.cur?'exp':S.fin?'bilan':'camp';rendre(true)},regles,guide,sources,accueil(){vue='accueil';rendre(true)},camp(){vue='camp';rendre(true)},carte(){vue='carte';rendre(true)},ouvrir:ouvrirCarnet,carnet:ouvrirCarnet,indice:lancerIndice,valider,photo:lancerPhoto,suivant,rentrer,finir(){feuille('<h2>Terminer maintenant ?</h2><p>Le score sera calculé avec les oiseaux déjà trouvés.</p><div class="rang"><button class="fort" data-a="finirOui">Terminer</button><button data-a="fermer">Continuer à jouer</button></div>')},finirOui(){$('#feuille').close();S.fin=true;vue='bilan';garder();rendre(true)},fermer(){$('#feuille').close()}};
+const A={reprendre(){vue=S.cur?'exp':S.fin?'bilan':'camp';rendre(true)},regles,guide,sources,parties(){vue='parties';rendre(true)},accueil(){vue='accueil';rendre(true)},camp(){vue='camp';rendre(true)},carte(){vue='carte';rendre(true)},ouvrir:ouvrirCarnet,carnet:ouvrirCarnet,indice:lancerIndice,valider,photo:lancerPhoto,suivant,rentrer,finir(){feuille('<h2>Terminer maintenant ?</h2><p>Le score sera calculé avec les oiseaux déjà trouvés, puis le jeu vous donnera toutes les solutions.</p><div class="rang"><button class="fort" data-a="finirOui">Terminer</button><button data-a="fermer">Continuer à jouer</button></div>')},finirOui(){$('#feuille').close();S.fin=true;S.cur=null;archiver();vue='bilan';garder();rendre(true)},fermer(){$('#feuille').close()}};
 const voirSorties=()=>$('#sorties').scrollIntoView({behavior:'smooth',block:'nearest'});
 document.addEventListener('click',ev=>{
   const sv=ev.target.closest('#carte');
@@ -333,9 +386,11 @@ document.addEventListener('click',ev=>{
   const b=ev.target.closest('button');if(!b)return;const D=b.dataset;
   if(b.id==='fermer')$('#feuille').close();
   else if(D.a)A[D.a]();
+  else if(D.partie){ouverte=H[+D.partie];vue='archive';rendre(true)}
+  else if(D.niv&&S&&!S.fin&&S.exp.length)feuille('<h2>Une partie est en cours</h2><p>Terminez-la avant d’ouvrir un nouveau carnet. Vous verrez votre score et toutes les solutions.</p><div class="rang"><button class="fort" data-a="finirOui">Terminer et voir les solutions</button><button data-a="fermer">Annuler</button></div>');
   else if(D.niv){S={niv:+D.niv,carnet:tirage(+D.niv),exp:[],cur:null,fin:false};vue='camp';carte={s:'P',x:null,y:null,dep:null,v:[0,0,1000]};garder();rendre(true)}
   else if(D.fiche)ouvrirFiche(+D.fiche);
-  else if(D.guide)feuille((vue==='bilan'?'':'<button class="nu" data-a="guide">← Tous les oiseaux</button>')+fiche({id:D.guide,cache:[],ok:true},0,true));
+  else if(D.guide)feuille(('bilan archive'.includes(vue)?'':'<button class="nu" data-a="guide">← Tous les oiseaux</button>')+fiche({id:D.guide,cache:[],ok:true},0,true));
   else if(D.saison){carte.s=D.saison;rafraichir()}
   else if(D.zoom!==undefined)zoomer(+D.zoom);
   else if(D.notes){const N=nt();if(D.notes==='o')N.o=!N.o;else N.r=D.notes;garder();majNotes(1)}
@@ -350,8 +405,9 @@ function demarrer(h){
   try{S=h?.S??JSON.parse(localStorage.getItem(CLE))}catch(e){}
   if(S&&(!S.carnet||S.carnet.some(c=>!E[c.id])))S=null;
   if(h?.vue&&(S||h.vue==='accueil')){vue=h.vue;if(h.carte)carte={v:[0,0,1000],...h.carte}}
-  if(vue==='exp'&&!S?.cur)vue='accueil';rendre();
+  lireH();if(S?.fin&&!S.arch){archiver();garder()}
+  if(vue==='exp'&&!S?.cur||vue==='archive'&&!ouverte)vue='accueil';rendre();
 }
 demarrer();
-window.PIAPIA={recit,RV,scene,SP,present,TOUS,tirage,types,couverture,get S(){return S},LX};
+window.PIAPIA={leurres,proches,plausible,ou,PARTOUT,get H(){return H},recit,RV,scene,SP,present,TOUS,tirage,types,couverture,get S(){return S},LX};
 }
