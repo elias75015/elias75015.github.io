@@ -6,8 +6,8 @@ const COULEURS=['#d8322f','#2f7fe0','#f08a1c','#9b4fd0','#16b3a3'],km=m=>m<1000?
 let J=null,W=0,H=0,dpr=1,zoom=1,vueCarte=false,pret=false,fond=new Fond(),hit=[],last=0;
 const mem={get(k,d){try{return JSON.parse(localStorage.getItem('cfw-'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('cfw-'+k,JSON.stringify(v))}catch{}}};
 const radio=n=>document.querySelector(`input[name=${n}]:checked`).value;
-const opts=()=>({plaque:$('oplaque').checked,croise:$('ocroise').checked,repere:$('orepere').checked,bous:$('obous').checked,score:radio('score'),vit:+radio('vit')});
-const appliquer=o=>{$('oplaque').checked=!!o.plaque;$('ocroise').checked=!!o.croise;$('orepere').checked=!!o.repere;$('obous').checked=!!o.bous;const r=document.querySelector(`input[name=score][value="${o.score==='temps'||o.score==='dist'?o.score:'mix'}"]`);r.checked=true;document.querySelector(`input[name=vit][value="${[1,1.5,2].includes(o.vit)?o.vit:1.5}"]`).checked=true};
+const opts=()=>({plaque:$('oplaque').checked,croise:$('ocroise').checked,repere:$('orepere').checked,tour:$('otour').checked,bous:$('obous').checked,score:radio('score'),vit:+radio('vit')});
+const appliquer=o=>{$('oplaque').checked=!!o.plaque;$('ocroise').checked=!!o.croise;$('orepere').checked=!!o.repere;$('otour').checked=o.tour!==false;$('obous').checked=!!o.bous;const r=document.querySelector(`input[name=score][value="${o.score==='temps'||o.score==='dist'?o.score:'mix'}"]`);r.checked=true;document.querySelector(`input[name=vit][value="${[1,1.5,2].includes(o.vit)?o.vit:1.5}"]`).checked=true};
 {const o=mem.get('opts');if(o)appliquer(o)}
 
 // ---------- chargement avec progression réelle
@@ -35,7 +35,7 @@ $('bmix').onclick=async()=>{if(pret)hasard();else await charger($('sv').value);S
 $('sv').append(...VILLES.map(v=>new Option(`${v[1]} (${v[3]} lieux)`,v[0])));
 $('sv').onchange=async()=>{const id=$('sv').value;if(await charger(id)){mem.set('ville',id);Salon.reglage()}};
 $('sa').onchange=$('sb').onchange=()=>Salon.reglage();
-for(const i of['oplaque','ocroise','orepere','obous'])$(i).addEventListener('change',()=>Salon.reglage());document.querySelectorAll('input[name=score],input[name=vit]').forEach(r=>r.addEventListener('change',()=>Salon.reglage()));
+for(const i of['oplaque','ocroise','orepere','otour','obous'])$(i).addEventListener('change',()=>Salon.reglage());document.querySelectorAll('input[name=score],input[name=vit]').forEach(r=>r.addEventListener('change',()=>Salon.reglage()));
 
 // ---------- avatar : tiré au sort à la première visite, puis retenu
 let avatar=mem.get('avatar',null);if(!Number.isInteger(avatar)||avatar<0||avatar>=AVATARS){avatar=2+(Math.random()*(AVATARS-2)|0);mem.set('avatar',avatar)}
@@ -154,8 +154,10 @@ function vue(h,t,dt){
   x.save();x.setTransform(dpr,0,0,dpr,0,0);
   const T=t/1000,px=X=>W/2+(X-cx)*s,py=Y=>h/2+(Y-cy)*s,dans=(X,Y)=>X>-60&&Y>-60&&X<W+60&&Y<h+60;
   fond.dessiner(x,cx,cy,W,h,s,dpr,J.bout?()=>true:(a,b)=>J.cel.has(a+'_'+b));
-  if(J.o.repere&&s>.45){for(const m of G.metro){const X=px(m.x),Y=py(m.y);if(dans(X,Y)&&vu(m.x,m.y))repere(x,m.nom,X,Y,true)}
-    for(const m of G.poi){const X=px(m.x),Y=py(m.y);if(m!==J.A&&m!==J.B&&dans(X,Y)&&vu(m.x,m.y))repere(x,m.nom,X,Y,false)}}
+  const noms=[]; // boîtes des noms déjà écrits : un point touristique n'affiche le sien que s'il reste de la place
+  if(J.o.repere&&s>.45){for(const m of G.metro){const X=px(m.x),Y=py(m.y);if(dans(X,Y)&&vu(m.x,m.y))noms.push(repere(x,m.nom,X,Y,true))}
+    for(const m of G.poi){const X=px(m.x),Y=py(m.y);if(m!==J.A&&m!==J.B&&dans(X,Y)&&vu(m.x,m.y))noms.push(repere(x,m.nom,X,Y,false))}}
+  if(J.o.tour!==false&&s>.45)touristiques(x,G.sites.filter(m=>dans(px(m.x),py(m.y))&&vu(m.x,m.y)),px,py,noms);
   if((J.bout||Math.hypot(J.B.x-p.x,J.B.y-p.y)<1500)&&s>.12)ligneArrivee(x,J.B.z,px,py);
   brouillard(x,J.centres,cx,cy,W,Math.ceil(h),s,T,J.bout?.6:1);
   if(vueCarte&&!J.bout||J.bout&&J.J.length===1)traces(px,py);

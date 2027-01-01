@@ -25,7 +25,7 @@ addEventListener('beforeinstallprompt', e => { e.preventDefault(); invite = e; p
 addEventListener('appinstalled', () => { fait = true; peindre(); navigator.serviceWorker?.ready.then(r => r.active?.postMessage({garder:ville})).catch(() => {}); });
 el('partager').addEventListener('click', async e => {
   const b = e.currentTarget, dire = t => { b.textContent = t; setTimeout(() => { b.textContent = 'Partager ce lien'; }, 2500); };
-  if (navigator.share) { try { await navigator.share({title:'CityFogWalk', text:'Dix-huit villes à traverser à pied, dans le brouillard', url:LIEN}); return; } catch (x) { if (x.name === 'AbortError') return; } }
+  if (navigator.share) { try { await navigator.share({title:'CityFogWalk', text:'Vingt-trois villes à traverser à pied, dans le brouillard', url:LIEN}); return; } catch (x) { if (x.name === 'AbortError') return; } }
   try { await navigator.clipboard.writeText(LIEN); dire('Lien copié'); } catch { dire(LIEN.replace('https://', '')); }
 });
 peindre();

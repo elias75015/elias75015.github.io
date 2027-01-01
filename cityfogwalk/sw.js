@@ -1,7 +1,7 @@
 // CityFogWalk : garde le jeu utilisable sans réseau. Réseau d'abord : une mise à jour du site arrive tout de suite.
-const CACHE = 'cityfogwalk-9', FILES = ['./', './villes.js', './graphe.js', './avatars.js', './carte.js', './relais.js', './salon.js', './jeu.js', './installer.js', './installer.html', './installer-page.js', './mqtt.min.js', './manifest.webmanifest', './icone-192.png'];
+const CACHE = 'cityfogwalk-10', FILES = ['./', './villes.js', './graphe.js', './avatars.js', './carte.js', './relais.js', './salon.js', './jeu.js', './installer.js', './installer.html', './installer-page.js', './mqtt.min.js', './manifest.webmanifest', './icone-192.png'];
 // Le plan (data/) change rarement : la copie gardée sert d'abord. À chaque nouveau plan, augmenter le numéro de DONNEES.
-const DONNEES = 'cityfogwalk-plan-4';
+const DONNEES = 'cityfogwalk-plan-5';
 const FONTS = 'https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap';
 const police = u => u.hostname === 'fonts.googleapis.com' || u.hostname === 'fonts.gstatic.com';
 async function garderPolices(c) { // alphabets latins seulement

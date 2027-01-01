@@ -15,6 +15,7 @@ function initGraphe(j){
     return{u,v,cl,nm,z,a,p,c,len:c[c.length-1]}});
   G.poi=j.poi.map(([nom,x,y,s,z])=>({nom,x:x/2,y:y/2,s,z:abs(z)}));
   G.metro=j.metro.map(([nom,x,y])=>({nom,x:x/2,y:y/2}));
+  G.sites=(j.sites||[]).map(([nom,x,y,c])=>({nom,x:x/2,y:y/2,c})); // points touristiques : c = catégorie (voir carte.js)
   G.bord=j.paris.map(abs);
   // index spatial des arêtes, mailles de 100 m
   G.grid=new Map();

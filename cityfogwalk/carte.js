@@ -53,7 +53,7 @@ function lumiere(x,X,Y,d,t,rgb){const f=Math.max(0,Math.min(1,(PORTEE-d)/130));i
   x.save();for(const[r,a]of[[R*1.7,.45],[R*.55,.9]]){const g=x.createRadialGradient(X,Y,0,X,Y,r);g.addColorStop(0,`rgba(${rgb},${a*f})`);g.addColorStop(.45,`rgba(${rgb},${a*f*.4})`);g.addColorStop(1,`rgba(${rgb},0)`);x.fillStyle=g;x.fillRect(X-r,Y-r,2*r,2*r)}
   x.globalAlpha=f;x.strokeStyle='#0c3027';x.fillStyle='#0c3027';x.lineWidth=3;x.lineCap='round';x.beginPath();x.moveTo(X,Y);x.lineTo(X,Y-26);x.stroke();x.fillRect(X-6,Y-2,12,4);
   x.fillStyle='#fffbe6';x.beginPath();x.moveTo(X-6,Y-40);x.lineTo(X+6,Y-40);x.lineTo(X+4,Y-27);x.lineTo(X-4,Y-27);x.fill();x.fillStyle='#0c3027';x.beginPath();x.moveTo(X-8,Y-40);x.lineTo(X,Y-47);x.lineTo(X+8,Y-40);x.fill();x.restore()}
-const PLAQUES={edimbourg:['#f4f4f0','#1d1d1b','#fff','#ffffff90'],newyork:['#d9e6dc','#0b6b3a','#fff','#ffffffc0'],londres:['#1b1b1b','#fbfbf7','#1b1b1b','#1b1b1b80'],rome:['#8d877b','#f1ece0','#2a2622','#2a262280']},EMAIL=['#0c5a3c','#12439b','#fff','#ffffffc0']; // bord, fond, texte, filet
+const PLAQUES={belfast:['#1b1b1b','#fbfbf7','#1b1b1b','#1b1b1b80'],nouvelleorleans:['#1c3f94','#f7f6ef','#1c3f94','#1c3f9480'],seoul:['#f4f6f8','#1a5fb0','#fff','#ffffff90'],edimbourg:['#f4f4f0','#1d1d1b','#fff','#ffffff90'],newyork:['#d9e6dc','#0b6b3a','#fff','#ffffffc0'],londres:['#1b1b1b','#fbfbf7','#1b1b1b','#1b1b1b80'],rome:['#8d877b','#f1ece0','#2a2622','#2a262280']},EMAIL=['#0c5a3c','#12439b','#fff','#ffffffc0']; // bord, fond, texte, filet
 // Arrivée : le contour du lieu, en damier. Le franchir termine le trajet.
 function ligneArrivee(x,z,px,py){
   x.save();x.lineJoin='round';x.beginPath();for(let i=0;i<z.length;i+=2)x.lineTo(px(z[i]),py(z[i+1]));x.closePath();
@@ -72,4 +72,18 @@ function plaquette(x,txt,X,Y,places,W,H,haut,ville){const c=PLAQUES[ville]||EMAI
   const b={x:bx,y:by,w,h};places.push(b);return b}
 function repere(x,txt,X,Y,metro){x.font=(metro?'500':'700')+' 14px "Barlow Condensed",sans-serif';x.textAlign='center';
   if(metro){x.fillStyle='#f6c945';x.beginPath();x.arc(X,Y,8,0,7);x.fill();x.fillStyle='#22314f';x.font='700 12px "Barlow Condensed",sans-serif';x.fillText('M',X,Y+4);x.font='500 14px "Barlow Condensed",sans-serif';Y+=21}
-  x.lineWidth=3.5;x.strokeStyle='#fff8e6';x.lineJoin='round';x.strokeText(txt,X,Y);x.fillStyle=metro?'#22314f':'#7a2a17';x.fillText(txt,X,Y)}
+  x.lineWidth=3.5;x.strokeStyle='#fff8e6';x.lineJoin='round';x.strokeText(txt,X,Y);x.fillStyle=metro?'#22314f':'#7a2a17';x.fillText(txt,X,Y);
+  const w=x.measureText(txt).width+6;return{x:X-w/2,y:Y-(metro?31:13),w,h:metro?36:18}}
+// Points touristiques : pastille violette dont le dessin dit la catégorie (0 curiosité, 1 musée, 2 lieu de culte, 3 parc ou nature, 4 spectacle ou sport)
+const PICTOS=[x=>{for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,r=i%2?2.5:6;x.lineTo(Math.cos(a)*r,Math.sin(a)*r)}},
+  x=>{x.moveTo(-6,-2);x.lineTo(0,-6);x.lineTo(6,-2);x.closePath();for(const a of[-4.5,-1,2.5])x.rect(a,-1,2,4.5);x.rect(-6,4,12,1.8)},
+  x=>{x.moveTo(-4.5,5.5);x.lineTo(-4.5,0);x.arc(0,0,4.5,Math.PI,0);x.lineTo(4.5,5.5);x.closePath();x.rect(-.8,-7,1.6,3)},
+  x=>{x.arc(0,-1.8,4.4,0,7);x.rect(-1,2,2,4.2)},
+  x=>{x.rect(-5.5,-4,11,1.6);x.moveTo(-5.5,-2);x.lineTo(-1.5,-2);x.quadraticCurveTo(-2,3,-5.5,5);x.closePath();x.moveTo(5.5,-2);x.lineTo(1.5,-2);x.quadraticCurveTo(2,3,5.5,5);x.closePath()}];
+function touristiques(x,L,px,py,noms){
+  const P=L.map(m=>({m,X:px(m.x),Y:py(m.y)}));
+  for(const{m,X,Y}of P){x.save();x.translate(X,Y);x.fillStyle='#6b3a8c';x.strokeStyle='#fff8e6';x.lineWidth=1.5;x.beginPath();x.arc(0,0,10,0,7);x.fill();x.stroke();x.fillStyle='#fff';x.beginPath();(PICTOS[m.c]||PICTOS[0])(x);x.fill();x.restore()}
+  const B=[...noms,...P.map(({X,Y})=>({x:X-10,y:Y-10,w:20,h:20}))];x.font='600 14px "Barlow Condensed",sans-serif';x.textAlign='center';x.lineWidth=3.5;x.lineJoin='round';x.strokeStyle='#fff8e6';x.fillStyle='#532a70';
+  for(const{m,X,Y}of P){const w=x.measureText(m.nom).width+6;
+    for(const y of[Y+23,Y-15]){const b={x:X-w/2,y:y-12,w,h:16};if(B.some(o=>b.x<o.x+o.w&&o.x<b.x+b.w&&b.y<o.y+o.h&&o.y<b.y+b.h))continue;
+      B.push(b);x.strokeText(m.nom,X,y);x.fillText(m.nom,X,y);break}}}
