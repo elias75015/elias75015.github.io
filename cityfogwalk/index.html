@@ -64,7 +64,7 @@ h1{justify-self:center}h1 b{font-size:42px!important}
 .dep{display:grid;grid-template-columns:18px minmax(0,1fr);gap:8px 10px;align-items:center}
 .pt{width:16px;height:16px;border-radius:50%;background:#bff3e0;box-shadow:0 0 12px 3px #bff3e080}
 .pt.b{background:var(--or);box-shadow:0 0 12px 3px #ffc94d90}
-select,input[type=text]{width:100%;min-height:44px;background:#1b4a41;border:1px solid #3d7568;border-radius:10px;padding:6px 10px}
+select,input[type=text],input[type=search]{width:100%;min-height:44px;background:#1b4a41;border:1px solid #3d7568;border-radius:10px;padding:6px 10px}
 .rang{display:flex;gap:8px;flex-wrap:wrap}.rang>*{flex:1 1 130px}
 fieldset{border:0;padding:0;margin:0;display:grid;gap:2px}
 legend{font-weight:600;padding:0 0 4px}
@@ -99,7 +99,7 @@ td,th{padding:6px 4px;text-align:right;border-top:1px solid #2c5a50}th{font-weig
 .medaille{flex:none;width:18px;height:18px;border-radius:50%;border:2px dashed #7fa79b}.medaille.fait,.fait>.medaille,.sgagne>.medaille{border:2px solid #fff3c9;background:var(--or);box-shadow:0 0 0 2px #b9811c}
 #bsucces{display:flex;align-items:center;gap:12px;text-align:left}#bsucces span{flex:1}
 .colle{position:sticky;bottom:0}.stete{display:flex;align-items:baseline;justify-content:space-between}#stotal{color:var(--or);font-size:20px}
-#sliste{display:grid;gap:10px}#sliste h3{margin:8px 0 0;font-size:18px;display:flex;justify-content:space-between;align-items:baseline}#sliste h3 small{font-size:14px;font-weight:500;color:#c9d8cf}#sliste ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+#sliste{display:grid;gap:10px;align-content:start}#sliste.cherche{min-height:70vh}#scherche{color-scheme:dark}#scherche::placeholder{color:#b9cec5}#scherche::-webkit-search-cancel-button{filter:grayscale(1) brightness(3)}#sliste h3{margin:8px 0 0;font-size:18px;display:flex;justify-content:space-between;align-items:baseline}#sliste h3 small{font-size:14px;font-weight:500;color:#c9d8cf}#sliste ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 #sliste li{display:flex;gap:12px;align-items:center;background:#1b4a41;border-radius:10px;padding:10px 12px}#sliste li>div{flex:1;display:grid;gap:2px}#sliste li b{font-weight:600}#sliste li span{font-size:14.5px;line-height:1.35;color:#dbe6df}#sliste .sgain{color:var(--or)}#sliste li button{padding:8px 12px;flex:none}.savance{display:flex;align-items:center;gap:8px;white-space:nowrap}.savance progress{flex:1}
 .sferme{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 12px;border:1px dashed #3d7568;border-radius:10px;padding:10px 12px;color:#c9d8cf;font-size:14.5px}
 #galerie button:disabled{opacity:1;background:#3d6a60;color:var(--ink)}
@@ -178,6 +178,7 @@ progress{width:100%;accent-color:var(--or)}
 
 <div class="pan" id="succes" hidden><div class="carte">
   <div class="stete"><h2>Succès</h2><b id="stotal"></b></div><progress id="sbarre" aria-label="Succès réussis"></progress><p class="note" id="sreste"></p>
+  <input type="search" id="scherche" placeholder="Chercher un succès" aria-label="Chercher un succès" autocomplete="off" enterkeyhint="search">
   <div class="seg" role="radiogroup" aria-label="Succès à afficher"><label><input type="radio" name="sfiltre" value="faire" checked>À faire</label><label><input type="radio" name="sfiltre" value="faits">Réussis</label><label><input type="radio" name="sfiltre" value="tous">Tous</label></div>
   <div id="sliste"></div><button class="go colle" id="bsretour" type="button">Retour</button>
 </div></div>
