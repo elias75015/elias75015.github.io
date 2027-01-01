@@ -63,7 +63,7 @@ const PLAQUES={
   bordeaux:{f:'#001a4b',t:'#fff',b:'#00102f',e:2,l:'#fff',c:'creux'},
   rennes:{f:'#26349a',t:'#fff',b:'#1b256f',e:2,l:'#fff',c:'creux'},
   caen:{f:'#2a2f68',t:'#fff',b:'#1d2149',e:2,l:'#fff',c:'creux'},
-  orleans:{f:'#1f3c8c',t:'#fff',b:'#162b66',e:2,l:'#fff',c:'droit'},
+  orleans:{f:'#22408c',t:'#fff',b:'#182d63',e:2,l:'#fff',c:'creux'},
   nice:{f:'#f7f8f6',t:'#1d2a63',b:'#d5d8da',e:2,s:1},
   alger:{f:'#1d2450',t:'#fff',b:'#a98a63',e:3,c:'droit'},
   casablanca:{f:'#fafafa',t:'#1b1b1b',b:'#d9d9d9',e:2,l:'#1b1b1b',c:'creux'},
