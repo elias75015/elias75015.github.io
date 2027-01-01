@@ -1,5 +1,5 @@
 // CityFogWalk. Copyright (C) 2027 elias75015. SPDX-License-Identifier: AGPL-3.0-or-later
-// Succès : la liste, ce qui les valide, ce qu'ils débloquent, et leur page. Tout est gardé sur l'appareil (clé cfw-succes).
+// Succès, appelés « missions » à l'écran (les noms du code et la clé gardée restent « succès ») : la liste, ce qui les valide, ce qu'ils débloquent, et leur page. Tout est gardé sur l'appareil (clé cfw-succes).
 "use strict";
 // Identifiant (mémorisé : ne jamais le changer), lot, type (V ville, A avatar, G général), nom, ville, avatar (rang dans METIERS, -1 : au choix),
 // condition, départ, arrivée, temps maximum en secondes, récompense (texte : ville, nombre : avatar, -1 : rien).
@@ -199,9 +199,9 @@ function dessinGain(g,taille=46){const c=cree('canvas');c.dataset.w=typeof g==='
   if(typeof g==='string')vignette(c,g);else C().portrait(c,g*2+(C().avatar&1),C().COULEURS[0]);return c}
 // panneau final : ce que le trajet vient de débloquer
 function annoncer(r,e){e.replaceChildren();e.hidden=!r||!r.s.length;e.parentNode.classList.toggle('gagne',!e.hidden);if(e.hidden)return;
-  e.append(cree('h3','',r.s.length>1?`${r.s.length} succès débloqués`:'Succès débloqué'));
+  e.append(cree('h3','',r.s.length>1?`${r.s.length} missions réussies`:'Mission réussie'));
   for(const s of r.s){const t=cree('div','',cree('b','',s.nom));t.append(cree('small','',s.gain===-1?phrase(s):`${typeof s.gain==='string'?'Nouvelle ville':'Nouvel avatar'} : ${nomGain(s.gain)}`));const l=cree('div','sgagne',t);l.prepend(s.gain===-1?cree('i','medaille'):dessinGain(s.gain));e.append(l)}
-  for(const l of r.l)e.append(cree('p','slot',`Le lot ${l} est ouvert : ${SUCCES.filter(s=>s.lot===l).length} nouveaux succès à tenter.`));e.scrollTop=0}
+  for(const l of r.l)e.append(cree('p','slot',`Le lot ${l} est ouvert : ${SUCCES.filter(s=>s.lot===l).length} nouvelles missions à tenter.`));e.scrollTop=0}
 let filtre='faire',mots=[],avantRecherche='';
 // recherche : sans accents ni majuscules, seulement dans ce que la page montre, pour ne pas trahir un secret
 const simple=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/œ/g,'oe').replace(/[^a-z0-9]+/g,' ').trim();
@@ -216,20 +216,22 @@ function ligne(s){const fait=!!E.f[s.id],li=cree('li',fait?'fait':''),t=cree('di
   if(!fait&&(s.ville||s.av>=0)&&(!s.ville||villeOuverte(s.ville))&&(s.av<0||avatarOuvert(s.av))){const b=cree('button','','Jouer');b.type='button';b.setAttribute('aria-label','Jouer : '+s.nom);b.onclick=()=>C().preparer(s);li.append(b)}
   return li}
 function page(){lire();const n=total(),max=SUCCES.length,suiv=SEUILS.findIndex((v,l)=>l&&n<v),l=el('sliste');
-  el('stotal').textContent=`${n} sur ${max}`;el('sbarre').max=max;el('sbarre').value=n;el('sreste').textContent=suiv<0?'Tous les lots sont ouverts.':`Encore ${SEUILS[suiv]-n} succès pour ouvrir le lot ${suiv}.`;
+  el('stotal').textContent=`${n} sur ${max}`;el('sbarre').max=max;el('sbarre').value=n;el('sreste').textContent=suiv<0?'Tous les lots sont ouverts.':`Encore ${SEUILS[suiv]-n} mission${SEUILS[suiv]-n>1?'s':''} pour ouvrir le lot ${suiv}.`;
   l.replaceChildren();l.classList.toggle('cherche',!!mots.length);
   for(let k=1;k<SEUILS.length;k++){const S=SUCCES.filter(s=>s.lot===k),f=S.filter(s=>E.f[s.id]).length;
-    if(!lotOuvert(k)){if(filtre!=='faits'&&!mots.length)l.append(cree('div','sferme',cree('b','',`Lot ${k}`),cree('span','',`${S.length} succès secrets, à partir de ${SEUILS[k]} réussis`)));continue}
+    if(!lotOuvert(k)){if(filtre!=='faits'&&!mots.length)l.append(cree('div','sferme',cree('b','',`Lot ${k}`),cree('span','',`${S.length} missions secrètes, à partir de ${SEUILS[k]} réussies`)));continue}
     const V=S.filter(s=>filtre==='tous'||!!E.f[s.id]===(filtre==='faits')).filter(trouve);if(!V.length)continue;
     l.append(cree('h3','',`Lot ${k}`,cree('small','',`${f} sur ${S.length}`)),cree('ul','',...V.map(ligne)))}
-  if(!l.children.length)l.append(cree('p','note',mots.length?(filtre==='tous'?'Aucun succès trouvé.':filtre==='faits'?'Aucun succès trouvé parmi les réussis.':'Aucun succès trouvé parmi ceux à faire.')+(suiv<0?'':' Les lots secrets ne sont pas fouillés.'):'Aucun succès pour l’instant. Finissez un premier trajet pour en gagner un.'));
+  if(!l.children.length)l.append(cree('p','note',mots.length?(filtre==='tous'?'Aucune mission trouvée.':filtre==='faits'?'Aucune mission trouvée parmi les réussies.':'Aucune mission trouvée parmi celles à faire.')+(suiv<0?'':' Les lots secrets ne sont pas fouillés.'):(filtre==='faits'?'Aucune mission réussie pour l’instant. Finissez un premier trajet pour commencer.':'Toutes les missions ouvertes sont réussies.')));
   for(const b of document.querySelectorAll('input[name=sfiltre]'))b.checked=b.value===filtre}
-function resume(){lire();el('bsucces').lastElementChild.textContent=`${total()} sur ${SUCCES.length}`}
+// accueil : total, et chemin restant jusqu'au prochain lot
+function resume(){lire();const n=total(),max=SUCCES.length,k=SEUILS.findIndex((v,l)=>l&&n<v),r=SEUILS[k]-n;el('bstotal').textContent=`${n} sur ${max}`;el('bsbarre').max=max;el('bsbarre').value=n;
+  el('bsreste').textContent=n===max?'Toutes réussies, bravo !':!n?'Débloquez des villes et des avatars secrets.':k<0?'Tous les lots sont ouverts.':`Encore ${r} pour ouvrir le lot ${k}.`}
 function villes(){lire();const g=el('vgrille');g.replaceChildren();
   // les villes ouvertes d'abord, puis les secrètes, sans ordre parlant
   const V=VILLES.map(v=>v[0]),o=V.filter(villeOuverte).sort((a,b)=>nomVille(a).localeCompare(nomVille(b),'fr')),s=V.filter(v=>!villeOuverte(v)).sort((a,b)=>SUCCES.findIndex(q=>q.gain===a)-SUCCES.findIndex(q=>q.gain===b));
   for(const v of[...o,...s]){const ok=villeOuverte(v),c=cree('canvas'),S=SUCCES.filter(q=>q.ville===v&&q.type==='V'),b=cree('button','',c,cree('b','',ok?nomVille(v):'Ville secrète'),cree('small','',ok?C().fiche(v)[2]:'À débloquer'));b.type='button';
-    if(ok)b.append(cree('span','vmed',...S.map(q=>cree('i',E.f[q.id]?'medaille fait':'medaille'))));if(ok){b.lastChild.setAttribute('aria-label',`${S.filter(q=>E.f[q.id]).length} succès sur ${S.length}`);b.lastChild.setAttribute('role','img');b.onclick=()=>C().choisirVille(v)}else b.disabled=true;
+    if(ok)b.append(cree('span','vmed',...S.map(q=>cree('i',E.f[q.id]?'medaille fait':'medaille'))));if(ok){b.lastChild.setAttribute('aria-label',`${S.filter(q=>E.f[q.id]).length} missions réussies sur ${S.length}`);b.lastChild.setAttribute('role','img');b.onclick=()=>C().choisirVille(v)}else b.disabled=true;
     b.setAttribute('aria-pressed',v===C().demandee);g.append(b);vignette(c,v,!ok)}}
 addEventListener('DOMContentLoaded',()=>{for(const b of document.querySelectorAll('input[name=sfiltre]'))b.onchange=()=>{filtre=b.value;page()};const r=el('scherche');r.oninput=()=>chercher(r.value);r.onkeydown=e=>{if(e.key==='Enter')r.blur()}});
 return{get E(){return E},lire,trajet,total,lotOuvert,avatarOuvert,villeOuverte,tout,annoncer,page,resume,villes,phrase}})();

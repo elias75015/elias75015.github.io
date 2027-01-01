@@ -123,7 +123,7 @@ td,th{padding:6px 4px;text-align:right;border-top:1px solid #2c5a50}th{font-weig
 #bville{display:flex;align-items:center;gap:12px;text-align:left;padding:6px 14px 6px 6px;background:#1b4a41;border:1px solid #3d7568}#bville span{flex:1;font-size:18px}#bville small,#bsucces small{font-weight:500;color:#c9d8cf}#vmini{width:80px;height:50px;border-radius:6px;flex:none}
 #vgrille{display:grid;grid-template-columns:repeat(auto-fill,minmax(136px,1fr));gap:10px}#vgrille button{display:grid;gap:1px;padding:0 0 9px;text-align:left;overflow:hidden;align-content:start;background:#1b4a41;opacity:1}#vgrille canvas{width:100%;aspect-ratio:1.6;margin-bottom:6px}#vgrille button>:not(canvas){padding:0 10px}#vgrille small{font-weight:500;color:#c9d8cf}#vgrille [aria-pressed=true]{outline:4px solid var(--or);outline-offset:-1px}.vmed{display:flex;gap:5px;padding-top:5px!important}
 .medaille{flex:none;width:18px;height:18px;border-radius:50%;border:2px dashed #7fa79b}.medaille.fait,.fait>.medaille,.sgagne>.medaille{border:2px solid #fff3c9;background:var(--or);box-shadow:0 0 0 2px #b9811c}
-#bsucces{display:flex;align-items:center;gap:12px;text-align:left}#bsucces span{flex:1}
+#bsucces{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;text-align:left;padding:12px 14px;background:#1b4a41;border:2px solid var(--or)}#bsucces span{flex:1;display:grid}#bsucces span b{font-size:20px;line-height:1.25}#bsucces small{font-size:14.5px;line-height:1.3}#bstotal{color:var(--or);font-size:18px;white-space:nowrap}#bsucces progress{flex:0 0 100%;height:8px}#bsucces .medaille{width:26px;height:26px}
 .colle{position:sticky;bottom:0}.stete{display:flex;align-items:baseline;justify-content:space-between}#stotal{color:var(--or);font-size:20px}
 #sliste{display:grid;gap:10px;align-content:start}#sliste.cherche{min-height:70vh}#scherche{color-scheme:dark}#scherche::placeholder{color:#b9cec5}#scherche::-webkit-search-cancel-button{filter:grayscale(1) brightness(3)}#sliste h3{margin:8px 0 0;font-size:18px;display:flex;justify-content:space-between;align-items:baseline}#sliste h3 small{font-size:14px;font-weight:500;color:#c9d8cf}#sliste ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 #sliste li{display:flex;gap:12px;align-items:center;background:#1b4a41;border-radius:10px;padding:10px 12px}#sliste li>div{flex:1;display:grid;gap:2px}#sliste li b{font-weight:600}#sliste li span{font-size:14.5px;line-height:1.35;color:#dbe6df}#sliste .sgain{color:var(--or)}#sliste li button{padding:8px 12px;flex:none}.savance{display:flex;align-items:center;gap:8px;white-space:nowrap}.savance progress{flex:1}
@@ -153,6 +153,7 @@ progress{width:100%;accent-color:var(--or)}
 <div class="pan" id="menu"><div class="carte">
   <h1 class="plaque"><small id="hville">Paris</small><b>CityFogWalk</b></h1>
   <p>Rejoignez l'arrivée à pied. La ville est dans le brouillard, seuls 150 m autour de vous se dévoilent.</p>
+  <button id="bsucces" type="button"><i class="medaille fait"></i><span><b>Missions</b><small id="bsreste"></small></span><b id="bstotal"></b><progress id="bsbarre" aria-hidden="true"></progress></button>
   <div id="plMenu"><div id="reglages">
     <div id="charge"><p class="note" id="chtxt">Chargement du plan…</p><progress id="bar" max="100" value="0"></progress></div>
     <button id="bville" type="button"><canvas id="vmini"></canvas><span id="vnom"></span><small>Changer de ville</small></button>
@@ -171,7 +172,6 @@ progress{width:100%;accent-color:var(--or)}
     <fieldset><legend>Déblocages</legend><label class="o"><input type="checkbox" id="otout">Tout débloquer : tous les avatars et toutes les villes</label></fieldset></div></details>
   </div></div>
   <button class="bavatar" type="button"><canvas class="avpetit"></canvas><span class="avnom"></span><small>Changer</small></button>
-  <button id="bsucces" type="button"><i class="medaille fait"></i><span>Succès</span><small></small></button>
   <div class="seg" role="radiogroup" aria-label="Mode de jeu"><label><input type="radio" name="mode" value="solo" checked>Solo</label><label><input type="radio" name="mode" value="salon">Salon, 1 à 5 joueurs</label></div>
   <p class="note" id="aide" role="status"></p>
   <button class="go" id="bgo" disabled>Partir</button>
@@ -194,20 +194,20 @@ progress{width:100%;accent-color:var(--or)}
 </div></div>
 
 <div class="pan" id="avatars" hidden><div class="carte">
-  <h2>Votre avatar</h2><p class="note">L’écharpe et l’anneau au sol gardent votre couleur de joueur. Les succès débloquent les avatars secrets.</p>
+  <h2>Votre avatar</h2><p class="note">L’écharpe et l’anneau au sol gardent votre couleur de joueur. Les missions débloquent les avatars secrets.</p>
   <div class="seg" role="radiogroup" aria-label="Genre"><label><input type="radio" name="genre" value="m">Masculin</label><label><input type="radio" name="genre" value="f">Féminin</label></div>
   <div id="galerie"></div><button class="go" id="bavok" type="button">C’est bon</button>
 </div></div>
 
 <div class="pan" id="villes" hidden><div class="carte">
-  <h2>Villes</h2><p class="note">Les succès débloquent les villes secrètes. Pour tout ouvrir, cochez « Tout débloquer » dans les options.</p>
+  <h2>Villes</h2><p class="note">Les missions débloquent les villes secrètes. Pour tout ouvrir, cochez « Tout débloquer » dans les options.</p>
   <div id="vgrille"></div><button class="go colle" id="bvretour" type="button">Retour</button>
 </div></div>
 
 <div class="pan" id="succes" hidden><div class="carte">
-  <div class="stete"><h2>Succès</h2><b id="stotal"></b></div><progress id="sbarre" aria-label="Succès réussis"></progress><p class="note" id="sreste"></p>
-  <input type="search" id="scherche" placeholder="Chercher un succès" aria-label="Chercher un succès" autocomplete="off" enterkeyhint="search">
-  <div class="seg" role="radiogroup" aria-label="Succès à afficher"><label><input type="radio" name="sfiltre" value="faire" checked>À faire</label><label><input type="radio" name="sfiltre" value="faits">Réussis</label><label><input type="radio" name="sfiltre" value="tous">Tous</label></div>
+  <div class="stete"><h2>Missions</h2><b id="stotal"></b></div><progress id="sbarre" aria-label="Missions réussies"></progress><p class="note" id="sreste"></p>
+  <input type="search" id="scherche" placeholder="Chercher une mission" aria-label="Chercher une mission" autocomplete="off" enterkeyhint="search">
+  <div class="seg" role="radiogroup" aria-label="Missions à afficher"><label><input type="radio" name="sfiltre" value="faire" checked>À faire</label><label><input type="radio" name="sfiltre" value="faits">Réussies</label><label><input type="radio" name="sfiltre" value="tous">Toutes</label></div>
   <div id="sliste"></div><button class="go colle" id="bsretour" type="button">Retour</button>
 </div></div>
 
@@ -219,5 +219,5 @@ progress{width:100%;accent-color:var(--or)}
   <button id="fmoins" aria-label="Dézoomer la carte"><svg width="22" height="22" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M3 11h16"/></svg></button>
   <button id="ftout" aria-label="Revoir tout le trajet" hidden><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8V3h5M14 3h5v5M19 14v5h-5M8 19H3v-5"/></svg></button>
 </div></div>
-<script src="villes.js?v=23"></script><script src="graphe.js?v=23"></script><script src="avatars.js?v=23"></script><script src="vignettes.js?v=23"></script><script src="succes.js?v=23"></script><script src="carte.js?v=23"></script><script src="relais.js?v=23"></script><script src="salon.js?v=23"></script><script src="jeu.js?v=23"></script><script src="installer.js?v=23"></script>
+<script src="villes.js?v=24"></script><script src="graphe.js?v=24"></script><script src="avatars.js?v=24"></script><script src="vignettes.js?v=24"></script><script src="succes.js?v=24"></script><script src="carte.js?v=24"></script><script src="relais.js?v=24"></script><script src="salon.js?v=24"></script><script src="jeu.js?v=24"></script><script src="installer.js?v=24"></script>
 </body></html>
