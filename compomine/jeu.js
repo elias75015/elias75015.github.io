@@ -185,6 +185,7 @@ function preuve(k, p) { // d'où vient l'information « ce pays produit ce miné
 }
 // Panneau affiché quand les pays sont trouvés (ou la manche abandonnée).
 function resultats() {
+  noter();
   const m = manche(), o = objet(), sol = m.fini === 'gagne' ? {} : m.sol || solutions(m), n = partie.manches.length;
   const ligne = k => { const r = m.rep[k], p = r ? r.p : sol[k], connu = part1000(k, p) || prod[k][p][0] & 2;
     return `<div class="res"><div>${puce(k, r ? 'ok' : '')}</div><div class="pays"><b>${esc(pays.countries[p])}</b>${connu ? `<strong>${pct(k, p)}</strong>` : ""}</div>
@@ -269,11 +270,18 @@ function fiche(liste) {
 const ouvrir = h => { $('boite').innerHTML = h; $('voile').hidden = false; $('voile').scrollTop = 0; };
 const fermer = () => { $('voile').hidden = true; };
 const COUPE = `<svg class="strates" viewBox="0 0 600 92" preserveAspectRatio="none" aria-hidden="true"><rect width="600" height="92" fill="#8fd0e0"/>${STRATES.slice(0,6).map((c, i) => { const y = 22 + i*13; return `<path d="M0 ${y+8}Q90 ${y-16} 190 ${y+6}T330 ${y+4}V92H0zM330 ${y+18}Q430 ${y+2} 500 ${y+14}T600 ${y+4}V92H330z" fill="${c}"/>`; }).join('')}<path d="M330 20L322 92h14z" fill="#17272e"/><path d="M96 0h8v92h-8z" fill="#17272e"/><path d="M80 14l20-14 20 14z" fill="#d93a20"/></svg>`;
+// Le meilleur score est noté dès la fin de la dernière manche, même si l'écran de score n'est pas ouvert.
+function noter() {
+  if (!partie || partie.note || partie.manches.length < MANCHES || !manche().fini) return;
+  const s = total(), avant = records[partie.niveau] || 0;
+  partie.note = true; partie.avant = avant; if (s > avant) records[partie.niveau] = s; garder();
+}
 function accueil() {
+  noter();
   const enCours = partie && !(partie.manches.length === MANCHES && manche().fini);
   ouvrir(`${COUPE}<h1>Compomine</h1><p>Devinez les minéraux qui composent un objet, puis trouvez un pays qui produit chacun d’eux. Cinq manches, avec le moins d’essais possible.</p>
   <div class="niv">${enCours ? `<button class="fort" id="reprendre"><b>Reprendre</b><span>${NIVEAUX[partie.niveau].n}, manche ${partie.manches.length} sur ${MANCHES}, ${nf(total())} points</span></button>` : ''}
-  ${Object.entries(NIVEAUX).map(([k, v], i) => `<button data-n="${k}" class="${!enCours && !i ? 'fort' : ''}"><b>${v.n}</b><span>${v.d}${records[k] ? ` Record : ${nf(records[k])}.` : ''}</span></button>`).join('')}
+  ${Object.entries(NIVEAUX).map(([k, v], i) => `<button data-n="${k}" class="${!enCours && !i ? 'fort' : ''}"><b>${v.n}</b><span>${v.d}</span><span class="best">${records[k] ? `Meilleur score <strong>${nf(records[k])}</strong> / ${MANCHES * 100}` : 'Aucune partie terminée'}</span></button>`).join('')}
   <button id="aCarte"><b>Carte</b><span>Consulter les mines, ce qu’elles produisent et les pays producteurs${prixAtlas() ? ' (+2 essais pendant une manche)' : ''}.</span></button></div>
   <details><summary>Règles et score</summary><p>Un pays validé ne peut plus servir : pour ce minéral en facile, pour tous les minéraux en moyen et difficile.</p><p>Chaque manche vaut 100 points : 50 pour les composants, 50 pour les pays. Les premières erreurs de chaque phase sont offertes : trois en facile, deux en moyen, une en difficile. Au-delà, deux fois plus d’essais que nécessaire donnent la moitié. Après une erreur de pays en facile, ou deux aux autres niveaux, un indice s’affiche gratuitement. Un indice demandé compte pour un essai, un composant révélé pour deux, l’ouverture de la carte des mines pendant la recherche des pays pour deux, une seule fois par manche. Un abandon rapporte au plus la moitié des points de ce que vous avez trouvé.</p><p>Toute partie peut être terminée. Si un pays juste est indispensable plus tard, le jeu vous demande de le garder, sans compter l’essai.</p></details>
   <details><summary>Données, sources et limites</summary>
@@ -291,9 +299,10 @@ function accueil() {
   $('boite').querySelectorAll('[data-n]').forEach(b => b.onclick = () => commencer(b.dataset.n));
 }
 function bilan() {
-  const s = total(), bat = s > (records[partie.niveau] || 0), niv = partie.niveau;
-  if (bat) records[niv] = s; garder();
-  ouvrir(`<h2>Partie terminée, niveau ${NIVEAUX[niv].n.toLowerCase()}</h2><div><span class="score">${nf(s)}</span> points sur ${MANCHES * 100}${bat ? ', votre record' : ''}</div>
+  noter();
+  const s = total(), niv = partie.niveau, avant = partie.avant || 0, bat = s > avant;
+  ouvrir(`<h2>Partie terminée, niveau ${NIVEAUX[niv].n.toLowerCase()}</h2><div><span class="score">${nf(s)}</span> points sur ${MANCHES * 100}</div>
+  <p>${bat ? `<strong>Nouveau meilleur score à ce niveau.</strong>${avant ? ` L’ancien était de ${nf(avant)}.` : ''}` : `Votre meilleur score à ce niveau : <strong>${nf(records[niv])}</strong>.`}</p>
   <div class="act"><button class="fort" id="encore">Rejouer</button><button id="menu2">Menu</button><button id="carte2">Carte des mines</button></div>
   <div>${partie.manches.map(m => { const o = OBJETS.find(x => x.id === m.id); return `<div class="recap">${dessin(o.id)}<div>${esc(o.n)}<div class="petit">${m.but.map(k => esc(court(k)) + (m.rep[k] ? ` : ${esc(pays.countries[m.rep[k].p])}` : ' : non trouvé')).join(' ; ')}. ${o.s.map(y => lien(y[1], y[0])).join(' · ')}</div></div><strong>${points(m)}</strong></div>`; }).join('')}</div>`);
   $('encore').onclick = () => commencer(niv); $('menu2').onclick = accueil; $('carte2').onclick = ouvrirAtlas;
