@@ -108,7 +108,7 @@ function reprendre(){if(!invitation()){const s=lireSess();if(!s||!s.code||!s.pid
 addEventListener('DOMContentLoaded',()=>{
   addEventListener('hashchange',invitation);addEventListener('pagehide',()=>{ecrireSess();z?.room?.leave().catch(()=>{})});addEventListener('pageshow',e=>{if(e.persisted&&z)location.reload()});
   el('bjoin').onclick=()=>{const c=lireCode(el('ecode').value);if(c)rejoindre(c);else el('aide').textContent='Le code comporte 8 caractères, sans I, L, O, 0 ni 1.'};el('ecode').onkeydown=e=>{if(e.key==='Enter')el('bjoin').click()};
-  el('bstart').onclick=lancer;el('bleave').onclick=()=>{quitter();C().menu();if(!C().pret)C().charger(C().maVille())};
+  el('bstart').onclick=lancer;el('bleave').onclick=()=>{quitter();C().menu();C().retour()};
   el('snom').oninput=()=>{C().mem.set('nom',propre(el('snom').value));clearTimeout(el('snom').t);el('snom').t=setTimeout(identite,400)};
   el('binv').onclick=async()=>{const b=el('binv'),url=lien();if(navigator.share){try{await navigator.share({title:'CityFogWalk',text:'Rejoignez mon salon sur CityFogWalk. Code : '+beau(z.code),url});return}catch(x){if(x.name==='AbortError')return}}
     try{await navigator.clipboard.writeText(url);b.textContent='Lien copié';setTimeout(()=>b.textContent='Envoyer l’invitation',2500)}catch{el('stxt').textContent=url}}});

@@ -85,7 +85,7 @@ details>summary{cursor:pointer;font-weight:600;min-height:40px;display:flex;alig
 #galerie [aria-pressed=true]{outline:4px solid var(--or);outline-offset:-1px;background:#fff6df}
 .tmin{font-variant-numeric:tabular-nums}.tmin b{color:var(--or);font-weight:600}.tmin:empty{display:none}
 #avatars{background:#0d2a25d0}#avatars .go{position:sticky;bottom:0}
-.dep label{display:contents}#sv{font-weight:600}
+.dep label{display:contents}
 #sgens{list-style:none;margin:0;padding:0;display:grid;gap:4px}#sgens li{display:flex;align-items:center;gap:10px;background:#1b4a41;border-radius:10px;padding:2px 12px 2px 6px;min-height:44px}#sgens canvas{position:static;width:44px;height:52px;flex:none}#sgens b{font-weight:600;overflow-wrap:anywhere}#sgens span{margin-left:auto;font-size:14px;color:#c9d8cf;text-align:right}#sgens .libre{background:none;border:1px dashed #3d7568;color:#c9d8cf;justify-content:center}
 #reglages,#plMenu,#plSalon,#sreg{display:grid;gap:14px}.rond{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:7px;border:1.5px solid #fff}
 #pts{font:700 76px/1 var(--cond);color:var(--or)}
@@ -93,6 +93,18 @@ table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
 td,th{padding:6px 4px;text-align:right;border-top:1px solid #2c5a50}th{font-weight:500}tr>:first-child{text-align:left}td{white-space:nowrap}
 #fin{place-items:end center;background:none;pointer-events:none;padding-bottom:36px}.ftete{display:flex;gap:10px;align-items:center}.ftete h2{flex:1}.ftete button{width:44px;padding:0;flex:none}.ftete svg{display:block;margin:auto}.reduit .ftete svg{transform:rotate(180deg)}#fin .reduit{padding:8px 10px 8px 18px}.reduit>:not(.ftete){display:none!important}.reduit h2{font-size:19px}#fin .carte{pointer-events:auto;gap:10px}
 #fzoom{position:fixed;right:10px;top:10px;display:flex;flex-direction:column;gap:8px;pointer-events:auto}#fzoom button{width:48px;height:48px;padding:0;background:#0d2a25e6}#fzoom svg{display:block;margin:auto}
+/* villes et succès */
+#bville{display:flex;align-items:center;gap:12px;text-align:left;padding:6px 14px 6px 6px;background:#1b4a41;border:1px solid #3d7568}#bville span{flex:1;font-size:18px}#bville small,#bsucces small{font-weight:500;color:#c9d8cf}#vmini{width:80px;height:50px;border-radius:6px;flex:none}
+#vgrille{display:grid;grid-template-columns:repeat(auto-fill,minmax(136px,1fr));gap:10px}#vgrille button{display:grid;gap:1px;padding:0 0 9px;text-align:left;overflow:hidden;align-content:start;background:#1b4a41;opacity:1}#vgrille canvas{width:100%;aspect-ratio:1.6;margin-bottom:6px}#vgrille button>:not(canvas){padding:0 10px}#vgrille small{font-weight:500;color:#c9d8cf}#vgrille [aria-pressed=true]{outline:4px solid var(--or);outline-offset:-1px}.vmed{display:flex;gap:5px;padding-top:5px!important}
+.medaille{flex:none;width:18px;height:18px;border-radius:50%;border:2px dashed #7fa79b}.medaille.fait,.fait>.medaille,.sgagne>.medaille{border:2px solid #fff3c9;background:var(--or);box-shadow:0 0 0 2px #b9811c}
+#bsucces{display:flex;align-items:center;gap:12px;text-align:left}#bsucces span{flex:1}
+.colle{position:sticky;bottom:0}.stete{display:flex;align-items:baseline;justify-content:space-between}#stotal{color:var(--or);font-size:20px}
+#sliste{display:grid;gap:10px}#sliste h3{margin:8px 0 0;font-size:18px;display:flex;justify-content:space-between;align-items:baseline}#sliste h3 small{font-size:14px;font-weight:500;color:#c9d8cf}#sliste ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+#sliste li{display:flex;gap:12px;align-items:center;background:#1b4a41;border-radius:10px;padding:10px 12px}#sliste li>div{flex:1;display:grid;gap:2px}#sliste li b{font-weight:600}#sliste li span{font-size:14.5px;line-height:1.35;color:#dbe6df}#sliste .sgain{color:var(--or)}#sliste li button{padding:8px 12px;flex:none}.savance{display:flex;align-items:center;gap:8px;white-space:nowrap}.savance progress{flex:1}
+.sferme{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 12px;border:1px dashed #3d7568;border-radius:10px;padding:10px 12px;color:#c9d8cf;font-size:14.5px}
+#galerie button:disabled{opacity:1;background:#3d6a60;color:var(--ink)}
+.gagne #pts{font-size:44px}.gagne #fnote{display:none}.gagne td,.gagne th{padding:3px 4px}
+#fsucces{display:grid;gap:8px;max-height:max(130px,20vh);overflow-y:auto;background:#1b4a41;border-radius:10px;padding:10px 12px}#fsucces h3{margin:0;font-size:17px;color:var(--or)}.sgagne{display:flex;gap:12px;align-items:center}.sgagne>div{display:grid}.sgagne b{font-weight:600}.sgagne small{font-size:14px;line-height:1.3;color:#dbe6df}.sgagne>canvas{position:static;flex:none;border-radius:6px}.sgagne>.medaille{margin:4px}.slot{font-weight:600}
 progress{width:100%;accent-color:var(--or)}
 @media(prefers-reduced-motion:no-preference){.plaque.neuf{animation:pose .22s ease-out}@keyframes pose{from{transform:translateY(-8px);opacity:.3}}}
 </style><script src="../common/js/compteur.js" defer></script></head><body>
@@ -115,7 +127,7 @@ progress{width:100%;accent-color:var(--or)}
   <p>Rejoignez l'arrivée à pied. La ville est dans le brouillard, seuls 150 m autour de vous se dévoilent.</p>
   <div id="plMenu"><div id="reglages">
     <div id="charge"><p class="note" id="chtxt">Chargement du plan…</p><progress id="bar" max="100" value="0"></progress></div>
-    <select id="sv" aria-label="Ville"></select>
+    <button id="bville" type="button"><canvas id="vmini"></canvas><span id="vnom"></span><small>Changer de ville</small></button>
     <div class="dep"><span class="pt"></span><select id="sa" aria-label="Départ"></select><span class="pt b"></span><select id="sb" aria-label="Arrivée"></select></div>
     <p class="tmin" role="status"></p>
     <button id="bmix" type="button">Autre trajet au hasard</button>
@@ -127,9 +139,11 @@ progress{width:100%;accent-color:var(--or)}
       <label class="o"><input type="checkbox" id="ocroise" checked>Voies croisées aux intersections</label>
       <label class="o"><input type="checkbox" id="orepere" checked>Stations de métro et monuments sur la carte</label>
       <label class="o"><input type="checkbox" id="otour" checked>Points touristiques sur la carte</label>
-      <label class="o"><input type="checkbox" id="obous">Boussole vers l'arrivée (plus facile)</label></fieldset></div></details>
+      <label class="o"><input type="checkbox" id="obous">Boussole vers l'arrivée (plus facile)</label></fieldset>
+    <fieldset><legend>Déblocages</legend><label class="o"><input type="checkbox" id="otout">Tout débloquer : tous les avatars et toutes les villes</label></fieldset></div></details>
   </div></div>
   <button class="bavatar" type="button"><canvas class="avpetit"></canvas><span class="avnom"></span><small>Changer</small></button>
+  <button id="bsucces" type="button"><i class="medaille fait"></i><span>Succès</span><small></small></button>
   <div class="seg" role="radiogroup" aria-label="Mode de jeu"><label><input type="radio" name="mode" value="solo" checked>Solo</label><label><input type="radio" name="mode" value="salon">Salon, 1 à 5 joueurs</label></div>
   <p class="note" id="aide" role="status"></p>
   <button class="go" id="bgo" disabled>Partir</button>
@@ -152,18 +166,29 @@ progress{width:100%;accent-color:var(--or)}
 </div></div>
 
 <div class="pan" id="avatars" hidden><div class="carte">
-  <h2>Votre avatar</h2><p class="note">L’écharpe et l’anneau au sol gardent votre couleur de joueur.</p>
+  <h2>Votre avatar</h2><p class="note">L’écharpe et l’anneau au sol gardent votre couleur de joueur. Les succès débloquent les avatars secrets.</p>
   <div class="seg" role="radiogroup" aria-label="Genre"><label><input type="radio" name="genre" value="m">Masculin</label><label><input type="radio" name="genre" value="f">Féminin</label></div>
   <div id="galerie"></div><button class="go" id="bavok" type="button">C’est bon</button>
 </div></div>
 
+<div class="pan" id="villes" hidden><div class="carte">
+  <h2>Villes</h2><p class="note">Les succès débloquent les villes secrètes. Pour tout ouvrir, cochez « Tout débloquer » dans les options.</p>
+  <div id="vgrille"></div><button class="go colle" id="bvretour" type="button">Retour</button>
+</div></div>
+
+<div class="pan" id="succes" hidden><div class="carte">
+  <div class="stete"><h2>Succès</h2><b id="stotal"></b></div><progress id="sbarre" aria-label="Succès réussis"></progress><p class="note" id="sreste"></p>
+  <div class="seg" role="radiogroup" aria-label="Succès à afficher"><label><input type="radio" name="sfiltre" value="faire" checked>À faire</label><label><input type="radio" name="sfiltre" value="faits">Réussis</label><label><input type="radio" name="sfiltre" value="tous">Tous</label></div>
+  <div id="sliste"></div><button class="go colle" id="bsretour" type="button">Retour</button>
+</div></div>
+
 <div class="pan" id="fin" hidden><div class="carte">
-  <div class="ftete"><h2 id="ftitre"></h2><button id="fplier" aria-expanded="true" aria-label="Réduire le panneau"><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8l7 7 7-7"/></svg></button></div><div id="pts"></div><table id="ftab"></table><p class="note" id="fnote"></p>
+  <div class="ftete"><h2 id="ftitre"></h2><button id="fplier" aria-expanded="true" aria-label="Réduire le panneau"><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8l7 7 7-7"/></svg></button></div><div id="pts"></div><div id="fsucces" hidden></div><table id="ftab"></table><p class="note" id="fnote"></p>
   <div class="rang"><button class="go" id="bre">Rejouer ce trajet</button><button id="bmenu">Nouveau trajet</button></div>
 </div><div id="fzoom">
   <button id="fplus" aria-label="Zoomer sur la carte"><svg width="22" height="22" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M11 3v16M3 11h16"/></svg></button>
   <button id="fmoins" aria-label="Dézoomer la carte"><svg width="22" height="22" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M3 11h16"/></svg></button>
   <button id="ftout" aria-label="Revoir tout le trajet" hidden><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8V3h5M14 3h5v5M19 14v5h-5M8 19H3v-5"/></svg></button>
 </div></div>
-<script src="villes.js"></script><script src="graphe.js"></script><script src="avatars.js"></script><script src="carte.js"></script><script src="relais.js"></script><script src="salon.js"></script><script src="jeu.js"></script><script src="installer.js"></script>
+<script src="villes.js"></script><script src="graphe.js"></script><script src="avatars.js"></script><script src="vignettes.js"></script><script src="succes.js"></script><script src="carte.js"></script><script src="relais.js"></script><script src="salon.js"></script><script src="jeu.js"></script><script src="installer.js"></script>
 </body></html>

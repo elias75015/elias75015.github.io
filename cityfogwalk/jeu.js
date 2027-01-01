@@ -6,6 +6,7 @@ const $=i=>document.getElementById(i),cv=$('c'),x=cv.getContext('2d');
 const COULEURS=['#d8322f','#2f7fe0','#f08a1c','#9b4fd0','#16b3a3'],km=m=>m<1000?Math.round(m)+' m':(m/1000).toFixed(2).replace('.',',')+' km',mmss=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
 let J=null,W=0,H=0,dpr=1,zoom=1,vueCarte=false,pret=false,fond=new Fond(),hit=[],last=0;
 const mem={get(k,d){try{return JSON.parse(localStorage.getItem('cfw-'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('cfw-'+k,JSON.stringify(v))}catch{}}};
+self.CFW={mem};Succes.lire();
 const radio=n=>document.querySelector(`input[name=${n}]:checked`).value;
 const opts=()=>({plaque:$('oplaque').checked,croise:$('ocroise').checked,repere:$('orepere').checked,tour:$('otour').checked,bous:$('obous').checked,score:radio('score'),vit:+radio('vit')});
 const appliquer=o=>{$('oplaque').checked=!!o.plaque;$('ocroise').checked=!!o.croise;$('orepere').checked=!!o.repere;$('otour').checked=o.tour!==false;$('obous').checked=!!o.bous;const r=document.querySelector(`input[name=score][value="${o.score==='temps'||o.score==='dist'?o.score:'mix'}"]`);r.checked=true;document.querySelector(`input[name=vit][value="${[1,1.5,2].includes(o.vit)?o.vit:1.5}"]`).checked=true};
@@ -15,11 +16,12 @@ const appliquer=o=>{$('oplaque').checked=!!o.plaque;$('ocroise').checked=!!o.cro
 async function lire(u,cb){const r=await fetch(u);if(!r.ok)throw Error(u);const rd=r.body.getReader(),l=[];let n=0;for(;;){const{done,value}=await rd.read();if(done)break;l.push(value);n+=value.length;cb(n)}return JSON.parse(await new Blob(l).text())}
 // Une seule ville en mémoire à la fois. `charger` rend vrai quand la ville demandée est prête, faux si une autre a été demandée entre-temps.
 let ville=null,demande=0,enCours=null;
-const maVille=()=>fiche(mem.get('ville'))?mem.get('ville'):'paris',fiche=id=>VILLES.find(v=>v[0]===id);
+const fiche=id=>VILLES.find(v=>v[0]===id),maVille=()=>{const v=mem.get('ville');return fiche(v)&&Succes.villeOuverte(v)?v:'paris'};
+let demandee=maVille(); // ville choisie, chargée ou en cours de chargement
 function charger(id){
   if(ville===id&&pret&&!enCours)return Promise.resolve(true);if(enCours&&enCours.id===id)return enCours.p;
   const n=++demande,F=fiche(id),base=`data/${id}/`;pret=false;for(const b of['bgo','bmix'])$(b).disabled=true;
-  $('charge').hidden=$('bar').hidden=false;$('bar').value=0;$('chtxt').textContent=`Chargement du plan : ${F[1]}…`;$('sv').value=id;$('hville').textContent=F[1];document.body.dataset.ville=id;
+  $('charge').hidden=$('bar').hidden=false;$('bar').value=0;$('chtxt').textContent=`Chargement du plan : ${F[1]}…`;demandee=id;$('hville').textContent=$('vnom').textContent=F[1];vignette($('vmini'),id);document.body.dataset.ville=id;
   const p=(async()=>{try{
     const[g,d]=await Promise.all([lire(base+'graphe.json',o=>{if(n===demande){$('bar').value=Math.min(99,o/F[4]/1e4);$('chtxt').textContent=`Chargement du plan : ${F[1]}… ${(o/1e6).toFixed(1).replace('.',',')} Mo`}}),fetch(base+'dalles.json').then(r=>{if(!r.ok)throw 0;return r.json()})]);
     if(n!==demande)return false;
@@ -32,23 +34,37 @@ function charger(id){
 const garder=()=>{if((matchMedia('(display-mode: standalone)').matches||navigator.standalone===true)&&ville)navigator.serviceWorker?.ready.then(r=>r.active?.postMessage({garder:ville})).catch(()=>{})};
 const ecart=(a,b)=>Math.hypot(G.poi[a].x-G.poi[b].x,G.poi[a].y-G.poi[b].y);
 function hasard(){let a,b,d,n=0;const N=G.poi.length,avant=$('sa').value+'-'+$('sb').value;do{a=Math.random()*N|0;b=Math.random()*N|0;d=a===b?0:ecart(a,b)}while((d<1500||d>5000||a+'-'+b===avant)&&n++<800||d<500);$('sa').value=a;$('sb').value=b}
-$('bmix').onclick=async()=>{if(pret)hasard();else await charger($('sv').value);Salon.reglage()};
-$('sv').append(...VILLES.map(v=>new Option(`${v[1]} (${v[3]} lieux)`,v[0])));
-$('sv').onchange=async()=>{const id=$('sv').value;if(await charger(id)){mem.set('ville',id);Salon.reglage()}};
+$('bmix').onclick=async()=>{if(pret)hasard();else await charger(demandee);Salon.reglage()};
+async function choisirVille(id){$('villes').hidden=true;if(!await charger(id))return false;mem.set('ville',id);Salon.reglage();return true}
+$('bville').onclick=()=>{$('villes').hidden=false;Succes.villes();$('villes').scrollTop=0};$('bvretour').onclick=()=>{$('villes').hidden=true};
+// après un salon joué dans une ville encore secrète, retour à une ville ouverte
+const retour=()=>{if(!pret||!Succes.villeOuverte(ville))charger(maVille())};
 $('sa').onchange=$('sb').onchange=()=>Salon.reglage();
 for(const i of['oplaque','ocroise','orepere','otour','obous'])$(i).addEventListener('change',()=>Salon.reglage());document.querySelectorAll('input[name=score],input[name=vit]').forEach(r=>r.addEventListener('change',()=>Salon.reglage()));
 
 // ---------- avatar : tiré au sort à la première visite, puis retenu
-let avatar=mem.get('avatar',null);if(!Number.isInteger(avatar)||avatar<0||avatar>=AVATARS){avatar=2+(Math.random()*(AVATARS-2)|0);mem.set('avatar',avatar)}
+let avatar=mem.get('avatar',null);const ancien=avatar!==null&&mem.get('succes',null)===null&&!Succes.tout();const avatarValable=()=>Number.isInteger(avatar)&&avatar>=0&&avatar<AVATARS&&Succes.avatarOuvert(avatar>>1);
+const tirer=()=>{if(!avatarValable()){avatar=DEPART.avatars[Math.random()*DEPART.avatars.length|0]*2+(Math.random()*2|0);mem.set('avatar',avatar)}};tirer();
 const portrait=(c,av,coul,t=0,bouge=false)=>{const d=Math.min(3,devicePixelRatio||1),w=c.clientWidth||+c.dataset.w,h=c.clientHeight||+c.dataset.h;if(c.width!==Math.round(w*d)){c.width=w*d;c.height=h*d}const g=c.getContext('2d'),s=h/(hautAvatar(av)+8)*d;g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,c.width,c.height);g.setTransform(s,0,0,s,c.width/2,h*d-8*s);perso(g,0,0,{h:1,bouge},t,coul,'',av)};
-$('galerie').append(...METIERS.map((_,k)=>{const b=document.createElement('button'),c=document.createElement('canvas'),n=document.createElement('span');b.type='button';b.append(c,n);b.onclick=()=>choisirAvatar(k*2+(radio('genre')==='f'?1:0));return b}));
+$('galerie').append(...METIERS.map((_,k)=>{const b=document.createElement('button'),c=document.createElement('canvas'),n=document.createElement('span');b.type='button';b.append(c,n);b.onclick=()=>{if(Succes.avatarOuvert(k))choisirAvatar(k*2+(radio('genre')==='f'?1:0))};return b}));
 function choisirAvatar(a){avatar=a;mem.set('avatar',a);peindreAvatar();Salon.identite()}
 const maCouleur=()=>COULEURS[Math.max(0,Salon.place())];
 function peindreAvatar(){for(const e of document.querySelectorAll('.avnom'))e.textContent=nomAvatar(avatar);for(const c of document.querySelectorAll('.avpetit'))portrait(c,avatar,maCouleur());
-  if($('avatars').hidden)return;const f=radio('genre')==='f'?1:0;[...$('galerie').children].forEach((b,k)=>{b.lastChild.textContent=nomAvatar(k*2+f);b.setAttribute('aria-pressed',avatar>>1===k);portrait(b.firstChild,k*2+f,maCouleur())})}
+  if($('avatars').hidden)return;const f=radio('genre')==='f'?1:0;[...$('galerie').children].forEach((b,k)=>{const ok=Succes.avatarOuvert(k);b.disabled=!ok;b.style.order=ok?0:1;b.lastChild.textContent=ok?nomAvatar(k*2+f):'Avatar secret';b.setAttribute('aria-pressed',avatar>>1===k);portrait(b.firstChild,k*2+f,maCouleur());if(!ok)masquer(b.firstChild)})}
+// avatar secret : sa silhouette noire et un point d'interrogation
+function masquer(c){const g=c.getContext('2d'),w=c.width,h=c.height;g.setTransform(1,0,0,1,0,0);g.globalCompositeOperation='source-in';g.fillStyle='#06110e';g.fillRect(0,0,w,h);g.globalCompositeOperation='source-over';g.font=`700 ${h*.46}px "Barlow Condensed","Arial Narrow",sans-serif`;g.textAlign='center';g.textBaseline='middle';g.lineJoin='round';g.lineWidth=h*.06;g.strokeStyle='#06110e';g.strokeText('?',w/2,h*.56);g.fillStyle='#ffc94d';g.fillText('?',w/2,h*.56)}
 for(const b of document.querySelectorAll('.bavatar'))b.onclick=()=>{document.querySelector(`input[name=genre][value=${avatar&1?'f':'m'}]`).checked=true;$('avatars').hidden=false;peindreAvatar();$('avatars').scrollTop=0};
 document.querySelectorAll('input[name=genre]').forEach(r=>r.onchange=()=>choisirAvatar(avatar>>1<<1|(radio('genre')==='f'?1:0)));
 $('bavok').onclick=()=>{$('avatars').hidden=true;peindreAvatar()};
+// ---------- succès et déblocages (succes.js)
+$('bsucces').onclick=()=>{$('succes').hidden=false;Succes.page();$('succes').scrollTop=0};$('bsretour').onclick=()=>{$('succes').hidden=true};
+$('otout').checked=Succes.tout();
+$('otout').onchange=async()=>{mem.set('toutouvert',$('otout').checked);tirer();peindreAvatar();Salon.identite();if(!Succes.villeOuverte(demandee)&&await charger(maVille()))Salon.reglage()};
+// bouton « Jouer » d'un succès : ville, départ, arrivée et avatar déjà choisis
+async function preparer(s){$('succes').hidden=true;$('menu').scrollTop=0;if(s.av>=0&&avatar>>1!==s.av)choisirAvatar(s.av*2+(avatar&1));
+  if(s.ville&&!await choisirVille(s.ville))return;if(s.a){const i=G.poi.findIndex(p=>p.nom===s.a),k=G.poi.findIndex(p=>p.nom===s.b);if(i>=0&&k>=0){$('sa').value=i;$('sb').value=k}}
+  $('aide').textContent=`${s.nom} : ${Succes.phrase(s)}`}
+function compter(fini){const p=J.J[0],q=J.fini[0],o=J.o;return Succes.trajet({fini,ville,A:J.A.nom,B:J.B.nom,av:p.av>>1,d:q?q.d:p.dist,t:q?.t,s:q?.s,par:J.par,vit:J.vit,o,n:J.J.length,trace:p.trace,h:new Date().getHours(),record:J.type==='solo'?mem.get(`rec-${ville}-${J.A.nom}-${J.B.nom}-${o.score}-${J.vit}`,0):0})}
 // Temps minimum du trajet choisi : le plus court chemin, marché sans arrêt à la vitesse choisie. Le chemin n'est recalculé que si le trajet change.
 const plusCourt=(a,b)=>{const A=G.poi[a],B=G.poi[b];return chemin([[A.s,0]],n=>dansPoly(B.z,G.x[n],G.y[n]))};
 let court={},affiche='';
@@ -70,7 +86,7 @@ function nouvelle(a,b,o,type,js=[{nom:'',av:avatar,coul:COULEURS[0]}],reprise){
   J.vit=[1,1.5,2].includes(o.vit)?o.vit:1.5;J.J[0].vit=J.vit;devoiler(G.x[A.s],G.y[A.s]);
   if(reprise){const p=J.J[0],q=reprise;if(G.e[q.e]){p.e=q.e;p.t=Math.max(0,Math.min(G.e[q.e].len,q.t));p.dist=q.d;p.trace=q.f;for(let i=0;i<q.f.length;i+=2)devoiler(q.f[i],q.f[i+1]);maj(p)}J.phase='jeu';J.t0=performance.now()-(Date.now()-q.t0)}
   for(const p of J.J)p.cam={x:p.x,y:p.y};
-  zoom=1;vueCarte=false;for(const i of['menu','fin','salon','avatars'])$(i).hidden=true;$('hud').hidden=false;
+  zoom=1;vueCarte=false;for(const i of['menu','fin','salon','avatars','succes','villes'])$(i).hidden=true;$('hud').hidden=false;
   $('compte').textContent='';msg(type==='solo'?`Rejoignez : ${B.nom}. Le chrono part à votre premier pas.`:'',6000);taille();
   if(reprise?.fini){J.fini[0]=reprise.fini;bilan()}else if(reprise?.ab){J.abandon[0]=true;bilan()}}
 function devoiler(X,Y){J.centres.push({x:X,y:Y});for(let i=Math.floor((X-150)/1000);i<=(X+150)/1000;i++)for(let j=Math.floor((Y-150)/1000);j<=(Y+150)/1000;j++)J.cel.add(i+'_'+j)}
@@ -80,14 +96,14 @@ const temps=i=>J.fini[i]?J.fini[i].t:J.t0?(performance.now()-J.t0)/1000:0;
 function points(d,t){const rd=Math.min(1,J.par/Math.max(d,1)),rt=Math.min(1,J.par/(V*J.vit)*1.25/Math.max(t,.1)),s=J.o.score;return Math.round(1000*(s==='temps'?rt:s==='dist'?rd:(rd+rt)/2))}
 let tm=0;function msg(s,ms=3500){$('msg').textContent=s;clearTimeout(tm);if(s)tm=setTimeout(()=>$('msg').textContent='',ms)}
 function arrivee(i,d,t){if(J.fini[i])return;J.fini[i]={d,t,s:points(d,t)};J.J[i].inp=null;J.J[i].auto=null;
-  if(i===0){bilan();if(J.type==='salon')Salon.envoyer()}else if(!J.bout)msg(`${J.J[i].nom} est arrivé !`.replace(' est arrivé !',J.J[i].av&1?' est arrivée !':' est arrivé !'),5000);tableau()}
+  if(i===0){J.gains=compter(true);bilan();if(J.type==='salon')Salon.envoyer()}else if(!J.bout)msg(`${J.J[i].nom} est arrivé !`.replace(' est arrivé !',J.J[i].av&1?' est arrivée !':' est arrivé !'),5000);tableau()}
 // l'état d'un joueur : arrivé, abandon, parti (plus de nouvelles), en route
 const etatJ=i=>J.fini[i]?'arrivé':J.abandon[i]?'abandon':i&&Salon.absent(J.J[i].pid)?'parti':'route';
 const tousFinis=()=>J.J.every((_,i)=>etatJ(i)!=='route');
 // panneau final réduit à son titre, pour laisser la place à la carte
 function plier(r){$('fin').firstElementChild.classList.toggle('reduit',r);$('fplier').setAttribute('aria-expanded',!r);$('fplier').setAttribute('aria-label',r?'Rouvrir le panneau':'Réduire le panneau')}
 $('fplier').onclick=()=>plier($('fplier').getAttribute('aria-expanded')==='true');
-function bilan(){if(J.bout)return;J.bout=true;vueCarte=true;$('hud').hidden=true;$('fin').hidden=false;plier(false);tableau()}
+function bilan(){if(J.bout)return;J.bout=true;vueCarte=true;$('hud').hidden=true;$('fin').hidden=false;plier(false);tableau();Succes.annoncer(J.gains,$('fsucces'))}
 function tableau(){
   if(!J||!J.bout)return;const f=J.fini,seul=J.J.length===1,tb=$('ftab');
   const cle=J.J.map((_,i)=>etatJ(i)+(f[i]?.s??'')).join()+Salon.hote();if(J.cle===cle)return;J.cle=cle;
@@ -106,9 +122,9 @@ function tableau(){
 $('bgo').onclick=()=>{if(!pret||!trajetOk())return;const o=opts();mem.set('opts',o);if(radio('mode')==='salon')Salon.creer();else nouvelle(+$('sa').value,+$('sb').value,o,'solo')};
 let sur=0;const confirmer=(b,t)=>{if(Date.now()-sur<3000){sur=0;return true}sur=Date.now();if(b){const a=b.textContent;b.textContent=t;setTimeout(()=>{if(b.textContent===t)b.textContent=a},3000)}else msg(t,3000);return false};
 $('bre').onclick=()=>{if(J.type==='salon'){if(tousFinis()||confirmer($('bre'),'Touchez encore pour arrêter'))Salon.rouvrir()}else nouvelle(J.a,J.b,J.o,'solo')};
-const menu=()=>{J=null;$('fin').hidden=$('salon').hidden=$('hud').hidden=true;$('menu').hidden=false;$('menu').scrollTop=0;peindreAvatar()};
-$('bmenu').onclick=()=>{if(J.type==='salon')Salon.quitter();menu();if(pret)hasard()};
-$('bquit').onclick=()=>{if(!confirmer(null,'Touchez encore « Fin » pour arrêter la partie.'))return;J.abandon[0]=true;bilan();if(J.type==='salon')Salon.envoyer()};
+const menu=()=>{J=null;$('fin').hidden=$('salon').hidden=$('hud').hidden=true;$('menu').hidden=false;$('menu').scrollTop=0;peindreAvatar();Succes.resume()};
+$('bmenu').onclick=()=>{if(J.type==='salon')Salon.quitter();menu();if(pret)hasard();retour()};
+$('bquit').onclick=()=>{if(!confirmer(null,'Touchez encore « Fin » pour arrêter la partie.'))return;J.abandon[0]=true;J.gains=compter(false);bilan();if(J.type==='salon')Salon.envoyer()};
 $('bcarte').onclick=()=>vueCarte=!vueCarte;$('bplus').onclick=()=>{vueCarte=false;zoom=Math.min(2.2,zoom*1.3)};$('bmoins').onclick=()=>{zoom=Math.max(.4,zoom/1.3)};
 cv.addEventListener('wheel',e=>{e.preventDefault();if(J?.bout)return cadrer(e.clientX,e.clientY,e.clientX,e.clientY,Math.exp(-e.deltaY/400));zoom=Math.max(.4,Math.min(2.2,zoom*Math.exp(-e.deltaY/600)))},{passive:false});
 
@@ -211,6 +227,6 @@ function boucle(t){const dt=Math.min(.1,(t-last)/1000||0);last=t;
   if(!$('avatars').hidden){const c=$('galerie').children[avatar>>1]?.firstChild;if(c&&!calme)portrait(c,avatar,maCouleur(),t/1000,true)}
   requestAnimationFrame(boucle)}
 const calme=matchMedia('(prefers-reduced-motion:reduce)').matches;
-self.CFW={get J(){return J},get pret(){return pret},get ville(){return ville},get charge(){return !!enCours},maVille,get avatar(){return avatar},$,mem,radio,opts,appliquer,charger,nouvelle,points,arrivee,devoiler,temps,tableau,tousFinis,menu,mode,portrait,peindreAvatar,trajetOk,COULEURS,msg,km,fiche}; // pour salon.js et les tests
-addEventListener('DOMContentLoaded',async()=>{peindreAvatar();document.fonts?.ready.then(peindreAvatar);requestAnimationFrame(boucle);const v=Salon.reprendre();if(v!=='')await charger(v||maVille())});
+self.CFW={get J(){return J},get pret(){return pret},get ville(){return ville},get charge(){return !!enCours},get demandee(){return demandee},maVille,choisirVille,preparer,retour,get avatar(){return avatar},$,mem,radio,opts,appliquer,charger,nouvelle,points,arrivee,devoiler,temps,tableau,tousFinis,menu,mode,portrait,peindreAvatar,trajetOk,COULEURS,msg,km,fiche}; // pour salon.js et les tests
+addEventListener('DOMContentLoaded',async()=>{peindreAvatar();Succes.resume();if(ancien)$('aide').textContent='Nouveau : des succès débloquent les villes et les avatars, secrets au départ. Pour tout garder ouvert, cochez « Tout débloquer » dans « Vitesse, score et options ».';document.fonts?.ready.then(peindreAvatar);requestAnimationFrame(boucle);const v=Salon.reprendre();if(v!=='')await charger(v||maVille())});
 }
