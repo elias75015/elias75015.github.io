@@ -228,7 +228,7 @@ function notes(){
   const l=r==='ep'?P.flatMap(([x,i])=>(x.ep||[]).map(k=>ligne(x,i,k,true))):P.filter(([x])=>E[x.id][r]).map(([x,i])=>ligne(x,i,r));
   const ordre=[auto,...Object.keys(RUB).filter(k=>k!==auto&&P.some(([x])=>E[x.id][k]))];
   const fl='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 15l7-7 7 7"/></svg>';
-  return N.o?`<section id="notes" class="ouvert" aria-label="Vos notes"><div class="onglets"><button data-notes="ep" aria-pressed="${r==='ep'}">Épinglées${nb?` (${nb})`:''}</button>${ordre.map(k=>`<button data-notes="${k}" aria-pressed="${r===k}">${COURT[k]}</button>`).join('')}</div><button class="tir" data-notes="o" aria-expanded="true" aria-label="Replier les notes">${fl}</button><ul class="nliste">${l.join('')||'<li><p>Rien d’épinglé pour l’instant. Touchez la punaise à côté d’une note pour la garder ici.</p></li>'}</ul></section>`:`<section id="notes"><button class="tir" data-notes="o" aria-expanded="false"><span>${ic('carnet',22)} Vos notes : ${r==='ep'?'épinglées':COURT[r].toLowerCase()}</span>${fl}</button></section>`;
+  return N.o?`<section id="notes" class="ouvert" aria-label="Vos notes"><div class="onglets"><button data-notes="ep" aria-pressed="${r==='ep'}">Épinglées${nb?` (${nb})`:''}</button>${ordre.map(k=>`<button data-notes="${k}" aria-pressed="${r===k}">${COURT[k]}</button>`).join('')}</div><button class="tir" data-notes="plier" aria-expanded="true" aria-label="Replier les notes">${fl}</button><ul class="nliste">${l.join('')||'<li><p>Rien d’épinglé pour l’instant. Touchez la punaise à côté d’une note pour la garder ici.</p></li>'}</ul></section>`:`<section id="notes"><button class="tir" data-notes="plier" aria-expanded="false"><span>${ic('carnet',22)} Vos notes : ${r==='ep'?'épinglées':COURT[r].toLowerCase()}</span>${fl}</button></section>`;
 }
 function majNotes(haut){const n=$('#notes');if(!n)return;const y=haut?0:n.querySelector('.nliste')?.scrollTop||0,x=haut===2?0:n.querySelector('.onglets')?.scrollLeft||0;n.outerHTML=notes();const m=$('#notes');if(m.querySelector('.nliste')){m.querySelector('.nliste').scrollTop=y;m.querySelector('.onglets').scrollLeft=x}place()}
 const place=()=>{const b=$('#jeu .bas'),p=$('#jeu .page');if(b&&p)p.style.paddingBottom=b.offsetHeight+24+'px'};
@@ -473,7 +473,7 @@ document.addEventListener('click',ev=>{
   else if(D.guide){if($('#g-liste'))FG.y=$('#feuille').scrollTop;feuille(('bilan archive'.includes(vue)?'':'<button class="nu" data-a="guide">← Tous les oiseaux</button>')+fiche({id:D.guide,cache:[],ok:true},0,true))}
   else if(D.saison){carte.s=D.saison;rafraichir()}
   else if(D.zoom!==undefined)zoomer(+D.zoom);
-  else if(D.notes){const N=nt();if(D.notes==='o')N.o=!N.o;else N.r=D.notes;garder();majNotes(1)}
+  else if(D.notes){const N=nt();if(D.notes==='plier')N.o=!N.o;else N.r=D.notes;garder();majNotes(1)}
   else if(D.ep){const [i,k]=D.ep.split('.'),c=S.carnet[i],l=c.ep||[];c.ep=l.includes(k)?l.filter(x=>x!==k):[...l,k];garder();if(b.closest('#contenu'))b.outerHTML=epingle(c,+i,k);majNotes()}
   else if(D.sortie)partir(departs()[+D.sortie]);
   else if(D.son)jouer(b);
