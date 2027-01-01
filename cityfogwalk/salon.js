@@ -96,7 +96,7 @@ function dessiner(){
     const n=S.M.filter(p=>!p).length;if(n){const li=document.createElement('li');li.className='libre';li.textContent=n===1?'1 place libre':n+' places libres';l.append(li)}}
   C().peindreAvatar();
   if(h){reglagesVers('salon');el('sres').hidden=el('stmin').hidden=true}else{el('reglages').hidden=true;el('sres').hidden=el('stmin').hidden=!S;
-    if(S){const o=S.o,ok=C().ville===S.ville&&C().pret&&G.poi[S.a]&&G.poi[S.b];el('sres').textContent=`${C().fiche(S.ville)[1]}${ok?` : de ${G.poi[S.a].nom} à ${G.poi[S.b].nom}`:', chargement du plan…'}. Vitesse x${String(o.vit||1.5).replace('.',',')}, score au ${{temps:'temps',dist:'plus court'}[o.score]||'temps et à la distance'}.`}}
+    if(S){const o=S.o,ok=C().ville===S.ville&&C().pret&&G.poi[S.a]&&G.poi[S.b];el('sres').textContent=`${C().fiche(S.ville)[1]}${ok?` : de ${G.poi[S.a].nom} à ${G.poi[S.b].nom}`:', chargement du plan…'}. Vitesse ${VITESSES[vitesse(o.vit)]}, score au ${{temps:'temps',dist:'plus court'}[o.score]||'temps et à la distance'}.`}}
   el('bstart').hidden=!h||jeu;el('bstart').disabled=!z.room||!C().pret||z.panne;const nb=S?S.M.filter(Boolean).length:1;el('bstart').textContent=nb>1?`Lancer la partie à ${nb}`:'Lancer la partie'}
 const lien=()=>location.origin+location.pathname+'#salon-'+z.code;
 const lireCode=s=>{const m=/([A-Z2-9]{8})$/.exec(String(s).toUpperCase().replace(/[\s-]/g,''));return m&&[...m[1]].every(c=>L.includes(c))?m[1]:null};

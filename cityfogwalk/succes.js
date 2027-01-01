@@ -83,7 +83,7 @@ const SUCCES=[
 ["canneles",6,"V","Cannelés","bordeaux",4,"de la Grosse cloche au Jardin public en moins de 1 min 30","Grosse cloche","Jardin public",90,-1],
 ["main-de-dieu",6,"V","La main de Dieu","naples",15,"du Castel Nuovo au stade Diego-Armando-Maradona","Castel Nuovo","Stade Diego-Armando-Maradona",0,-1],
 ["mardi-gras",6,"V","Mardi gras","nouvelleorleans",8,"de Mardi Gras World à Jackson Square","Mardi Gras World","Jackson Square",0,-1],
-["pole-position",6,"A","Pole position",0,32,"finir 3 km ou plus en vitesse x2, avec moins de 5 % de détour",0,0,0,34],
+["pole-position",6,"A","Pole position",0,32,"finir 3 km ou plus en vitesse rapide, avec moins de 5 % de détour",0,0,0,34],
 ["vie-de-chateau",6,"A","Vie de château",0,18,"arriver dans 3 châteaux différents",0,0,0,-1],
 ["en-serie",6,"G","En série",0,-1,"finir cinq trajets de suite à 900 points ou plus",0,0,0,-1],
 ["forteresses",7,"V","Forteresses","edimbourg",18,"du château d’Édimbourg au château de Craigmillar","Château d'Édimbourg","Château de Craigmillar",0,"sarajevo"],
@@ -170,7 +170,7 @@ const TEST={
   'droit-au-but':q=>q.par>=1000&&q.detour<.02,'bon-eleve':q=>q.s>=900,'chef-de-gare':q=>deux(q,GARE),'nuit-au-musee':q=>deux(q,MUSEE),'aller-retour':q=>E.tr.includes(`${q.ville}|${q.B}|${q.A}`),
   'sans-plaques':q=>!q.o.plaque,'trois-chefs-d-oeuvre':q=>dans(q,'Musée du Prado','Musée Thyssen-Bornemisza',"Musée national centre d'art Reina Sofía"),'vraie-pizza':q=>/^Pizzeria /.test(q.A)&&q.par>=2000&&q.t<120,
   'en-bande':q=>q.n>1,'ville-qui-ne-dort-jamais':q=>q.B==='Times Square'&&(q.h>=22||q.h<6),'course-poursuite':q=>q.t<E.cb[cle(q)],'presque-parfait':q=>q.s>=950,'grande-traversee':q=>q.par>=8000,
-  'joue-la-encore':q=>q.record>0&&q.s>q.record,'pole-position':q=>q.vit===2&&q.par>=3000&&q.detour<.05,'a-l-aveugle':q=>!q.o.plaque&&!q.o.croise&&!q.o.repere&&q.o.tour===false&&!q.chaud,
+  'joue-la-encore':q=>q.record>0&&q.s>q.record,'pole-position':q=>q.vit===2.5&&q.par>=3000&&q.detour<.05,'a-l-aveugle':q=>!q.o.plaque&&!q.o.croise&&!q.o.repere&&q.o.tour===false&&!q.chaud,
   'ville-aux-cent-clochers':q=>new Set(lieux().filter(m=>EGLISE.test(m.nom)&&proche(q,m)).map(m=>m.nom)).size>=10,
   'quatre-cultes':q=>dans(q,'Mosquée de Gazi Husrev-bey','Vieille synagogue','Cathédrale du Cœur-de-Jésus','Cathédrale orthodoxe'),'garde-de-nuit':q=>q.par>=3000&&q.h<6,'sans-faute':q=>q.o.score==='mix'&&q.s>=990};
 function reussi(s,q){

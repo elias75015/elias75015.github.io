@@ -9,8 +9,9 @@ const mem={get(k,d){try{return JSON.parse(localStorage.getItem('cfw-'+k))??d}cat
 self.CFW={mem};Succes.lire();
 const radio=n=>document.querySelector(`input[name=${n}]:checked`).value;
 const opts=()=>({plaque:$('oplaque').checked,croise:$('ocroise').checked,repere:$('orepere').checked,tour:$('otour').checked,chaud:$('ochaud').checked,score:radio('score'),vit:+radio('vit')});
-const appliquer=o=>{$('oplaque').checked=!!o.plaque;$('ocroise').checked=!!o.croise;$('orepere').checked=!!o.repere;$('otour').checked=o.tour!==false;$('ochaud').checked=o.chaud!==false;const r=document.querySelector(`input[name=score][value="${o.score==='temps'||o.score==='dist'?o.score:'mix'}"]`);r.checked=true;document.querySelector(`input[name=vit][value="${[1,1.5,2].includes(o.vit)?o.vit:1.5}"]`).checked=true};
-{const o=mem.get('opts');if(o)appliquer(o)}
+const appliquer=o=>{$('oplaque').checked=!!o.plaque;$('ocroise').checked=!!o.croise;$('orepere').checked=!!o.repere;$('otour').checked=o.tour!==false;$('ochaud').checked=o.chaud!==false;const r=document.querySelector(`input[name=score][value="${o.score==='temps'||o.score==='dist'?o.score:'mix'}"]`);r.checked=true;document.querySelector(`input[name=vit][value="${vitesse(o.vit)}"]`).checked=true};
+// Anciennes vitesses x1, x1,5 (d'office) et x2 : une seule fois, x1 devient lente et x1,5 passe à normale, la nouvelle vitesse d'office.
+{const o=mem.get('opts');if(o&&!mem.get('vitesses')){o.vit=o.vit===1?1.5:2;mem.set('opts',o)}mem.set('vitesses',1);if(o)appliquer(o)}
 
 // ---------- chargement avec progression réelle
 async function lire(u,cb){const r=await fetch(u);if(!r.ok)throw Error(u);const rd=r.body.getReader(),l=[];let n=0;for(;;){const{done,value}=await rd.read();if(done)break;l.push(value);n+=value.length;cb(n)}return JSON.parse(await new Blob(l).text())}
@@ -64,7 +65,7 @@ $('otout').onchange=async()=>{mem.set('toutouvert',$('otout').checked);tirer();p
 let appel=0;
 async function mission(s){const n=++appel,v=Succes.villePour(s);if(!v)return;$('succes').hidden=true;$('menu').scrollTop=0;if(s.av>=0&&avatar>>1!==s.av)choisirAvatar(s.av*2+(avatar&1));
   $('aide').textContent=`${s.nom} : ${Succes.phrase(s)}`;if(!await choisirVille(v)||n!==appel||J||Salon.z)return;
-  const o=opts();mem.set('opts',o);if(s.id==='pole-position')o.vit=2;const t=Succes.trajetPour(s,o.vit);if(t){$('sa').value=t[0];$('sb').value=t[1]}else hasard();mode();lancer(+$('sa').value,+$('sb').value,o,s)}
+  const o=opts();mem.set('opts',o);if(s.id==='pole-position')o.vit=2.5;const t=Succes.trajetPour(s,o.vit);if(t){$('sa').value=t[0];$('sb').value=t[1]}else hasard();mode();lancer(+$('sa').value,+$('sb').value,o,s)}
 function lancer(a,b,o,s){nouvelle(a,b,o,'solo');if(!s)return;J.mission=s;msg(`${s.nom} : ${Succes.phrase(s)}${s.a?'':` Rejoignez : ${J.B.nom}.`} Le chrono part à votre premier pas.`,9000)}
 // mission abandonnée : l'itinéraire idéal reste caché, et l'arrivée aussi si elle n'a pas été dévoilée en chemin
 const cachee=()=>!!(J.mission&&J.abandon[0]),arriveeCachee=()=>cachee()&&!vu(J.B.x,J.B.y);
@@ -73,10 +74,10 @@ function compter(fini){const p=J.J[0],q=J.fini[0],o=J.o;return Succes.trajet({fi
 const plusCourt=(a,b)=>{const A=G.poi[a],B=G.poi[b];return chemin([[A.s,0]],n=>dansPoly(B.z,G.x[n],G.y[n]))};
 let court={},affiche='';
 function tempsMini(){
-  const a=+$('sa').value,b=+$('sb').value,S=Salon.z?.S,v=S&&!Salon.hote()?S.o.vit||1.5:+radio('vit');let t='';
+  const a=+$('sa').value,b=+$('sb').value,S=Salon.z?.S,v=S&&!Salon.hote()?vitesse(S.o.vit):+radio('vit');let t='';
   if(pret&&!enCours&&$('sa').value!==''&&G.poi[a]&&G.poi[b]&&a!==b){const k=ville+a+'-'+b;if(court.k!==k)court={k,d:plusCourt(a,b)?.d};if(court.d)t=mmss(Math.ceil(court.d/(V*v)))+'|'+km(court.d)+'|'+v}
   if(t===affiche)return;affiche=t;const[m,d,x]=t.split('|');
-  for(const e of document.querySelectorAll('.tmin')){e.replaceChildren();if(t){const g=document.createElement('b'),[mi,se]=m.split(':');g.textContent=(+mi?+mi+' min ':'')+(+mi?se:+se)+' s';e.append('Temps minimum : ',g,` à la vitesse x${x.replace('.',',')} (${d})`)}}}
+  for(const e of document.querySelectorAll('.tmin')){e.replaceChildren();if(t){const g=document.createElement('b'),[mi,se]=m.split(':');g.textContent=(+mi?+mi+' min ':'')+(+mi?se:+se)+' s';e.append('Temps minimum : ',g,` en vitesse ${VITESSES[x]} (${d})`)}}}
 function mode(){const m=radio('mode');$('ligne').hidden=m!=='salon';$('bgo').textContent=m==='salon'?'Créer un salon':'Partir';
   $('aide').textContent=m==='salon'?'De 1 à 5 joueurs, chacun sur son écran. Le brouillard levé profite à tous. Créez un salon et envoyez l’invitation, ou entrez le code reçu.':'Glissez le doigt pour marcher, ou touchez un endroit dévoilé pour y aller. Au clavier : flèches ou ZQSD.'}
 document.querySelectorAll('input[name=mode]').forEach(r=>r.onchange=mode);mode();
@@ -87,7 +88,7 @@ const trajetOk=()=>{if($('sa').value===$('sb').value||ecart(+$('sa').value,+$('s
 function nouvelle(a,b,o,type,js=[{nom:'',av:avatar,coul:COULEURS[0]}],reprise){
   const A=G.poi[a],B=G.poi[b],r=plusCourt(a,b)||{d:ecart(a,b),l:[]};
   J={a,b,A,B,o,type,par:r.d,ideal:r.l,t0:0,phase:type==='solo'?'attente':'compte',fc:performance.now(),centres:[],mailles:new Set(),cel:new Set(),J:js.map(q=>Object.assign(placer(A.s),q)),fini:js.map(()=>null),abandon:js.map(()=>false),bout:false,tc:0};
-  J.vit=[1,1.5,2].includes(o.vit)?o.vit:1.5;J.J[0].vit=J.vit;devoiler(G.x[A.s],G.y[A.s]);
+  J.vit=vitesse(o.vit);J.J[0].vit=J.vit;devoiler(G.x[A.s],G.y[A.s]);
   if(reprise){const p=J.J[0],q=reprise;if(G.e[q.e]){p.e=q.e;p.t=Math.max(0,Math.min(G.e[q.e].len,q.t));p.dist=q.d;p.trace=q.f;for(let i=0;i<q.f.length;i+=2)devoiler(q.f[i],q.f[i+1]);maj(p)}J.J[0].chaud=!!q.ch;J.J[0].chaudOn=!!q.on;J.phase='jeu';J.t0=performance.now()-(Date.now()-q.t0)}
   for(const p of J.J)p.cam={x:p.x,y:p.y};
   J.portee=porteeVille(B);habillerChaud();

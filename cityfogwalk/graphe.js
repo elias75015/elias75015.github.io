@@ -1,7 +1,8 @@
 // CityFogWalk. Copyright (C) 2026 elias75015. SPDX-License-Identifier: AGPL-3.0-or-later
 // Graphe piéton : chargement, itinéraires, déplacement du personnage. Unités : mètres.
 "use strict";
-const V=20, RAYON=150;           // vitesse de marche x1 (m/s), multipliée par p.vit, et rayon dévoilé
+const V=20, RAYON=150;           // vitesse de marche de base (m/s), multipliée par p.vit, et rayon dévoilé
+const VITESSES={1.5:'lente',2:'normale',2.5:'rapide'},vitesse=v=>VITESSES[v]?+v:2; // multiplicateurs proposés, normale par défaut
 const G={};
 function abs(d){const o=new Float32Array(d.length);let x=0,y=0;for(let i=0;i<d.length;i+=2){x+=d[i];y+=d[i+1];o[i]=x/2;o[i+1]=y/2}return o}
 // Une voie. Son tracé `p` et ses distances cumulées `c` ne sont calculés qu'au premier besoin : une ville compte jusqu'à 115 000 voies.
