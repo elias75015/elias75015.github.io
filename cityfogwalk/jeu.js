@@ -84,7 +84,10 @@ function arrivee(i,d,t){if(J.fini[i])return;J.fini[i]={d,t,s:points(d,t)};J.J[i]
 // l'état d'un joueur : arrivé, abandon, parti (plus de nouvelles), en route
 const etatJ=i=>J.fini[i]?'arrivé':J.abandon[i]?'abandon':i&&Salon.absent(J.J[i].pid)?'parti':'route';
 const tousFinis=()=>J.J.every((_,i)=>etatJ(i)!=='route');
-function bilan(){if(J.bout)return;J.bout=true;vueCarte=true;$('hud').hidden=true;$('fin').hidden=false;tableau()}
+// panneau final réduit à son titre, pour laisser la place à la carte
+function plier(r){$('fin').firstElementChild.classList.toggle('reduit',r);$('fplier').setAttribute('aria-expanded',!r);$('fplier').setAttribute('aria-label',r?'Rouvrir le panneau':'Réduire le panneau')}
+$('fplier').onclick=()=>plier($('fplier').getAttribute('aria-expanded')==='true');
+function bilan(){if(J.bout)return;J.bout=true;vueCarte=true;$('hud').hidden=true;$('fin').hidden=false;plier(false);tableau()}
 function tableau(){
   if(!J||!J.bout)return;const f=J.fini,seul=J.J.length===1,tb=$('ftab');
   const cle=J.J.map((_,i)=>etatJ(i)+(f[i]?.s??'')).join()+Salon.hote();if(J.cle===cle)return;J.cle=cle;
@@ -130,7 +133,7 @@ function lireCommandes(){let dx=0,dy=0;
 // ---------- carte de l'écran final : un doigt déplace, deux doigts ou un double toucher zooment
 // J.cf : cadrage choisi {x,y,s} ; absent, tout le trajet est montré. J.cadre : zone et échelle de ce cadrage d'ensemble.
 const pince=new Map();let tape=null;
-const basFin=()=>$('fin').firstElementChild.offsetHeight+16;
+const basFin=()=>$('fin').firstElementChild.offsetHeight+36;
 // le point de la carte sous (X0,Y0) passe sous (X1,Y1), l'échelle est multipliée par k
 function cadrer(X0,Y0,X1,Y1,k){const c=J.cf||J.J[0].vue,z=J.cadre;if(!c||!z)return;
   const s=Math.max(z.s*.7,Math.min(4,c.s*k)),bas=basFin(),borne=(v,a,b)=>Math.max(a,Math.min(b,v));

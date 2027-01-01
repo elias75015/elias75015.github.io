@@ -91,7 +91,7 @@ details>summary{cursor:pointer;font-weight:600;min-height:40px;display:flex;alig
 #pts{font:700 76px/1 var(--cond);color:var(--or)}
 table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
 td,th{padding:6px 4px;text-align:right;border-top:1px solid #2c5a50}th{font-weight:500}tr>:first-child{text-align:left}td{white-space:nowrap}
-#fin{place-items:end center;background:none;pointer-events:none}#fin .carte{pointer-events:auto;gap:10px}
+#fin{place-items:end center;background:none;pointer-events:none;padding-bottom:36px}.ftete{display:flex;gap:10px;align-items:center}.ftete h2{flex:1}.ftete button{width:44px;padding:0;flex:none}.ftete svg{display:block;margin:auto}.reduit .ftete svg{transform:rotate(180deg)}#fin .reduit{padding:8px 10px 8px 18px}.reduit>:not(.ftete){display:none!important}.reduit h2{font-size:19px}#fin .carte{pointer-events:auto;gap:10px}
 #fzoom{position:fixed;right:10px;top:10px;display:flex;flex-direction:column;gap:8px;pointer-events:auto}#fzoom button{width:48px;height:48px;padding:0;background:#0d2a25e6}#fzoom svg{display:block;margin:auto}
 progress{width:100%;accent-color:var(--or)}
 @media(prefers-reduced-motion:no-preference){.plaque.neuf{animation:pose .22s ease-out}@keyframes pose{from{transform:translateY(-8px);opacity:.3}}}
@@ -158,7 +158,7 @@ progress{width:100%;accent-color:var(--or)}
 </div></div>
 
 <div class="pan" id="fin" hidden><div class="carte">
-  <h2 id="ftitre"></h2><div id="pts"></div><table id="ftab"></table><p class="note" id="fnote"></p>
+  <div class="ftete"><h2 id="ftitre"></h2><button id="fplier" aria-expanded="true" aria-label="Réduire le panneau"><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8l7 7 7-7"/></svg></button></div><div id="pts"></div><table id="ftab"></table><p class="note" id="fnote"></p>
   <div class="rang"><button class="go" id="bre">Rejouer ce trajet</button><button id="bmenu">Nouveau trajet</button></div>
 </div><div id="fzoom">
   <button id="fplus" aria-label="Zoomer sur la carte"><svg width="22" height="22" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M11 3v16M3 11h16"/></svg></button>
