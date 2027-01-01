@@ -1,5 +1,5 @@
 // Compomine : garde le jeu utilisable sans réseau. Réseau d'abord : une mise à jour du site arrive tout de suite.
-const CACHE = 'compomine-8', FILES = ['./', './jeu.js', './objets.js', './icones.js', './installer.js', './installer.html', './installer-page.js', './d3.min.js', './topojson-client.min.js', './mines.json', './monde.json', './pays.json', './manifest.webmanifest', './icone-192.png'];
+const CACHE = 'compomine-9', FILES = ['./', './jeu.js', './objets.js', './icones.js', './installer.js', './installer.html', './installer-page.js', './d3.min.js', './topojson-client.min.js', './mines.json', './monde.json', './pays.json', './manifest.webmanifest', './icone-192.png'];
 const FONTS = 'https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap';
 const police = u => u.hostname === 'fonts.googleapis.com' || u.hostname === 'fonts.gstatic.com';
 async function garderPolices(c) { // alphabets latins seulement

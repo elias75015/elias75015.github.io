@@ -22,7 +22,8 @@ const COURANTS = ['coal','gold','copper','silver','iron','zinc','nickel','lead',
 const STRATES = ['#b3412c','#e08a1e','#7faf4a','#4a86a0','#5a4f8f','#8f3f66'];
 const CLE = 'compomine-3';
 const lire = () => { try { return JSON.parse(localStorage.getItem(CLE)) || {}; } catch { return {}; } };
-const garder = () => { try { localStorage.setItem(CLE, JSON.stringify({records, partie, vus})); } catch {} };
+const BAREME = 2; // à augmenter quand le calcul du score change : les meilleurs scores repartent de zéro
+const garder = () => { try { localStorage.setItem(CLE, JSON.stringify({bareme:BAREME, records, partie, vus})); } catch {} };
 let records = {}, vus = [], partie = null, atlas = null, mines = [], pays = {}, choix = null, dernier = '', W = 0, H = 0, T = d3.zoomIdentity;
 
 // ---------- règles ----------
@@ -408,7 +409,7 @@ async function demarrer() {
     for (const x of mines) { const q = projection([x[3], x[2]]); X.push(q[0]); Y.push(q[1]); }
     index = mines.map(x => plat(x[0] + ' ' + pays.countries[x[1]]));
   } catch (e) { $('charge').textContent = 'Le chargement a échoué. Rechargez la page pour réessayer.'; console.error(e); return; }
-  const s = lire(); records = s.records || {}; vus = s.vus || [];
+  const s = lire(); records = s.bareme === BAREME && s.records || {}; if (s.bareme !== BAREME && s.partie && s.partie.manches && s.partie.manches.length === MANCHES && s.partie.manches[MANCHES - 1].fini) s.partie = null; vus = s.vus || [];
   if (s.partie && NIVEAUX[s.partie.niveau] && s.partie.suite.every(i => OBJETS.some(o => o.id === i))) partie = s.partie;
   d3.select(toile).call(zoom).on('dblclick.zoom', null);
   new ResizeObserver(taille).observe($('zone')); refTeintes();
