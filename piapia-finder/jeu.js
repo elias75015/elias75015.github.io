@@ -221,7 +221,8 @@ const index=()=>`<ol class="liste">${S.carnet.map((c,i)=>`<li><button data-fiche
 const resume=t=>{t=t.split(/[.]/)[0];return t.length>70?t.slice(0,68).replace(/[ ,]+\S*$/,'')+'…':t};
 function feuille(h){$('#contenu').innerHTML=h;const d=$('#feuille');if(!d.open)d.showModal();d.scrollTop=0}
 const ouvrirCarnet=()=>feuille(`<h2>Votre carnet</h2>${index()}<p class="credit">Dans une page, balayez vers la gauche ou la droite pour passer à la suivante ou à la précédente.</p>`);
-function ouvrirFiche(i,tournee){feuille(`<button class="nu" data-a="carnet">← Toutes les pages</button><div id="livre" class="${tournee?'pose':''}"><div id="pg" class="feuillet" data-n="${i}">${fiche(S.carnet[i],i)}</div></div><div class="rang" style="margin-top:12px"><button data-fiche="${(i+9)%10}">← Page ${(i+9)%10+1}</button><button data-fiche="${(i+1)%10}">Page ${(i+1)%10+1} →</button></div>`)}
+function ouvrirFiche(i){feuille(`<button class="nu" data-a="carnet">← Toutes les pages</button><div id="livre"><div id="pg" class="feuillet" data-n="${i}">${fiche(S.carnet[i],i)}</div></div><div class="rang" id="rang" style="margin-top:12px">${voisines(i)}</div>`);preparer()}
+const voisines=i=>`<button data-fiche="${(i+9)%10}">← Page ${(i+9)%10+1}</button><button data-fiche="${(i+1)%10}">Page ${(i+1)%10+1} →</button>`;
 const regles=()=>feuille(`<h2>Comment on joue</h2><p>Votre carnet décrit dix oiseaux. Trouvez-les et photographiez-les en dix expéditions au plus.</p><p><b>1. Préparer.</b> Lisez le carnet, choisissez une saison, touchez la carte, puis un seul milieu. Écartez deux doigts sur la carte pour l’agrandir : les points de couleur sont des lieux précis. Si aucun de vos oiseaux n’y vit à cette saison, l’expédition est gâchée.</p><p><b>2. Repérer.</b> Pour chaque oiseau présent, quatre indices : nids, cris, silhouettes, scènes, plumes, œufs ou traces. Un seul vient d’un oiseau de votre carnet. Vos notes sur le sujet s’affichent en bas de l’écran. La punaise garde une note dans l’onglet « Épinglées », et le numéro ouvre la page entière.</p><p><b>3. Photographier.</b> Parmi quatre oiseaux, choisissez la photo et la page du carnet qui vont ensemble.</p><p><b>En cas d’erreur</b>, l’oiseau s’échappe, mais vous pourrez le retrouver lors d’une autre expédition.</p><p><b>Score.</b> Chaque oiseau rapporte 10 points par étoile. Les étoiles comptent sa rareté dans l’espace et l’année, ses sosies et les notes illisibles. Carnet complet : 10 % de plus par expédition économisée.</p><p>Un oiseau compte comme présent s’il séjourne au moins un mois entier de la saison et s’il est régulièrement observé dans le département. Le jeu simplifie : il raisonne par département et par milieu, pas au kilomètre près.</p><p>À la fin, ou si vous arrêtez avant, le jeu donne toutes les solutions. Vos scores et vos journaux sont gardés dans « Mes parties ».</p><p>Dans la nature, on n’approche pas d’un nid et on ne touche pas aux œufs.</p>`);
 function sources(){
   const n=Object.keys(CRED).length;
@@ -401,31 +402,43 @@ document.addEventListener('click',ev=>{
   else if(D.choix){S.cur.sel=D.choix;const k=son;if(S.cur.type==='cri'&&S.cur.etape==='indice'){document.querySelectorAll('[data-choix]').forEach(x=>{const o=x===b;x.setAttribute('aria-pressed',o);x.closest('.son').classList.toggle('choisi',o)});$('[data-a=valider]').disabled=false;garder()}else{garder();rafraichir()}}
   else if(D.page){S.cur.pg=+D.page;garder();const hors=!b.closest('#notes');rafraichir();const l=$('.nliste'),q=$('.nliste .pris');if(hors&&q)l.scrollTop=q.offsetTop-l.offsetTop-4}
 });
-// Tourner les pages du carnet, au doigt ou avec les boutons : le feuillet pivote sur son bord gauche
-const calme=matchMedia('(prefers-reduced-motion:reduce)');
+// Tourner les pages du carnet, au doigt ou avec les boutons : le feuillet pivote sur son bord gauche.
+// Seuls transform et opacity changent, pour que le téléphone anime des images déjà dessinées, sans refaire la page.
+const calme=matchMedia('(prefers-reduced-motion:reduce)'),PERSP=1500;
+let pret={};
+function monter(n){const o=document.createElement('div');o.className='feuillet';o.dataset.n=n;o.innerHTML=fiche(S.carnet[n],n).replace('planche entre','planche')+'<i class="ombre"></i>';return o}
+function preparer(){pret={};(window.requestIdleCallback||(f=>setTimeout(f,120)))(()=>{const pg=$('#pg');if(!pg||$('#livre.tourne'))return;for(const d of[1,9]){const n=(+pg.dataset.n+d)%10,o=pret[n]=monter(n);o.querySelectorAll('img').forEach(i=>i.decode?.().catch(()=>{}))}})}
+// angle qui place le bord libre à d pixels du bord droit d'une page de largeur w
+function angle(d,w){let a=0,b=90;for(let i=0;i<14;i++){const m=(a+b)/2,r=m*Math.PI/180;if(w*(1-Math.cos(r))*PERSP/(PERSP-w*Math.sin(r))<d)a=m;else b=m}return a}
 function feuillet(v){ // v=1 : la page lue se lève et découvre la suivante ; v=-1 : la précédente se rabat dessus
-  const pg=$('#pg'),livre=$('#livre'),f=$('#feuille'),n=(+pg.dataset.n+v+10)%10,o=document.createElement('div');
-  o.className='feuillet';o.inert=true;o.innerHTML=fiche(S.carnet[n],n);o.style.marginTop=f.scrollTop+'px';
-  livre.classList.add('tourne');livre.style.perspectiveOrigin=`50% ${f.scrollTop+f.clientHeight/2-livre.offsetTop}px`;livre.append(o);
-  const haut=v>0?pg:o,bas=v>0?o:pg;haut.style.zIndex=2;let p=0;
-  const pose=q=>{p=q;const a=v>0?q:1-q;haut.style.transform=`rotateY(${-90*a}deg)`;haut.style.setProperty('--ombre',a*.35);bas.style.setProperty('--ombre',(1-a)*.3)};
-  const range=()=>{o.remove();pg.style.cssText='';livre.classList.remove('tourne')};
-  const va=(but,ms,fini)=>{const d=p,t0=performance.now();const pas=t=>{if(!o.isConnected)return;const k=Math.min(1,Math.max(0,(t-t0)/ms));pose(d+(but-d)*(1-(1-k)**2));if(k<1)requestAnimationFrame(pas);else fini()};requestAnimationFrame(pas)};
-  pose(0);
-  return {v,pose,range,tourne:ms=>va(1,ms*(1-p)+80,()=>ouvrirFiche(n,true)),revient:()=>va(0,200,range)};
+  const pg=$('#pg'),livre=$('#livre'),f=$('#feuille'),n=(+pg.dataset.n+v+10)%10,y=f.scrollTop,H=f.clientHeight,w=livre.clientWidth,o=pret[n]||monter(n);
+  if(!pg.querySelector('.ombre'))pg.insertAdjacentHTML('beforeend','<i class="ombre"></i>');
+  pg.querySelector('.entre')?.classList.remove('entre');o.inert=true;o.style.marginTop=y+'px';o.style.maxHeight=H+'px';pg.style.maxHeight=y+H+'px'; // on n'anime que ce qui tient à l'écran
+  const haut=v>0?pg:o,bas=v>0?o:pg,oh=haut.querySelector('.ombre'),ob=bas.querySelector('.ombre');haut.style.zIndex=2;
+  const tr=p=>`rotateY(${-angle(p*w,w)}deg)`,leve=p=>v>0?p:1-p;let p=0;
+  const pose=q=>{p=q;const a=leve(q);haut.style.transform=tr(a);oh.style.opacity=a*.35;ob.style.opacity=(1-a)*.3};
+  pose(0);livre.style.perspectiveOrigin=`100% ${y+H/2-livre.offsetTop}px`;livre.classList.add('tourne');livre.append(o);
+  const nettoie=e=>{e.style.cssText='';e.inert=false;e.querySelector('.ombre').style.opacity=''};
+  const fin=()=>{livre.classList.remove('tourne');livre.style.perspectiveOrigin=''};
+  const range=()=>{o.remove();nettoie(o);nettoie(pg);fin()};
+  const garde=()=>{pg.remove();pg.id='';nettoie(pg);nettoie(o);o.id='pg';fin();$('#rang').innerHTML=voisines(n);f.scrollTop=0;preparer()};
+  const va=(but,ms,apres)=>{const d=p,K=[...Array(17).keys()].map(i=>leve(d+(but-d)*(1-(1-i/16)**2.2))),opt={duration:ms,fill:'forwards'};
+    const A=[haut.animate(K.map(a=>({transform:tr(a)})),opt),oh.animate(K.map(a=>({opacity:a*.35})),opt),ob.animate(K.map(a=>({opacity:(1-a)*.3})),opt)];
+    A[0].onfinish=()=>{if(o.isConnected)apres();A.forEach(x=>x.cancel())}};
+  return {v,pose,range,tourne:ms=>va(1,ms*(1-p)+120,garde),revient:()=>va(0,220,range)};
 }
 function allerPage(i){const pg=$('#pg'),v=pg?(i-pg.dataset.n+10)%10:0;
   if(calme.matches||(v!==1&&v!==9))return ouvrirFiche(i);
   if(!$('#livre.tourne'))feuillet(v===1?1:-1).tourne(450)}
 {const f=$('#feuille');let g=null;
-f.addEventListener('touchstart',e=>{const t=e.touches[0];if(g){g.t?.range();g=null;return}
+f.addEventListener('touchstart',e=>{const t=e.touches[0];if(g){cancelAnimationFrame(g.r);g.t?.range();g=null;return}
   g=$('#pg')&&!$('#livre.tourne')&&e.touches.length===1?{x:t.clientX,y:t.clientY,sens:0,dx:0,t:null}:null},{passive:true});
 f.addEventListener('touchmove',e=>{if(!g)return;const t=e.touches[0],dx=t.clientX-g.x,dy=t.clientY-g.y;
   if(!g.sens&&Math.hypot(dx,dy)>9)g.sens=Math.abs(dx)>Math.abs(dy)*1.3?1:2;
   if(g.sens!==1)return;if(e.cancelable)e.preventDefault();g.dx=dx;if(calme.matches||!dx)return;
-  const v=dx<0?1:-1;if(g.t?.v!==v){g.t?.range();g.t=feuillet(v)}
-  g.t.pose(Math.min(.95,Math.abs(dx)/(f.clientWidth*.9)))},{passive:false});
-const fin=ev=>{if(!g)return;const {dx,sens,t}=g;g=null;if(sens!==1)return;
+  const v=dx<0?1:-1;if(g.t?.v!==v){cancelAnimationFrame(g.r);g.r=0;g.t?.range();g.t=feuillet(v)}
+  const G=g;G.p=Math.min(.97,Math.abs(dx)/f.clientWidth);if(!G.r)G.r=requestAnimationFrame(()=>{G.r=0;G.t.pose(G.p)})},{passive:false});
+const fin=ev=>{if(!g)return;const {dx,sens,t,r,p}=g;if(r){cancelAnimationFrame(r);t.pose(p)}g=null;if(sens!==1)return;
   const ok=ev.type==='touchend'&&Math.abs(dx)>60;
   if(t)ok?t.tourne(380):t.revient();else if(ok)ouvrirFiche((+$('#pg').dataset.n+(dx<0?1:9))%10)};
 f.addEventListener('touchend',fin);f.addEventListener('touchcancel',fin)}
