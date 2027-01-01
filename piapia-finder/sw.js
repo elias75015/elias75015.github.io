@@ -1,5 +1,5 @@
 // Piapia Finder : garde le jeu utilisable sans réseau. Réseau d'abord : une mise à jour du site arrive tout de suite.
-const CACHE = 'piapia-3', FILES = ['./', './style.css', './jeu.js', './recits.js', './installer.js', './installer.html', './installer-page.js', './data/geo.js', './data/especes.js', './data/textes.js', './manifest.webmanifest', './icone-192.png'], MEDIA = 'piapia-media-1'; // changer le numéro de MEDIA si une photo ou un son est remplacé sous le même nom
+const CACHE = 'piapia-4', FILES = ['./', './style.css', './jeu.js', './recits.js', './installer.js', './installer.html', './installer-page.js', './data/geo.js', './data/especes.js', './data/textes.js', './manifest.webmanifest', './icone-192.png'], MEDIA = 'piapia-media-1'; // changer le numéro de MEDIA si une photo ou un son est remplacé sous le même nom
 const FONTS = 'https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700&family=Alegreya:ital,wght@0,400;0,500;0,700;1,400&family=Mynerve&display=swap';
 const police = u => u.hostname === 'fonts.googleapis.com' || u.hostname === 'fonts.gstatic.com';
 async function garderPolices(c) { // alphabets latins seulement

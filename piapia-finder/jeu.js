@@ -402,7 +402,7 @@ document.addEventListener('click',ev=>{
 });
 // balayage latéral : tourner les pages du carnet
 {const f=$('#feuille');let g=null;
-f.addEventListener('touchstart',e=>{const pg=$('#pg'),t=e.touches[0];g=pg&&e.touches.length===1&&pg.contains(e.target)&&t.clientX>22&&t.clientX<innerWidth-22?{pg,x:t.clientX,y:t.clientY,sens:0,dx:0}:null},{passive:true});
+f.addEventListener('touchstart',e=>{const pg=$('#pg'),t=e.touches[0];g=pg&&e.touches.length===1?{pg,x:t.clientX,y:t.clientY,sens:0,dx:0}:null},{passive:true});
 f.addEventListener('touchmove',e=>{if(!g)return;const t=e.touches[0],dx=t.clientX-g.x,dy=t.clientY-g.y;
   if(e.touches.length>1){g.pg.style.transform='';g=null;return}
   if(!g.sens&&Math.hypot(dx,dy)>9)g.sens=Math.abs(dx)>Math.abs(dy)*1.3?1:2;

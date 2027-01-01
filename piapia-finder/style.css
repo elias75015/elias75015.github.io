@@ -134,5 +134,5 @@ h4{font:700 19px/1.2 Alegreya,serif;margin:0}.sol p{margin:4px 0 8px}
 .sol .ou{padding-left:20px;list-style:disc;margin:2px 0 6px}.sol ol.ou{list-style:decimal}.ou li{margin:4px 0}
 .records{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.records section{background:#08303b;border-radius:8px;padding:10px}
 .records ol{margin:6px 0 0;padding:0;list-style:none}.records li{margin:6px 0}.records p{margin:6px 0;font-size:15px}
-html{overscroll-behavior-x:none}#feuille{overflow-x:hidden;overscroll-behavior:contain}#pg{touch-action:pan-y}
+html{overscroll-behavior-x:none}#feuille{overflow-x:hidden;overscroll-behavior:contain}#feuille:has(#pg){touch-action:pan-y}
 @media(prefers-reduced-motion:no-preference){#pg.depuis-d,#pg.depuis-g{animation:tourne .22s ease-out}#pg.depuis-g{--de:-70vw}@keyframes tourne{from{transform:translateX(var(--de,70vw))}}#pg.depuis-d .entre,#pg.depuis-g .entre{animation:none}}
