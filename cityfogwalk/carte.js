@@ -54,7 +54,46 @@ function lumiere(x,X,Y,d,t,rgb){const f=Math.max(0,Math.min(1,(PORTEE-d)/130));i
   x.save();for(const[r,a]of[[R*1.7,.45],[R*.55,.9]]){const g=x.createRadialGradient(X,Y,0,X,Y,r);g.addColorStop(0,`rgba(${rgb},${a*f})`);g.addColorStop(.45,`rgba(${rgb},${a*f*.4})`);g.addColorStop(1,`rgba(${rgb},0)`);x.fillStyle=g;x.fillRect(X-r,Y-r,2*r,2*r)}
   x.globalAlpha=f;x.strokeStyle='#0c3027';x.fillStyle='#0c3027';x.lineWidth=3;x.lineCap='round';x.beginPath();x.moveTo(X,Y);x.lineTo(X,Y-26);x.stroke();x.fillRect(X-6,Y-2,12,4);
   x.fillStyle='#fffbe6';x.beginPath();x.moveTo(X-6,Y-40);x.lineTo(X+6,Y-40);x.lineTo(X+4,Y-27);x.lineTo(X-4,Y-27);x.fill();x.fillStyle='#0c3027';x.beginPath();x.moveTo(X-8,Y-40);x.lineTo(X,Y-47);x.lineTo(X+8,Y-40);x.fill();x.restore()}
-const PLAQUES={belfast:['#1b1b1b','#fbfbf7','#1b1b1b','#1b1b1b80'],nouvelleorleans:['#1c3f94','#f7f6ef','#1c3f94','#1c3f9480'],seoul:['#f4f6f8','#1a5fb0','#fff','#ffffff90'],edimbourg:['#f4f4f0','#1d1d1b','#fff','#ffffff90'],newyork:['#d9e6dc','#0b6b3a','#fff','#ffffffc0'],londres:['#1b1b1b','#fbfbf7','#1b1b1b','#1b1b1b80'],rome:['#8d877b','#f1ece0','#2a2622','#2a262280']},EMAIL=['#0c5a3c','#12439b','#fff','#ffffffc0']; // bord, fond, texte, filet
+// Plaques de rue, d'après les vraies plaques de chaque ville : f fond, t texte, b bord, e épaisseur du bord, l filet, c coins du filet
+// (droit, coupe, creux, rond), s empattements, k couleur des carreaux, un par lettre, m minuscules, i italique. Sert à la grande plaque (habillerPlaque) et aux petites (plaquette).
+const PLAQUES={
+  paris:{f:'#12439b',t:'#fff',b:'#0c5a3c',e:4,l:'#ffffffd0',c:'droit'},
+  lyon:{f:'#1c2f74',t:'#fff',b:'#141f4d',e:2,l:'#fff',c:'creux'},
+  marseille:{f:'#1d3766',t:'#fff',b:'#1d3766',e:2,l:'#fff',c:'coupe'},
+  bordeaux:{f:'#001a4b',t:'#fff',b:'#00102f',e:2,l:'#fff',c:'creux'},
+  rennes:{f:'#26349a',t:'#fff',b:'#1b256f',e:2,l:'#fff',c:'creux'},
+  caen:{f:'#2a2f68',t:'#fff',b:'#1d2149',e:2,l:'#fff',c:'creux'},
+  orleans:{f:'#1f3c8c',t:'#fff',b:'#162b66',e:2,l:'#fff',c:'droit'},
+  nice:{f:'#f7f8f6',t:'#1d2a63',b:'#d5d8da',e:2,s:1},
+  alger:{f:'#1d2450',t:'#fff',b:'#a98a63',e:3,c:'droit'},
+  casablanca:{f:'#fafafa',t:'#1b1b1b',b:'#d9d9d9',e:2,l:'#1b1b1b',c:'creux'},
+  madrid:{f:'#1e1a4f',t:'#fff',b:'#15123a',e:2},
+  santander:{f:'#3f6eae',t:'#fff',b:'#2d5288',e:1,l:'#fff',c:'droit',s:1,i:1},
+  seville:{f:'#e8bb63',t:'#2b2320',b:'#9c7a3c',e:2,s:1,k:'#f5eedd'},
+  rome:{f:'#f1ece0',t:'#2a2622',b:'#8d877b',e:3,l:'#2a262270',c:'droit',s:1},
+  naples:{f:'#eceae4',t:'#26262a',b:'#b5b2a9',e:2,s:1},
+  sarajevo:{f:'#1f5f33',t:'#fff',b:'#f2f4f0',e:3},
+  rio:{f:'#353a8c',t:'#fff',b:'#26296b',e:2,m:1},
+  praia:{f:'#1f3c8c',t:'#fff',b:'#f4f6f8',e:2},
+  londres:{f:'#fbfbf7',t:'#1b1b1b',b:'#1b1b1b',e:3},
+  edimbourg:{f:'#1d1d1b',t:'#fff',b:'#f4f4f0',e:3},
+  belfast:{f:'#fbfbf7',t:'#1b1b1b',b:'#1b1b1b',e:3},
+  newyork:{f:'#0b6b3a',t:'#fff',b:'#d9e6dc',e:3},
+  nouvelleorleans:{f:'#c9c6be',t:'#1c3f94',b:'#8f8c84',e:2,k:'#f7f6ef'},
+  seoul:{f:'#1a5fb0',t:'#fff',b:'#f4f6f8',e:3},
+  tokyo:{f:'#12439b',t:'#fff',b:'#f4f6f8',e:2}};
+const SERIF='Georgia,"Times New Roman","Noto Serif",serif';
+// contour du filet, coins de rayon r
+function filet(x,X,Y,w,h,r,c){x.beginPath();if(c==='droit'||!r){x.rect(X,Y,w,h);return}if(c==='rond'){x.roundRect(X,Y,w,h,r);return}
+  for(const[a,b,i,j,d]of[[X,Y,1,1,.5],[X+w,Y,-1,1,1],[X+w,Y+h,-1,-1,1.5],[X,Y+h,1,-1,0]]){ // dans le sens horaire, du bord précédent au suivant
+    const v=i===j,p=[a,b+j*r],q=[a+i*r,b],[m,n]=v?[p,q]:[q,p];
+    if(c==='coupe'){x.lineTo(...m);x.lineTo(...n)}else{const g=Math.atan2(m[1]-b,m[0]-a),k=Math.atan2(n[1]-b,n[0]-a);x.arc(a,b,r,g,k,true)}}
+  x.closePath()}
+const LETTRES=t=>t.split(/(?<=-)| /).map(m=>'<span>'+[...m].map(c=>'<u>'+c.replace(/[&<>]/g,m=>'&#'+m.charCodeAt()+';')+'</u>').join('')+'</span>').join(' ').replace(/(<u>-<\/u><\/span>) /g,'$1<wbr>');
+// habille la grande plaque : couleurs et filet de la ville, portés par des variables CSS
+function habillerPlaque(ville){const c=PLAQUES[ville]||PLAQUES.paris,R=document.documentElement.style,o={f:c.f,t:c.t,b:c.b,e:c.e+'px',p:c.s?SERIF:'var(--cond)'};
+  for(const k in o)R.setProperty('--p'+k,o[k]);
+  R.setProperty('--pl',c.l||'transparent');R.setProperty('--ps',c.i?'italic':'normal');R.setProperty('--pk',typeof c.k==='string'?c.k:'transparent');document.body.dataset.coin=c.l?c.c:''}
 // Arrivée : le contour du lieu, en damier. Le franchir termine le trajet.
 function ligneArrivee(x,z,px,py){
   x.save();x.lineJoin='round';x.beginPath();for(let i=0;i<z.length;i+=2)x.lineTo(px(z[i]),py(z[i+1]));x.closePath();
@@ -63,13 +102,16 @@ function ligneArrivee(x,z,px,py){
   const cases=d=>{x.lineWidth=11;x.setLineDash([]);x.strokeStyle='#fff';x.stroke();x.strokeStyle='#1b1b1b';x.setLineDash([5.5,5.5]);x.lineDashOffset=d;x.stroke()};
   cases(0);x.clip();cases(5.5);
   x.restore()}
-function plaquette(x,txt,X,Y,places,W,H,haut,ville){const c=PLAQUES[ville]||EMAIL; // petite plaque de rue sur la carte ; rend sa boîte
-  x.font='600 16px "Barlow Condensed","Arial Narrow",sans-serif';const T=txt.toUpperCase(),w=x.measureText(T).width+16,h=26;
+function plaquette(x,txt,X,Y,places,W,H,haut,ville){const c=PLAQUES[ville]||PLAQUES.paris; // petite plaque de rue sur la carte ; rend sa boîte
+  x.font=c.s?(c.i?'italic ':'')+'700 13px '+SERIF:'600 16px "Barlow Condensed","Arial Narrow",sans-serif';const T=c.m?txt:txt.toUpperCase(),L=c.k?[...T].map(l=>l===' '?5:Math.max(10,x.measureText(l).width+4)):0,w=L?L.reduce((a,b)=>a+b,0)+4:x.measureText(T).width+(c.c==='creux'||c.c==='coupe'?20:16),h=26;
   let bx=Math.max(4,Math.min(W-w-4,X-w/2)),by=Math.max(haut,Math.min(H-h-30,Y-h/2));
   const y0=by,libre=y=>y>=haut&&y+h<H-26&&!places.some(b=>bx<b.x+b.w+5&&b.x<bx+w+5&&y<b.y+b.h+5&&b.y<y+h+5);
   for(let i=0;i<=24;i++){const y=y0+(i%2?1:-1)*Math.ceil(i/2)*9;if(libre(y)){by=y;break}}
-  x.fillStyle=c[0];x.beginPath();x.roundRect(bx-2,by-2,w+4,h+4,4);x.fill();x.fillStyle=c[1];x.fillRect(bx,by,w,h);x.strokeStyle=c[3];x.lineWidth=1;x.strokeRect(bx+1.5,by+1.5,w-3,h-3);
-  x.fillStyle=c[2];x.textAlign='center';x.textBaseline='middle';x.fillText(T,bx+w/2,by+h/2+1);x.textBaseline='alphabetic';
+  x.fillStyle=c.b;x.beginPath();x.roundRect(bx-2,by-2,w+4,h+4,4);x.fill();x.fillStyle=c.f;x.beginPath();x.roundRect(bx,by,w,h,2);x.fill();
+  if(c.l){x.strokeStyle=c.l;x.lineWidth=1;filet(x,bx+2,by+2,w-4,h-4,4,c.c);x.stroke()}
+  x.fillStyle=c.t;x.textAlign='center';x.textBaseline='middle';
+  if(L){let a=bx+2;x.strokeStyle=c.b;x.lineWidth=1;[...T].forEach((l,i)=>{if(l!==' '){x.fillStyle=c.k;x.fillRect(a+.5,by+2.5,L[i]-1,h-5);x.strokeRect(a+.5,by+2.5,L[i]-1,h-5);x.fillStyle=c.t;x.fillText(l,a+L[i]/2,by+h/2+1)}a+=L[i]})}else x.fillText(T,bx+w/2,by+h/2+1);
+  x.textBaseline='alphabetic';
   const b={x:bx,y:by,w,h};places.push(b);return b}
 function repere(x,txt,X,Y,metro){x.font=(metro?'500':'700')+' 14px "Barlow Condensed",sans-serif';x.textAlign='center';
   if(metro){x.fillStyle='#f6c945';x.beginPath();x.arc(X,Y,8,0,7);x.fill();x.fillStyle='#22314f';x.font='700 12px "Barlow Condensed",sans-serif';x.fillText('M',X,Y+4);x.font='500 14px "Barlow Condensed",sans-serif';Y+=21}

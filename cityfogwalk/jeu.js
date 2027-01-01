@@ -21,7 +21,7 @@ let demandee=maVille(); // ville choisie, chargée ou en cours de chargement
 function charger(id){
   if(ville===id&&pret&&!enCours)return Promise.resolve(true);if(enCours&&enCours.id===id)return enCours.p;
   const n=++demande,F=fiche(id),base=`data/${id}/`;pret=false;for(const b of['bgo','bmix'])$(b).disabled=true;
-  $('charge').hidden=$('bar').hidden=false;$('bar').value=0;$('chtxt').textContent=`Chargement du plan : ${F[1]}…`;demandee=id;$('hville').textContent=$('vnom').textContent=F[1];vignette($('vmini'),id);document.body.dataset.ville=id;
+  $('charge').hidden=$('bar').hidden=false;$('bar').value=0;$('chtxt').textContent=`Chargement du plan : ${F[1]}…`;demandee=id;$('hville').textContent=$('vnom').textContent=F[1];vignette($('vmini'),id);document.body.dataset.ville=id;habillerPlaque(id);
   const p=(async()=>{try{
     const[g,d]=await Promise.all([lire(base+'plan.json',o=>{if(n===demande){$('bar').value=Math.min(99,o/F[4]/1e4);$('chtxt').textContent=`Chargement du plan : ${F[1]}… ${(o/1e6).toFixed(1).replace('.',',')} Mo`}}),fetch(base+'dalles.json').then(r=>{if(!r.ok)throw 0;return r.json()})]);
     if(n!==demande)return false;
@@ -181,7 +181,8 @@ function simuler(dt,t){
     if(dansPoly(J.B.z,p.x,p.y)){T.push(p.x,p.y);arrivee(i,p.dist,temps(i))}});
   if(J.type==='salon'){Salon.envoyer(t);tableau()}}
 function plaque(p){const e=G.e[p.e],nom=J.o.plaque?lieu(e)||'Passage sans nom':'',k=nom+e.a,el=$('pl0');if(p.pk===k)return;p.pk=k;el.hidden=!nom;if(!nom)return;
-  const[s,b,z]=el.children;s.textContent=G.names[e.a]||fiche(ville)[1];b.textContent=nom;z.textContent=e.nm&&e.z&&e.z!==e.nm?G.names[e.z]:'';el.classList.remove('neuf');void el.offsetWidth;el.classList.add('neuf')}
+  const[s,b,z]=el.children;const ar=/^(\d+)(er|e) arrondissement$/.exec(G.names[e.a]);if(ar)s.innerHTML=`${ar[1]}<sup>${ar[2]}</sup> Arr${ville==='marseille'?'d':''}<sup>t</sup>`;else s.textContent=G.names[e.a]||fiche(ville)[1];
+  if(PLAQUES[ville]?.k){b.innerHTML=LETTRES(nom);b.setAttribute('aria-label',nom)}else{b.textContent=nom;b.removeAttribute('aria-label')}z.textContent=e.nm&&e.z&&e.z!==e.nm?G.names[e.z]:'';el.classList.remove('neuf');void el.offsetWidth;el.classList.add('neuf')}
 // itinéraire de chaque joueur, décalé de côté pour que des tracés communs restent tous visibles
 function traces(px,py){const N=J.J.length;J.J.forEach((q,k)=>{const l=[],Z=q.trace;for(let n=0;n<Z.length;n+=2)if(Z[n]!==undefined){const X=px(Z[n]),Y=py(Z[n+1]),d=l[l.length-1];if(!d||Math.hypot(d[0]-X,d[1]-Y)>3)l.push([X,Y])}
   const o=(k-(N-1)/2)*4;x.lineJoin='round';x.beginPath();l.forEach(([X,Y],i)=>{const a=l[Math.max(0,i-2)],b=l[Math.min(l.length-1,i+2)],dx=b[0]-a[0],dy=b[1]-a[1],m=Math.hypot(dx,dy)||1;x.lineTo(X-dy/m*o,Y+dx/m*o)});

@@ -33,7 +33,7 @@
 @font-face{font-family:"Barlow Condensed";font-weight:600;font-display:swap;src:url(polices/barlow-condensed-600.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:"Barlow Condensed";font-weight:700;font-display:swap;src:url(polices/barlow-condensed-700-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
 @font-face{font-family:"Barlow Condensed";font-weight:700;font-display:swap;src:url(polices/barlow-condensed-700.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-:root{color-scheme:dark;--fog:#143b34;--fog2:#0d2a25;--ink:#f6efdd;--plaque:#12439b;--bord:#0c5a3c;--or:#ffc94d;--cond:"Barlow Condensed","Arial Narrow",sans-serif}
+:root{color-scheme:dark;--fog:#143b34;--fog2:#0d2a25;--ink:#f6efdd;--pf:#12439b;--pt:#fff;--pb:#0c5a3c;--pe:4px;--pl:none;--or:#ffc94d;--cond:"Barlow Condensed","Arial Narrow",sans-serif}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%;margin:0}
 body{background:var(--fog);color:var(--ink);font:16px/1.45 Barlow,system-ui,sans-serif;overflow:hidden;-webkit-user-select:none;user-select:none;overscroll-behavior:none}
@@ -45,18 +45,25 @@ button:disabled{opacity:.5;cursor:default}
 .go{background:var(--or);color:#2b2205}
 [hidden]{display:none!important}
 a{color:inherit}
-/* plaque émaillée */
-.plaque{display:inline-block;background:var(--plaque);color:#fff;border:4px solid var(--bord);border-radius:5px;box-shadow:inset 0 0 0 1.5px #ffffffd0,inset 0 10px 18px #ffffff1f,0 3px 8px #0007;padding:5px 16px 8px;text-align:center;font-family:var(--cond);font-weight:600;line-height:1.05;text-transform:uppercase;max-width:100%}
+/* plaque de rue : couleurs et filet de chaque ville dans PLAQUES (carte.js) */
+.plaque{position:relative;display:inline-block;background:var(--pf);color:var(--pt);border:var(--pe) solid var(--pb);border-radius:5px;box-shadow:inset 0 10px 18px #ffffff1a,0 3px 8px #0007;padding:8px 18px 10px;text-align:center;font-family:var(--pp,var(--cond));font-style:var(--ps,normal);font-weight:600;line-height:1.05;text-transform:uppercase;max-width:100%}
+.plaque::before{content:"";position:absolute;inset:3px;pointer-events:none;--r:8px;--d:calc(100% - 16px)}
+[data-coin=droit] .plaque::before{inset:0;border:1.5px solid var(--pl)}
+[data-coin=creux] .plaque::before,[data-coin=coupe] .plaque::before{background:var(--g1) 0 0/var(--r) var(--r),var(--g2) 100% 0/var(--r) var(--r),var(--g3) 100% 100%/var(--r) var(--r),var(--g4) 0 100%/var(--r) var(--r),linear-gradient(var(--pl),var(--pl)) 50% 0/var(--d) 1.5px,linear-gradient(var(--pl),var(--pl)) 50% 100%/var(--d) 1.5px,linear-gradient(var(--pl),var(--pl)) 0 50%/1.5px var(--d),linear-gradient(var(--pl),var(--pl)) 100% 50%/1.5px var(--d);background-repeat:no-repeat}
+[data-coin=creux] .plaque::before{--a:transparent 6.3px,var(--pl) 6.7px 7.8px,transparent 8.2px;--g1:radial-gradient(circle at 0 0,var(--a));--g2:radial-gradient(circle at 100% 0,var(--a));--g3:radial-gradient(circle at 100% 100%,var(--a));--g4:radial-gradient(circle at 0 100%,var(--a))}
+[data-coin=coupe] .plaque::before{--a:transparent calc(50% - 1px),var(--pl) calc(50% - .6px) calc(50% + .6px),transparent calc(50% + 1px);--g1:linear-gradient(135deg,var(--a));--g2:linear-gradient(225deg,var(--a));--g3:linear-gradient(315deg,var(--a));--g4:linear-gradient(45deg,var(--a))}
 .plaque small{display:block;font-size:14px;font-weight:500;text-transform:none;letter-spacing:.02em}
 .plaque b{display:block;font-size:26px;font-weight:600;overflow-wrap:break-word}
-.plaque i{display:block;font:500 14px var(--cond);text-transform:none}
-[data-ville=londres] .plaque{background:#fbfbf7;color:#1b1b1b;border-color:#1b1b1b;border-width:3px;box-shadow:0 3px 8px #0007}[data-ville=londres] .plaque small{color:#b3121d;font-weight:600}
-[data-ville=belfast] .plaque{background:#fbfbf7;color:#1b1b1b;border-color:#1b1b1b;border-width:3px;box-shadow:0 3px 8px #0007}
-[data-ville=nouvelleorleans] .plaque{background:#f7f6ef;color:#1c3f94;border-color:#1c3f94;box-shadow:inset 0 0 0 1.5px #1c3f9470,0 3px 8px #0007}
-[data-ville=seoul] .plaque{background:#1a5fb0;border-color:#f4f6f8;border-width:3px}
-[data-ville=edimbourg] .plaque{background:#1d1d1b;border-color:#f4f4f0;border-width:3px}
-[data-ville=newyork] .plaque{background:#0b6b3a;border-color:#d9e6dc;border-width:3px}
-[data-ville=rome] .plaque{background:#f1ece0;color:#2a2622;border-color:#8d877b;box-shadow:inset 0 0 0 1.5px #2a262270,0 3px 8px #0007}
+.plaque i{display:block;font:500 14px var(--pp,var(--cond));font-style:inherit;text-transform:none}
+.plaque sup{font-size:.7em;line-height:0}
+.plaque span{white-space:nowrap}.plaque u{display:inline-block;text-decoration:none;min-width:1.25em;padding:2px 1px;margin:1px 0 1px -1px;border:1px solid var(--pb);background:var(--pk)}.vue .plaque b:has(u){font-size:clamp(16px,4.6vw,21px)}
+[data-ville=londres] .plaque small{color:#b3121d;font-weight:600}
+[data-ville=lyon] .vue .plaque small{display:table;margin:0 auto 3px;border-bottom:2px solid var(--pt)}
+[data-ville=marseille] .vue .plaque{padding:2px 32px 10px}
+[data-ville=marseille] .vue .plaque small{position:relative;display:table;margin:0 auto 3px;padding:0 7px 1px;font-size:13px;background:var(--pf);border:1.5px solid var(--pt);border-top-color:var(--pf);text-transform:uppercase}
+[data-ville=marseille] .vue .plaque::after{content:"";position:absolute;left:11px;top:10px;width:15px;height:17px;border-radius:0 0 5px 5px;background:linear-gradient(var(--pf),var(--pf)) 50% 50%/4px 13px no-repeat,linear-gradient(var(--pf),var(--pf)) 50% 50%/11px 4px no-repeat,var(--pt)}
+[data-ville=rio] .vue .plaque{display:flex;flex-direction:column;padding:6px 0 0;text-align:left;text-transform:none}[data-ville=rio] .vue .plaque>*{padding:0 14px}[data-ville=rio] .vue .plaque b{font-weight:500}
+[data-ville=rio] .vue .plaque small{order:3;margin-top:6px;padding:1px 14px 2px;background:#f4f6f8;color:var(--pf);text-align:center}
 /* affichage en jeu */
 #hud{position:fixed;inset:0;pointer-events:none}
 .vue{position:absolute;left:0;right:0;padding:10px 12px;display:flex;flex-direction:column;align-items:center;gap:6px}
@@ -205,5 +212,5 @@ progress{width:100%;accent-color:var(--or)}
   <button id="fmoins" aria-label="Dézoomer la carte"><svg width="22" height="22" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M3 11h16"/></svg></button>
   <button id="ftout" aria-label="Revoir tout le trajet" hidden><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8V3h5M14 3h5v5M19 14v5h-5M8 19H3v-5"/></svg></button>
 </div></div>
-<script src="villes.js?v=20"></script><script src="graphe.js?v=20"></script><script src="avatars.js?v=20"></script><script src="vignettes.js?v=20"></script><script src="succes.js?v=20"></script><script src="carte.js?v=20"></script><script src="relais.js?v=20"></script><script src="salon.js?v=20"></script><script src="jeu.js?v=20"></script><script src="installer.js?v=20"></script>
+<script src="villes.js?v=21"></script><script src="graphe.js?v=21"></script><script src="avatars.js?v=21"></script><script src="vignettes.js?v=21"></script><script src="succes.js?v=21"></script><script src="carte.js?v=21"></script><script src="relais.js?v=21"></script><script src="salon.js?v=21"></script><script src="jeu.js?v=21"></script><script src="installer.js?v=21"></script>
 </body></html>
