@@ -98,7 +98,6 @@ vol_hirondelle_fenetre.png : Sean, CC BY 2.0, https://commons.wikimedia.org/wiki
 photo_martinet.jpg : Alexis Lours, CC BY 4.0, https://commons.wikimedia.org/wiki/File:Common_Swift_2025_07_18_02_(cropped).jpg
 son_martinet.mp3 : Jugrü, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Mauersegler.ogg
 oeuf_martinet.jpg : Didier Descouens, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Apus_apus_MHNT_ZOO_2011_11_159_Le_Louvres_Paris.jpg
-vol_martinet.png : S. Seyfert, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Apus_apus_inflight.jpg
 photo_coucou.jpg : GabrielBuissart, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Cuculus_canorus2.jpg
 son_coucou.mp3 : Vladimir Yu. Arkhipov, Arkhivov, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Cuculus_canorus.ogg
 photo_tourterelle.jpg : xulescu_g, CC BY-SA 2.0, https://commons.wikimedia.org/wiki/File:Streptopelia_decaocto,_H%C4%83rman,_Rom%C3%A2nia_(34881606270).jpg
@@ -179,7 +178,6 @@ photo_sterne.jpg : Alexis Lours, CC BY 4.0, https://commons.wikimedia.org/wiki/F
 son_sterne.mp3 : Mdf assumed (based on copyright claims)., CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Sterna-hirundo-002.ogg
 photo_macareux.jpg : Charles J. Sharp, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Puffin_(Fratercula_arctica).jpg
 son_macareux.mp3 : British Library, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Atlantic_Puffin_(Fratercula_arctica)_(W1CDR0001416_BD3).ogg
-vol_macareux.png : Charles J. Sharp, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Puffin_(Fratercula_arctica)_in_flight.jpg
 photo_fou.jpg : Andreas Trepte, CC BY-SA 2.5, https://commons.wikimedia.org/wiki/File:Morus_bassanus_adu.jpg
 son_fou.mp3 : British Library, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Northern_Gannet_(Morus_bassanus)_(W1CDR0001422_BD11).ogg
 oeuf_fou.jpg : Roger Culos, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Morus_bassanus_MHNT.ZOO.2010.11.45.1.jpg
@@ -236,7 +234,6 @@ oeuf_rougequeue_noir.jpg : Roger Culos, CC BY-SA 4.0, https://commons.wikimedia.
 photo_butor.jpg : Francesco Veronesi from Italy, CC BY-SA 2.0, https://commons.wikimedia.org/wiki/File:Eurasian_Bittern_-_Torrile_-_Italy_4528_(15409347121).jpg
 son_butor.mp3 : British Library, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Eurasian_Bittern_(Botaurus_stellaris)_(W_BOTAURUS_STELLARIS_R1_C1).ogg
 oeuf_butor.jpg : Roger Culos, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Botaurus_stellaris_MHNT.ZOO.2010.11.50.8.jpg
-vol_butor.png : Charles J. Sharp, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Great_bittern_(Botaurus_stellaris)_in_flight_Vadu_2.jpg
 photo_fauvette_tete_noire.jpg : photo taken by Jakub Stančo ,, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Sylvia_atricapilla_male_2.jpg
 son_fauvette_tete_noire.mp3 : British Library, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Blackcap_(Sylvia_atricapilla)_(W1CDR0001539_BD11).ogg
 nid_fauvette_tete_noire.jpg : Martin Lindner, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Sylvia_atricapilla_nest_Glockengrund.jpg

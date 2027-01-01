@@ -135,4 +135,8 @@ h4{font:700 19px/1.2 Alegreya,serif;margin:0}.sol p{margin:4px 0 8px}
 .records{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.records section{background:#08303b;border-radius:8px;padding:10px}
 .records ol{margin:6px 0 0;padding:0;list-style:none}.records li{margin:6px 0}.records p{margin:6px 0;font-size:15px}
 html{overscroll-behavior-x:none}#feuille{overflow-x:hidden;overscroll-behavior:contain}#feuille:has(#pg){touch-action:pan-y}
-@media(prefers-reduced-motion:no-preference){#pg.depuis-d,#pg.depuis-g{animation:tourne .22s ease-out}#pg.depuis-g{--de:-70vw}@keyframes tourne{from{transform:translateX(var(--de,70vw))}}#pg.depuis-d .entre,#pg.depuis-g .entre{animation:none}}
+#livre{display:grid;perspective:1500px}#livre.tourne{overflow:clip}
+.feuillet{grid-area:1/1;min-width:0;position:relative;transform-origin:0 50%;backface-visibility:hidden}
+#livre.tourne .feuillet{background:var(--nuit);align-self:start}#livre.tourne .feuillet::after{content:"";position:absolute;inset:0;background:#10262c;opacity:var(--ombre,0);pointer-events:none}
+#livre.tourne .entre,#livre.pose .entre{animation:none}
+.aide{margin:0 0 10px;font-size:16px}
