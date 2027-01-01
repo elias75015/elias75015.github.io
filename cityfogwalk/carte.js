@@ -15,9 +15,9 @@ function dalle(i,j){const k=i+'_'+j;if(!Dalles.dispo.has(k))return null;const M=
   return d.ok?d:null}
 // Fond mis en cache dans un canevas plus grand que la vue, redessiné seulement quand on en sort
 function Fond(){this.c=document.createElement('canvas');this.k=null;this.m=null}
-Fond.prototype.dessiner=function(x,cx,cy,w,h,s,dpr,vu){ // cx,cy centre en m ; w,h en px css ; s px css par m
+Fond.prototype.dessiner=function(x,cx,cy,w,h,s,dpr,vu,pince){ // cx,cy centre en m ; w,h en px css ; s px css par m ; pince : zoom aux doigts en cours, la netteté attend la fin du geste
   const k=this.k,M=1.35;
-  const sale=!k||this.m!==Dalles.m||Math.abs(k.s/s-1)>.25||k.w!==w||k.h!==h||k.dpr!==dpr||Math.abs(cx-k.cx)*k.s>w*(M-1)/2||Math.abs(cy-k.cy)*k.s>h*(M-1)/2||(k.v!==Dalles.v||k.s!==s)&&performance.now()-k.t>250;
+  const sale=!k||this.m!==Dalles.m||Math.abs(k.s/s-1)>.25||k.w!==w||k.h!==h||k.dpr!==dpr||Math.abs(cx-k.cx)*k.s>w*(M-1)/2||Math.abs(cy-k.cy)*k.s>h*(M-1)/2||(k.v!==Dalles.v||k.s!==s&&!pince)&&performance.now()-k.t>250;
   if(sale){
     const c=this.c,W=Math.ceil(w*M*dpr),H=Math.ceil(h*M*dpr);if(c.width!==W||c.height!==H){c.width=W;c.height=H}
     const g=c.getContext('2d',{alpha:false}),z=s*dpr,X0=cx-W/z/2,Y0=cy-H/z/2,X1=cx+W/z/2,Y1=cy+H/z/2,D=[];

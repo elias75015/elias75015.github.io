@@ -107,7 +107,7 @@ const menu=()=>{J=null;$('fin').hidden=$('salon').hidden=$('hud').hidden=true;$(
 $('bmenu').onclick=()=>{if(J.type==='salon')Salon.quitter();menu();if(pret)hasard()};
 $('bquit').onclick=()=>{if(!confirmer(null,'Touchez encore « Fin » pour arrêter la partie.'))return;J.abandon[0]=true;bilan();if(J.type==='salon')Salon.envoyer()};
 $('bcarte').onclick=()=>vueCarte=!vueCarte;$('bplus').onclick=()=>{vueCarte=false;zoom=Math.min(2.2,zoom*1.3)};$('bmoins').onclick=()=>{zoom=Math.max(.4,zoom/1.3)};
-cv.addEventListener('wheel',e=>{e.preventDefault();zoom=Math.max(.4,Math.min(2.2,zoom*Math.exp(-e.deltaY/600)))},{passive:false});
+cv.addEventListener('wheel',e=>{e.preventDefault();if(J?.bout)return cadrer(e.clientX,e.clientY,e.clientX,e.clientY,Math.exp(-e.deltaY/400));zoom=Math.max(.4,Math.min(2.2,zoom*Math.exp(-e.deltaY/600)))},{passive:false});
 
 // ---------- commandes
 const doigts=new Map(),touches=new Set();
@@ -126,6 +126,27 @@ function lireCommandes(){let dx=0,dy=0;
   for(const k of touches){dx+=DIR[k][0];dy+=DIR[k][1]}
   for(const d of doigts.values())if(d.g){dx=d.X-d.x;dy=d.Y-d.y}
   const l=Math.hypot(dx,dy);J.J[0].inp=l>.01&&jouable(0)?[dx/l,dy/l]:null;if(J.J[0].inp)partir()}
+
+// ---------- carte de l'écran final : un doigt déplace, deux doigts ou un double toucher zooment
+// J.cf : cadrage choisi {x,y,s} ; absent, tout le trajet est montré. J.cadre : zone et échelle de ce cadrage d'ensemble.
+const pince=new Map();let tape=null;
+const basFin=()=>$('fin').firstElementChild.offsetHeight+16;
+// le point de la carte sous (X0,Y0) passe sous (X1,Y1), l'échelle est multipliée par k
+function cadrer(X0,Y0,X1,Y1,k){const c=J.cf||J.J[0].vue,z=J.cadre;if(!c||!z)return;
+  const s=Math.max(z.s*.7,Math.min(4,c.s*k)),bas=basFin(),borne=(v,a,b)=>Math.max(a,Math.min(b,v));
+  // le milieu de la partie visible reste sur la zone du trajet
+  J.cf={s,x:borne(c.x+(X0-W/2)/c.s-(X1-W/2)/s,z.a,z.c),y:borne(c.y+(Y0-H/2)/c.s-(Y1-H/2)/s-bas/2/s,z.b,z.d)+bas/2/s}}
+const centrer=k=>{const Y=(H-basFin())/2;cadrer(W/2,Y,W/2,Y,k)};
+$('fplus').onclick=()=>centrer(1.6);$('fmoins').onclick=()=>centrer(1/1.6);$('ftout').onclick=()=>{J.cf=null};
+const milieu=()=>{const l=[...pince.values()],[a,b=a]=l;return{x:(a.x+b.x)/2,y:(a.y+b.y)/2,e:Math.hypot(a.x-b.x,a.y-b.y)}};
+cv.addEventListener('pointerdown',e=>{if(!J?.bout||pince.size>1||e.button)return;cv.setPointerCapture?.(e.pointerId);if(J.cf&&!pince.size)J.cf={...J.J[0].vue};
+  pince.set(e.pointerId,{x:e.clientX,y:e.clientY,g:false});if(pince.size>1)for(const d of pince.values())d.g=true});
+cv.addEventListener('pointermove',e=>{const d=pince.get(e.pointerId);if(!d||!J?.bout)return;
+  if(!d.g){if(Math.hypot(e.clientX-d.x,e.clientY-d.y)<8)return;d.g=true;d.x=e.clientX;d.y=e.clientY;return}
+  const a=milieu();d.x=e.clientX;d.y=e.clientY;const b=milieu();cadrer(a.x,a.y,b.x,b.y,a.e>10&&b.e>10?b.e/a.e:1)});
+cv.addEventListener('pointerup',e=>{const d=pince.get(e.pointerId);pince.delete(e.pointerId);if(!d||d.g||!J?.bout)return;
+  const t=performance.now();if(tape&&t-tape.t<350&&Math.hypot(tape.x-d.x,tape.y-d.y)<40){tape=null;cadrer(d.x,d.y,d.x,d.y,2)}else tape={t,x:d.x,y:d.y}});
+cv.addEventListener('pointercancel',e=>pince.delete(e.pointerId));addEventListener('blur',()=>pince.clear());
 
 // ---------- boucle
 function taille(){W=innerWidth;H=innerHeight;dpr=Math.min(2.5,devicePixelRatio||1);cv.width=W*dpr;cv.height=H*dpr}
@@ -148,13 +169,14 @@ function traces(px,py){const N=J.J.length;J.J.forEach((q,k)=>{const l=[],Z=q.tra
   x.strokeStyle='#0d2a25a0';x.lineWidth=N>1?5:6;x.stroke();x.strokeStyle=q.coul;x.lineWidth=N>1?3.2:4;x.stroke()})}
 function info(p){const d=Math.hypot(J.B.x-p.x,J.B.y-p.y);$('in0').textContent=`Vers ${J.B.nom}   ${mmss(temps(0))}   ${km(p.dist)}`+(J.o.bous?`   à ${km(d)}`:'')}
 function vue(h,t,dt){
-  const p=J.J[0],bas=J.bout?$('fin').firstElementChild.offsetHeight+16:0;let cx=p.x,cy=p.y,s=Math.max(.8,Math.min(2.4,Math.min(W,h)/320))*zoom;
+  const p=J.J[0],bas=J.bout?basFin():0;let cx=p.x,cy=p.y,s=Math.max(.8,Math.min(2.4,Math.min(W,h)/320))*zoom;
   if(vueCarte){let a=1e9,b=1e9,c=-1e9,d=-1e9;const pr=J.bout?[J.A,J.B,...J.centres]:J.centres;for(const q of pr){a=Math.min(a,q.x);b=Math.min(b,q.y);c=Math.max(c,q.x);d=Math.max(d,q.y)}
-    const hh=Math.max(120,h-bas-(J.bout?20:130));s=J.bout?Math.min((W-130)/(c-a+60),(hh-90)/(d-b+60),s):Math.min(W/(c-a+360),hh/(d-b+360),s);cx=(a+c)/2;cy=(b+d)/2+(J.bout?bas/2:-35)/s}
-  const c=p.cam,f=1-Math.exp(-dt*(vueCarte!==c.vc&&(c.vc=vueCarte,c.tr=t+700)||t<c.tr?7:14));c.s=c.s?c.s*Math.pow(s/c.s,f):s;if(Math.abs(c.s/s-1)<.004)c.s=s;c.x+=(cx-c.x)*f;c.y+=(cy-c.y)*f;cx=c.x;cy=c.y;s=c.s;p.vue={x:cx,y:cy,s};
+    const hh=Math.max(120,h-bas-(J.bout?20:130));s=J.bout?Math.min((W-180)/(c-a+60),(hh-90)/(d-b+60),s):Math.min(W/(c-a+360),hh/(d-b+360),s);cx=(a+c)/2;cy=(b+d)/2+(J.bout?bas/2:-35)/s;
+    if(J.bout){J.cadre={a,b,c,d,s};cx+=25/s; /* place des boutons de zoom, à droite */if(J.cf)({x:cx,y:cy,s}=J.cf);$('ftout').hidden=!J.cf}}
+  const c=p.cam,f=J.bout&&pince.size&&J.cf?1:1-Math.exp(-dt*(vueCarte!==c.vc&&(c.vc=vueCarte,c.tr=t+700)||t<c.tr?7:14));c.s=c.s?c.s*Math.pow(s/c.s,f):s;if(Math.abs(c.s/s-1)<.004)c.s=s;c.x+=(cx-c.x)*f;c.y+=(cy-c.y)*f;cx=c.x;cy=c.y;s=c.s;p.vue={x:cx,y:cy,s};
   x.save();x.setTransform(dpr,0,0,dpr,0,0);
   const T=t/1000,px=X=>W/2+(X-cx)*s,py=Y=>h/2+(Y-cy)*s,dans=(X,Y)=>X>-60&&Y>-60&&X<W+60&&Y<h+60;
-  fond.dessiner(x,cx,cy,W,h,s,dpr,J.bout?()=>true:(a,b)=>J.cel.has(a+'_'+b));
+  fond.dessiner(x,cx,cy,W,h,s,dpr,J.bout?()=>true:(a,b)=>J.cel.has(a+'_'+b),J.bout&&pince.size>1);
   const noms=[]; // boîtes des noms déjà écrits : un point touristique n'affiche le sien que s'il reste de la place
   if(J.o.repere&&s>.45){for(const m of G.metro){const X=px(m.x),Y=py(m.y);if(dans(X,Y)&&vu(m.x,m.y))noms.push(repere(x,m.nom,X,Y,true))}
     for(const m of G.poi){const X=px(m.x),Y=py(m.y);if(m!==J.A&&m!==J.B&&dans(X,Y)&&vu(m.x,m.y))noms.push(repere(x,m.nom,X,Y,false))}}
@@ -164,7 +186,7 @@ function vue(h,t,dt){
   if(vueCarte&&!J.bout||J.bout&&J.J.length===1)traces(px,py);
   if(J.bout){x.strokeStyle='#ffc94d';x.lineWidth=J.J.length>1?9:3;x.setLineDash(J.J.length>1?[3,7]:[7,6]);x.beginPath();for(const[ei,sg]of J.ideal){const P=G.e[ei].p,n=P.length/2;for(let k=0;k<n;k++){const m=sg>0?k:n-1-k;x.lineTo(px(P[2*m]),py(P[2*m+1]))}}x.stroke();x.setLineDash([])}
   if(J.bout&&J.J.length>1)traces(px,py);
-  for(const[q,rgb]of[[J.A,'191,243,224'],[J.B,'255,201,77']]){const d=J.bout?0:Math.hypot(q.x-p.x,q.y-p.y),X=px(q.x),Y=py(q.y);lumiere(x,X,Y,d,T,rgb);if(J.bout||d<PORTEE&&vu(q.x,q.y)){x.font='700 14px "Barlow Condensed",sans-serif';const m=x.measureText(q.nom).width/2+6;repere(x,q.nom,J.bout?Math.max(m,Math.min(W-m,X)):X,Y+18,false)}}
+  for(const[q,rgb]of[[J.A,'191,243,224'],[J.B,'255,201,77']]){const d=J.bout?0:Math.hypot(q.x-p.x,q.y-p.y),X=px(q.x),Y=py(q.y);lumiere(x,X,Y,d,T,rgb);if(J.bout||d<PORTEE&&vu(q.x,q.y)){x.font='700 14px "Barlow Condensed",sans-serif';const m=x.measureText(q.nom).width/2+6;repere(x,q.nom,J.bout?Math.max(Math.min(X,0)+m,Math.min(Math.max(X,W-60)-m,X)):X,Y+18,false)}}
   hit=[];
   if(!J.bout){
     if(J.o.croise&&!vueCarte){if(t-(p.tc||0)>120){p.tc=t;p.cr=croisees(p,38)}const haut=$('v0').offsetHeight,pl=[{x:px(p.x)-13,y:py(p.y)-48,w:26,h:52}];
