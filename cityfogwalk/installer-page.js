@@ -1,3 +1,4 @@
+// CityFogWalk. Copyright (C) 2026 elias75015. SPDX-License-Identifier: AGPL-3.0-or-later
 // Page d'installation. Elle s'affiche toujours, même dans la fenêtre d'une autre appli installée du site
 // (la page des jeux, par exemple) : dans ce cas le navigateur dit « standalone » alors que CityFogWalk n'est pas installé.
 {

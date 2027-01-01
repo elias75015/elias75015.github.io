@@ -1,3 +1,4 @@
+// Compomine. Copyright (C) 2026 elias75015. SPDX-License-Identifier: AGPL-3.0-or-later
 {
 const $ = i => document.getElementById(i);
 const esc = s => String(s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
@@ -293,7 +294,9 @@ function accueil() {
   <p>La carte ne montre pas toutes les mines du monde. L’ICMM garde 4 402 sites hors de sa version publique pour des raisons de licence. Les carrières, les petites mines artisanales et la plupart des sites fermés manquent. Certaines mines affichées peuvent être à l’arrêt ou en projet. Le charbon représente plus de la moitié des points.</p>
   <p>Les minéraux d’un objet sont ses constituants principaux, sans les combustibles ni le carbone des aciers.</p>
   <p>Fond de carte : Natural Earth, via world-atlas.</p></details>
-  <p class="petit">Visites comptées de façon anonyme avec GoatCounter, sans cookie.</p>`);
+  <p><a href="../jeux/">Les autres jeux d’Elias</a></p>
+  <p class="petit">Visites comptées de façon anonyme avec GoatCounter, sans cookie.</p>
+  <p class="petit">Logiciel libre sous licence AGPL v3, hors données. <a href="https://github.com/elias75015/elias75015.github.io/tree/master/compomine" target="_blank" rel="noopener">Voir le code source</a></p>`);
   if ($('reprendre')) $('reprendre').onclick = () => { atlas = null; fermer(); tout(); if (manche().fini) resultats(); };
   $('aCarte').onclick = ouvrirAtlas;
   if (window.installation) installation($('boite'));

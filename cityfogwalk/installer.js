@@ -1,3 +1,4 @@
+// CityFogWalk. Copyright (C) 2026 elias75015. SPDX-License-Identifier: AGPL-3.0-or-later
 // CityFogWalk : boutons d'installation et de partage de l'accueil. La marche à suivre est dans installer.html.
 {
 const PAGE = new URL('installer.html', location.href).href.split('#')[0], bouton = document.getElementById('instGo');

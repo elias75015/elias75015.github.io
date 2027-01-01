@@ -1,3 +1,4 @@
+// Compomine. Copyright (C) 2026 elias75015. SPDX-License-Identifier: AGPL-3.0-or-later
 // Chaque objet : n nom, m minéraux demandés (clés de MINERAUX), o minéraux tolérés (présents ou possibles, essai non compté), t explication, x ce qui n'est pas demandé, s sources
 const WK = 'https://en.wikipedia.org/wiki/';
 const GIP = ['USGS, A World of Minerals in Your Mobile Device', 'https://pubs.usgs.gov/publication/gip167'];

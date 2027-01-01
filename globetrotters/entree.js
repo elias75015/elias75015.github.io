@@ -22,14 +22,14 @@ async function ouvre(bits){const b=new Uint8Array(await charge());let clair;
   for(const t of[...j.js.slice(0,3),...(langue==='es'?j.es:[]),...j.js.slice(3)])await script(URL.createObjectURL(new Blob([t],{type:'text/javascript'})));
   return true}
 // langue : choisie à l'entrée, retenue sur l'appareil, modifiable ensuite dans le jeu
-const TX={fr:['Mot de passe','Entrer','Mot de passe incorrect.','Le jeu ne se charge pas. Vérifiez la connexion.','Tous droits réservés.','Installer sur votre téléphone','Visites comptées de façon anonyme avec GoatCounter, sans cookie.'],es:['Contraseña','Entrar','Contraseña incorrecta.','El juego no se carga. Comprueba la conexión.','Todos los derechos reservados.','Instalar en tu teléfono','Las visitas se cuentan de forma anónima con GoatCounter, sin cookies.']};
+const TX={fr:['Mot de passe','Entrer','Mot de passe incorrect.','Le jeu ne se charge pas. Vérifiez la connexion.','Tous droits réservés.','Installer sur votre téléphone','Visites comptées de façon anonyme avec GoatCounter, sans cookie.','Les autres jeux d’Elias'],es:['Contraseña','Entrar','Contraseña incorrecta.','El juego no se carga. Comprueba la conexión.','Todos los derechos reservados.','Instalar en tu teléfono','Las visitas se cuentan de forma anónima con GoatCounter, sin cookies.','Los otros juegos de Elias']};
 let langue=null;try{langue=localStorage.getItem('gg-langue')}catch{}
 const choisie=TX[langue]?langue:null;langue=choisie||(/^(es|ca|gl|eu)/i.test(navigator.language)?'es':'fr');
 const retient=()=>{try{localStorage.setItem('gg-langue',langue)}catch{}};
 const vu=lis(),connu=vu&&vu.length===80,essai=async()=>{try{if(await ouvre(vu))return true;garde(null)}catch{}return false};
 if(connu&&choisie&&await essai())return;
 let msg=0,direct=connu&&!choisie; // appareil déjà connu : il ne reste qu'à choisir la langue
-const peint=()=>{const t=TX[langue];document.documentElement.lang=langue;$('lib').textContent=t[0];$('entrer').textContent=t[1];$('droits').textContent=t[4];$('inst').textContent=t[5];$('cpt').textContent=t[6];$('lic').textContent=langue==='es'?'Licencia':'Licence';$('etat').textContent=msg?t[msg]:'';for(const b of document.querySelectorAll('[data-l]'))b.setAttribute('aria-pressed',b.dataset.l===langue&&!direct);$('acces').hidden=direct;$('mdp').required=!direct};
+const peint=()=>{const t=TX[langue];document.documentElement.lang=langue;$('lib').textContent=t[0];$('entrer').textContent=t[1];$('droits').textContent=t[4];$('inst').textContent=t[5];$('cpt').textContent=t[6];if($('jeux'))$('jeux').textContent=t[7];$('lic').textContent=langue==='es'?'Licencia':'Licence';$('etat').textContent=msg?t[msg]:'';for(const b of document.querySelectorAll('[data-l]'))b.setAttribute('aria-pressed',b.dataset.l===langue&&!direct);$('acces').hidden=direct;$('mdp').required=!direct};
 $('pinst').hidden=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
 peint();$('porte').hidden=false;if(!direct)$('mdp').focus();
 for(const b of document.querySelectorAll('[data-l]'))b.addEventListener('click',async()=>{langue=b.dataset.l;retient();if(direct){if(await essai())return;direct=false}msg=0;peint();$('mdp').focus()});

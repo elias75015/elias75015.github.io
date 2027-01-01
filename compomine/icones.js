@@ -1,3 +1,4 @@
+// Compomine. Copyright (C) 2026 elias75015. SPDX-License-Identifier: AGPL-3.0-or-later
 // Dessins des objets, viewBox 0 0 100 100. Lumière venant de la gauche.
 const S1='#dfe7ea',S2='#a9b9c0',S3='#6d818a',CU='#d9824a',CU2='#a95424',AU='#f2c230',AU2='#c08d12',K='#1f2f36',R='#e2432a',B='#2f7fb8';
 const r=(x,y,w,h,f,q=0,e='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${q}" fill="${f}" ${e}/>`;

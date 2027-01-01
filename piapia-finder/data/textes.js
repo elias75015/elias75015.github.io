@@ -1,3 +1,4 @@
+// Piapia Finder. Copyright (C) 2026 elias75015. SPDX-License-Identifier: AGPL-3.0-or-later
 window.TEXTES={
 "lieu": {
 "Paris": "Vous marchez le long de la Seine, entre les quais et les platanes, avant que la ville ne s’anime.",

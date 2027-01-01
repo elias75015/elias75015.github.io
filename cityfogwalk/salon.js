@@ -1,3 +1,4 @@
+// CityFogWalk. Copyright (C) 2026 elias75015. SPDX-License-Identifier: AGPL-3.0-or-later
 // Salon : de 1 à 5 joueurs reliés par relais.js. La personne qui le crée règle la partie et la lance.
 // Elle seule publie l'état commun S ; si elle s'en va, le premier joueur restant prend la suite.
 "use strict";

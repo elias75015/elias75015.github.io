@@ -1,3 +1,4 @@
+// CityFogWalk. Copyright (C) 2026 elias75015. SPDX-License-Identifier: AGPL-3.0-or-later
 // Dessin : fond de carte vectoriel, brouillard, lumières, plaques.
 "use strict";
 const COUL={sol:'#e9dcc0',g:'#b9cf8e',f:'#9dbf7c',s:'#d5c08c',p:'#f4ead3',w:'#7fb7c9',b:'#c6ac85',bb:'#8d7350',r:'#fffaf0',l:'#8b8478',t:'#6f9e58',brume:'#143b34'};

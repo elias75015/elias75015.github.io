@@ -1,5 +1,8 @@
 CityFogWalk : composants et données tiers
 
+Le code du jeu est sous licence GNU AGPL v3 ou ultérieure (fichier LICENSE).
+Les éléments ci-dessous n'en font pas partie et gardent leurs propres conditions.
+
 data/            Plans et graphes piétons des vingt-trois villes, tirés d'Overture Maps, version 2026-12-16.0. https://overturemaps.org
                  (c) les contributeurs d'OpenStreetMap, https://www.openstreetmap.org/copyright
                  Sources des tronçons et des bâtiments : OpenStreetMap, TomTom, Microsoft ML Buildings.

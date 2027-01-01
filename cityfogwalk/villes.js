@@ -1,3 +1,4 @@
+// CityFogWalk. Copyright (C) 2026 elias75015. SPDX-License-Identifier: AGPL-3.0-or-later
 // Villes jouables : dossier, nom, pays, nombre de lieux, poids du plan de départ et poids total (Mo). Fichier produit par finir.py.
 "use strict";
 const VILLES=[["paris","Paris","France",98,4.2,15],

@@ -1,3 +1,4 @@
+// CityFogWalk. Copyright (C) 2026 elias75015. SPDX-License-Identifier: AGPL-3.0-or-later
 // Salon : jusqu'à cinq joueurs reliés par des relais MQTT publics, en WebSocket chiffré.
 // Les relais sont publics : tout y passe chiffré (AES-GCM). La clé et l'adresse du salon viennent du code, qui n'est jamais envoyé.
 // Débit volontairement faible (3 messages par seconde au plus par joueur), sur un seul relais dès que tous l'ont en commun.

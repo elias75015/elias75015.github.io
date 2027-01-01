@@ -1,3 +1,4 @@
+// CityFogWalk. Copyright (C) 2026 elias75015. SPDX-License-Identifier: AGPL-3.0-or-later
 // CityFogWalk : garde le jeu utilisable sans réseau. Réseau d'abord : une mise à jour du site arrive tout de suite.
 const CACHE = 'cityfogwalk-11', FILES = ['./', './villes.js', './graphe.js', './avatars.js', './carte.js', './relais.js', './salon.js', './jeu.js', './installer.js', './installer.html', './installer-page.js', './mqtt.min.js', './manifest.webmanifest', './icone-192.png'];
 // Le plan (data/) change rarement : la copie gardée sert d'abord. À chaque nouveau plan, augmenter le numéro de DONNEES.

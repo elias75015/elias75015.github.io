@@ -1,3 +1,4 @@
+// CityFogWalk. Copyright (C) 2026 elias75015. SPDX-License-Identifier: AGPL-3.0-or-later
 // Graphe piéton : chargement, itinéraires, déplacement du personnage. Unités : mètres.
 "use strict";
 const V=20, RAYON=150;           // vitesse de marche x1 (m/s), multipliée par p.vit, et rayon dévoilé

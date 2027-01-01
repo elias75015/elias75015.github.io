@@ -1,3 +1,4 @@
+// CityFogWalk. Copyright (C) 2026 elias75015. SPDX-License-Identifier: AGPL-3.0-or-later
 // Personnages : trente-trois silhouettes, au masculin et au féminin. L'écharpe et l'anneau au sol portent la couleur du joueur.
 "use strict";
 const METIERS=[['Le promeneur','La promeneuse'],['Le policier','La policière'],['Le manifestant','La manifestante'],['L’éboueur','L’éboueuse'],['Le boulanger','La boulangère'],['L’homme d’affaires','La femme d’affaires'],['Le tennisman','La tenniswoman'],['Le boucher','La bouchère'],['Le joueur d’accordéon','La joueuse d’accordéon'],['Le pizzaïolo','La pizzaïola'],['Le cow-boy','La cow-girl'],['Le danseur de flamenco','La danseuse de flamenco'],['Le serveur','La serveuse'],['Le baigneur','La baigneuse'],['Le maire','La maire'],['Le supporter','La supportrice'],['L’ouvrier de chantier','L’ouvrière de chantier'],

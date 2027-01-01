@@ -1,3 +1,4 @@
+// CityFogWalk. Copyright (C) 2026 elias75015. SPDX-License-Identifier: AGPL-3.0-or-later
 // Partie : ville, trajet, commandes, score, affichage. Le salon à plusieurs est dans salon.js.
 "use strict";
 {

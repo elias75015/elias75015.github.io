@@ -1,5 +1,8 @@
 Piapia Finder : données et médias tiers
 
+Le code du jeu est sous licence GNU AGPL v3 ou ultérieure (fichier LICENSE).
+Elle couvre aussi les textes écrits pour le jeu. Les éléments ci-dessous n'en font pas partie et gardent leurs propres conditions.
+
 Carte              IGN Admin Express, Licence ouverte, via https://github.com/gregoiredavid/france-geojson. Cours d'eau : Natural Earth, domaine public.
 Lieux              Coordonnées Wikidata, CC0.
 Présence           Règles calculées à partir des totaux d'observations de GBIF.org (1er janvier 2027), jeux sous licence CC0 et CC BY, listés dans « Sources et crédits ».

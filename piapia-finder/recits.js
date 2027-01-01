@@ -1,3 +1,4 @@
+// Piapia Finder. Copyright (C) 2026 elias75015. SPDX-License-Identifier: AGPL-3.0-or-later
 // Narration des expéditions. {lieu}, {ville} et {n} sont remplacés par le jeu.
 window.RECITS={
 // phrases générales, seulement pour les lieux qui n'ont pas leur propre texte

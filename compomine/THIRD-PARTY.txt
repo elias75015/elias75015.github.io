@@ -1,5 +1,8 @@
 Compomine : composants et données tiers
 
+Le code du jeu est sous licence GNU AGPL v3 ou ultérieure (fichier LICENSE).
+Les éléments ci-dessous n'en font pas partie et gardent leurs propres conditions.
+
 d3.min.js              D3 7.9.0, (c) Mike Bostock, licence ISC. https://d3js.org
 topojson-client.min.js TopoJSON Client 3.1.0, (c) Mike Bostock, licence ISC. https://github.com/topojson/topojson-client
 monde.json             world-atlas 2.0.2, (c) Mike Bostock, licence ISC ; données Natural Earth, domaine public.
