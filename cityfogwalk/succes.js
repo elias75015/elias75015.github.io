@@ -138,9 +138,9 @@ const SUCCES=[
 ["sans-faute",11,"G","Sans faute",0,-1,"obtenir 990 points, avec le score « temps et distance »",0,0,0,-1],
 ["gangnam-style",11,"V","Gangnam Style","seoul",28,"de la gare de Séoul au COEX","Gare de Séoul","COEX",0,-1],
 ["tour-contre-tour",11,"V","Tour contre tour","tokyo",-1,"de la tour de Tokyo à la Tokyo Skytree","Tour de Tokyo","Tokyo Skytree",0,-1],
-["tour-du-monde",11,"G","Tour du monde",0,-1,"finir un trajet dans 25 villes différentes",0,0,0,-1],
+["tour-du-monde",11,"G","Tour du monde",0,-1,"finir un trajet dans toutes les villes du jeu",0,0,0,-1],
 ["d-un-bois-a-l-autre",11,"V","D’un bois à l’autre","paris",38,"du parc zoologique au jardin d’Acclimatation","Parc zoologique de Paris","Jardin d'Acclimatation",0,-1],
-["troupe-au-complet",11,"G","Troupe au complet",0,-1,"finir un trajet avec 40 avatars différents",0,0,0,-1],
+["troupe-au-complet",11,"G","Troupe au complet",0,-1,"finir un trajet avec tous les avatars du jeu",0,0,0,-1],
 ["grand-demenagement",11,"V","Le grand déménagement","lecaire",40,"du Musée égyptien au Grand Musée égyptien","Musée égyptien","Grand Musée égyptien",0,-1],
 ["redempteur",11,"V","Rédempteur","rio",-1,"du stade Maracanã à la statue du Christ","Stade Maracanã","Statue du Christ Rédempteur",0,-1],
 // lot 0 : les souvenirs (souvenirs.js), toujours ouvert
@@ -152,8 +152,8 @@ const SUCCES=[
 ["porte-bonheur",0,"G","Porte-bonheur",0,-1,"réunir le cornicello, la khamsa, le scarabée et le chat porte-bonheur",0,0,0,-1],
 ["petit-orchestre",0,"G","Petit orchestre",0,-1,"réunir la cornemuse, la trompette et le cavaquinho",0,0,0,-1],
 ["malle-aux-tresors",0,"G","Malle aux trésors",0,-1,"réunir 15 souvenirs",0,0,0,-1],
-["pique-nique",0,"G","Pique-nique",0,-1,"réunir les 5 souvenirs qui se mangent ou se boivent",0,0,0,-1],
-["tour-de-france",0,"G","Tour de France",0,-1,"réunir les souvenirs des 8 villes françaises",0,0,0,-1],
+["pique-nique",0,"G","Pique-nique",0,-1,"réunir tous les souvenirs qui se mangent ou se boivent",0,0,0,-1],
+["tour-de-france",0,"G","Tour de France",0,-1,"réunir les souvenirs de toutes les villes françaises",0,0,0,-1],
 ["cabinet-de-curiosites",0,"G","Cabinet de curiosités",0,-1,"réunir 20 souvenirs",0,0,0,-1],
 ["rien-oublie",0,"G","Rien oublié",0,-1,"réunir tous les souvenirs",0,0,0,-1]
 ].map(([id,lot,type,nom,ville,av,texte,a,b,max,gain])=>({id,lot,type,nom,ville,av,texte,a,b,max,gain}));
@@ -184,14 +184,14 @@ const tempsMax=(s,vit)=>Math.ceil(s.max*1.5/vit/5)*5;
 const proche=(q,m)=>{const T=q.trace;for(let i=0;i<T.length;i+=2)if((T[i]-m.x)**2+(T[i+1]-m.y)**2<150*150)return true;return false};
 const lieux=()=>[...G.poi,...G.sites],passe=(q,nom)=>lieux().some(m=>m.nom===nom&&proche(q,m));
 const deux=(q,r)=>r.test(q.A)&&r.test(q.B),cle=q=>`${q.ville}|${q.A}|${q.B}`,cleV=q=>cle(q)+'|'+q.vit; // les temps du cambrioleur sont gardés par vitesse, les plus anciens sans vitesse
-// succès comptés sur plusieurs trajets : [valeur, objectif, unité]
+// succès comptés sur plusieurs trajets : [valeur, objectif, unité]. Missions de complétude (tout réunir) : l'objectif suit les ajouts au jeu, le texte ne donne donc pas de nombre ; une mission déjà réussie (E.f) n'est jamais retirée.
 const COMPTE={
   'dix-bornes':()=>[E.d/1000,10,'km'],marathon:()=>[E.d/1000,42,'km'],'ville-propre':()=>[(E.da[3]||0)/1000,15,'km'],'traversee-du-desert':()=>[(E.da[41]||0)/1000,20,'km'],'guide-touristique':()=>[E.si.length,25],
-  'carnet-de-voyage':()=>[E.v.length,3],'globe-trotteur':()=>[E.v.length,12],'tour-du-monde':()=>[E.v.length,25],'garde-robe':()=>[E.av.length,15],'troupe-au-complet':()=>[E.av.length,40],
+  'carnet-de-voyage':()=>[E.v.length,3],'globe-trotteur':()=>[E.v.length,12],'tour-du-monde':()=>[VILLES.filter(v=>E.v.includes(v[0])).length,VILLES.length],'garde-robe':()=>[E.av.length,15],'troupe-au-complet':()=>[METIERS.filter((_,k)=>E.av.includes(k)).length,METIERS.length],
   'en-serie':()=>[E.se,5],'trois-etoiles':()=>[E.sc,3],'grand-chelem':()=>lot('grand-chelem',3),'maillot-sec':()=>lot('maillot-sec',2),'vie-de-chateau':()=>lot('vie-de-chateau',3),
   'tournee-des-operas':()=>lot('tournee-des-operas',4),'cinq-palais':()=>lot('cinq-palais',5),'premier-magistrat':()=>lot('premier-magistrat',3),
   'premier-souvenir':()=>reunis(1),'petite-collection':()=>reunis(5),'valise-pleine':()=>reunis(10),'malle-aux-tresors':()=>reunis(15),'cabinet-de-curiosites':()=>reunis(20),'rien-oublie':()=>reunis(Souvenirs.total()),
-  'tour-de-france':()=>serie(['paris','lyon','marseille','bordeaux','nice','rennes','caen','orleans']),'pique-nique':()=>serie(['bordeaux','rennes','madrid','santander','rio']),'petit-orchestre':()=>serie(['edimbourg','nouvelleorleans','praia']),'porte-bonheur':()=>serie(['naples','alger','lecaire','tokyo']),'quatre-continents':()=>[Souvenirs.continents(),4]};
+  'tour-de-france':()=>serie(VILLES.filter(v=>v[2]==='France').map(v=>v[0])),'pique-nique':()=>serie(['bordeaux','rennes','madrid','santander','rio']),'petit-orchestre':()=>serie(['edimbourg','nouvelleorleans','praia']),'porte-bonheur':()=>serie(['naples','alger','lecaire','tokyo']),'quatre-continents':()=>[Souvenirs.continents(),4]};
 const reunis=n=>[Souvenirs.combien(),n],serie=l=>[Souvenirs.parmi(l),l.length];
 const lot=(id,n)=>[E.e[id]?.length||0,n];
 // lieux distincts retenus à l'arrivée, pour les succès ci-dessus
