@@ -65,7 +65,7 @@ $('otout').onchange=async()=>{mem.set('toutouvert',$('otout').checked);tirer();p
 let appel=0;
 async function mission(s){const n=++appel,v=Succes.villePour(s);if(!v)return;$('succes').hidden=true;$('menu').scrollTop=0;if(s.av>=0&&avatar>>1!==s.av)choisirAvatar(s.av*2+(avatar&1));
   $('aide').textContent=`${s.nom} : ${Succes.phrase(s)}`;if(!await choisirVille(v)||n!==appel||J||Salon.z)return;
-  const o=opts();mem.set('opts',o);o.vit=vitesse(Succes.vitessePour(s)||o.vit);const t=Succes.trajetPour(s);if(t){$('sa').value=t[0];$('sb').value=t[1]}else hasard();mode();lancer(+$('sa').value,+$('sb').value,o,s)}
+  const o=opts();mem.set('opts',o);Object.assign(o,Succes.reglages(s));o.vit=vitesse(o.vit);const t=Succes.trajetPour(s);if(t){$('sa').value=t[0];$('sb').value=t[1]}else hasard();mode();lancer(+$('sa').value,+$('sb').value,o,s)}
 function lancer(a,b,o,s){nouvelle(a,b,o,'solo');if(!s)return;J.mission=s;msg(`${s.nom} : ${Succes.phrase(s,J.vit)}${s.a?'':` Rejoignez : ${J.B.nom}.`} Le chrono part à votre premier pas.`,9000)}
 // mission abandonnée : l'itinéraire idéal reste caché, et l'arrivée aussi si elle n'a pas été dévoilée en chemin
 const cachee=()=>!!(J.mission&&J.abandon[0]),arriveeCachee=()=>cachee()&&!vu(J.B.x,J.B.y);
@@ -116,7 +116,9 @@ function tableau(){
   tb.replaceChildren();const lig=(c,coul,th)=>{const r=tb.insertRow();c.forEach((v,i)=>{const e=document.createElement(i&&!th?'td':'th');if(i===0&&coul){const s=document.createElement('i');s.className='rond';s.style.background=coul;e.append(s)}e.append(v);r.append(e)})};
   const q=f[0];$('pts').hidden=!q||!seul;if(q)$('pts').textContent=q.s+' pts';
   if(seul){$('ftitre').textContent=q?`Arrivé : ${J.B.nom}`:J.mission?'Mission abandonnée':'Partie abandonnée';
-    if(q){const k=`rec-${ville}-${J.A.nom}-${J.B.nom}-${J.o.score}-${J.vit}`,r=mem.get(k,0);if(q.s>r)mem.set(k,q.s);lig(['Temps',mmss(q.t)]);lig(['Distance parcourue',km(q.d)]);lig(['Plus court chemin',km(J.par)]);if(J.J[0].chaud)lig(['Aide chaud-froid',`−${COUT} pts`]);lig(['Votre record',Math.max(r,q.s)+' pts'])}
+    if(q){const k=`rec-${ville}-${J.A.nom}-${J.B.nom}-${J.o.score}-${J.vit}`,r=mem.get(k,0);if(q.s>r)mem.set(k,q.s);lig(['Temps',mmss(q.t)]);lig(['Distance parcourue',km(q.d)]);lig(['Plus court chemin',km(J.par)]);if(J.J[0].chaud)lig(['Aide chaud-froid',`−${COUT} pts`]);lig(['Votre record',Math.max(r,q.s)+' pts']);
+      // mission rejouée ou manquée : le dire ici, une mission gagnée a déjà son annonce
+      const s=J.mission;if(s&&J.gains&&!J.gains.s.includes(s)){const ok=J.gains.ok.includes(s.id),m=Succes.meilleur(s);lig([`Mission « ${s.nom} »`,ok?Succes.E.f[s.id]?'réussie':'une étape de plus':'pas réussie']);if(m)lig(['Meilleur score de la mission',m+' pts'])}}
     else{lig(['Distance parcourue',km(J.J[0].dist)]);if(!cachee())lig(['Plus court chemin',km(J.par)])}}
   else{const l=J.J.map((p,i)=>({p,i,q:f[i],e:etatJ(i)})).sort((a,b)=>(b.q?b.q.s:-1)-(a.q?a.q.s:-1)||(a.q&&b.q?a.q.t-b.q.t:0)),reste=l.filter(z=>z.e==='route').length;
     const t=l[0].q,ex=l.filter(z=>z.q&&z.q.s===t?.s&&z.q.t===t.t);
