@@ -75,6 +75,8 @@ const PLAQUES={
   nice:{f:'#f7f8f6',t:'#1d2a63',b:'#d5d8da',e:2,s:1},
   alger:{f:'#1d2450',t:'#fff',b:'#a98a63',e:3,c:'droit'},
   casablanca:{f:'#fafafa',t:'#1b1b1b',b:'#d9d9d9',e:2,l:'#1b1b1b',c:'creux'},
+  lecaire:{f:'#1f4fa0',t:'#fff',b:'#f4f6f8',e:3},
+  dubai:{f:'#0b6fa8',t:'#fff',b:'#e9eef2',e:2,l:'#ffffff90',c:'rond'},
   madrid:{f:'#1e1a4f',t:'#fff',b:'#15123a',e:2},
   santander:{f:'#3f6eae',t:'#fff',b:'#2d5288',e:1,l:'#fff',c:'droit',s:1,i:1},
   seville:{f:'#e8bb63',t:'#2b2320',b:'#9c7a3c',e:2,s:1,k:'#f5eedd'},
