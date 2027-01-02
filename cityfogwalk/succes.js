@@ -131,6 +131,19 @@ const SUCCES=[
 ["d-un-bois-a-l-autre",11,"V","D’un bois à l’autre","paris",38,"du parc zoologique au jardin d’Acclimatation","Parc zoologique de Paris","Jardin d'Acclimatation",0,-1],
 ["troupe-au-complet",11,"G","Troupe au complet",0,-1,"finir un trajet avec 40 avatars différents",0,0,0,-1],
 ["redempteur",11,"V","Rédempteur","rio",-1,"du stade Maracanã à la statue du Christ","Stade Maracanã","Statue du Christ Rédempteur",0,-1],
+// lot 0 : les souvenirs (souvenirs.js), toujours ouvert
+["premier-souvenir",0,"G","Premier souvenir",0,-1,"ramasser un souvenir",0,0,0,-1],
+["petite-collection",0,"G","Petite collection",0,-1,"réunir 5 souvenirs",0,0,0,-1],
+["detour-payant",0,"G","Détour payant",0,-1,"prendre un souvenir au passage, même déjà trouvé, et finir le trajet à 900 points ou plus",0,0,0,-1],
+["quatre-continents",0,"G","Quatre continents",0,-1,"trouver un souvenir en Europe, en Afrique, en Amérique et en Asie",0,0,0,-1],
+["valise-pleine",0,"G","Valise pleine",0,-1,"réunir 10 souvenirs",0,0,0,-1],
+["porte-bonheur",0,"G","Porte-bonheur",0,-1,"réunir le cornicello, la khamsa et le chat porte-bonheur",0,0,0,-1],
+["petit-orchestre",0,"G","Petit orchestre",0,-1,"réunir la cornemuse, la trompette et le cavaquinho",0,0,0,-1],
+["malle-aux-tresors",0,"G","Malle aux trésors",0,-1,"réunir 15 souvenirs",0,0,0,-1],
+["pique-nique",0,"G","Pique-nique",0,-1,"réunir les 5 souvenirs qui se mangent ou se boivent",0,0,0,-1],
+["tour-de-france",0,"G","Tour de France",0,-1,"réunir les souvenirs des 8 villes françaises",0,0,0,-1],
+["cabinet-de-curiosites",0,"G","Cabinet de curiosités",0,-1,"réunir 20 souvenirs",0,0,0,-1],
+["rien-oublie",0,"G","Rien oublié",0,-1,"réunir tous les souvenirs",0,0,0,-1]
 ].map(([id,lot,type,nom,ville,av,texte,a,b,max,gain])=>({id,lot,type,nom,ville,av,texte,a,b,max,gain}));
 const SEUILS=[0,0,5,11,18,26,35,45,56,68,81,95]; // succès à réussir pour ouvrir chaque lot, à partir du lot 1 : chaque lot en demande un de plus que le précédent
 const NIVEAUX=['','très facile','facile','facile','moyen','moyen','corsé','corsé','difficile','difficile','très difficile','expert'];
@@ -164,7 +177,10 @@ const COMPTE={
   'dix-bornes':()=>[E.d/1000,10,'km'],marathon:()=>[E.d/1000,42,'km'],'ville-propre':()=>[(E.da[3]||0)/1000,15,'km'],'guide-touristique':()=>[E.si.length,25],
   'carnet-de-voyage':()=>[E.v.length,3],'globe-trotteur':()=>[E.v.length,12],'tour-du-monde':()=>[E.v.length,25],'garde-robe':()=>[E.av.length,15],'troupe-au-complet':()=>[E.av.length,40],
   'en-serie':()=>[E.se,5],'trois-etoiles':()=>[E.sc,3],'grand-chelem':()=>lot('grand-chelem',3),'maillot-sec':()=>lot('maillot-sec',2),'vie-de-chateau':()=>lot('vie-de-chateau',3),
-  'tournee-des-operas':()=>lot('tournee-des-operas',4),'cinq-palais':()=>lot('cinq-palais',5),'premier-magistrat':()=>lot('premier-magistrat',3)};
+  'tournee-des-operas':()=>lot('tournee-des-operas',4),'cinq-palais':()=>lot('cinq-palais',5),'premier-magistrat':()=>lot('premier-magistrat',3),
+  'premier-souvenir':()=>reunis(1),'petite-collection':()=>reunis(5),'valise-pleine':()=>reunis(10),'malle-aux-tresors':()=>reunis(15),'cabinet-de-curiosites':()=>reunis(20),'rien-oublie':()=>reunis(Souvenirs.total()),
+  'tour-de-france':()=>serie(['paris','lyon','marseille','bordeaux','nice','rennes','caen','orleans']),'pique-nique':()=>serie(['bordeaux','rennes','madrid','santander','rio']),'petit-orchestre':()=>serie(['edimbourg','nouvelleorleans','praia']),'porte-bonheur':()=>serie(['naples','alger','tokyo']),'quatre-continents':()=>[Souvenirs.continents(),4]};
+const reunis=n=>[Souvenirs.combien(),n],serie=l=>[Souvenirs.parmi(l),l.length];
 const lot=(id,n)=>[E.e[id]?.length||0,n];
 // lieux distincts retenus à l'arrivée, pour les succès ci-dessus
 const LIEUX={
@@ -181,7 +197,7 @@ const TEST={
   'en-bande':q=>q.n>1,'ville-qui-ne-dort-jamais':q=>q.B==='Times Square'&&(q.h>=22||q.h<6),'course-poursuite':q=>q.t<(E.cb[cleV(q)]??E.cb[cle(q)]),'presque-parfait':q=>q.s>=950,'grande-traversee':q=>q.par>=8000,
   'joue-la-encore':q=>q.record>0&&q.s>q.record,'pole-position':q=>q.vit===2.5&&q.par>=3000&&q.detour<.05,'a-l-aveugle':q=>!q.o.plaque&&!q.o.croise&&!q.o.repere&&q.o.tour===false&&!q.chaud,
   'ville-aux-cent-clochers':q=>new Set(lieux().filter(m=>EGLISE.test(m.nom)&&proche(q,m)).map(m=>m.nom)).size>=10,
-  'quatre-cultes':q=>dans(q,'Mosquée de Gazi Husrev-bey','Vieille synagogue','Cathédrale du Cœur-de-Jésus','Cathédrale orthodoxe'),'garde-de-nuit':q=>q.par>=3000&&q.h<6,'sans-faute':q=>q.o.score==='mix'&&q.s>=990};
+  'quatre-cultes':q=>dans(q,'Mosquée de Gazi Husrev-bey','Vieille synagogue','Cathédrale du Cœur-de-Jésus','Cathédrale orthodoxe'),'garde-de-nuit':q=>q.par>=3000&&q.h<6,'sans-faute':q=>q.o.score==='mix'&&q.s>=990,'detour-payant':q=>!!q.souvenir&&q.s>=900};
 function reussi(s,q){
   if(COMPTE[s.id]){const[n,but]=COMPTE[s.id]();return n>=but}
   if(!q.fini||s.ville&&q.ville!==s.ville||s.av>=0&&q.av!==s.av||s.a&&(q.A!==s.a||q.B!==s.b)||s.max&&!(q.t<tempsMax(s,q.vit)))return false;
@@ -190,7 +206,7 @@ function reussi(s,q){
 // q.bloque : chaud-froid illimité allumé. Seules avancent les missions à cumuler, celles que l'on ne rejoue pas ; rien n'est retenu qui servirait à une autre mission.
 const cumul=s=>!!COMPTE[s.id]&&!LIEUX[s.id];
 function trajet(q){
-  lire();E.d+=q.d;E.da[q.av]=(E.da[q.av]||0)+q.d;for(const m of G.sites)if(proche(q,m))ajouter(E.si,q.ville+':'+m.nom,500);
+  lire();Souvenirs.lire();E.d+=q.d;E.da[q.av]=(E.da[q.av]||0)+q.d;for(const m of G.sites)if(proche(q,m))ajouter(E.si,q.ville+':'+m.nom,500);
   if(q.fini){q.detour=q.d/q.par-1;ajouter(E.v,q.ville);ajouter(E.av,q.av);E.se=q.s>=900?E.se+1:0;E.sc=q.s>=900&&q.av===26?E.sc+1:0;
     if(!q.bloque)for(const id in LIEUX){const v=LIEUX[id](q);if(v)ajouter(E.e[id]=E.e[id]||[],v)}}
   else if(q.d>0)E.se=E.sc=0;
@@ -230,9 +246,13 @@ const lancable=s=>s.id!=='en-bande'&&(s.ville||s.av>=0||!COMPTE[s.id])&&(s.av<0|
 // ville à charger, ou rien si toutes celles qui conviennent sont encore secrètes
 function villePour(s){const ici=C().demandee;if(s.ville)return villeOuverte(s.ville)?s.ville:null;const k=modele(s);if(k)return k[0];const v=PLAN[s.id]?.v;if(!v)return ici;
   const l=Object.keys(v).filter(k=>villeOuverte(k)&&(E.f[s.id]||(E.e[s.id]||[]).filter(x=>x.startsWith(k)).length<v[k]));return l.includes(ici)?ici:l[0]||null}
+// trajet au hasard où passer par le souvenir de la ville n'allonge presque pas le chemin : 900 points restent possibles
+function parSouvenir(){const P=G.poi,S=SOUVENIRS[C().ville];if(!S)return null;let n=0,m=1e9;for(let i=0;i<G.n;i++){const d=Math.hypot(G.x[i]-S.x,G.y[i]-S.y);if(d<m){m=d;n=i}}
+  const de=chemin([[n,0]]),D=P.map(p=>de(p.s)?.d??1e9),l=[];for(let a=0;a<P.length;a++)for(let b=0;b<P.length;b++){if(a===b)continue;const d=C().ecart(a,b),v=D[a]+D[b];if(d>=800&&v<=5000)l.push([a,b,v/d+Math.random()*.15,v])}
+  l.sort((p,q)=>p[2]-q[2]);let r=null;for(const q of l.slice(0,30)){const k=q[3]/(C().plusCourt(q[0],q[1])?.d||1);if(k<1.08)return q.slice(0,2);if(!r||k<r[2])r=[q[0],q[1],k]}return r&&r.slice(0,2)}
 // [départ, arrivée] dans la ville chargée, ou rien : au hasard
 function trajetPour(s){const P=G.poi,rang=n=>P.findIndex(p=>p.nom===n),paire=(a,b)=>a>=0&&b>=0?[a,b]:null;
-  if(s.a)return paire(rang(s.a),rang(s.b));const k=modele(s);if(k)return paire(rang(k[1]),rang(k[2]));
+  if(s.a)return paire(rang(s.a),rang(s.b));const k=modele(s);if(k)return paire(rang(k[1]),rang(k[2]));if(s.id==='detour-payant')return parSouvenir();
   const R=PLAN[s.id];if(!R)return null;const fait=E.e[s.id]||[],val=LIEUX[s.id],tous=P.map((_,i)=>i),A=tous.filter(i=>!R.a||R.a.test(P[i].nom));let B=tous.filter(i=>!R.b||R.b.test(P[i].nom));
   if(val&&R.b)B=B.filter(i=>{const x=val({ville:C().ville,B:P[i].nom,av:s.av,s:1000});return x&&(E.f[s.id]||!fait.includes(x))});
   const min=R.min||0,max=R.max||1e9,l=[];for(const a of A)for(const b of B)if(a!==b){const d=C().ecart(a,b);if(d>=500&&d<=max&&d>=min*.7)l.push([a,b,d,Math.random()])}
@@ -268,11 +288,11 @@ function ligne(s){const fait=!!E.f[s.id],li=cree('li',fait?'fait':''),t=cree('di
   const m=fait&&meilleur(s);if(m)t.append(cree('span','smeil','Meilleur score : ',cree('b','',`${m} pts`)));
   if(lancable(s)){const mot=fait?'Rejouer':'Jouer',b=cree('button','',mot);b.type='button';b.setAttribute('aria-label',mot+' : '+s.nom);b.onclick=()=>C().mission(s);li.append(b)}
   return li}
-function page(){lire();const n=total(),max=SUCCES.length,suiv=SEUILS.findIndex((v,l)=>!lotOuvert(l)),l=el('sliste');
+function page(){lire();Souvenirs.lire();const n=total(),max=SUCCES.length,suiv=SEUILS.findIndex((v,l)=>!lotOuvert(l)),l=el('sliste');
   el('stotal').textContent=`${n} sur ${max}`;el('sbarre').max=max;el('sbarre').value=n;el('sreste').textContent=suiv<0?'Tous les lots sont ouverts.':`Encore ${SEUILS[suiv]-n} mission${SEUILS[suiv]-n>1?'s':''} pour ouvrir le lot ${suiv}.`;
   l.replaceChildren();l.classList.toggle('cherche',!!mots.length);
-  for(let k=1;k<SEUILS.length;k++){const S=SUCCES.filter(s=>s.lot===k),f=S.filter(s=>E.f[s.id]).length;
-    const ouvert=lotOuvert(k),titre=()=>cree('h3','',cree('span','',`Lot ${k}`,cree('small','',NIVEAUX[k]?` · ${NIVEAUX[k]}`:'')),cree('small','',`${f} sur ${S.length}`));
+  for(let k=0;k<SEUILS.length;k++){const S=SUCCES.filter(s=>s.lot===k),f=S.filter(s=>E.f[s.id]).length;
+    const ouvert=lotOuvert(k),titre=()=>cree('h3','',cree('span','',k?`Lot ${k}`:'Souvenirs',cree('small','',NIVEAUX[k]?` · ${NIVEAUX[k]}`:'')),cree('small','',`${f} sur ${S.length}`));
     // lot fermé : ses missions restent secrètes, sauf celles déjà réussies
     if(!ouvert&&filtre!=='faits'&&!mots.length)l.append(cree('div','sferme',cree('b','',`Lot ${k}`,cree('small','',NIVEAUX[k]?` · ${NIVEAUX[k]}`:'')),cree('span','',`${S.length-f} missions secrètes, à partir de ${SEUILS[k]} réussies`)));
     const V=S.filter(s=>(ouvert||E.f[s.id])&&(filtre==='tous'||!!E.f[s.id]===(filtre==='faits'))).filter(trouve);if(!V.length)continue;
@@ -282,11 +302,11 @@ function page(){lire();const n=total(),max=SUCCES.length,suiv=SEUILS.findIndex((
 // accueil : total, et chemin restant jusqu'au prochain lot
 function resume(){lire();const n=total(),max=SUCCES.length,k=SEUILS.findIndex((v,l)=>!lotOuvert(l)),r=SEUILS[k]-n;el('bstotal').textContent=`${n} sur ${max}`;el('bsbarre').max=max;el('bsbarre').value=n;
   el('bsreste').textContent=n===max?'Toutes réussies, bravo !':!n?'Débloquez des villes et des avatars secrets.':k<0?'Tous les lots sont ouverts.':`Encore ${r} pour ouvrir le lot ${k}.`}
-function villes(){lire();const g=el('vgrille');g.replaceChildren();
+function villes(){lire();Souvenirs.lire();const g=el('vgrille');g.replaceChildren();
   // les villes ouvertes d'abord, puis les secrètes, sans ordre parlant
   const V=VILLES.map(v=>v[0]),o=V.filter(villeOuverte).sort((a,b)=>nomVille(a).localeCompare(nomVille(b),'fr')),s=V.filter(v=>!villeOuverte(v)).sort((a,b)=>SUCCES.findIndex(q=>q.gain===a)-SUCCES.findIndex(q=>q.gain===b));
   for(const v of[...o,...s]){const ok=villeOuverte(v),c=cree('canvas'),S=SUCCES.filter(q=>q.ville===v&&q.type==='V'),b=cree('button','',c,cree('b','',ok?nomVille(v):'Ville secrète'),cree('small','',ok?C().fiche(v)[2]:'À débloquer'));b.type='button';
-    if(ok)b.append(cree('span','vmed',...S.map(q=>cree('i',E.f[q.id]?'medaille fait':'medaille'))));if(ok){b.lastChild.setAttribute('aria-label',`${S.filter(q=>E.f[q.id]).length} missions réussies sur ${S.length}`);b.lastChild.setAttribute('role','img');b.onclick=()=>C().choisirVille(v)}else b.disabled=true;
+    if(ok)b.append(cree('span','vmed',...S.map(q=>cree('i',E.f[q.id]?'medaille fait':'medaille'))));if(ok){b.lastChild.setAttribute('aria-label',`${S.filter(q=>E.f[q.id]).length} missions réussies sur ${S.length}`);b.lastChild.setAttribute('role','img');b.onclick=()=>C().choisirVille(v)}else b.disabled=true;const so=ok&&Souvenirs.pastille(v);if(so)b.append(so);
     b.setAttribute('aria-pressed',v===C().demandee);g.append(b);vignette(c,v,!ok)}}
 addEventListener('DOMContentLoaded',()=>{for(const b of document.querySelectorAll('input[name=sfiltre]'))b.onchange=()=>{filtre=b.value;page()};const r=el('scherche');r.oninput=()=>chercher(r.value);r.onkeydown=e=>{if(e.key==='Enter')r.blur()}});
 return{get E(){return E},lire,trajet,total,lotOuvert,avatarOuvert,villeOuverte,tout,annoncer,page,resume,villePour,trajetPour,reglages,lancable,meilleur,tempsMax,villes,phrase}})();

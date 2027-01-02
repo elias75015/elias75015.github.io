@@ -10,7 +10,7 @@ const num=v=>typeof v==='number'&&isFinite(v)&&Math.abs(v)<1e6;
 // S : {v version, h créateur, ph 'salon'|'jeu', g numéro de partie, M places, P joueurs de la partie, ville, a, b, o}
 let z=null,horloge=0;
 const lireSess=()=>{try{return JSON.parse(sessionStorage.getItem(NOMSESS))}catch{return null}};
-const ecrireSess=()=>{if(!z)return;const J=C().J;let jeu=z.jeu;if(J&&J.type==='salon'&&J.phase==='jeu'){const p=J.J[0];jeu=z.jeu={g:z.joue,e:p.e,t:p.t,d:p.dist,f:p.trace.map(Math.round),t0:Date.now()-(performance.now()-J.t0),fini:J.fini[0],ab:J.abandon[0],ch:!!p.chaud,on:!!p.chaudOn,ut:p.util||0}}
+const ecrireSess=()=>{if(!z)return;const J=C().J;let jeu=z.jeu;if(J&&J.type==='salon'&&J.phase==='jeu'){const p=J.J[0];jeu=z.jeu={g:z.joue,e:p.e,t:p.t,d:p.dist,f:p.trace.map(Math.round),t0:Date.now()-(performance.now()-J.t0),fini:J.fini[0],ab:J.abandon[0],ch:!!p.chaud,on:!!p.chaudOn,ut:p.util||0,so:J.souvenir}}
   try{sessionStorage.setItem(NOMSESS,JSON.stringify({code:z.code,pid:z.pid,dep:z.dep,S:z.S,jeu}))}catch{}};
 const valide=s=>s&&typeof s==='object'&&Number.isInteger(s.v)&&typeof s.h==='string'&&(s.ph==='salon'||s.ph==='jeu')&&Number.isInteger(s.g)&&Array.isArray(s.M)&&s.M.length===PLACES&&Array.isArray(s.P)&&s.P.length<=PLACES&&C().fiche(s.ville)&&Number.isInteger(s.a)&&Number.isInteger(s.b)&&s.o&&typeof s.o==='object';
 const monNom=()=>propre(C().mem.get('nom',''));

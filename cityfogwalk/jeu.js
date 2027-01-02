@@ -6,7 +6,7 @@ const $=i=>document.getElementById(i),cv=$('c'),x=cv.getContext('2d');
 const COULEURS=['#d8322f','#2f7fe0','#f08a1c','#9b4fd0','#16b3a3'],km=m=>m<1000?Math.round(m)+' m':(m/1000).toFixed(2).replace('.',',')+' km',mmss=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
 let J=null,peint=-99,W=0,H=0,dpr=1,zoom=1,vueCarte=false,pret=false,fond=new Fond(),hit=[],last=0;
 const mem={get(k,d){try{return JSON.parse(localStorage.getItem('cfw-'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('cfw-'+k,JSON.stringify(v))}catch{}}};
-self.CFW={mem};Succes.lire();
+self.CFW={mem};Succes.lire();Souvenirs.lire();
 const radio=n=>document.querySelector(`input[name=${n}]:checked`).value;
 // aide chaud-froid : 'non', 'lim' (limitée, d'office) ou 'ill' (illimitée). Avant le 2/1/2027 : vrai ou faux.
 const modeChaud=v=>v===false||v==='non'?'non':v==='ill'?'ill':'lim';
@@ -73,7 +73,7 @@ async function mission(s){const n=++appel,v=Succes.villePour(s);if(!v)return;$('
 function lancer(a,b,o,s){nouvelle(a,b,o,'solo');if(!s)return;J.mission=s;msg(`${s.nom} : ${Succes.phrase(s,J.vit)}${s.a?'':` Rejoignez : ${J.B.nom}.`} Le chrono part à votre premier pas.`,9000)}
 // mission abandonnée : l'itinéraire idéal reste caché, et l'arrivée aussi si elle n'a pas été dévoilée en chemin
 const cachee=()=>!!(J.mission&&J.abandon[0]),arriveeCachee=()=>cachee()&&!vu(J.B.x,J.B.y);
-function compter(fini){const p=J.J[0],q=J.fini[0],o=J.o;return Succes.trajet({fini,ville,A:J.A.nom,B:J.B.nom,av:p.av>>1,d:q?q.d:p.dist,t:q?.t,s:q?.s,par:J.par,vit:J.vit,o,chaud:!!p.chaud,bloque:bloque(),n:J.J.length,trace:p.trace,h:new Date().getHours(),record:J.type==='solo'?mem.get(`rec-${ville}-${J.A.nom}-${J.B.nom}-${o.score}-${J.vit}`,0):0})}
+function compter(fini){const p=J.J[0],q=J.fini[0],o=J.o;return Succes.trajet({fini,ville,A:J.A.nom,B:J.B.nom,av:p.av>>1,d:q?q.d:p.dist,t:q?.t,s:q?.s,par:J.par,vit:J.vit,o,chaud:!!p.chaud,bloque:bloque(),n:J.J.length,trace:p.trace,souvenir:!!J.souvenir,h:new Date().getHours(),record:J.type==='solo'?mem.get(`rec-${ville}-${J.A.nom}-${J.B.nom}-${o.score}-${J.vit}`,0):0})}
 // Temps minimum du trajet choisi : le plus court chemin, marché sans arrêt à la vitesse choisie. Le chemin n'est recalculé que si le trajet change.
 const plusCourt=(a,b)=>{const A=G.poi[a],B=G.poi[b];return chemin([[A.s,0]],n=>dansPoly(B.z,G.x[n],G.y[n]))};
 let court={},affiche='';
@@ -93,10 +93,10 @@ function nouvelle(a,b,o,type,js=[{nom:'',av:avatar,coul:COULEURS[0]}],reprise){
   const A=G.poi[a],B=G.poi[b],r=plusCourt(a,b)||{d:ecart(a,b),l:[]};
   J={a,b,A,B,o,type,par:r.d,ideal:r.l,t0:0,phase:type==='solo'?'attente':'compte',fc:performance.now(),centres:[],mailles:new Set(),cel:new Set(),J:js.map(q=>Object.assign(placer(A.s),q)),fini:js.map(()=>null),abandon:js.map(()=>false),bout:false,tc:0};
   J.vit=vitesse(o.vit);J.J[0].vit=J.vit;devoiler(G.x[A.s],G.y[A.s]);
-  if(reprise){const p=J.J[0],q=reprise;if(G.e[q.e]){p.e=q.e;p.t=Math.max(0,Math.min(G.e[q.e].len,q.t));p.dist=q.d;p.trace=q.f;for(let i=0;i<q.f.length;i+=2)devoiler(q.f[i],q.f[i+1]);maj(p)}J.J[0].chaud=!!q.ch;J.J[0].chaudOn=!!q.on;J.J[0].util=+q.ut||0;J.phase='jeu';J.t0=performance.now()-(Date.now()-q.t0)}
+  if(reprise){const p=J.J[0],q=reprise;if(q.so)J.souvenir=q.so;if(G.e[q.e]){p.e=q.e;p.t=Math.max(0,Math.min(G.e[q.e].len,q.t));p.dist=q.d;p.trace=q.f;for(let i=0;i<q.f.length;i+=2)devoiler(q.f[i],q.f[i+1]);maj(p)}J.J[0].chaud=!!q.ch;J.J[0].chaudOn=!!q.on;J.J[0].util=+q.ut||0;J.phase='jeu';J.t0=performance.now()-(Date.now()-q.t0)}
   for(const p of J.J)p.cam={x:p.x,y:p.y};
   J.chaud=modeChaud(o.chaud);J.budget=PART*J.par/(V*J.vit);J.portee=porteeVille(B);habillerChaud();
-  zoom=1;vueCarte=false;for(const i of['menu','fin','salon','avatars','succes','villes'])$(i).hidden=true;$('hud').hidden=false;
+  zoom=1;vueCarte=false;for(const i of['menu','fin','salon','avatars','succes','villes','souvenirs','fiche','spris'])$(i).hidden=true;$('hud').hidden=false;
   $('compte').textContent='';msg(type==='solo'?`Rejoignez : ${B.nom}. Le chrono part à votre premier pas.`:'',6000);taille();
   if(reprise?.fini){J.fini[0]=reprise.fini;bilan()}else if(reprise?.ab){J.abandon[0]=true;bilan()}}
 function devoiler(X,Y){J.centres.push({x:X,y:Y});for(let i=Math.floor((X-150)/1000);i<=(X+150)/1000;i++)for(let j=Math.floor((Y-150)/1000);j<=(Y+150)/1000;j++)J.cel.add(i+'_'+j)}
@@ -113,7 +113,7 @@ const tousFinis=()=>J.J.every((_,i)=>etatJ(i)!=='route');
 // panneau final réduit à son titre, pour laisser la place à la carte
 function plier(r){$('fin').firstElementChild.classList.toggle('reduit',r);$('fplier').setAttribute('aria-expanded',!r);$('fplier').setAttribute('aria-label',r?'Rouvrir le panneau':'Réduire le panneau')}
 $('fplier').onclick=()=>plier($('fplier').getAttribute('aria-expanded')==='true');
-function bilan(){if(J.bout)return;J.bout=true;vueCarte=true;$('hud').hidden=true;$('fin').hidden=false;plier(false);tableau();Succes.annoncer(J.gains,$('fsucces'))}
+function bilan(){if(J.bout)return;J.bout=true;vueCarte=true;$('hud').hidden=true;$('fin').hidden=false;plier(false);tableau();Succes.annoncer(J.gains,$('fsucces'));Souvenirs.annoncer(J,ville)}
 function tableau(){
   if(!J||!J.bout)return;const f=J.fini,seul=J.J.length===1,tb=$('ftab');
   const cle=J.J.map((_,i)=>etatJ(i)+(f[i]?.s??'')).join()+Salon.hote();if(J.cle===cle)return;J.cle=cle;
@@ -158,7 +158,7 @@ $('bchaud').onclick=()=>{if(!J||J.bout)return;const p=J.J[0],neuf=!p.chaud,lim=J
   p.chaud=true;p.chaudOn=!p.chaudOn;habillerChaud();if(neuf)msg(lim?'Rouge : vous brûlez. Bleu : vous êtes loin. Chaque seconde coûte des points, éteignez dès que possible.':`Chaud-froid allumé, −${COUT} points. Rouge : vous brûlez. Bleu : vous êtes loin.`,5000)};
 const sur={t:0,m:''};const confirmer=(b,t)=>{if(sur.m===t&&Date.now()-sur.t<3000){sur.t=0;return true}sur.t=Date.now();sur.m=t;if(b){const a=b.textContent;b.textContent=t;setTimeout(()=>{if(b.textContent===t)b.textContent=a},3000)}else msg(t,3000);return false};
 $('bre').onclick=()=>{if(J.type==='salon'){if(tousFinis()||confirmer($('bre'),'Touchez encore pour arrêter'))Salon.rouvrir()}else lancer(J.a,J.b,J.o,J.mission)};
-const menu=()=>{J=null;$('fin').hidden=$('salon').hidden=$('hud').hidden=true;$('menu').hidden=false;$('menu').scrollTop=0;peindreAvatar();Succes.resume()};
+const menu=()=>{J=null;$('fin').hidden=$('salon').hidden=$('hud').hidden=true;$('menu').hidden=false;$('menu').scrollTop=0;peindreAvatar();Succes.resume();Souvenirs.resume()};
 $('bmenu').onclick=()=>{if(J.type==='salon')Salon.quitter();menu();if(pret)hasard();retour()};
 $('bquit').onclick=()=>{if(!confirmer(null,'Touchez encore « Fin » pour arrêter la partie.'))return;J.abandon[0]=true;J.gains=compter(false);bilan();if(J.type==='salon')Salon.envoyer()};
 $('bcarte').onclick=()=>vueCarte=!vueCarte;$('bplus').onclick=()=>{vueCarte=false;zoom=Math.min(2.2,zoom*1.3)};$('bmoins').onclick=()=>{zoom=Math.max(.4,zoom/1.3)};
@@ -212,7 +212,7 @@ function simuler(dt,t){
   J.J.forEach((p,i)=>{
     if(p.cible){const d=Math.hypot(p.cible.x-p.x,p.cible.y-p.y);p.bouge=d>1.5;if(d>200){p.x=p.cible.x;p.y=p.cible.y}else if(d>.1){const m=Math.min(d,Math.max(V*J.vit,d*4)*dt);if(Math.abs(p.cible.x-p.x)>1)p.h=Math.sign(p.cible.x-p.x);p.x+=(p.cible.x-p.x)/d*m;p.y+=(p.cible.y-p.y)/d*m}return}
     if(i||J.bout||!jouable(0)){p.bouge=false;return}
-    avancer(p,dt);const T=p.trace,n=T.length;
+    avancer(p,dt);Souvenirs.passer(J,ville,p);const T=p.trace,n=T.length;
     if(!n||Math.hypot(T[n-2]-p.x,T[n-1]-p.y)>18){T.push(p.x,p.y);devoiler(p.x,p.y)}
     if(dansPoly(J.B.z,p.x,p.y)){T.push(p.x,p.y);arrivee(i,p.dist,temps(i))}});
   if(J.type==='salon'){Salon.envoyer(t);tableau()}}
@@ -243,9 +243,9 @@ function vue(h,t,dt){
   if(J.bout&&!cache){x.strokeStyle='#ffc94d';x.lineWidth=J.J.length>1?9:3;x.setLineDash(J.J.length>1?[3,7]:[7,6]);x.beginPath();for(const[ei,sg]of J.ideal){const P=G.e[ei].p,n=P.length/2;for(let k=0;k<n;k++){const m=sg>0?k:n-1-k;x.lineTo(px(P[2*m]),py(P[2*m+1]))}}x.stroke();x.setLineDash([])}
   if(J.bout&&J.J.length>1)traces(px,py);
   for(const[q,rgb]of[[J.A,'191,243,224'],[J.B,'255,201,77']]){if(q===J.B&&sansB)continue;const d=J.bout?0:Math.hypot(q.x-p.x,q.y-p.y),X=px(q.x),Y=py(q.y);lumiere(x,X,Y,d,T,rgb);if(J.bout||d<PORTEE&&vu(q.x,q.y)){x.font='700 14px "Barlow Condensed",sans-serif';const m=x.measureText(q.nom).width/2+6;repere(x,q.nom,J.bout?Math.max(Math.min(X,0)+m,Math.min(Math.max(X,W-60)-m,X)):X,Y+18,false)}}
-  hit=[];
+  hit=[];const so=Souvenirs.dessiner(x,J,ville,p,px,py,vu,calme?0:T,vueCarte);
   if(!J.bout){
-    if(J.o.croise&&!vueCarte){if(t-(p.tc||0)>120){p.tc=t;p.cr=croisees(p,38)}const haut=$('v0').offsetHeight,pl=[{x:px(p.x)-13,y:py(p.y)-48,w:26,h:52}];
+    if(J.o.croise&&!vueCarte){if(t-(p.tc||0)>120){p.tc=t;p.cr=croisees(p,38)}const haut=$('v0').offsetHeight,pl=[{x:px(p.x)-13,y:py(p.y)-48,w:26,h:52},...(so?[so]:[])];
       for(const v of p.cr||[]){const X=px(v.x)+Math.cos(v.ang)*34,Y=py(v.y)+Math.sin(v.ang)*22,b=plaquette(x,v.nom,X,Y,pl,W,h,haut,ville);b.v=v;hit.push(b)}}
     if(p.auto&&p.auto.length){const a=p.auto[p.auto.length-1],q=ptAt(G.e[a.e],a.a);x.strokeStyle=p.coul;x.lineWidth=3;x.beginPath();x.arc(px(q.x),py(q.y),7+2*Math.sin(T*6),0,7);x.stroke()}
     [...J.J].sort((a,b)=>a===p?1:b===p?-1:a.y-b.y).forEach(q=>perso(x,px(q.x),py(q.y),q,T,q.coul,q===p?'':q.nom,q.av));
@@ -264,5 +264,5 @@ function boucle(t){const dt=Math.min(.1,(t-last)/1000||0);last=t;
   requestAnimationFrame(boucle)}
 const calme=matchMedia('(prefers-reduced-motion:reduce)').matches;
 self.CFW={get J(){return J},get pret(){return pret},get ville(){return ville},get charge(){return !!enCours},get demandee(){return demandee},maVille,choisirVille,mission,ecart,plusCourt,retour,get avatar(){return avatar},$,mem,radio,modeChaud,perte,opts,appliquer,charger,nouvelle,points,arrivee,devoiler,temps,tableau,tousFinis,menu,mode,portrait,peindreAvatar,trajetOk,COULEURS,msg,km,fiche}; // pour salon.js et les tests
-addEventListener('DOMContentLoaded',async()=>{peindreAvatar();Succes.resume();if(ancien)$('aide').textContent='Nouveau : des missions débloquent les villes et les avatars, secrets au départ. Pour tout garder ouvert, cochez « Tout débloquer » dans « Vitesse, score et options ».';document.fonts?.ready.then(peindreAvatar);requestAnimationFrame(boucle);const v=Salon.reprendre();if(v!=='')await charger(v||maVille())});
+addEventListener('DOMContentLoaded',async()=>{peindreAvatar();Succes.resume();Souvenirs.resume();if(ancien)$('aide').textContent='Nouveau : des missions débloquent les villes et les avatars, secrets au départ. Pour tout garder ouvert, cochez « Tout débloquer » dans « Vitesse, score et options ».';document.fonts?.ready.then(peindreAvatar);requestAnimationFrame(boucle);const v=Salon.reprendre();if(v!=='')await charger(v||maVille())});
 }

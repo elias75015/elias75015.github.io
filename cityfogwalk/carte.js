@@ -6,13 +6,27 @@ let BASE='data/paris/'; // dossier de la ville affichée
 const Blocs=new Map(); // un fichier par bloc de 2 km, chargé une seule fois
 function bloc(i,j){const k=Math.floor(i/2)+'_'+Math.floor(j/2);let b=Blocs.get(k);if(!b){b=fetch(BASE+'b_'+k+'.json').then(r=>{if(!r.ok)throw 0;return r.json()});b.catch(()=>Blocs.delete(k));Blocs.set(k,b)}return b}
 const Dalles={m:new Map(),dispo:new Set(),v:0,att:0,ville(base,l){BASE=base;Blocs.clear();this.m=new Map();this.dispo=new Set(l);this.v++}};
+// tracés d'une dalle, prêts à dessiner
+function tracer(d,o){
+  for(const l of'gfspwb')if(o[l]){let P=new Path2D();d[l]=[P];for(const pol of o[l]){if(l==='w')d.w.push(P=new Path2D()); /* eau : un tracé par étendue, car la mer et ses baies se recouvrent */ for(const a of pol){let x=0,y=0;for(let n=0;n<a.length;n+=2){x+=a[n];y+=a[n+1];n?P.lineTo(x/2,y/2):P.moveTo(x/2,y/2)}P.closePath()}}if(l!=='w')d[l]=P}
+  for(const l of'rl')if(o[l]){const m=new Map();for(const[w,a]of o[l]){let P=m.get(w);if(!P)m.set(w,P=new Path2D());let x=0,y=0;for(let n=0;n<a.length;n+=2){x+=a[n];y+=a[n+1];n?P.lineTo(x/2,y/2):P.moveTo(x/2,y/2)}}d[l]=[...m].sort((a,b)=>a[0]-b[0])}
+  if(o.t){const P=d.t=new Path2D();let x=0,y=0;for(let n=0;n<o.t.length;n+=2){x+=o.t[n];y+=o.t[n+1];P.moveTo(x/2+2.6,y/2);P.arc(x/2,y/2,2.6,0,7)}}
+  return d}
 function dalle(i,j){const k=i+'_'+j;if(!Dalles.dispo.has(k))return null;const M=Dalles.m;let d=M.get(k);
   if(!d){M.set(k,d={});Dalles.att++;bloc(i,j).then(b=>{const o=b[k];
-    for(const l of'gfspwb')if(o[l]){let P=new Path2D();d[l]=[P];for(const pol of o[l]){if(l==='w')d.w.push(P=new Path2D()); /* eau : un tracé par étendue, car la mer et ses baies se recouvrent */ for(const a of pol){let x=0,y=0;for(let n=0;n<a.length;n+=2){x+=a[n];y+=a[n+1];n?P.lineTo(x/2,y/2):P.moveTo(x/2,y/2)}P.closePath()}}if(l!=='w')d[l]=P}
-    for(const l of'rl')if(o[l]){const m=new Map();for(const[w,a]of o[l]){let P=m.get(w);if(!P)m.set(w,P=new Path2D());let x=0,y=0;for(let n=0;n<a.length;n+=2){x+=a[n];y+=a[n+1];n?P.lineTo(x/2,y/2):P.moveTo(x/2,y/2)}}d[l]=[...m].sort((a,b)=>a[0]-b[0])}
-    if(o.t){const P=d.t=new Path2D();let x=0,y=0;for(let n=0;n<o.t.length;n+=2){x+=o.t[n];y+=o.t[n+1];P.moveTo(x/2+2.6,y/2);P.arc(x/2,y/2,2.6,0,7)}}
+    tracer(d,o);
     d.ok=true;Dalles.v++}).catch(()=>{setTimeout(()=>M.delete(k),4000)}).finally(()=>Dalles.att--)}
   return d.ok?d:null}
+// dalles D sur g, déjà réglé en mètres ; s px css par m, z px réels par m
+function peindreDalles(g,D,s,z){
+  g.lineJoin='round';g.lineCap='round';
+  for(const l of'gfspw')for(const d of D)if(d[l]){g.fillStyle=COUL[l];for(const P of l==='w'?d.w:[d[l]])g.fill(P,'evenodd')}
+  for(const d of D)for(const[wd,P]of d.r||[]){g.strokeStyle='#cdbb95';g.lineWidth=wd+1.6;if(wd>3)g.stroke(P)}
+  for(const d of D)for(const[wd,P]of d.r||[]){g.strokeStyle=COUL.r;g.lineWidth=Math.max(wd,1/z);if(wd>3||s>.4)g.stroke(P)}
+  for(const d of D)for(const[,P]of d.l||[]){g.strokeStyle=COUL.l;g.lineWidth=1.2;g.stroke(P)}
+  if(s>.5){g.save();g.translate(1.6,2.2);g.fillStyle='#5b472a45';for(const d of D)if(d.b)g.fill(d.b,'evenodd');g.restore()}
+  for(const d of D)if(d.b){g.fillStyle=COUL.b;g.fill(d.b,'evenodd');if(s>.5){g.strokeStyle=COUL.bb;g.lineWidth=.45;g.stroke(d.b)}}
+  if(s>.45)for(const d of D)if(d.t){g.fillStyle=COUL.t+'c0';g.fill(d.t)}}
 // Fond mis en cache dans un canevas plus grand que la vue, redessiné seulement quand on en sort
 function Fond(){this.c=document.createElement('canvas');this.k=null;this.m=null}
 Fond.prototype.dessiner=function(x,cx,cy,w,h,s,dpr,vu,pince,groupe){ // cx,cy centre en m ; w,h en px css ; s px css par m ; pince : zoom aux doigts en cours, la netteté attend la fin du geste ; groupe : attendre toutes les dalles demandées plutôt que redessiner à chacune
@@ -24,13 +38,7 @@ Fond.prototype.dessiner=function(x,cx,cy,w,h,s,dpr,vu,pince,groupe){ // cx,cy ce
     const v=Dalles.v;
     for(let i=Math.floor(X0/1000);i<=X1/1000;i++)for(let j=Math.floor(Y0/1000);j<=Y1/1000;j++)if(vu(i,j)){const d=dalle(i,j);if(d)D.push(d)}
     g.setTransform(1,0,0,1,0,0);g.fillStyle=COUL.sol;g.fillRect(0,0,W,H);g.setTransform(z,0,0,z,-X0*z,-Y0*z);g.lineJoin='round';g.lineCap='round';
-    for(const l of'gfspw')for(const d of D)if(d[l]){g.fillStyle=COUL[l];for(const P of l==='w'?d.w:[d[l]])g.fill(P,'evenodd')}
-    for(const d of D)for(const[wd,P]of d.r||[]){g.strokeStyle='#cdbb95';g.lineWidth=wd+1.6;if(wd>3)g.stroke(P)}
-    for(const d of D)for(const[wd,P]of d.r||[]){g.strokeStyle=COUL.r;g.lineWidth=Math.max(wd,1/z);if(wd>3||s>.4)g.stroke(P)}
-    for(const d of D)for(const[,P]of d.l||[]){g.strokeStyle=COUL.l;g.lineWidth=1.2;g.stroke(P)}
-    if(s>.5){g.save();g.translate(1.6,2.2);g.fillStyle='#5b472a45';for(const d of D)if(d.b)g.fill(d.b,'evenodd');g.restore()}
-    for(const d of D)if(d.b){g.fillStyle=COUL.b;g.fill(d.b,'evenodd');if(s>.5){g.strokeStyle=COUL.bb;g.lineWidth=.45;g.stroke(d.b)}}
-    if(s>.45)for(const d of D)if(d.t){g.fillStyle=COUL.t+'c0';g.fill(d.t)}
+    peindreDalles(g,D,s,z);
     g.strokeStyle='#a03a2a';g.lineWidth=2.5;g.setLineDash([12,8]);g.beginPath();for(const c of G.bord){for(let i=0;i<c.length;i+=2)i?g.lineTo(c[i],c[i+1]):g.moveTo(c[i],c[i+1]);g.closePath()}g.stroke();g.setLineDash([]);
     this.m=Dalles.m;this.k={cx,cy,s,w,h,dpr,v,t:performance.now(),X0,Y0}}
   const q=this.k,f=s/q.s;x.drawImage(this.c,w/2+(q.X0-cx)*s,h/2+(q.Y0-cy)*s,this.c.width/dpr*f,this.c.height/dpr*f)}

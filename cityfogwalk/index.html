@@ -134,6 +134,14 @@ td,th{padding:6px 4px;text-align:right;border-top:1px solid #2c5a50}th{font-weig
 #galerie button:disabled{opacity:1;background:#3d6a60;color:var(--ink)}
 .gagne #pts{font-size:44px}.gagne #fnote{display:none}.gagne td,.gagne th{padding:3px 4px}
 #fsucces{display:grid;gap:8px;max-height:max(130px,20vh);overflow-y:auto;background:#1b4a41;border-radius:10px;padding:10px 12px}#fsucces h3{margin:0;font-size:17px;color:var(--or)}.sgagne{display:flex;gap:12px;align-items:center}.sgagne>div{display:grid}.sgagne b{font-weight:600}.sgagne small{font-size:14px;line-height:1.3;color:#dbe6df}.sgagne>canvas{position:static;flex:none;border-radius:6px}.sgagne>.medaille{margin:4px}.slot{font-weight:600}
+/* souvenirs */
+#bsouv{display:flex;align-items:center;gap:12px;text-align:left;padding:6px 14px 6px 8px;background:#1b4a41;border:1px solid #3d7568}#bsouv>span:nth-child(2){flex:1;display:grid}#bsouv small{font-weight:500;color:#c9d8cf}#bsnb,#sonb{color:var(--or);font-size:18px;white-space:nowrap}#sonb{font-size:20px}#bsimg{display:flex;flex:none}#bsimg canvas+canvas{margin-left:-16px}
+.sq{position:relative;display:grid}.sq::after{content:'?';position:absolute;inset:0;display:grid;place-items:center;font:700 var(--sq) var(--cond);color:var(--or);text-shadow:0 0 4px #06110e,0 0 4px #06110e,0 0 4px #06110e}
+#sogr{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:8px}#sogr button{display:grid;justify-items:center;align-content:start;gap:1px;padding:8px 4px 9px;background:#1b4a41;line-height:1.15;text-align:center;font-size:14.5px;opacity:1}#sogr .ok{background:#e9dcc0;color:#1c2b27}#sogr small{font-weight:500;color:#c9d8cf;font-size:14px}#sogr .ok small{color:#4a5a50}#sogr b{font-weight:600}
+#fiche{background:#0d2a25d0}#fisou{gap:10px}#fisou .haut{background:#e9dcc0;border-radius:12px;display:grid;place-items:center;padding:12px}#fisou .haut.non{background:#1b4a41}#fisou h3{margin:4px 0 0;font-size:17px;line-height:1.2;color:var(--or)}#fisou .plan{width:100%;border-radius:10px}#fisou .colle{background:var(--fog2);padding-top:8px}
+#vgrille button{position:relative}#vgrille .vsou{position:absolute;right:6px;top:0;margin-top:calc(62.5% - 50px);padding:0!important;width:44px;height:44px;border-radius:50%;background:#e9dcc0;display:grid;place-items:center;box-shadow:0 2px 6px #0007}#vgrille .vsou.non{background:#24564c}#vgrille .vsou canvas{aspect-ratio:1;margin:0}
+#spris{position:absolute;left:12px;right:68px;margin:auto;width:fit-content;top:62%;display:flex;gap:10px;align-items:center;background:#0d2a25f2;border:2px solid #ff5f93;border-radius:12px;padding:6px 16px 6px 8px;font:600 19px/1.2 var(--cond)}#spris small{display:block;font-size:15px;font-weight:500;color:#ffc2d6}#spris canvas,#fsouv canvas{flex:none}
+#fsouv{display:flex;gap:12px;align-items:center;background:#1b4a41;border-radius:10px;padding:6px 12px}#fsouv div{display:grid}#fsouv b{font-weight:600}#fsouv small{font-size:14px;color:#ffc2d6}
 progress{width:100%;accent-color:var(--or)}
 @media(prefers-reduced-motion:no-preference){.plaque.neuf{animation:pose .22s ease-out}@keyframes pose{from{transform:translateY(-8px);opacity:.3}}}
 </style><script src="../common/js/compteur.js" async></script></head><body>
@@ -142,7 +150,7 @@ progress{width:100%;accent-color:var(--or)}
 <div id="hud" hidden>
   <div class="vue" id="v0"><div class="plaque" id="pl0"><small></small><b></b><i></i></div><div class="info" id="in0"></div><div id="jauge"><i></i></div><div id="duree"><b></b><span id="creste"></span></div></div>
   <div id="cadre"></div>
-  <div id="msg" role="status"></div><div id="compte"></div>
+  <div id="spris" role="status" hidden></div><div id="msg" role="status"></div><div id="compte"></div>
   <div id="outils">
     <button id="bchaud"><svg width="20" height="28" viewBox="0 0 20 28" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 15.5V5a4 4 0 0 1 8 0v10.5a6.5 6.5 0 1 1-8 0z"/><path class="merc" d="M10 20V8" stroke-width="3.5" stroke-linecap="round"/><circle class="merc" cx="10" cy="20.5" r="2"/></svg><small>−100</small><u></u></button>
     <button id="bplus" aria-label="Zoomer"><svg width="22" height="22" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M11 3v16M3 11h16"/></svg></button>
@@ -157,6 +165,7 @@ progress{width:100%;accent-color:var(--or)}
   <h1 class="plaque"><small id="hville">Paris</small><b>CityFogWalk</b></h1>
   <p>Rejoignez l'arrivée à pied. La ville est dans le brouillard, seuls 150 m autour de vous se dévoilent.</p>
   <button id="bsucces" type="button"><i class="medaille fait"></i><span><b>Missions</b><small id="bsreste"></small></span><b id="bstotal"></b><progress id="bsbarre" aria-hidden="true"></progress></button>
+  <button id="bsouv" type="button"><span id="bsimg" aria-hidden="true"></span><span><b>Souvenirs</b><small>Un objet caché dans chaque ville</small></span><b id="bsnb"></b></button>
   <div id="plMenu"><div id="reglages">
     <div id="charge"><p class="note" id="chtxt">Chargement du plan…</p><progress id="bar" max="100" value="0"></progress></div>
     <button id="bville" type="button"><canvas id="vmini"></canvas><span id="vnom"></span><small>Changer de ville</small></button>
@@ -172,7 +181,7 @@ progress{width:100%;accent-color:var(--or)}
       <label class="o"><input type="checkbox" id="orepere" checked>Stations de métro et monuments sur la carte</label>
       <label class="o"><input type="checkbox" id="otour" checked>Points touristiques sur la carte</label></fieldset>
     <fieldset><legend>Aide chaud-froid</legend><div class="seg"><label><input type="radio" name="chaud" value="non">Désactivée</label><label><input type="radio" name="chaud" value="lim" checked>Limitée</label><label><input type="radio" name="chaud" value="ill">Illimitée</label></div><p class="note" id="nchaud" role="status"></p></fieldset>
-    <fieldset><legend>Déblocages</legend><label class="o"><input type="checkbox" id="otout">Tout débloquer : tous les avatars et toutes les villes</label></fieldset></div></details>
+    <fieldset><legend>Déblocages</legend><label class="o"><input type="checkbox" id="otout">Tout débloquer : tous les avatars et toutes les villes, mais pas les souvenirs</label></fieldset></div></details>
   </div></div>
   <button class="bavatar" type="button"><canvas class="avpetit"></canvas><span class="avnom"></span><small>Changer</small></button>
   <div class="seg" role="radiogroup" aria-label="Mode de jeu"><label><input type="radio" name="mode" value="solo" checked>Solo</label><label><input type="radio" name="mode" value="salon">Salon, 1 à 5 joueurs</label></div>
@@ -214,13 +223,20 @@ progress{width:100%;accent-color:var(--or)}
   <div id="sliste"></div><button class="go colle" id="bsretour" type="button">Retour</button>
 </div></div>
 
+<div class="pan" id="souvenirs" hidden><div class="carte">
+  <div class="stete"><h2>Souvenirs</h2><b id="sonb"></b></div><progress id="sobarre" aria-label="Souvenirs trouvés"></progress><p class="note">Passez à moins de 40 m d’un souvenir, dans n’importe quelle partie, pour le garder. Touchez une case pour sa fiche ou son indice.</p>
+  <div id="sogr"></div><button class="go colle" id="bsoretour" type="button">Retour</button>
+</div></div>
+
+<div class="pan" id="fiche" hidden><div class="carte" id="fisou"></div></div>
+
 <div class="pan" id="fin" hidden><div class="carte">
-  <div class="ftete"><h2 id="ftitre"></h2><button id="fplier" aria-expanded="true" aria-label="Réduire le panneau"><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8l7 7 7-7"/></svg></button></div><div id="pts"></div><div id="fsucces" hidden></div><table id="ftab"></table><p class="note" id="fnote"></p>
+  <div class="ftete"><h2 id="ftitre"></h2><button id="fplier" aria-expanded="true" aria-label="Réduire le panneau"><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8l7 7 7-7"/></svg></button></div><div id="pts"></div><div id="fsouv" hidden></div><div id="fsucces" hidden></div><table id="ftab"></table><p class="note" id="fnote"></p>
   <div class="rang"><button class="go" id="bre">Rejouer ce trajet</button><button id="bmenu">Nouveau trajet</button></div>
 </div><div id="fzoom">
   <button id="fplus" aria-label="Zoomer sur la carte"><svg width="22" height="22" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M11 3v16M3 11h16"/></svg></button>
   <button id="fmoins" aria-label="Dézoomer la carte"><svg width="22" height="22" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M3 11h16"/></svg></button>
   <button id="ftout" aria-label="Revoir tout le trajet" hidden><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8V3h5M14 3h5v5M19 14v5h-5M8 19H3v-5"/></svg></button>
 </div></div>
-<script src="villes.js?v=30"></script><script src="graphe.js?v=30"></script><script src="avatars.js?v=30"></script><script src="vignettes.js?v=30"></script><script src="succes.js?v=30"></script><script src="carte.js?v=30"></script><script src="relais.js?v=30"></script><script src="salon.js?v=30"></script><script src="jeu.js?v=30"></script><script src="installer.js?v=30"></script>
+<script src="villes.js?v=31"></script><script src="graphe.js?v=31"></script><script src="avatars.js?v=31"></script><script src="vignettes.js?v=31"></script><script src="souvenirs.js?v=31"></script><script src="succes.js?v=31"></script><script src="carte.js?v=31"></script><script src="relais.js?v=31"></script><script src="salon.js?v=31"></script><script src="jeu.js?v=31"></script><script src="installer.js?v=31"></script>
 </body></html>
