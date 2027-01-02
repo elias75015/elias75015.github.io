@@ -180,17 +180,19 @@ function reussi(s,q){
   if(!q.fini||s.ville&&q.ville!==s.ville||s.av>=0&&q.av!==s.av||s.a&&(q.A!==s.a||q.B!==s.b)||s.max&&!(q.t<tempsMax(s,q.vit)))return false;
   return TEST[s.id]?TEST[s.id](q):!!s.a}
 // Fin d'un trajet, arrivé ou abandonné : met les compteurs à jour et rend {s: succès gagnés, l: lots ouverts, ok: succès dont ce trajet remplit la condition}.
+// q.bloque : chaud-froid illimité allumé. Seules avancent les missions à cumuler, celles que l'on ne rejoue pas ; rien n'est retenu qui servirait à une autre mission.
+const cumul=s=>!!COMPTE[s.id]&&!LIEUX[s.id];
 function trajet(q){
   lire();E.d+=q.d;E.da[q.av]=(E.da[q.av]||0)+q.d;for(const m of G.sites)if(proche(q,m))ajouter(E.si,q.ville+':'+m.nom,500);
   if(q.fini){q.detour=q.d/q.par-1;ajouter(E.v,q.ville);ajouter(E.av,q.av);E.se=q.s>=900?E.se+1:0;E.sc=q.s>=900&&q.av===26?E.sc+1:0;
-    for(const id in LIEUX){const v=LIEUX[id](q);if(v)ajouter(E.e[id]=E.e[id]||[],v)}}
+    if(!q.bloque)for(const id in LIEUX){const v=LIEUX[id](q);if(v)ajouter(E.e[id]=E.e[id]||[],v)}}
   else if(q.d>0)E.se=E.sc=0;
-  const ok=q.fini?SUCCES.filter(s=>LIEUX[s.id]?LIEUX[s.id](q):!COMPTE[s.id]&&reussi(s,q)).map(s=>s.id):[];
+  const ok=q.fini&&!q.bloque?SUCCES.filter(s=>LIEUX[s.id]?LIEUX[s.id](q):!COMPTE[s.id]&&reussi(s,q)).map(s=>s.id):[];
   const gagnes=[],avant=SEUILS.filter((_,l)=>l&&lotOuvert(l)).length;
-  for(let n=-1;n!==gagnes.length;){n=gagnes.length;for(const s of SUCCES)if(!E.f[s.id]&&lotOuvert(s.lot)&&reussi(s,q)){E.f[s.id]=Date.now();if(s.gain!==-1)ajouter(E.g,s.gain);gagnes.push(s)}}
+  for(let n=-1;n!==gagnes.length;){n=gagnes.length;for(const s of SUCCES)if(!E.f[s.id]&&(!q.bloque||cumul(s))&&lotOuvert(s.lot)&&reussi(s,q)){E.f[s.id]=Date.now();if(s.gain!==-1)ajouter(E.g,s.gain);gagnes.push(s)}}
   for(const id of ok)if(E.f[id])E.m[id]=Math.max(q.s,E.m[id]||0);
-  if(q.fini){ajouter(E.tr,cle(q),400);if(q.av===24)E.cb[cleV(q)]=Math.min(q.t,E.cb[cleV(q)]??1e9)}
-  ecrire();return{s:gagnes,l:SEUILS.map((_,l)=>l).slice(avant+1).filter(lotOuvert),ok}}
+  if(q.fini&&!q.bloque){ajouter(E.tr,cle(q),400);if(q.av===24)E.cb[cleV(q)]=Math.min(q.t,E.cb[cleV(q)]??1e9)}
+  ecrire();return{s:gagnes,l:SEUILS.map((_,l)=>l).slice(avant+1).filter(lotOuvert),ok,bloque:!!q.bloque}}
 // meilleur score d'une mission réussie, ou 0. Avant le 2/1/2027 il n'était pas gardé : on le retrouve dans les records quand finir le trajet suffisait à réussir.
 function meilleur(s){let m=E.m[s.id]||0;if(E.f[s.id]&&s.a&&s.av<0&&!s.max&&!TEST[s.id])for(const a of['mix','temps','dist'])for(const v of[1,1.5,2,2.5])m=Math.max(m,C().mem.get(`rec-${s.ville}-${s.a}-${s.b}-${a}-${v}`,0)||0);return m}
 
@@ -215,9 +217,9 @@ function modele(s){const ici=C().demandee,tr=()=>E.tr.map(k=>k.split('|')).filte
   if(s.id==='course-poursuite')return dejaFini();if(s.id==='aller-retour'){const k=pres(tr());return k&&[k[0],k[2],k[1]]}
   if(s.id==='joue-la-encore'){const o=C().opts();return pres(tr().filter(k=>{const r=C().mem.get(`rec-${k[0]}-${k[1]}-${k[2]}-${o.score}-${o.vit}`,0);return r>0&&r<1000}))}}
 // réglages imposés par la mission
-const reglages=s=>({'pole-position':{vit:2.5},'sans-plaques':{plaque:false},'sans-faute':{score:'mix'},'a-l-aveugle':{plaque:false,croise:false,repere:false,tour:false,chaud:false}}[s.id]||(s.id==='course-poursuite'&&+dejaFini()?.[3]?{vit:+dejaFini()[3]}:{}));
+const reglages=s=>({'pole-position':{vit:2.5},'sans-plaques':{plaque:false},'sans-faute':{score:'mix'},'a-l-aveugle':{plaque:false,croise:false,repere:false,tour:false,chaud:'non'}}[s.id]||(s.id==='course-poursuite'&&+dejaFini()?.[3]?{vit:+dejaFini()[3]}:{}));
 // missions que « Jouer » sait lancer : pas celles à plusieurs ; une fois réussies, pas non plus celles qui cumulent des kilomètres, des villes ou une série de trajets
-const lancable=s=>s.id!=='en-bande'&&(s.ville||s.av>=0||!COMPTE[s.id])&&(s.av<0||avatarOuvert(s.av))&&!(E.f[s.id]&&COMPTE[s.id]&&!LIEUX[s.id])&&!!villePour(s);
+const lancable=s=>s.id!=='en-bande'&&(s.ville||s.av>=0||!COMPTE[s.id])&&(s.av<0||avatarOuvert(s.av))&&!(E.f[s.id]&&cumul(s))&&!!villePour(s);
 // ville à charger, ou rien si toutes celles qui conviennent sont encore secrètes
 function villePour(s){const ici=C().demandee;if(s.ville)return villeOuverte(s.ville)?s.ville:null;const k=modele(s);if(k)return k[0];const v=PLAN[s.id]?.v;if(!v)return ici;
   const l=Object.keys(v).filter(k=>villeOuverte(k)&&(E.f[s.id]||(E.e[s.id]||[]).filter(x=>x.startsWith(k)).length<v[k]));return l.includes(ici)?ici:l[0]||null}

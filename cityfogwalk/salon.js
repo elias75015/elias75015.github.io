@@ -10,7 +10,7 @@ const num=v=>typeof v==='number'&&isFinite(v)&&Math.abs(v)<1e6;
 // S : {v version, h créateur, ph 'salon'|'jeu', g numéro de partie, M places, P joueurs de la partie, ville, a, b, o}
 let z=null,horloge=0;
 const lireSess=()=>{try{return JSON.parse(sessionStorage.getItem(NOMSESS))}catch{return null}};
-const ecrireSess=()=>{if(!z)return;const J=C().J;let jeu=z.jeu;if(J&&J.type==='salon'&&J.phase==='jeu'){const p=J.J[0];jeu=z.jeu={g:z.joue,e:p.e,t:p.t,d:p.dist,f:p.trace.map(Math.round),t0:Date.now()-(performance.now()-J.t0),fini:J.fini[0],ab:J.abandon[0],ch:!!p.chaud,on:!!p.chaudOn}}
+const ecrireSess=()=>{if(!z)return;const J=C().J;let jeu=z.jeu;if(J&&J.type==='salon'&&J.phase==='jeu'){const p=J.J[0];jeu=z.jeu={g:z.joue,e:p.e,t:p.t,d:p.dist,f:p.trace.map(Math.round),t0:Date.now()-(performance.now()-J.t0),fini:J.fini[0],ab:J.abandon[0],ch:!!p.chaud,on:!!p.chaudOn,ut:p.util||0}}
   try{sessionStorage.setItem(NOMSESS,JSON.stringify({code:z.code,pid:z.pid,dep:z.dep,S:z.S,jeu}))}catch{}};
 const valide=s=>s&&typeof s==='object'&&Number.isInteger(s.v)&&typeof s.h==='string'&&(s.ph==='salon'||s.ph==='jeu')&&Number.isInteger(s.g)&&Array.isArray(s.M)&&s.M.length===PLACES&&Array.isArray(s.P)&&s.P.length<=PLACES&&C().fiche(s.ville)&&Number.isInteger(s.a)&&Number.isInteger(s.b)&&s.o&&typeof s.o==='object';
 const monNom=()=>propre(C().mem.get('nom',''));
@@ -44,14 +44,14 @@ function recevoir(l){
   dessiner()}
 // position, trace et brouillard levé par un autre joueur
 function avance(J,p,i,q){
-  p.nom=nomDe(p.pid);p.av=avDe(p.pid);if(num(q.x)&&num(q.y))p.cible={x:q.x,y:q.y};if(num(q.d))p.dist=q.d;p.chaud=q.ch===1;
+  p.nom=nomDe(p.pid);p.av=avDe(p.pid);if(num(q.x)&&num(q.y))p.cible={x:q.x,y:q.y};if(num(q.d))p.dist=q.d;p.chaud=q.ch===1;p.perdus=!p.chaud?0:num(q.cp)?Math.max(0,Math.min(100,Math.round(q.cp))):100;
   for(const f of[q.f,q.fo])if(Array.isArray(f)&&Number.isInteger(f[0])&&f[0]>=0&&f[0]<20000)for(let k=1;k+1<f.length&&k<130;k+=2){const n=f[0]+k-1;if(num(f[k])&&num(f[k+1])&&p.trace[n]===undefined){p.trace[n]=f[k];p.trace[n+1]=f[k+1];C().devoiler(f[k],f[k+1])}}
   if(q.st==='fin'&&!J.fini[i]&&num(q.t)&&num(q.d)&&q.d>0)C().arrivee(i,q.d,q.t);if(q.st==='ab'&&!J.abandon[i]){J.abandon[i]=true;if(!J.bout)C().msg(`${p.nom} abandonne.`,4000)}}
 function envoyer(t){
   const J=C().J;if(!z||!z.room||!J||J.type!=='salon'||t&&t-z.t<250)return;z.t=t||0;const p=J.J[0],n=p.trace.length,d=Math.max(0,n-60),f=[d,...p.trace.slice(d).map(Math.round)],fi=J.fini[0];
   // un morceau plus ancien de la trace à tour de rôle : qui revient ou a perdu un message retrouve tout
   let fo=null;if(d){z.tour=z.tour>=d?0:z.tour;fo=[z.tour,...p.trace.slice(z.tour,Math.min(d,z.tour+40)).map(Math.round)];if(t&&Date.now()-(z.tt||0)>300){z.tt=Date.now();z.tour+=40}}
-  dire({g:z.joue,x:Math.round(p.x),y:Math.round(p.y),d:Math.round(fi?fi.d:p.dist),t:+C().temps(0).toFixed(2),f,fo,ch:p.chaud?1:0,st:fi?'fin':J.abandon[0]?'ab':'jeu'})}
+  dire({g:z.joue,x:Math.round(p.x),y:Math.round(p.y),d:Math.round(fi?fi.d:p.dist),t:+C().temps(0).toFixed(2),f,fo,ch:p.chaud?1:0,cp:C().perte(p),st:fi?'fin':J.abandon[0]?'ab':'jeu'})}
 
 function tic(){
   if(!z)return;const t=Date.now();if(t-(z.battement||t)>3000){z.debut=t;z.relie=0;for(const k of z.abs.keys())z.abs.set(k,t)}z.battement=t;ecrireSess();
@@ -96,7 +96,7 @@ function dessiner(){
     const n=S.M.filter(p=>!p).length;if(n){const li=document.createElement('li');li.className='libre';li.textContent=n===1?'1 place libre':n+' places libres';l.append(li)}}
   C().peindreAvatar();
   if(h){reglagesVers('salon');el('sres').hidden=el('stmin').hidden=true}else{el('reglages').hidden=true;el('sres').hidden=el('stmin').hidden=!S;
-    if(S){const o=S.o,ok=C().ville===S.ville&&C().pret&&G.poi[S.a]&&G.poi[S.b];el('sres').textContent=`${C().fiche(S.ville)[1]}${ok?` : de ${G.poi[S.a].nom} à ${G.poi[S.b].nom}`:', chargement du plan…'}. Vitesse ${VITESSES[vitesse(o.vit)]}, score au ${{temps:'temps',dist:'plus court'}[o.score]||'temps et à la distance'}.`}}
+    if(S){const o=S.o,ok=C().ville===S.ville&&C().pret&&G.poi[S.a]&&G.poi[S.b];el('sres').textContent=`${C().fiche(S.ville)[1]}${ok?` : de ${G.poi[S.a].nom} à ${G.poi[S.b].nom}`:', chargement du plan…'}. Vitesse ${VITESSES[vitesse(o.vit)]}, score au ${{temps:'temps',dist:'plus court'}[o.score]||'temps et à la distance'}, chaud-froid ${{non:'désactivé',lim:'limité',ill:'illimité'}[C().modeChaud(o.chaud)]}.`}}
   el('bstart').hidden=!h||jeu;el('bstart').disabled=!z.room||!C().pret||z.panne;const nb=S?S.M.filter(Boolean).length:1;el('bstart').textContent=nb>1?`Lancer la partie à ${nb}`:'Lancer la partie'}
 const lien=()=>location.origin+location.pathname+'#salon-'+z.code;
 const lireCode=s=>{const m=/([A-Z2-9]{8})$/.exec(String(s).toUpperCase().replace(/[\s-]/g,''));return m&&[...m[1]].every(c=>L.includes(c))?m[1]:null};
