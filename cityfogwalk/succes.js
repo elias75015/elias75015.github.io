@@ -3,134 +3,138 @@
 "use strict";
 // Identifiant (mémorisé : ne jamais le changer), lot, type (V ville, A avatar, G général), nom, ville, avatar (rang dans METIERS, -1 : au choix),
 // condition ({t} : le temps maximum), départ, arrivée, temps maximum en secondes en vitesse lente (voir tempsMax), récompense (texte : ville, nombre : avatar, -1 : rien).
-// Ajout d'une ville ou d'un avatar : ses succès vont dans un nouveau lot à la fin, avec son seuil dans SEUILS. Ne pas toucher aux lots existants.
+// Les lots vont du plus facile au plus dur, et dans un lot l'ordre de la liste est celui de l'écran : du plus facile au plus dur aussi.
+// Ajout d'une ville ou d'un avatar : placer ses succès dans les lots selon leur difficulté, après le lot qui débloque ce qu'ils demandent, puis lancer le contrôle des lots (README du projet, t/lots.js).
 const SUCCES=[
-["bossu",1,"V","Le Bossu","paris",-1,"de Notre-Dame au Sacré-Cœur","Cathédrale Notre-Dame de Paris","Basilique du Sacré-Cœur",0,27],
-["plus-belle-avenue",1,"V","La plus belle avenue","paris",-1,"de l’Arc de triomphe à l’obélisque de Louxor, avec moins de 5 % de détour","Arc de Triomphe","Obélisque de Louxor",0,19],
-["montee",1,"V","La montée","lyon",-1,"de la place Bellecour à la basilique de Fourvière","Place Bellecour","Basilique Notre-Dame de Fourvière",0,3],
-["arrivee-du-train",1,"V","L’arrivée du train","lyon",-1,"de l’Institut Lumière à la gare de la Part-Dieu en moins de {t}","Institut Lumière","Gare de Lyon-Part-Dieu",120,-1],
-["bonne-mere",1,"V","Bonne Mère","marseille",-1,"du stade Vélodrome à Notre-Dame-de-la-Garde","Stade Vélodrome","Basilique Notre-Dame-de-la-Garde",0,"nice"],
-["canebiere",1,"V","La Canebière","marseille",-1,"du quai des Belges au palais Longchamp","Quai des Belges","Palais Longchamp",0,31],
-["elementaire",1,"V","Élémentaire","londres",-1,"du musée Sherlock Holmes à Big Ben","Sherlock Holmes Museum","Big Ben",0,"edimbourg"],
-["joyaux-de-la-couronne",1,"V","Joyaux de la Couronne","londres",-1,"du palais de Buckingham à la tour de Londres","Palais de Buckingham","Tour de Londres",0,1],
-["ave-cesar",1,"V","Ave César","rome",-1,"du Colisée au Panthéon","Colisée","Panthéon",0,"naples"],
-["vacances-romaines",1,"V","Vacances romaines","rome",-1,"de la piazza di Spagna à la Bocca della Verità","Piazza di Spagna","Bocca della Verità",0,9],
-["king-kong",1,"V","King Kong","newyork",-1,"de Central Park à l’Empire State Building","Central Park","Empire State Building",0,"tokyo"],
-["sur-broadway",1,"V","Sur Broadway","newyork",-1,"du taureau de Wall Street à Times Square","Taureau de Wall Street","Times Square",0,"nouvelleorleans"],
-["supporter",1,"A","Supporter",0,15,"relier deux stades de la même ville",0,0,0,"madrid"],
-["balle-de-match",1,"A","Balle de match","paris",6,"arriver à Roland-Garros",0,0,0,-1],
-["baguette-encore-chaude",1,"A","Baguette encore chaude",0,4,"livrer à 2 km ou plus en moins de {t}",0,0,120,7],
-["course-des-cafes",1,"A","La course des cafés","paris",12,"de l’Hôtel de Ville à la place des Vosges, à 900 points ou plus","Hôtel de Ville","Place des Vosges",0,8],
-["flaneur",1,"A","Flâneur",0,0,"marcher au moins deux fois la distance la plus courte",0,0,0,-1],
 ["premiers-pas",1,"G","Premiers pas",0,-1,"finir un trajet",0,0,0,-1],
 ["saut-de-puce",1,"G","Saut de puce",0,-1,"finir un trajet dont le plus court chemin fait moins de 600 m",0,0,0,-1],
-["bonne-trotte",1,"G","Bonne trotte",0,-1,"finir un trajet de 3 km ou plus",0,0,0,-1],
+["flaneur",1,"A","Flâneur",0,0,"marcher au moins deux fois la distance la plus courte",0,0,0,-1],
 ["eclair",1,"G","Éclair",0,-1,"finir un trajet en moins de {t}",0,0,60,-1],
-["droit-au-but",1,"G","Droit au but",0,-1,"finir un trajet de 1 km ou plus avec moins de 2 % de détour",0,0,0,-1],
-["bon-eleve",1,"G","Bon élève",0,-1,"obtenir 900 points",0,0,0,-1],
-["dix-bornes",1,"G","Dix bornes",0,-1,"marcher 10 km en cumulé",0,0,0,-1],
-["chef-de-gare",1,"G","Chef de gare",0,-1,"relier deux gares de la même ville",0,0,0,"bordeaux"],
-["nuit-au-musee",1,"G","Nuit au musée",0,-1,"relier deux musées de la même ville",0,0,0,24],
 ["aller-retour",1,"G","Aller-retour",0,-1,"faire un trajet dans les deux sens",0,0,0,-1],
 ["carnet-de-voyage",1,"G","Carnet de voyage",0,-1,"finir un trajet dans 3 villes",0,0,0,-1],
-["guide-touristique",1,"G","Guide touristique",0,-1,"dévoiler 25 points touristiques en cumulé",0,0,0,-1],
+["dix-bornes",1,"G","Dix bornes",0,-1,"marcher 10 km en cumulé",0,0,0,-1],
+["course-des-cafes",1,"A","La course des cafés","paris",12,"de l’Hôtel de Ville à la place des Vosges, à 900 points ou plus","Hôtel de Ville","Place des Vosges",0,8],
+["nuit-au-musee",1,"G","Nuit au musée",0,-1,"relier deux musées de la même ville",0,0,0,24],
+["chef-de-gare",1,"G","Chef de gare",0,-1,"relier deux gares de la même ville",0,0,0,"bordeaux"],
 ["sans-plaques",1,"G","Sans plaques",0,-1,"finir un trajet avec les plaques de rues désactivées",0,0,0,-1],
-["promenade",2,"V","Promenade","nice",-1,"du Negresco à la colline du château","Hôtel Negresco","Colline du château",0,13],
-["fidele",2,"V","Fidèle","edimbourg",-1,"de la statue de Bobby à Arthur’s Seat","Statue de Greyfriars Bobby","Arthur's Seat",0,"belfast"],
-["royal-mile",2,"V","Royal Mile","edimbourg",-1,"du château au palais de Holyrood, avec moins de 5 % de détour","Château d'Édimbourg","Palais de Holyrood",0,18],
-["fidele-hachiko",2,"V","Le fidèle Hachikō","tokyo",-1,"de la statue de Hachikō au sanctuaire Meiji","Statue de Hachikō","Sanctuaire Meiji",0,30],
-["jazz",2,"V","Jazz","nouvelleorleans",-1,"du Carver Theater, à Tremé, au Preservation Hall","Carver Theater","Preservation Hall",0,28],
-["trois-chefs-d-oeuvre",2,"V","Trois chefs-d’œuvre","madrid",-1,"passer devant le Prado, le Thyssen et le Reina Sofía en un seul trajet",0,0,0,11],
-["deux-maitres",2,"V","Deux maîtres","nice",27,"du musée Chagall au musée Matisse","Musée Marc-Chagall","Musée Matisse",0,-1],
+["supporter",1,"A","Supporter",0,15,"relier deux stades de la même ville",0,0,0,"madrid"],
+["canebiere",1,"V","La Canebière","marseille",-1,"du quai des Belges au palais Longchamp","Quai des Belges","Palais Longchamp",0,31],
+["bonne-trotte",1,"G","Bonne trotte",0,-1,"finir un trajet de 3 km ou plus",0,0,0,-1],
+["ave-cesar",1,"V","Ave César","rome",-1,"du Colisée au Panthéon","Colisée","Panthéon",0,"naples"],
+["balle-de-match",1,"A","Balle de match","paris",6,"arriver à Roland-Garros",0,0,0,-1],
+["d-un-chateau-a-l-autre",2,"V","D’un château à l’autre","naples",-1,"du Castel Nuovo au château de l’Œuf","Castel Nuovo","Castel dell'Ovo",0,-1],
+["bal-musette",2,"A","Bal musette","paris",8,"de la place de la République à l’Opéra Bastille","Place de la République","Opéra Bastille",0,29],
+["guide-touristique",2,"G","Guide touristique",0,-1,"dévoiler 25 points touristiques en cumulé",0,0,0,-1],
+["ville-qui-ne-dort-jamais",2,"V","La ville qui ne dort jamais","newyork",-1,"arriver à Times Square entre 22 h et 6 h",0,0,0,-1],
+["vacances-romaines",2,"V","Vacances romaines","rome",-1,"de la piazza di Spagna à la Bocca della Verità","Piazza di Spagna","Bocca della Verità",0,9],
+["montee",2,"V","La montée","lyon",-1,"de la place Bellecour à la basilique de Fourvière","Place Bellecour","Basilique Notre-Dame de Fourvière",0,3],
 ["casse",2,"A","Le casse","paris",24,"du Louvre à la colonne Vendôme en moins de {t}","Musée du Louvre","Colonne Vendôme",60,-1],
-["vraie-pizza",2,"A","Vraie pizza","naples",9,"partir d’une pizzeria et livrer à 2 km ou plus en moins de {t}",0,0,120,-1],
 ["en-bande",2,"G","En bande",0,-1,"finir une partie à plusieurs",0,0,0,-1],
+["joue-la-encore",2,"G","Joue-la encore",0,-1,"refaire un trajet et battre son propre record",0,0,0,-1],
+["bon-eleve",2,"G","Bon élève",0,-1,"obtenir 900 points",0,0,0,-1],
+["trois-chefs-d-oeuvre",2,"V","Trois chefs-d’œuvre","madrid",-1,"passer devant le Prado, le Thyssen et le Reina Sofía en un seul trajet",0,0,0,11],
+["bonne-mere",2,"V","Bonne Mère","marseille",-1,"du stade Vélodrome à Notre-Dame-de-la-Garde","Stade Vélodrome","Basilique Notre-Dame-de-la-Garde",0,"nice"],
+["king-kong",2,"V","King Kong","newyork",-1,"de Central Park à l’Empire State Building","Central Park","Empire State Building",0,"tokyo"],
+["fidele-hachiko",3,"V","Le fidèle Hachikō","tokyo",-1,"de la statue de Hachikō au sanctuaire Meiji","Statue de Hachikō","Sanctuaire Meiji",0,30],
+["promenade",3,"V","Promenade","nice",-1,"du Negresco à la colline du château","Hôtel Negresco","Colline du château",0,13],
+["ole",3,"V","Olé","madrid",11,"de la plaza de Santa Ana au temple d’Amon","Plaza de Santa Ana","Temple d'Amon",0,"seville"],
 ["grand-cru",3,"V","Grand cru","bordeaux",-1,"de la place de la Bourse à la Cité du Vin","Place de la Bourse","Cité du Vin",0,26],
-["port-de-la-lune",3,"V","Port de la Lune","bordeaux",31,"du pont Saint-Jean à la Cité du Vin en moins de {t}","Pont Saint-Jean","Cité du Vin",210,"casablanca"],
-["tour-contre-tour",3,"V","Tour contre tour","tokyo",-1,"de la tour de Tokyo à la Tokyo Skytree","Tour de Tokyo","Tokyo Skytree",0,"seoul"],
+["baguette-encore-chaude",3,"A","Baguette encore chaude",0,4,"livrer à 2 km ou plus en moins de {t}",0,0,120,7],
+["jambes-en-l-air",3,"A","Jambes en l’air","paris",29,"des Folies Bergère au Moulin Rouge, avec moins de 10 % de détour","Folies Bergère","Moulin Rouge",0,-1],
+["ville-propre",3,"A","Ville propre",0,3,"marcher 15 km en cumulé",0,0,0,33],
+["fete-a-cibeles",3,"V","Fête à Cibeles","madrid",15,"du stade Santiago-Bernabéu à la place de Cibeles","Stade Santiago-Bernabéu","Place de Cibeles",0,"rio"],
+["bossu",3,"V","Le Bossu","paris",-1,"de Notre-Dame au Sacré-Cœur","Cathédrale Notre-Dame de Paris","Basilique du Sacré-Cœur",0,27],
 ["corniche",3,"V","La corniche","marseille",31,"du palais du Pharo aux plages du Prado","Palais du Pharo","Plages du Prado",0,"santander"],
-["bobby-en-patrouille",3,"V","Bobby en patrouille","londres",1,"de Trafalgar Square à Tower Bridge","Trafalgar Square","Tower Bridge",0,22],
-["saint-patron",3,"V","Saint patron","naples",-1,"de la cathédrale aux catacombes de San Gennaro","Cathédrale (Duomo)","Catacombes de San Gennaro",0,-1],
-["beignets-tout-chauds",3,"V","Beignets tout chauds","nouvelleorleans",4,"du Superdome au Café du Monde en moins de {t}","Superdome","Café du Monde",150,-1],
-["bal-musette",3,"A","Bal musette","paris",8,"de la place de la République à l’Opéra Bastille","Place de la République","Opéra Bastille",0,29],
-["atelier",3,"A","L’atelier","paris",27,"du Louvre à la place du Tertre","Musée du Louvre","Place du Tertre",0,-1],
-["grand-chelem",3,"A","Grand Chelem",0,6,"obtenir 900 points à Paris, à Londres et à New York",0,0,0,-1],
-["fete-a-cibeles",4,"V","Fête à Cibeles","madrid",15,"du stade Santiago-Bernabéu à la place de Cibeles","Stade Santiago-Bernabéu","Place de Cibeles",0,"rio"],
+["presque-parfait",3,"G","Presque parfait",0,-1,"obtenir 950 points",0,0,0,"rennes"],
+["sur-broadway",3,"V","Sur Broadway","newyork",-1,"du taureau de Wall Street à Times Square","Taureau de Wall Street","Times Square",0,"nouvelleorleans"],
+["galette-saucisse",4,"V","Galette-saucisse","rennes",15,"de la place de la Mairie au Roazhon Park","Place de la Mairie","Roazhon Park",0,-1],
+["atelier",4,"A","L’atelier","paris",27,"du Louvre à la place du Tertre","Musée du Louvre","Place du Tertre",0,-1],
+["giralda",4,"V","La Giralda","seville",-1,"de la cathédrale à la place d’Espagne, avec moins de 10 % de détour","Cathédrale (Giralda)","Place d'Espagne",0,-1],
+["hermine",4,"V","L’Hermine","rennes",-1,"de la porte Mordelaise au parc du Thabor, à 900 points ou plus","Porte Mordelaise","Parc du Thabor",0,14],
+["deux-maitres",4,"V","Deux maîtres","nice",27,"du musée Chagall au musée Matisse, avec moins de 10 % de détour","Musée Marc-Chagall","Musée Matisse",0,-1],
+["jazz",4,"V","Jazz","nouvelleorleans",-1,"du Carver Theater, à Tremé, au Preservation Hall, à 900 points ou plus","Carver Theater","Preservation Hall",0,28],
+["omakase",4,"V","Omakase","tokyo",30,"de la gare de Tokyo au temple Hongan de Tsukiji","Gare de Tokyo","Temple Hongan de Tsukiji",0,37],
+["garde-de-nuit",4,"A","Garde de nuit",0,33,"finir un trajet de 3 km ou plus entre minuit et 6 h",0,0,0,2],
+["serviette-sous-le-bras",4,"V","Serviette sous le bras","santander",13,"de la plage de Los Peligros à celle du Sardinero en moins de {t}","Playa de los Peligros","Playa del Sardinero",65,-1],
+["triana",4,"V","Triana","seville",11,"du Metropol Parasol à l’église Santa Ana, avec moins de 10 % de détour","Metropol Parasol","Église Santa Ana de Triana",0,-1],
 ["bouchon-lyonnais",4,"V","Bouchon lyonnais","lyon",7,"de la halle Tony-Garnier, anciens abattoirs, à la place Saint-Jean","Halle Tony-Garnier","Place Saint-Jean",0,39],
-["legionnaire",4,"V","Légionnaire","rome",19,"du pont Milvius à l’arc de Constantin","Pont Milvius","Arc de Constantin",0,"orleans"],
-["d-un-chateau-a-l-autre",4,"V","D’un château à l’autre","naples",-1,"du Castel Nuovo au château de l’Œuf","Castel Nuovo","Castel dell'Ovo",0,-1],
-["ville-qui-ne-dort-jamais",4,"V","La ville qui ne dort jamais","newyork",-1,"arriver à Times Square entre 22 h et 6 h",0,0,0,-1],
-["course-poursuite",4,"A","Course-poursuite",0,1,"refaire plus vite un trajet déjà fini avec le cambrioleur, à la même vitesse de marche",0,0,0,32],
-["ville-propre",4,"A","Ville propre",0,3,"marcher 15 km en cumulé",0,0,0,-1],
-["presque-parfait",4,"G","Presque parfait",0,-1,"obtenir 950 points",0,0,0,"rennes"],
-["grande-traversee",4,"G","Grande traversée",0,-1,"finir un trajet de 8 km ou plus",0,0,0,38],
-["marathon",4,"G","Marathon",0,-1,"marcher 42 km en cumulé",0,0,0,-1],
-["hermine",5,"V","L’Hermine","rennes",-1,"de la porte Mordelaise au parc du Thabor","Porte Mordelaise","Parc du Thabor",0,14],
-["insubmersible",5,"V","Insubmersible","belfast",-1,"de l’hôtel de ville au Titanic Belfast","Hôtel de ville","Titanic Belfast",0,16],
-["face-a-l-ocean",5,"V","Face à l’océan","casablanca",-1,"de la mosquée Hassan-II au phare d’El Hank","Mosquée Hassan-II","Phare d'El Hank",0,"alger"],
-["omakase",5,"V","Omakase","tokyo",30,"de la gare de Tokyo au temple Hongan de Tsukiji","Gare de Tokyo","Temple Hongan de Tsukiji",0,37],
-["plein-phare",5,"V","Plein phare","santander",-1,"du Centre Botín au phare de Cabo Mayor","Centre Botín","Phare de Cabo Mayor",0,36],
-["vue-sur-la-baie",5,"V","Vue sur la baie","nice",-1,"de la place Masséna au fort du mont Alban","Place Masséna","Fort du mont Alban",0,-1],
-["teenage-kicks",5,"V","Teenage Kicks","belfast",22,"de l’université Queen’s à l’Ulster Hall","Université Queen's","Ulster Hall",0,-1],
-["jambes-en-l-air",5,"A","Jambes en l’air","paris",29,"des Folies Bergère au Moulin Rouge","Folies Bergère","Moulin Rouge",0,-1],
-["trois-etoiles",5,"A","Trois étoiles",0,26,"finir trois trajets de suite à 900 points ou plus",0,0,0,-1],
-["joue-la-encore",5,"G","Joue-la encore",0,-1,"refaire un trajet et battre son propre record",0,0,0,-1],
-["pucelle",6,"V","La Pucelle","orleans",18,"de la maison de Jeanne d’Arc à la cathédrale","Maison de Jeanne d'Arc","Cathédrale Sainte-Croix",0,"caen"],
-["carte-postale",6,"V","Carte postale","rio",-1,"de la plage de Copacabana au Pain de Sucre","Plage de Copacabana","Mont du Pain de Sucre",0,"praia"],
-["ole",6,"V","Olé","madrid",11,"de la plaza de Santa Ana au temple d’Amon","Plaza de Santa Ana","Temple d'Amon",0,"seville"],
-["cinq-palais",6,"V","Cinq palais","seoul",-1,"arriver dans chacun des cinq grands palais royaux, en plusieurs trajets",0,0,0,25],
-["galette-saucisse",6,"V","Galette-saucisse","rennes",15,"de la place de la Mairie au Roazhon Park","Place de la Mairie","Roazhon Park",0,-1],
-["canneles",6,"V","Cannelés","bordeaux",4,"de la Grosse cloche au Jardin public en moins de {t}","Grosse cloche","Jardin public",90,-1],
-["main-de-dieu",6,"V","La main de Dieu","naples",15,"du Castel Nuovo au stade Diego-Armando-Maradona","Castel Nuovo","Stade Diego-Armando-Maradona",0,-1],
-["mardi-gras",6,"V","Mardi gras","nouvelleorleans",8,"de Mardi Gras World à Jackson Square","Mardi Gras World","Jackson Square",0,-1],
-["pole-position",6,"A","Pole position",0,32,"finir 3 km ou plus en vitesse rapide, avec moins de 5 % de détour",0,0,0,34],
-["vie-de-chateau",6,"A","Vie de château",0,18,"arriver dans 3 châteaux différents",0,0,0,-1],
-["en-serie",6,"G","En série",0,-1,"finir cinq trajets de suite à 900 points ou plus",0,0,0,-1],
-["forteresses",7,"V","Forteresses","edimbourg",18,"du château d’Édimbourg au château de Craigmillar","Château d'Édimbourg","Château de Craigmillar",0,"sarajevo"],
-["d-un-bois-a-l-autre",7,"V","D’un bois à l’autre","paris",38,"du parc zoologique au jardin d’Acclimatation","Parc zoologique de Paris","Jardin d'Acclimatation",0,33],
-["jour-de-marche",7,"V","Jour de marché","casablanca",39,"du parc de la Ligue arabe au Marché central","Parc de la Ligue Arabe","Marché Central",0,-1],
-["bord-de-loire",7,"V","Bord de Loire","orleans",-1,"du pont Joffre au pont René-Thinat","Pont Joffre","Pont René-Thinat",0,-1],
+["mardi-gras",4,"V","Mardi gras","nouvelleorleans",8,"de Mardi Gras World à Jackson Square, avec moins de 10 % de détour","Mardi Gras World","Jackson Square",0,-1],
+["vraie-pizza",5,"A","Vraie pizza","naples",9,"partir d’une pizzeria et livrer à 2 km ou plus en moins de {t}",0,0,120,-1],
+["maillot-sec",5,"A","Maillot sec",0,13,"arriver sur une plage à Marseille et à Rio de Janeiro",0,0,0,-1],
+["canneles",5,"V","Cannelés","bordeaux",4,"de la Grosse cloche au Jardin public en moins de {t}","Grosse cloche","Jardin public",90,-1],
+["beignets-tout-chauds",5,"V","Beignets tout chauds","nouvelleorleans",4,"du Superdome au Café du Monde en moins de {t}","Superdome","Café du Monde",150,-1],
+["elementaire",5,"V","Élémentaire","londres",-1,"du musée Sherlock Holmes à Big Ben","Sherlock Holmes Museum","Big Ben",0,"edimbourg"],
+["joyaux-de-la-couronne",5,"V","Joyaux de la Couronne","londres",-1,"du palais de Buckingham à la tour de Londres","Palais de Buckingham","Tour de Londres",0,1],
+["cortege",5,"A","Le cortège","paris",2,"de la place de la République à la place de la Nation, avec moins de 10 % de détour","Place de la République","Place de la Nation",0,-1],
+["grand-chelem",5,"A","Grand Chelem",0,6,"obtenir 900 points à Paris, à Londres et à New York",0,0,0,"seoul"],
+["globe-trotteur",5,"G","Globe-trotteur",0,-1,"finir un trajet dans 12 villes",0,0,0,17],
+["barbier-de-seville",5,"V","Le barbier de Séville","seville",28,"de la basilique de la Macarena au théâtre de la Maestranza en moins de {t}","Basilique de la Macarena","Théâtre de la Maestranza",125,-1],
+["retour-de-peche",5,"V","Retour de pêche","santander",37,"du Musée maritime au marché de la Esperanza en moins de {t}","Museo Marítimo del Cantábrico","Mercado de la Esperanza",115,-1],
+["carte-postale",5,"V","Carte postale","rio",-1,"de la plage de Copacabana au Pain de Sucre","Plage de Copacabana","Mont du Pain de Sucre",0,"praia"],
+["course-poursuite",6,"A","Course-poursuite",0,1,"refaire plus vite un trajet déjà fini avec le cambrioleur, à la même vitesse de marche",0,0,0,32],
+["bobby-en-patrouille",6,"V","Bobby en patrouille","londres",1,"de Trafalgar Square à Tower Bridge","Trafalgar Square","Tower Bridge",0,22],
+["saint-patron",6,"V","Saint patron","naples",-1,"de la cathédrale aux catacombes de San Gennaro","Cathédrale (Duomo)","Catacombes de San Gennaro",0,-1],
+["premier-magistrat",6,"A","Premier magistrat",0,14,"arriver dans 3 hôtels de ville de villes différentes",0,0,0,5],
+["morna",6,"V","Morna","praia",28,"de l’Assemblée nationale au palais de la culture Ildo Lobo, à 900 points ou plus","Assemblée nationale","Palais de la culture Ildo Lobo",0,-1],
+["droit-au-but",6,"G","Droit au but",0,-1,"finir un trajet de 1 km ou plus avec moins de 2 % de détour",0,0,0,-1],
+["au-bout-du-cap",6,"V","Au bout du cap","praia",-1,"de la place Alexandre-Albuquerque au phare de Dona Maria Pia, avec moins de 10 % de détour","Place Alexandre Albuquerque","Phare de Dona Maria Pia",0,-1],
+["fidele",6,"V","Fidèle","edimbourg",-1,"de la statue de Bobby à Arthur’s Seat","Statue de Greyfriars Bobby","Arthur's Seat",0,"belfast"],
+["pieds-dans-l-eau",6,"V","Les pieds dans l’eau","praia",-1,"du marché de Sucupira à la plage de Quebra Canela, avec moins de 10 % de détour","Marché de Sucupira","Plage de Quebra Canela",0,-1],
+["royal-mile",6,"V","Royal Mile","edimbourg",-1,"du château au palais de Holyrood, avec moins de 5 % de détour","Château d'Édimbourg","Palais de Holyrood",0,18],
+["plus-belle-avenue",6,"V","La plus belle avenue","paris",-1,"de l’Arc de triomphe à l’obélisque de Louxor, avec moins de 5 % de détour","Arc de Triomphe","Obélisque de Louxor",0,19],
+["vie-de-chateau",7,"A","Vie de château",0,18,"arriver dans 3 châteaux différents",0,0,0,-1],
+["vue-sur-la-baie",7,"V","Vue sur la baie","nice",-1,"de la place Masséna au fort du mont Alban","Place Masséna","Fort du mont Alban",0,-1],
+["arrivee-du-train",7,"V","L’arrivée du train","lyon",-1,"de l’Institut Lumière à la gare de la Part-Dieu en moins de {t}","Institut Lumière","Gare de Lyon-Part-Dieu",120,-1],
+["legionnaire",7,"V","Légionnaire","rome",19,"du pont Milvius à l’arc de Constantin","Pont Milvius","Arc de Constantin",0,"orleans"],
 ["d-une-plage-a-l-autre",7,"V","D’une plage à l’autre","rio",13,"de la plage Rouge à la plage de Copacabana","Plage Rouge","Plage de Copacabana",0,-1],
-["gangnam-style",7,"V","Gangnam Style","seoul",28,"de la gare de Séoul au COEX","Gare de Séoul","COEX",0,-1],
-["maillot-sec",7,"A","Maillot sec",0,13,"arriver sur une plage à Marseille et à Rio de Janeiro",0,0,0,-1],
-["tournee-des-operas",7,"A","Tournée des opéras",0,28,"arriver dans 4 opéras différents",0,0,0,-1],
+["teenage-kicks",7,"V","Teenage Kicks","belfast",22,"de l’université Queen’s à l’Ulster Hall, à 950 points ou plus","Université Queen's","Ulster Hall",0,-1],
+["cinq-palais",7,"V","Cinq palais","seoul",-1,"arriver dans chacun des cinq grands palais royaux, en plusieurs trajets",0,0,0,25],
+["insubmersible",7,"V","Insubmersible","belfast",-1,"de l’hôtel de ville au Titanic Belfast, avec moins de 5 % de détour","Hôtel de ville","Titanic Belfast",0,16],
+["forteresses",7,"V","Forteresses","edimbourg",18,"du château d’Édimbourg au château de Craigmillar","Château d'Édimbourg","Château de Craigmillar",0,"sarajevo"],
 ["a-l-aveugle",7,"G","À l’aveugle",0,-1,"finir un trajet avec toutes les aides désactivées",0,0,0,35],
-["globe-trotteur",7,"G","Globe-trotteur",0,-1,"finir un trajet dans 12 villes",0,0,0,17],
-["garde-robe",7,"G","Garde-robe",0,-1,"finir un trajet avec 15 avatars",0,0,0,-1],
-["blanche",8,"V","La Blanche","alger",-1,"de la mosquée Ketchaoua à Notre-Dame-d’Afrique","Mosquée Ketchaoua","Basilique Notre-Dame-d'Afrique",0,20],
-["casbah",8,"V","La Casbah","alger",-1,"de la place des Martyrs à la Citadelle","Place des Martyrs","Citadelle d'Alger",0,23],
-["jeux-d-hiver",8,"V","Jeux d’hiver","sarajevo",17,"de la fontaine Sebilj au palais olympique Zetra","Fontaine Sebilj","Palais olympique Zetra",0,10],
-["parlement-en-flammes",8,"V","Parlement en flammes","rennes",34,"de la gare au palais du parlement de Bretagne en moins de {t}","Gare de Rennes","Palais du parlement de Bretagne",75,-1],
-["guillaume-et-mathilde",8,"V","Guillaume et Mathilde","caen",-1,"de l’abbaye aux Hommes à l’abbaye aux Dames","Abbaye Royale aux Hommes","Abbaye aux Dames",0,-1],
-["retour-de-peche",8,"V","Retour de pêche","santander",37,"du Musée maritime au marché de la Esperanza","Museo Marítimo del Cantábrico","Mercado de la Esperanza",0,-1],
-["giralda",8,"V","La Giralda","seville",-1,"de la cathédrale à la place d’Espagne","Cathédrale (Giralda)","Place d'Espagne",0,-1],
-["pieds-dans-l-eau",8,"V","Les pieds dans l’eau","praia",-1,"du marché de Sucupira à la plage de Quebra Canela","Marché de Sucupira","Plage de Quebra Canela",0,-1],
-["premier-magistrat",8,"A","Premier magistrat",0,14,"arriver dans 3 hôtels de ville de villes différentes",0,0,0,5],
-["garde-de-nuit",8,"A","Garde de nuit",0,33,"finir un trajet de 3 km ou plus entre minuit et 6 h",0,0,0,2],
-["city",8,"A","La City","londres",36,"du Lloyd’s of London à One Canada Square","Lloyd's of London","One Canada Square",0,-1],
-["flower-power",9,"V","Flower power","orleans",20,"de la cathédrale au parc floral de la Source","Cathédrale Sainte-Croix","Parc floral de la Source",0,21],
-["ville-du-futur",9,"V","Ville du futur","seoul",25,"de la N Seoul Tower au Dongdaemun Design Plaza","N Seoul Tower","Dongdaemun Design Plaza",0,-1],
-["chantier-naval",9,"V","Chantier naval","belfast",16,"du Thompson Dock à l’Albert Clock","Thompson Dock","Albert Clock",0,-1],
-["quartier-d-affaires",9,"V","Quartier d’affaires","casablanca",5,"de la gare de Casa-Port à la tour CFC First","Gare de Casa-Port","Tour CFC First",0,-1],
-["devoir-de-memoire",9,"V","Devoir de mémoire","caen",19,"de la gare au Mémorial","Gare de Caen","Mémorial de Caen",0,-1],
-["serviette-sous-le-bras",9,"V","Serviette sous le bras","santander",13,"de la plage de Los Peligros à celle du Sardinero","Playa de los Peligros","Playa del Sardinero",0,-1],
-["d-une-rive-a-l-autre",9,"V","D’une rive à l’autre","sarajevo",-1,"du pont latin au Fort jaune","Pont latin","Fort jaune (Žuta tabija)",0,-1],
-["rais",9,"V","Les raïs","alger",23,"du palais des Raïs aux rochers de la Pointe Pescade","Palais de Rais","Rochers de la Pointe Pescade",0,-1],
-["triana",9,"V","Triana","seville",11,"du Metropol Parasol à l’église Santa Ana","Metropol Parasol","Église Santa Ana de Triana",0,-1],
-["je-pense-donc-je-marche",9,"A","Je pense, donc je marche","paris",35,"du Panthéon à la bibliothèque François-Mitterrand","Panthéon","Bibliothèque François-Mitterrand",0,-1],
-["cortege",9,"A","Le cortège","paris",2,"de la place de la République à la place de la Nation","Place de la République","Place de la Nation",0,-1],
-["redempteur",10,"V","Rédempteur","rio",-1,"du stade Maracanã à la statue du Christ","Stade Maracanã","Statue du Christ Rédempteur",0,-1],
-["ville-aux-cent-clochers",10,"V","La ville aux cent clochers","caen",-1,"passer devant 10 églises en un seul trajet",0,0,0,-1],
+["port-de-la-lune",7,"V","Port de la Lune","bordeaux",31,"du pont Saint-Jean à la Cité du Vin en moins de {t}","Pont Saint-Jean","Cité du Vin",210,"casablanca"],
+["d-une-rive-a-l-autre",8,"V","D’une rive à l’autre","sarajevo",-1,"du pont latin au Fort jaune, avec moins de 5 % de détour","Pont latin","Fort jaune (Žuta tabija)",0,-1],
+["face-a-l-ocean",8,"V","Face à l’océan","casablanca",-1,"de la mosquée Hassan-II au phare d’El Hank, à 900 points ou plus","Mosquée Hassan-II","Phare d'El Hank",0,"alger"],
+["tournee-des-operas",8,"A","Tournée des opéras",0,28,"arriver dans 4 opéras différents",0,0,0,-1],
+["pucelle",8,"V","La Pucelle","orleans",18,"de la maison de Jeanne d’Arc à la cathédrale, à 950 points ou plus","Maison de Jeanne d'Arc","Cathédrale Sainte-Croix",0,"caen"],
+["jour-de-marche",8,"V","Jour de marché","casablanca",39,"du parc de la Ligue arabe au Marché central en moins de {t}","Parc de la Ligue Arabe","Marché Central",75,-1],
+["ville-du-futur",8,"V","Ville du futur","seoul",25,"de la N Seoul Tower au Dongdaemun Design Plaza, à 900 points ou plus","N Seoul Tower","Dongdaemun Design Plaza",0,-1],
+["bord-de-loire",8,"V","Bord de Loire","orleans",-1,"du pont Joffre au pont René-Thinat, à 950 points ou plus","Pont Joffre","Pont René-Thinat",0,-1],
+["chantier-naval",8,"V","Chantier naval","belfast",16,"du Thompson Dock à l’Albert Clock en moins de {t}","Thompson Dock","Albert Clock",110,-1],
+["jeux-d-hiver",8,"V","Jeux d’hiver","sarajevo",17,"de la fontaine Sebilj au palais olympique Zetra en moins de {t}","Fontaine Sebilj","Palais olympique Zetra",125,10],
+["je-pense-donc-je-marche",8,"A","Je pense, donc je marche","paris",35,"du Panthéon à la bibliothèque François-Mitterrand, à 950 points ou plus","Panthéon","Bibliothèque François-Mitterrand",0,-1],
+["macadam-cow-boy",9,"A","Macadam cow-boy","newyork",10,"de l’hôtel Chelsea à Times Square en moins de {t}","Hotel Chelsea","Times Square",65,-1],
+["marathon",9,"G","Marathon",0,-1,"marcher 42 km en cumulé",0,0,0,-1],
+["guillaume-et-mathilde",9,"V","Guillaume et Mathilde","caen",-1,"de l’abbaye aux Hommes à l’abbaye aux Dames, avec moins de 5 % de détour","Abbaye Royale aux Hommes","Abbaye aux Dames",0,-1],
+["garde-robe",9,"G","Garde-robe",0,-1,"finir un trajet avec 15 avatars",0,0,0,-1],
+["casbah",9,"V","La Casbah","alger",-1,"de la place des Martyrs à la Citadelle, à 950 points ou plus","Place des Martyrs","Citadelle d'Alger",0,23],
+["pole-position",9,"A","Pole position",0,32,"finir 3 km ou plus en vitesse rapide, avec moins de 5 % de détour",0,0,0,34],
+["blanche",9,"V","La Blanche","alger",-1,"de la mosquée Ketchaoua à Notre-Dame-d’Afrique, avec moins de 5 % de détour","Mosquée Ketchaoua","Basilique Notre-Dame-d'Afrique",0,20],
+["devoir-de-memoire",9,"V","Devoir de mémoire","caen",19,"de la gare au Mémorial, avec moins de 10 % de détour","Gare de Caen","Mémorial de Caen",0,-1],
+["plein-phare",9,"V","Plein phare","santander",-1,"du Centre Botín au phare de Cabo Mayor, avec moins de 10 % de détour","Centre Botín","Phare de Cabo Mayor",0,36],
+["main-de-dieu",9,"V","La main de Dieu","naples",15,"du Castel Nuovo au stade Diego-Armando-Maradona, à 900 points ou plus","Castel Nuovo","Stade Diego-Armando-Maradona",0,-1],
+["grande-traversee",10,"G","Grande traversée",0,-1,"finir un trajet de 8 km ou plus",0,0,0,38],
 ["quatre-cultes",10,"V","Quatre cultes","sarajevo",-1,"passer devant la mosquée de Gazi Husrev-bey, la vieille synagogue et les deux cathédrales en un seul trajet",0,0,0,-1],
-["au-bout-du-cap",10,"V","Au bout du cap","praia",-1,"de la place Alexandre-Albuquerque au phare de Dona Maria Pia","Place Alexandre Albuquerque","Phare de Dona Maria Pia",0,-1],
-["morna",10,"V","Morna","praia",28,"de l’Assemblée nationale au palais de la culture Ildo Lobo","Assemblée nationale","Palais de la culture Ildo Lobo",0,-1],
-["barbier-de-seville",10,"V","Le barbier de Séville","seville",28,"de la basilique de la Macarena au théâtre de la Maestranza","Basilique de la Macarena","Théâtre de la Maestranza",0,-1],
-["macadam-cow-boy",10,"A","Macadam cow-boy","newyork",10,"de l’hôtel Chelsea à Times Square","Hotel Chelsea","Times Square",0,-1],
-["cafe-filtre",10,"A","Café filtre","newyork",21,"d’Union Square au pont de Williamsburg","Union Square","Pont de Williamsburg",0,-1],
-["sans-faute",10,"G","Sans faute",0,-1,"obtenir 990 points, avec le score « temps et distance »",0,0,0,-1],
-["tour-du-monde",10,"G","Tour du monde",0,-1,"finir un trajet dans 25 villes différentes",0,0,0,-1],
-["troupe-au-complet",10,"G","Troupe au complet",0,-1,"finir un trajet avec 40 avatars différents",0,0,0,-1]].map(([id,lot,type,nom,ville,av,texte,a,b,max,gain])=>({id,lot,type,nom,ville,av,texte,a,b,max,gain}));
-const SEUILS=[0,0,8,16,24,32,40,50,60,70,80]; // succès à réussir pour ouvrir chaque lot, à partir du lot 1
+["trois-etoiles",10,"A","Trois étoiles",0,26,"finir trois trajets de suite à 900 points ou plus",0,0,0,-1],
+["parlement-en-flammes",10,"V","Parlement en flammes","rennes",34,"de la gare au palais du parlement de Bretagne en moins de {t}, avec moins de 10 % de détour","Gare de Rennes","Palais du parlement de Bretagne",75,-1],
+["quartier-d-affaires",10,"V","Quartier d’affaires","casablanca",5,"de la gare de Casa-Port à la tour CFC First","Gare de Casa-Port","Tour CFC First",0,-1],
+["rais",10,"V","Les raïs","alger",23,"du palais des Raïs aux rochers de la Pointe Pescade, à 900 points ou plus","Palais de Rais","Rochers de la Pointe Pescade",0,-1],
+["ville-aux-cent-clochers",10,"V","La ville aux cent clochers","caen",-1,"passer devant 10 églises en un seul trajet",0,0,0,-1],
+["flower-power",10,"V","Flower power","orleans",20,"de la cathédrale au parc floral de la Source","Cathédrale Sainte-Croix","Parc floral de la Source",0,21],
+["city",10,"A","La City","londres",36,"du Lloyd’s of London à One Canada Square, à 900 points ou plus","Lloyd's of London","One Canada Square",0,-1],
+["cafe-filtre",11,"A","Café filtre","newyork",21,"d’Union Square au pont de Williamsburg, à 950 points ou plus","Union Square","Pont de Williamsburg",0,-1],
+["en-serie",11,"G","En série",0,-1,"finir cinq trajets de suite à 900 points ou plus",0,0,0,-1],
+["sans-faute",11,"G","Sans faute",0,-1,"obtenir 990 points, avec le score « temps et distance »",0,0,0,-1],
+["gangnam-style",11,"V","Gangnam Style","seoul",28,"de la gare de Séoul au COEX","Gare de Séoul","COEX",0,-1],
+["tour-contre-tour",11,"V","Tour contre tour","tokyo",-1,"de la tour de Tokyo à la Tokyo Skytree","Tour de Tokyo","Tokyo Skytree",0,-1],
+["tour-du-monde",11,"G","Tour du monde",0,-1,"finir un trajet dans 25 villes différentes",0,0,0,-1],
+["d-un-bois-a-l-autre",11,"V","D’un bois à l’autre","paris",38,"du parc zoologique au jardin d’Acclimatation","Parc zoologique de Paris","Jardin d'Acclimatation",0,-1],
+["troupe-au-complet",11,"G","Troupe au complet",0,-1,"finir un trajet avec 40 avatars différents",0,0,0,-1],
+["redempteur",11,"V","Rédempteur","rio",-1,"du stade Maracanã à la statue du Christ","Stade Maracanã","Statue du Christ Rédempteur",0,-1],
+].map(([id,lot,type,nom,ville,av,texte,a,b,max,gain])=>({id,lot,type,nom,ville,av,texte,a,b,max,gain}));
+const SEUILS=[0,0,5,11,18,26,35,45,56,68,81,95]; // succès à réussir pour ouvrir chaque lot, à partir du lot 1 : chaque lot en demande un de plus que le précédent
+const NIVEAUX=['','très facile','facile','facile','moyen','moyen','corsé','corsé','difficile','difficile','très difficile','expert'];
+const LOTS_2026=[0,8,16,24,32,40,50,60,70,80]; // anciens seuils : un lot déjà ouvert avant le classement par difficulté (2/1/2027) ne se referme pas
 const DEPART={avatars:[0,4,12,6,15],villes:['paris','lyon','marseille','londres','rome','newyork']};
 const Succes=(()=>{
 const C=()=>self.CFW,el=i=>document.getElementById(i),dans=(q,...l)=>l.every(n=>passe(q,n));
@@ -138,13 +142,15 @@ const STADE=/Stade |Stadium|Parc des Princes|Roazhon Park|Windsor Park|Allianz R
   CHATEAU=/^(Château(?! d'eau)|Castel )/,OPERA=/(^|[^\p{L}])op[ée]ra(?! City)/iu,MAIRIE=/hôtel de ville|Palais Rohan/i,PLAGE=/^(Plages?|Playa|Praia) /,EGLISE=/[ée]glise|abbaye|abbatiale|chapelle|collégiale|cathédrale|basilique/i;
 // ---------- ce qui est mémorisé
 // f : succès réussis {id: date} ; g : récompenses obtenues, jamais retirées ; d : mètres marchés ; da : mètres par avatar ; v, av : villes et avatars des trajets finis ;
-// m : meilleur score de chaque succès réussi ; si : points touristiques dévoilés ; se, sc : trajets de suite à 900 points, en tout et avec le chef ; tr : trajets finis ; cb : meilleurs temps du cambrioleur ; e : lieux distincts par succès
-const VIDE=()=>({f:{},g:[],d:0,da:{},v:[],av:[],si:[],se:0,sc:0,tr:[],cb:{},e:{},m:{}});
+// l : lots ouverts d'office (joueurs d'avant le classement) ; m : meilleur score de chaque succès réussi ; si : points touristiques dévoilés ; se, sc : trajets de suite à 900 points, en tout et avec le chef ; tr : trajets finis ; cb : meilleurs temps du cambrioleur ; e : lieux distincts par succès
+const VIDE=()=>({f:{},g:[],d:0,da:{},v:[],av:[],si:[],se:0,sc:0,tr:[],cb:{},e:{},m:{},l:0});
 let E=VIDE();
 const objet=o=>o&&typeof o==='object'&&!Array.isArray(o);
-function lire(){const s=C().mem.get('succes',null),n=VIDE();if(objet(s))for(const k in n){const v=s[k];if(Array.isArray(n[k])?Array.isArray(v):objet(n[k])?objet(v):Number.isFinite(v))n[k]=v}E=n}
+function lire(){const s=C().mem.get('succes',null),n=VIDE();if(objet(s))for(const k in n){const v=s[k];if(Array.isArray(n[k])?Array.isArray(v):objet(n[k])?objet(v):Number.isFinite(v))n[k]=v}
+  for(const s of SUCCES)if(n.f[s.id]&&s.gain!==-1)ajouter(n.g,s.gain); // une récompense déplacée profite aussi à ceux qui avaient déjà réussi
+  if(!n.l){const k=SUCCES.filter(s=>n.f[s.id]).length;n.l=LOTS_2026.filter(v=>k>=v).length}E=n}
 const ecrire=()=>C().mem.set('succes',E);
-const total=()=>SUCCES.reduce((n,s)=>n+(E.f[s.id]?1:0),0),lotOuvert=l=>total()>=SEUILS[l],tout=()=>C().mem.get('toutouvert',false)===true;
+const total=()=>SUCCES.reduce((n,s)=>n+(E.f[s.id]?1:0),0),lotOuvert=l=>l<=E.l||total()>=SEUILS[l],tout=()=>C().mem.get('toutouvert',false)===true;
 const avatarOuvert=k=>tout()||DEPART.avatars.includes(k)||E.g.includes(k),villeOuverte=v=>tout()||DEPART.villes.includes(v)||E.g.includes(v);
 const ajouter=(l,v,max=1e4)=>{if(v!=null&&!l.includes(v)){l.push(v);if(l.length>max)l.shift()}};
 // Temps maximum selon la vitesse de marche : la liste le donne en vitesse lente, il baisse d'autant que l'on marche plus vite, arrondi aux 5 s du dessus.
@@ -167,6 +173,7 @@ const LIEUX={
   'cinq-palais':q=>q.ville==='seoul'&&/^Palais (Gyeongbokgung|Changdeokgung|Changgyeonggung|Deoksugung|Gyeonghuigung)$/.test(q.B)&&q.B,'premier-magistrat':q=>q.av===14&&MAIRIE.test(q.B)&&q.ville};
 // ce qu'un trajet doit remplir en plus de la ville, de l'avatar, du départ, de l'arrivée et du temps
 const TEST={
+  'jambes-en-l-air':q=>q.detour<.1,'deux-maitres':q=>q.detour<.1,hermine:q=>q.s>=900,giralda:q=>q.detour<.1,triana:q=>q.detour<.1,jazz:q=>q.s>=900,cortege:q=>q.detour<.1,'mardi-gras':q=>q.detour<.1,morna:q=>q.s>=900,'au-bout-du-cap':q=>q.detour<.1,'pieds-dans-l-eau':q=>q.detour<.1,'teenage-kicks':q=>q.s>=950,'face-a-l-ocean':q=>q.s>=900,insubmersible:q=>q.detour<.05,'ville-du-futur':q=>q.s>=900,pucelle:q=>q.s>=950,casbah:q=>q.s>=950,'d-une-rive-a-l-autre':q=>q.detour<.05,'bord-de-loire':q=>q.s>=950,blanche:q=>q.detour<.05,'guillaume-et-mathilde':q=>q.detour<.05,'je-pense-donc-je-marche':q=>q.s>=950,'parlement-en-flammes':q=>q.detour<.1,rais:q=>q.s>=900,'devoir-de-memoire':q=>q.detour<.1,'cafe-filtre':q=>q.s>=950,'plein-phare':q=>q.detour<.1,'main-de-dieu':q=>q.s>=900,city:q=>q.s>=900,
   'plus-belle-avenue':q=>q.detour<.05,'royal-mile':q=>q.detour<.05,'course-des-cafes':q=>q.s>=900,supporter:q=>deux(q,STADE),'balle-de-match':q=>q.B==='Stade Roland-Garros',
   'baguette-encore-chaude':q=>q.par>=2000,flaneur:q=>q.d>=2*q.par,'premiers-pas':()=>true,'saut-de-puce':q=>q.par<600,'bonne-trotte':q=>q.par>=3000,eclair:()=>true,
   'droit-au-but':q=>q.par>=1000&&q.detour<.02,'bon-eleve':q=>q.s>=900,'chef-de-gare':q=>deux(q,GARE),'nuit-au-musee':q=>deux(q,MUSEE),'aller-retour':q=>E.tr.includes(`${q.ville}|${q.B}|${q.A}`),
@@ -261,17 +268,19 @@ function ligne(s){const fait=!!E.f[s.id],li=cree('li',fait?'fait':''),t=cree('di
   const m=fait&&meilleur(s);if(m)t.append(cree('span','smeil','Meilleur score : ',cree('b','',`${m} pts`)));
   if(lancable(s)){const mot=fait?'Rejouer':'Jouer',b=cree('button','',mot);b.type='button';b.setAttribute('aria-label',mot+' : '+s.nom);b.onclick=()=>C().mission(s);li.append(b)}
   return li}
-function page(){lire();const n=total(),max=SUCCES.length,suiv=SEUILS.findIndex((v,l)=>l&&n<v),l=el('sliste');
+function page(){lire();const n=total(),max=SUCCES.length,suiv=SEUILS.findIndex((v,l)=>!lotOuvert(l)),l=el('sliste');
   el('stotal').textContent=`${n} sur ${max}`;el('sbarre').max=max;el('sbarre').value=n;el('sreste').textContent=suiv<0?'Tous les lots sont ouverts.':`Encore ${SEUILS[suiv]-n} mission${SEUILS[suiv]-n>1?'s':''} pour ouvrir le lot ${suiv}.`;
   l.replaceChildren();l.classList.toggle('cherche',!!mots.length);
   for(let k=1;k<SEUILS.length;k++){const S=SUCCES.filter(s=>s.lot===k),f=S.filter(s=>E.f[s.id]).length;
-    if(!lotOuvert(k)){if(filtre!=='faits'&&!mots.length)l.append(cree('div','sferme',cree('b','',`Lot ${k}`),cree('span','',`${S.length} missions secrètes, à partir de ${SEUILS[k]} réussies`)));continue}
-    const V=S.filter(s=>filtre==='tous'||!!E.f[s.id]===(filtre==='faits')).filter(trouve);if(!V.length)continue;
-    l.append(cree('h3','',`Lot ${k}`,cree('small','',`${f} sur ${S.length}`)),cree('ul','',...V.map(ligne)))}
+    const ouvert=lotOuvert(k),titre=()=>cree('h3','',cree('span','',`Lot ${k}`,cree('small','',NIVEAUX[k]?` · ${NIVEAUX[k]}`:'')),cree('small','',`${f} sur ${S.length}`));
+    // lot fermé : ses missions restent secrètes, sauf celles déjà réussies
+    if(!ouvert&&filtre!=='faits'&&!mots.length)l.append(cree('div','sferme',cree('b','',`Lot ${k}`,cree('small','',NIVEAUX[k]?` · ${NIVEAUX[k]}`:'')),cree('span','',`${S.length-f} missions secrètes, à partir de ${SEUILS[k]} réussies`)));
+    const V=S.filter(s=>(ouvert||E.f[s.id])&&(filtre==='tous'||!!E.f[s.id]===(filtre==='faits'))).filter(trouve);if(!V.length)continue;
+    if(ouvert||filtre==='faits'||mots.length)l.append(titre());l.append(cree('ul','',...V.map(ligne)))}
   if(!l.children.length)l.append(cree('p','note',mots.length?(filtre==='tous'?'Aucune mission trouvée.':filtre==='faits'?'Aucune mission trouvée parmi les réussies.':'Aucune mission trouvée parmi celles à faire.')+(suiv<0?'':' Les lots secrets ne sont pas fouillés.'):(filtre==='faits'?'Aucune mission réussie pour l’instant. Finissez un premier trajet pour commencer.':'Toutes les missions ouvertes sont réussies.')));
   for(const b of document.querySelectorAll('input[name=sfiltre]'))b.checked=b.value===filtre}
 // accueil : total, et chemin restant jusqu'au prochain lot
-function resume(){lire();const n=total(),max=SUCCES.length,k=SEUILS.findIndex((v,l)=>l&&n<v),r=SEUILS[k]-n;el('bstotal').textContent=`${n} sur ${max}`;el('bsbarre').max=max;el('bsbarre').value=n;
+function resume(){lire();const n=total(),max=SUCCES.length,k=SEUILS.findIndex((v,l)=>!lotOuvert(l)),r=SEUILS[k]-n;el('bstotal').textContent=`${n} sur ${max}`;el('bsbarre').max=max;el('bsbarre').value=n;
   el('bsreste').textContent=n===max?'Toutes réussies, bravo !':!n?'Débloquez des villes et des avatars secrets.':k<0?'Tous les lots sont ouverts.':`Encore ${r} pour ouvrir le lot ${k}.`}
 function villes(){lire();const g=el('vgrille');g.replaceChildren();
   // les villes ouvertes d'abord, puis les secrètes, sans ordre parlant
