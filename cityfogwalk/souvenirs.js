@@ -145,7 +145,7 @@ const mystere=(v,w)=>{const d=cree('span','sq',canevas(v,w,true));d.style.setPro
 function passer(J,ville,p){const s=SOUVENIRS[ville];if(!s||J.souvenir||!existe(ville)||Math.hypot(s.x-p.x,s.y-p.y)>PRISE)return;
   lire();J.souvenir=trouve(ville)?'deja':'neuf';if(J.souvenir==='deja')return; // « Détour payant » compte aussi un souvenir déjà trouvé
   T[ville]={d:Date.now(),a:J.A.nom,b:J.B.nom};C().mem.set('souvenirs',T);C().msg('');
-  const e=el('spris');e.replaceChildren(canevas(ville,58),cree('div','',s.nom,cree('small','',`Souvenir trouvé, ${combien()} sur ${total()}`)));e.hidden=false;clearTimeout(e.t);e.t=setTimeout(()=>e.hidden=true,4500)}
+  const e=el('spris');e.className='';e.replaceChildren(canevas(ville,58),cree('div','',s.nom,cree('small','',`Souvenir trouvé, ${combien()} sur ${total()}`)));e.hidden=false;clearTimeout(e.t);e.t=setTimeout(()=>e.hidden=true,4500)}
 // Lueur rose à travers le brouillard, puis l'objet dans ses rayons. Déjà trouvé : plus petit, sans lueur. Après la partie, seulement s'il est trouvé. Rend la boîte dessinée, que les plaques évitent.
 function dessiner(x,J,ville,p,px,py,vu,T0,petit){const s=SOUVENIRS[ville];if(!s||!existe(ville))return null;const ok=trouve(ville),X=px(s.x),Y=py(s.y),d=Math.hypot(s.x-p.x,s.y-p.y),visible=vu(s.x,s.y);
   if(ok){if(!visible&&!J.bout)return null;const w=petit?30:40;x.drawImage(souvenir.image(ville,160),X-w/2,Y-w*.8,w,w);return{x:X-w/2,y:Y-w*.8,w,h:w}}

@@ -162,7 +162,7 @@ const NIVEAUX=['','très facile','facile','facile','moyen','moyen','corsé','cor
 const LOTS_2026=[0,8,16,24,32,40,50,60,70,80]; // anciens seuils : un lot déjà ouvert avant le classement par difficulté (2/1/2027) ne se referme pas
 const DEPART={avatars:[0,4,12,6,15],villes:['paris','lyon','marseille','londres','rome','newyork']};
 const Succes=(()=>{
-const C=()=>self.CFW,el=i=>document.getElementById(i),dans=(q,...l)=>l.every(n=>passe(q,n));
+const C=()=>self.CFW,el=i=>document.getElementById(i);
 const STADE=/Stade |Stadium|Parc des Princes|Roazhon Park|Windsor Park|Allianz Riviera|Superdome|Vélodrome de|Estádio|Tokyo Dome/,GARE=/^Gare (?!maritime|routière)|^Roma Termini/,MUSEE=/mus[ée]+e|muséum|museum|museo|museu|gallery|^Tate |Centre Pompidou/i,
   CHATEAU=/^(Château(?! d'eau)|Castel )/,OPERA=/^(?!Place )(.*[^\p{L}])?op[ée]ra(?! City)/iu,MAIRIE=/hôtel de ville|Palais Rohan/i,PLAGE=/^(Plages?|Playa|Praia) /,EGLISE=/[ée]glise|abbaye|abbatiale|chapelle|collégiale|cathédrale|basilique/i;
 // ---------- ce qui est mémorisé
@@ -182,7 +182,7 @@ const ajouter=(l,v,max=1e4)=>{if(v!=null&&!l.includes(v)){l.push(v);if(l.length>
 const tempsMax=(s,vit)=>Math.ceil(s.max*1.5/vit/5)*5;
 // ---------- conditions. q : le trajet qui vient de se finir
 const proche=(q,m)=>{const T=q.trace;for(let i=0;i<T.length;i+=2)if((T[i]-m.x)**2+(T[i+1]-m.y)**2<150*150)return true;return false};
-const lieux=()=>[...G.poi,...G.sites],passe=(q,nom)=>lieux().some(m=>m.nom===nom&&proche(q,m));
+const lieux=()=>[...G.poi,...G.sites];
 const deux=(q,r)=>r.test(q.A)&&r.test(q.B),cle=q=>`${q.ville}|${q.A}|${q.B}`,cleV=q=>cle(q)+'|'+q.vit; // les temps du cambrioleur sont gardés par vitesse, les plus anciens sans vitesse
 // succès comptés sur plusieurs trajets : [valeur, objectif, unité]. Missions de complétude (tout réunir) : l'objectif suit les ajouts au jeu, le texte ne donne donc pas de nombre ; une mission déjà réussie (E.f) n'est jamais retirée.
 const COMPTE={
@@ -199,23 +199,42 @@ const LIEUX={
   'grand-chelem':q=>q.av===6&&q.s>=900&&['paris','londres','newyork'].includes(q.ville)&&q.ville,'maillot-sec':q=>q.av===13&&['marseille','rio'].includes(q.ville)&&PLAGE.test(q.B)&&q.ville,
   'vie-de-chateau':q=>q.av===18&&CHATEAU.test(q.B)&&q.ville+q.B,'tournee-des-operas':q=>q.av===28&&OPERA.test(q.B)&&q.ville+q.B,
   'cinq-palais':q=>q.ville==='seoul'&&/^Palais (Gyeongbokgung|Changdeokgung|Changgyeonggung|Deoksugung|Gyeonghuigung)$/.test(q.B)&&q.B,'premier-magistrat':q=>q.av===14&&MAIRIE.test(q.B)&&q.ville};
+// missions à étapes : lieux devant lesquels passer en un seul trajet (noms exacts ou modèle) et nombre demandé. Sert à les valider et à les signaler sur la carte.
+const ETAPES={
+  'trois-pyramides':[['Pyramide de Khéops','Pyramide de Khéphren','Pyramide de Mykérinos'],3],'mille-minarets':[/^Mosquée/,8],'ville-aux-cent-clochers':[EGLISE,10],
+  'trois-chefs-d-oeuvre':[['Musée du Prado','Musée Thyssen-Bornemisza',"Musée national centre d'art Reina Sofía"],3],
+  'quatre-cultes':[['Mosquée de Gazi Husrev-bey','Vieille synagogue','Cathédrale du Cœur-de-Jésus','Cathédrale orthodoxe'],4]};
+const etape=(id,m)=>{const q=ETAPES[id][0];return Array.isArray(q)?q.includes(m.nom):q.test(m.nom)};
 // ce qu'un trajet doit remplir en plus de la ville, de l'avatar, du départ, de l'arrivée et du temps
 const TEST={
   'jambes-en-l-air':q=>q.detour<.1,'appel-du-nil':q=>q.detour<.1,'champ-de-fouilles':q=>q.detour<.1,'portes-de-la-ville':q=>q.detour<.05,'route-des-epices':q=>q.detour<.1,'au-sommet':q=>q.detour<.1,mirage:q=>q.s>=900,
-  'trois-pyramides':q=>dans(q,'Pyramide de Khéops','Pyramide de Khéphren','Pyramide de Mykérinos'),'mille-minarets':q=>new Set(lieux().filter(m=>/^Mosquée/.test(m.nom)&&proche(q,m)).map(m=>m.nom)).size>=8,
   'deux-maitres':q=>q.detour<.1,hermine:q=>q.s>=900,giralda:q=>q.detour<.1,triana:q=>q.detour<.1,jazz:q=>q.s>=900,cortege:q=>q.detour<.1,'mardi-gras':q=>q.detour<.1,morna:q=>q.s>=900,'au-bout-du-cap':q=>q.detour<.1,'pieds-dans-l-eau':q=>q.detour<.1,'teenage-kicks':q=>q.s>=950,'face-a-l-ocean':q=>q.s>=900,insubmersible:q=>q.detour<.05,'ville-du-futur':q=>q.s>=900,pucelle:q=>q.s>=950,casbah:q=>q.s>=950,'d-une-rive-a-l-autre':q=>q.detour<.05,'bord-de-loire':q=>q.s>=950,blanche:q=>q.detour<.05,'guillaume-et-mathilde':q=>q.detour<.05,'je-pense-donc-je-marche':q=>q.s>=950,'parlement-en-flammes':q=>q.detour<.1,rais:q=>q.s>=900,'devoir-de-memoire':q=>q.detour<.1,'cafe-filtre':q=>q.s>=950,'plein-phare':q=>q.detour<.1,'main-de-dieu':q=>q.s>=900,city:q=>q.s>=900,
   'plus-belle-avenue':q=>q.detour<.05,'royal-mile':q=>q.detour<.05,'course-des-cafes':q=>q.s>=900,supporter:q=>deux(q,STADE),'balle-de-match':q=>q.B==='Stade Roland-Garros',
   'baguette-encore-chaude':q=>q.par>=2000,flaneur:q=>q.d>=2*q.par,'premiers-pas':()=>true,'saut-de-puce':q=>q.par<600,'bonne-trotte':q=>q.par>=3000,eclair:()=>true,
   'droit-au-but':q=>q.par>=1000&&q.detour<.02,'bon-eleve':q=>q.s>=900,'chef-de-gare':q=>deux(q,GARE),'nuit-au-musee':q=>deux(q,MUSEE),'aller-retour':q=>E.tr.includes(`${q.ville}|${q.B}|${q.A}`),
-  'sans-plaques':q=>!q.o.plaque,'trois-chefs-d-oeuvre':q=>dans(q,'Musée du Prado','Musée Thyssen-Bornemisza',"Musée national centre d'art Reina Sofía"),'vraie-pizza':q=>/^Pizzeria /.test(q.A)&&q.par>=2000,
+  'sans-plaques':q=>!q.o.plaque,'vraie-pizza':q=>/^Pizzeria /.test(q.A)&&q.par>=2000,
   'en-bande':q=>q.n>1,'ville-qui-ne-dort-jamais':q=>q.B==='Times Square'&&(q.h>=22||q.h<6),'course-poursuite':q=>q.t<(E.cb[cleV(q)]??E.cb[cle(q)]),'presque-parfait':q=>q.s>=950,'grande-traversee':q=>q.par>=8000,
   'joue-la-encore':q=>q.record>0&&q.s>q.record,'pole-position':q=>q.vit===2.5&&q.par>=3000&&q.detour<.05,'a-l-aveugle':q=>!q.o.plaque&&!q.o.croise&&!q.o.repere&&q.o.tour===false&&!q.chaud,
-  'ville-aux-cent-clochers':q=>new Set(lieux().filter(m=>EGLISE.test(m.nom)&&proche(q,m)).map(m=>m.nom)).size>=10,
-  'quatre-cultes':q=>dans(q,'Mosquée de Gazi Husrev-bey','Vieille synagogue','Cathédrale du Cœur-de-Jésus','Cathédrale orthodoxe'),'garde-de-nuit':q=>q.par>=3000&&q.h<6,'sans-faute':q=>q.o.score==='mix'&&q.s>=990,'detour-payant':q=>!!q.souvenir&&q.s>=900};
+  'garde-de-nuit':q=>q.par>=3000&&q.h<6,'sans-faute':q=>q.o.score==='mix'&&q.s>=990,'detour-payant':q=>!!q.souvenir&&q.s>=900};
 function reussi(s,q){
   if(COMPTE[s.id]){const[n,but]=COMPTE[s.id]();return n>=but}
   if(!q.fini||s.ville&&q.ville!==s.ville||s.av>=0&&q.av!==s.av||s.a&&(q.A!==s.a||q.B!==s.b)||s.max&&!(q.t<tempsMax(s,q.vit)))return false;
+  if(ETAPES[s.id])return new Set(lieux().filter(m=>etape(s.id,m)&&proche(q,m)).map(m=>m.nom)).size>=ETAPES[s.id][1];
   return TEST[s.id]?TEST[s.id](q):!!s.a}
+// ---------- étapes signalées en jeu. Appelé à chaque pas : note dans J.et.l les lieux de la mission lancée devant lesquels on vient de passer ;
+// sans mission à étapes, ce sont les points touristiques nouveaux, tant que « Guide touristique » n'est pas réussie.
+function suivre(J,ville,T){
+  if(!J.et){const s=J.mission&&ETAPES[J.mission.id]?J.mission:null,g=SUCCES.find(q=>q.id==='guide-touristique');lire();
+    J.et=s?{s,c:lieux().filter(m=>etape(s.id,m)),but:ETAPES[s.id][1],n:0,k:0,l:[],a:[]}:{s:g,c:E.f[g.id]||!lotOuvert(g.lot)?[]:G.sites.filter(m=>!E.si.includes(ville+':'+m.nom)),but:COMPTE[g.id]()[1],n:E.si.length,k:0,l:[],a:[],guide:true}}
+  const q=J.et,e=el('spris');
+  // message du pas précédent : il attend la fin d'une annonce de souvenir, et ne s'affiche plus une fois la partie finie
+  if(q.a.length&&(e.hidden||e.className==='etape')){const fin=q.n>=q.but;
+    e.className='etape';e.replaceChildren(cree('span','ecoche','✓'),cree('div','',q.a.length>2?`${q.a.length} lieux`:q.a.join(' et '),cree('small','',`${q.s.nom}, ${Math.min(q.n,q.but)} sur ${q.but}${fin?q.guide?'':'. Rejoignez l’arrivée !':''}`)));
+    q.a=[];e.hidden=false;clearTimeout(e.t);e.t=setTimeout(()=>e.hidden=true,fin?4500:3000)}
+  for(;q.k<T.length;q.k+=2)for(const m of q.c){if(q.guide&&q.n>=q.but)break;if(q.l.some(z=>z.m.nom===m.nom)||!proche({trace:[T[q.k],T[q.k+1]]},m))continue;
+    if(q.n<q.but)q.a.push(m.nom);q.n++;q.l.push({m,t:performance.now()})}}
+// fin de partie : retire le message, et rend « 2 sur 3 » pour une mission à étapes
+function etapes(J){const e=el('spris'),q=J.et;if(e.className==='etape')e.hidden=true;return q&&!q.guide?`${Math.min(q.n,q.but)} sur ${q.but}`:''}
 // Fin d'un trajet, arrivé ou abandonné : met les compteurs à jour et rend {s: succès gagnés, l: lots ouverts, ok: succès dont ce trajet remplit la condition}.
 // q.bloque : chaud-froid illimité allumé. Seules avancent les missions à cumuler, celles que l'on ne rejoue pas ; rien n'est retenu qui servirait à une autre mission.
 const cumul=s=>!!COMPTE[s.id]&&!LIEUX[s.id];
@@ -332,4 +351,4 @@ function villes(){lire();Souvenirs.lire();const g=el('vgrille');g.replaceChildre
     if(ok)b.append(cree('span','vmed',...S.map(q=>cree('i',E.f[q.id]?'medaille fait':'medaille'))));if(ok){b.lastChild.setAttribute('aria-label',`${S.filter(q=>E.f[q.id]).length} missions réussies sur ${S.length}`);b.lastChild.setAttribute('role','img');b.onclick=()=>C().choisirVille(v)}else b.disabled=true;const so=ok&&Souvenirs.pastille(v);if(so)b.append(so);
     b.setAttribute('aria-pressed',v===C().demandee);g.append(b);vignette(c,v,!ok)}}
 addEventListener('DOMContentLoaded',()=>{for(const b of document.querySelectorAll('input[name=sfiltre]'))b.onchange=()=>{filtre=b.value;page()};el('splier').onclick=toutPlier;const r=el('scherche');r.oninput=()=>chercher(r.value);r.onkeydown=e=>{if(e.key==='Enter')r.blur()}});
-return{get E(){return E},lire,trajet,total,lotOuvert,avatarOuvert,villeOuverte,tout,annoncer,page,resume,villePour,trajetPour,reglages,lancable,meilleur,tempsMax,villes,phrase}})();
+return{get E(){return E},lire,trajet,total,lotOuvert,avatarOuvert,villeOuverte,tout,annoncer,page,resume,villePour,trajetPour,reglages,lancable,meilleur,tempsMax,villes,phrase,suivre,etapes}})();

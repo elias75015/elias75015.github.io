@@ -123,7 +123,8 @@ function tableau(){
     if(q){const k=`rec-${ville}-${J.A.nom}-${J.B.nom}-${J.o.score}-${J.vit}`,r=mem.get(k,0);if(q.s>r)mem.set(k,q.s);lig(['Temps',mmss(q.t)]);lig(['Distance parcourue',km(q.d)]);lig(['Plus court chemin',km(J.par)]);if(J.J[0].chaud)lig(['Aide chaud-froid',`−${perte(J.J[0])} pts`]);lig(['Votre record',Math.max(r,q.s)+' pts']);
       // mission rejouée ou manquée : le dire ici, une mission gagnée a déjà son annonce
       const s=J.mission;if(s&&J.gains&&!J.gains.s.includes(s)){const ok=J.gains.ok.includes(s.id),m=Succes.meilleur(s);lig([`Mission « ${s.nom} »`,J.gains.bloque?'non comptée':ok?Succes.E.f[s.id]?'réussie':'une étape de plus':'pas réussie']);if(m)lig(['Meilleur score de la mission',m+' pts'])}}
-    else{lig(['Distance parcourue',km(J.J[0].dist)]);if(!cachee())lig(['Plus court chemin',km(J.par)])}}
+    else{lig(['Distance parcourue',km(J.J[0].dist)]);if(!cachee())lig(['Plus court chemin',km(J.par)])}
+    const et=Succes.etapes(J);if(et)lig(['Étapes validées',et])}
   else{const l=J.J.map((p,i)=>({p,i,q:f[i],e:etatJ(i)})).sort((a,b)=>(b.q?b.q.s:-1)-(a.q?a.q.s:-1)||(a.q&&b.q?a.q.t-b.q.t:0)),reste=l.filter(z=>z.e==='route').length;
     const t=l[0].q,ex=l.filter(z=>z.q&&z.q.s===t?.s&&z.q.t===t.t);
     $('ftitre').textContent=reste?(reste===1?'Encore un joueur en route':`Encore ${reste} joueurs en route`):!t?'Personne n’est arrivé':ex.length>1?'Égalité en tête !':l[0].i===0?'Vous gagnez !':`${l[0].p.nom} gagne`;
@@ -214,7 +215,7 @@ function simuler(dt,t){
     if(i||J.bout||!jouable(0)){p.bouge=false;return}
     avancer(p,dt);Souvenirs.passer(J,ville,p);const T=p.trace,n=T.length;
     if(!n||Math.hypot(T[n-2]-p.x,T[n-1]-p.y)>18){T.push(p.x,p.y);devoiler(p.x,p.y)}
-    if(dansPoly(J.B.z,p.x,p.y)){T.push(p.x,p.y);arrivee(i,p.dist,temps(i))}});
+    Succes.suivre(J,ville,T);if(dansPoly(J.B.z,p.x,p.y)){T.push(p.x,p.y);Succes.suivre(J,ville,T);arrivee(i,p.dist,temps(i))}});
   if(J.type==='salon'){Salon.envoyer(t);tableau()}}
 function plaque(p){const e=G.e[p.e],nom=J.o.plaque?lieu(e)||'Passage sans nom':'',k=nom+e.a,el=$('pl0');if(p.pk===k)return;p.pk=k;el.hidden=!nom;if(!nom)return;
   const[s,b,z]=el.children;const ar=/^(\d+)(er|e) arrondissement$/.exec(G.names[e.a]);if(ar)s.innerHTML=`${ar[1]}<sup>${ar[2]}</sup> Arr${ville==='marseille'?'d':''}<sup>t</sup>`;else s.textContent=G.names[e.a]||fiche(ville)[1];
@@ -223,6 +224,11 @@ function plaque(p){const e=G.e[p.e],nom=J.o.plaque?lieu(e)||'Passage sans nom':'
 function traces(px,py){const N=J.J.length;J.J.forEach((q,k)=>{const l=[],Z=q.trace;for(let n=0;n<Z.length;n+=2)if(Z[n]!==undefined){const X=px(Z[n]),Y=py(Z[n+1]),d=l[l.length-1];if(!d||Math.hypot(d[0]-X,d[1]-Y)>3)l.push([X,Y])}
   const o=(k-(N-1)/2)*4;x.lineJoin='round';x.beginPath();l.forEach(([X,Y],i)=>{const a=l[Math.max(0,i-2)],b=l[Math.min(l.length-1,i+2)],dx=b[0]-a[0],dy=b[1]-a[1],m=Math.hypot(dx,dy)||1;x.lineTo(X-dy/m*o,Y+dx/m*o)});
   x.strokeStyle='#0d2a25a0';x.lineWidth=N>1?5:6;x.stroke();x.strokeStyle=q.coul;x.lineWidth=N>1?3.2:4;x.stroke()})}
+// étape de mission validée : pastille cochée au-dessus du lieu, avec son nom s'il n'est pas déjà écrit, et un anneau qui s'élargit sur le moment
+function coche({m,t},X,Y,s,dans){const r=s>.45?13:9,y=Y-(s>.45?20:9);if(dans(X,Y)){if(s>.45&&m!==J.A&&m!==J.B&&!(vu(m.x,m.y)&&(G.poi.includes(m)?J.o.repere:J.o.tour!==false)))repere(x,m.nom,X,Y,false);
+  const a=(performance.now()-t)/1100;if(a<1&&!calme){x.strokeStyle=`rgba(121,230,168,${1-a})`;x.lineWidth=5;x.beginPath();x.arc(X,y,r+a*60,0,7);x.stroke()}
+  x.fillStyle='#1f9d5c';x.strokeStyle='#fff';x.lineWidth=2.5;x.beginPath();x.arc(X,y,r,0,7);x.fill();x.stroke();x.lineJoin=x.lineCap='round';x.lineWidth=r*.24;x.beginPath();x.moveTo(X-r*.45,y+r*.02);x.lineTo(X-r*.1,y+r*.38);x.lineTo(X+r*.48,y-r*.36);x.stroke();x.lineCap='butt'}
+  return{x:X-r,y:y-r,w:2*r,h:2*r}}
 function info(p){$('in0').textContent=`Vers ${J.B.nom}   ${mmss(temps(0))}   ${km(p.dist)}`}
 function vue(h,t,dt){
   const p=J.J[0],bas=J.bout?basFin():0,cache=J.bout&&cachee(),sansB=J.bout&&arriveeCachee();let cx=p.x,cy=p.y,s=Math.max(.8,Math.min(2.4,Math.min(W,h)/320))*zoom;
@@ -243,9 +249,10 @@ function vue(h,t,dt){
   if(J.bout&&!cache){x.strokeStyle='#ffc94d';x.lineWidth=J.J.length>1?9:3;x.setLineDash(J.J.length>1?[3,7]:[7,6]);x.beginPath();for(const[ei,sg]of J.ideal){const P=G.e[ei].p,n=P.length/2;for(let k=0;k<n;k++){const m=sg>0?k:n-1-k;x.lineTo(px(P[2*m]),py(P[2*m+1]))}}x.stroke();x.setLineDash([])}
   if(J.bout&&J.J.length>1)traces(px,py);
   for(const[q,rgb]of[[J.A,'191,243,224'],[J.B,'255,201,77']]){if(q===J.B&&sansB)continue;const d=J.bout?0:Math.hypot(q.x-p.x,q.y-p.y),X=px(q.x),Y=py(q.y);lumiere(x,X,Y,d,T,rgb);if(J.bout||d<PORTEE&&vu(q.x,q.y)){x.font='700 14px "Barlow Condensed",sans-serif';const m=x.measureText(q.nom).width/2+6;repere(x,q.nom,J.bout?Math.max(Math.min(X,0)+m,Math.min(Math.max(X,W-60)-m,X)):X,Y+18,false)}}
+  const ets=(J.et?.l||[]).map(z=>coche(z,px(z.m.x),py(z.m.y),s,dans));
   hit=[];const so=Souvenirs.dessiner(x,J,ville,p,px,py,vu,calme?0:T,vueCarte);
   if(!J.bout){
-    if(J.o.croise&&!vueCarte){if(t-(p.tc||0)>120){p.tc=t;p.cr=croisees(p,38)}const haut=$('v0').offsetHeight,pl=[{x:px(p.x)-13,y:py(p.y)-48,w:26,h:52},...(so?[so]:[])];
+    if(J.o.croise&&!vueCarte){if(t-(p.tc||0)>120){p.tc=t;p.cr=croisees(p,38)}const haut=$('v0').offsetHeight,pl=[{x:px(p.x)-13,y:py(p.y)-48,w:26,h:52},...(so?[so]:[]),...ets];
       for(const v of p.cr||[]){const X=px(v.x)+Math.cos(v.ang)*34,Y=py(v.y)+Math.sin(v.ang)*22,b=plaquette(x,v.nom,X,Y,pl,W,h,haut,ville);b.v=v;hit.push(b)}}
     if(p.auto&&p.auto.length){const a=p.auto[p.auto.length-1],q=ptAt(G.e[a.e],a.a);x.strokeStyle=p.coul;x.lineWidth=3;x.beginPath();x.arc(px(q.x),py(q.y),7+2*Math.sin(T*6),0,7);x.stroke()}
     [...J.J].sort((a,b)=>a===p?1:b===p?-1:a.y-b.y).forEach(q=>perso(x,px(q.x),py(q.y),q,T,q.coul,q===p?'':q.nom,q.av));
