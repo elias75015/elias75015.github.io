@@ -10,7 +10,7 @@ self.CFW={mem};Succes.lire();Souvenirs.lire();
 const radio=n=>document.querySelector(`input[name=${n}]:checked`).value;
 // aide chaud-froid : 'non', 'lim' (limitée, d'office) ou 'ill' (illimitée). Avant le 2/1/2027 : vrai ou faux.
 const modeChaud=v=>v===false||v==='non'?'non':v==='ill'?'ill':'lim';
-const NOTECHAUD={non:'Aucune aide en jeu. Les missions se débloquent.',lim:'Allumez et éteignez l’aide quand vous voulez, pendant un quart du temps minimum du trajet. Elle coûte peu à peu jusqu’à 100 points. Les missions se débloquent.',ill:'Aide sans limite de durée, pour 100 points. Si vous l’allumez, les missions ne se débloquent pas, sauf celles à cumuler (kilomètres, villes, avatars, séries).'};
+const NOTECHAUD={non:'Aucune aide en jeu. Les missions se débloquent.',lim:'Allumez et éteignez l’aide quand vous voulez, pendant un quart du temps minimum du trajet, 10 secondes au moins. Elle coûte peu à peu jusqu’à 100 points. Les missions se débloquent.',ill:'Aide sans limite de durée, pour 100 points. Si vous l’allumez, les missions ne se débloquent pas, sauf celles à cumuler (kilomètres, villes, avatars, séries).'};
 const noterChaud=()=>$('nchaud').textContent=NOTECHAUD[radio('chaud')];
 const opts=()=>({plaque:$('oplaque').checked,croise:$('ocroise').checked,repere:$('orepere').checked,tour:$('otour').checked,chaud:radio('chaud'),score:radio('score'),vit:+radio('vit')});
 const appliquer=o=>{$('oplaque').checked=!!o.plaque;$('ocroise').checked=!!o.croise;$('orepere').checked=!!o.repere;$('otour').checked=o.tour!==false;document.querySelector(`input[name=chaud][value=${modeChaud(o.chaud)}]`).checked=true;noterChaud();const r=document.querySelector(`input[name=score][value="${o.score==='temps'||o.score==='dist'?o.score:'mix'}"]`);r.checked=true;document.querySelector(`input[name=vit][value="${vitesse(o.vit)}"]`).checked=true};
@@ -95,7 +95,7 @@ function nouvelle(a,b,o,type,js=[{nom:'',av:avatar,coul:COULEURS[0]}],reprise){
   J.vit=vitesse(o.vit);J.J[0].vit=J.vit;devoiler(G.x[A.s],G.y[A.s]);
   if(reprise){const p=J.J[0],q=reprise;if(q.so)J.souvenir=q.so;if(G.e[q.e]){p.e=q.e;p.t=Math.max(0,Math.min(G.e[q.e].len,q.t));p.dist=q.d;p.trace=q.f;for(let i=0;i<q.f.length;i+=2)devoiler(q.f[i],q.f[i+1]);maj(p)}J.J[0].chaud=!!q.ch;J.J[0].chaudOn=!!q.on;J.J[0].util=+q.ut||0;J.phase='jeu';J.t0=performance.now()-(Date.now()-q.t0)}
   for(const p of J.J)p.cam={x:p.x,y:p.y};
-  J.chaud=modeChaud(o.chaud);J.budget=PART*J.par/(V*J.vit);J.portee=porteeVille(B);habillerChaud();
+  J.chaud=modeChaud(o.chaud);J.budget=Math.max(MINI,PART*J.par/(V*J.vit));J.portee=porteeVille(B);habillerChaud();
   zoom=1;vueCarte=false;for(const i of['menu','fin','salon','avatars','succes','villes','souvenirs','fiche','spris'])$(i).hidden=true;$('hud').hidden=false;
   $('compte').textContent='';msg(type==='solo'?`Rejoignez : ${B.nom}. Le chrono part à votre premier pas.`:'',6000);taille();
   if(reprise?.fini){J.fini[0]=reprise.fini;bilan()}else if(reprise?.ab){J.abandon[0]=true;bilan()}}
@@ -134,9 +134,9 @@ function tableau(){
   $('bre').hidden=J.type==='salon'&&!Salon.hote();$('bre').textContent=J.type==='salon'?(tousFinis()?'Nouvelle partie':'Arrêter pour tous'):cachee()?'Réessayer':'Rejouer ce trajet';$('bmenu').textContent=J.type==='salon'?'Quitter le salon':'Nouveau trajet'}
 $('bgo').onclick=()=>{if(!pret||!trajetOk())return;const o=opts();mem.set('opts',o);if(radio('mode')==='salon')Salon.creer();else nouvelle(+$('sa').value,+$('sb').value,o,'solo')};
 // ---------- aide chaud-froid. Illimitée : le premier allumage coûte COUT points et bloque les missions, sauf celles à cumuler.
-// Limitée : PART du temps minimum du trajet, en autant de fois que l'on veut ; les points partent à mesure, COUT quand tout est utilisé.
+// Limitée : PART du temps minimum du trajet, MINI secondes au moins, en autant de fois que l'on veut ; les points partent à mesure, COUT quand tout est utilisé.
 // p.chaud : allumée au moins une fois (compte comme une aide pour « À l'aveugle ») ; p.chaudOn : allumée en ce moment ; p.util : secondes utilisées ; p.perdus : points perdus par un autre joueur, reçus par le salon
-const COUT=100,PART=.25,perte=p=>p.perdus??(!p.chaud?0:J.chaud==='ill'?COUT:Math.min(COUT,Math.ceil(COUT*(p.util||0)/J.budget)));
+const COUT=100,PART=.25,MINI=10,perte=p=>p.perdus??(!p.chaud?0:J.chaud==='ill'?COUT:Math.min(COUT,Math.ceil(COUT*(p.util||0)/J.budget)));
 const bloque=()=>J.chaud==='ill'&&!!J.J[0].chaud,reste=p=>Math.max(0,J.budget-(p.util||0));
 const PALETTE=[[0,91,63,214],[.12,47,91,234],[.26,30,149,240],[.4,24,195,214],[.52,47,207,138],[.63,166,217,58],[.74,255,210,46],[.85,255,143,31],[.94,247,64,29],[1,212,0,42]]; // du plus froid au plus chaud
 const teinte=c=>{let i=1;while(i<PALETTE.length-1&&c>PALETTE[i][0])i++;const a=PALETTE[i-1],b=PALETTE[i],f=(c-a[0])/(b[0]-a[0]);return`rgb(${[1,2,3].map(k=>Math.round(a[k]+(b[k]-a[k])*f)).join()})`};
