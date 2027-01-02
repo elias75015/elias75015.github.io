@@ -2,13 +2,13 @@
 // Succès, appelés « missions » à l'écran (les noms du code et la clé gardée restent « succès ») : la liste, ce qui les valide, ce qu'ils débloquent, et leur page. Tout est gardé sur l'appareil (clé cfw-succes).
 "use strict";
 // Identifiant (mémorisé : ne jamais le changer), lot, type (V ville, A avatar, G général), nom, ville, avatar (rang dans METIERS, -1 : au choix),
-// condition, départ, arrivée, temps maximum en secondes, récompense (texte : ville, nombre : avatar, -1 : rien).
+// condition ({t} : le temps maximum), départ, arrivée, temps maximum en secondes en vitesse lente (voir tempsMax), récompense (texte : ville, nombre : avatar, -1 : rien).
 // Ajout d'une ville ou d'un avatar : ses succès vont dans un nouveau lot à la fin, avec son seuil dans SEUILS. Ne pas toucher aux lots existants.
 const SUCCES=[
 ["bossu",1,"V","Le Bossu","paris",-1,"de Notre-Dame au Sacré-Cœur","Cathédrale Notre-Dame de Paris","Basilique du Sacré-Cœur",0,27],
 ["plus-belle-avenue",1,"V","La plus belle avenue","paris",-1,"de l’Arc de triomphe à l’obélisque de Louxor, avec moins de 5 % de détour","Arc de Triomphe","Obélisque de Louxor",0,19],
 ["montee",1,"V","La montée","lyon",-1,"de la place Bellecour à la basilique de Fourvière","Place Bellecour","Basilique Notre-Dame de Fourvière",0,3],
-["arrivee-du-train",1,"V","L’arrivée du train","lyon",-1,"de l’Institut Lumière à la gare de la Part-Dieu en moins de 2 min","Institut Lumière","Gare de Lyon-Part-Dieu",120,-1],
+["arrivee-du-train",1,"V","L’arrivée du train","lyon",-1,"de l’Institut Lumière à la gare de la Part-Dieu en moins de {t}","Institut Lumière","Gare de Lyon-Part-Dieu",120,-1],
 ["bonne-mere",1,"V","Bonne Mère","marseille",-1,"du stade Vélodrome à Notre-Dame-de-la-Garde","Stade Vélodrome","Basilique Notre-Dame-de-la-Garde",0,"nice"],
 ["canebiere",1,"V","La Canebière","marseille",-1,"du quai des Belges au palais Longchamp","Quai des Belges","Palais Longchamp",0,31],
 ["elementaire",1,"V","Élémentaire","londres",-1,"du musée Sherlock Holmes à Big Ben","Sherlock Holmes Museum","Big Ben",0,"edimbourg"],
@@ -19,13 +19,13 @@ const SUCCES=[
 ["sur-broadway",1,"V","Sur Broadway","newyork",-1,"du taureau de Wall Street à Times Square","Taureau de Wall Street","Times Square",0,"nouvelleorleans"],
 ["supporter",1,"A","Supporter",0,15,"relier deux stades de la même ville",0,0,0,"madrid"],
 ["balle-de-match",1,"A","Balle de match","paris",6,"arriver à Roland-Garros",0,0,0,-1],
-["baguette-encore-chaude",1,"A","Baguette encore chaude",0,4,"livrer à 2 km ou plus en moins de 2 min",0,0,0,7],
+["baguette-encore-chaude",1,"A","Baguette encore chaude",0,4,"livrer à 2 km ou plus en moins de {t}",0,0,120,7],
 ["course-des-cafes",1,"A","La course des cafés","paris",12,"de l’Hôtel de Ville à la place des Vosges, à 900 points ou plus","Hôtel de Ville","Place des Vosges",0,8],
 ["flaneur",1,"A","Flâneur",0,0,"marcher au moins deux fois la distance la plus courte",0,0,0,-1],
 ["premiers-pas",1,"G","Premiers pas",0,-1,"finir un trajet",0,0,0,-1],
 ["saut-de-puce",1,"G","Saut de puce",0,-1,"finir un trajet dont le plus court chemin fait moins de 600 m",0,0,0,-1],
 ["bonne-trotte",1,"G","Bonne trotte",0,-1,"finir un trajet de 3 km ou plus",0,0,0,-1],
-["eclair",1,"G","Éclair",0,-1,"finir un trajet en moins d’une minute",0,0,0,-1],
+["eclair",1,"G","Éclair",0,-1,"finir un trajet en moins de {t}",0,0,60,-1],
 ["droit-au-but",1,"G","Droit au but",0,-1,"finir un trajet de 1 km ou plus avec moins de 2 % de détour",0,0,0,-1],
 ["bon-eleve",1,"G","Bon élève",0,-1,"obtenir 900 points",0,0,0,-1],
 ["dix-bornes",1,"G","Dix bornes",0,-1,"marcher 10 km en cumulé",0,0,0,-1],
@@ -42,16 +42,16 @@ const SUCCES=[
 ["jazz",2,"V","Jazz","nouvelleorleans",-1,"du Carver Theater, à Tremé, au Preservation Hall","Carver Theater","Preservation Hall",0,28],
 ["trois-chefs-d-oeuvre",2,"V","Trois chefs-d’œuvre","madrid",-1,"passer devant le Prado, le Thyssen et le Reina Sofía en un seul trajet",0,0,0,11],
 ["deux-maitres",2,"V","Deux maîtres","nice",27,"du musée Chagall au musée Matisse","Musée Marc-Chagall","Musée Matisse",0,-1],
-["casse",2,"A","Le casse","paris",24,"du Louvre à la colonne Vendôme en moins de 1 min","Musée du Louvre","Colonne Vendôme",60,-1],
-["vraie-pizza",2,"A","Vraie pizza","naples",9,"partir d’une pizzeria et livrer à 2 km ou plus en moins de 2 min",0,0,0,-1],
+["casse",2,"A","Le casse","paris",24,"du Louvre à la colonne Vendôme en moins de {t}","Musée du Louvre","Colonne Vendôme",60,-1],
+["vraie-pizza",2,"A","Vraie pizza","naples",9,"partir d’une pizzeria et livrer à 2 km ou plus en moins de {t}",0,0,120,-1],
 ["en-bande",2,"G","En bande",0,-1,"finir une partie à plusieurs",0,0,0,-1],
 ["grand-cru",3,"V","Grand cru","bordeaux",-1,"de la place de la Bourse à la Cité du Vin","Place de la Bourse","Cité du Vin",0,26],
-["port-de-la-lune",3,"V","Port de la Lune","bordeaux",31,"du pont Saint-Jean à la Cité du Vin en moins de 3 min 30","Pont Saint-Jean","Cité du Vin",210,"casablanca"],
+["port-de-la-lune",3,"V","Port de la Lune","bordeaux",31,"du pont Saint-Jean à la Cité du Vin en moins de {t}","Pont Saint-Jean","Cité du Vin",210,"casablanca"],
 ["tour-contre-tour",3,"V","Tour contre tour","tokyo",-1,"de la tour de Tokyo à la Tokyo Skytree","Tour de Tokyo","Tokyo Skytree",0,"seoul"],
 ["corniche",3,"V","La corniche","marseille",31,"du palais du Pharo aux plages du Prado","Palais du Pharo","Plages du Prado",0,"santander"],
 ["bobby-en-patrouille",3,"V","Bobby en patrouille","londres",1,"de Trafalgar Square à Tower Bridge","Trafalgar Square","Tower Bridge",0,22],
 ["saint-patron",3,"V","Saint patron","naples",-1,"de la cathédrale aux catacombes de San Gennaro","Cathédrale (Duomo)","Catacombes de San Gennaro",0,-1],
-["beignets-tout-chauds",3,"V","Beignets tout chauds","nouvelleorleans",4,"du Superdome au Café du Monde en moins de 2 min 30","Superdome","Café du Monde",150,-1],
+["beignets-tout-chauds",3,"V","Beignets tout chauds","nouvelleorleans",4,"du Superdome au Café du Monde en moins de {t}","Superdome","Café du Monde",150,-1],
 ["bal-musette",3,"A","Bal musette","paris",8,"de la place de la République à l’Opéra Bastille","Place de la République","Opéra Bastille",0,29],
 ["atelier",3,"A","L’atelier","paris",27,"du Louvre à la place du Tertre","Musée du Louvre","Place du Tertre",0,-1],
 ["grand-chelem",3,"A","Grand Chelem",0,6,"obtenir 900 points à Paris, à Londres et à New York",0,0,0,-1],
@@ -60,7 +60,7 @@ const SUCCES=[
 ["legionnaire",4,"V","Légionnaire","rome",19,"du pont Milvius à l’arc de Constantin","Pont Milvius","Arc de Constantin",0,"orleans"],
 ["d-un-chateau-a-l-autre",4,"V","D’un château à l’autre","naples",-1,"du Castel Nuovo au château de l’Œuf","Castel Nuovo","Castel dell'Ovo",0,-1],
 ["ville-qui-ne-dort-jamais",4,"V","La ville qui ne dort jamais","newyork",-1,"arriver à Times Square entre 22 h et 6 h",0,0,0,-1],
-["course-poursuite",4,"A","Course-poursuite",0,1,"refaire plus vite un trajet déjà fini avec le cambrioleur",0,0,0,32],
+["course-poursuite",4,"A","Course-poursuite",0,1,"refaire plus vite un trajet déjà fini avec le cambrioleur, à la même vitesse de marche",0,0,0,32],
 ["ville-propre",4,"A","Ville propre",0,3,"marcher 15 km en cumulé",0,0,0,-1],
 ["presque-parfait",4,"G","Presque parfait",0,-1,"obtenir 950 points",0,0,0,"rennes"],
 ["grande-traversee",4,"G","Grande traversée",0,-1,"finir un trajet de 8 km ou plus",0,0,0,38],
@@ -80,7 +80,7 @@ const SUCCES=[
 ["ole",6,"V","Olé","madrid",11,"de la plaza de Santa Ana au temple d’Amon","Plaza de Santa Ana","Temple d'Amon",0,"seville"],
 ["cinq-palais",6,"V","Cinq palais","seoul",-1,"arriver dans chacun des cinq grands palais royaux, en plusieurs trajets",0,0,0,25],
 ["galette-saucisse",6,"V","Galette-saucisse","rennes",15,"de la place de la Mairie au Roazhon Park","Place de la Mairie","Roazhon Park",0,-1],
-["canneles",6,"V","Cannelés","bordeaux",4,"de la Grosse cloche au Jardin public en moins de 1 min 30","Grosse cloche","Jardin public",90,-1],
+["canneles",6,"V","Cannelés","bordeaux",4,"de la Grosse cloche au Jardin public en moins de {t}","Grosse cloche","Jardin public",90,-1],
 ["main-de-dieu",6,"V","La main de Dieu","naples",15,"du Castel Nuovo au stade Diego-Armando-Maradona","Castel Nuovo","Stade Diego-Armando-Maradona",0,-1],
 ["mardi-gras",6,"V","Mardi gras","nouvelleorleans",8,"de Mardi Gras World à Jackson Square","Mardi Gras World","Jackson Square",0,-1],
 ["pole-position",6,"A","Pole position",0,32,"finir 3 km ou plus en vitesse rapide, avec moins de 5 % de détour",0,0,0,34],
@@ -100,7 +100,7 @@ const SUCCES=[
 ["blanche",8,"V","La Blanche","alger",-1,"de la mosquée Ketchaoua à Notre-Dame-d’Afrique","Mosquée Ketchaoua","Basilique Notre-Dame-d'Afrique",0,20],
 ["casbah",8,"V","La Casbah","alger",-1,"de la place des Martyrs à la Citadelle","Place des Martyrs","Citadelle d'Alger",0,23],
 ["jeux-d-hiver",8,"V","Jeux d’hiver","sarajevo",17,"de la fontaine Sebilj au palais olympique Zetra","Fontaine Sebilj","Palais olympique Zetra",0,10],
-["parlement-en-flammes",8,"V","Parlement en flammes","rennes",34,"de la gare au palais du parlement de Bretagne en moins de 1 min 15","Gare de Rennes","Palais du parlement de Bretagne",75,-1],
+["parlement-en-flammes",8,"V","Parlement en flammes","rennes",34,"de la gare au palais du parlement de Bretagne en moins de {t}","Gare de Rennes","Palais du parlement de Bretagne",75,-1],
 ["guillaume-et-mathilde",8,"V","Guillaume et Mathilde","caen",-1,"de l’abbaye aux Hommes à l’abbaye aux Dames","Abbaye Royale aux Hommes","Abbaye aux Dames",0,-1],
 ["retour-de-peche",8,"V","Retour de pêche","santander",37,"du Musée maritime au marché de la Esperanza","Museo Marítimo del Cantábrico","Mercado de la Esperanza",0,-1],
 ["giralda",8,"V","La Giralda","seville",-1,"de la cathédrale à la place d’Espagne","Cathédrale (Giralda)","Place d'Espagne",0,-1],
@@ -147,10 +147,12 @@ const ecrire=()=>C().mem.set('succes',E);
 const total=()=>SUCCES.reduce((n,s)=>n+(E.f[s.id]?1:0),0),lotOuvert=l=>total()>=SEUILS[l],tout=()=>C().mem.get('toutouvert',false)===true;
 const avatarOuvert=k=>tout()||DEPART.avatars.includes(k)||E.g.includes(k),villeOuverte=v=>tout()||DEPART.villes.includes(v)||E.g.includes(v);
 const ajouter=(l,v,max=1e4)=>{if(v!=null&&!l.includes(v)){l.push(v);if(l.length>max)l.shift()}};
+// Temps maximum selon la vitesse de marche : la liste le donne en vitesse lente, il baisse d'autant que l'on marche plus vite, arrondi aux 5 s du dessus.
+const tempsMax=(s,vit)=>Math.ceil(s.max*1.5/vit/5)*5;
 // ---------- conditions. q : le trajet qui vient de se finir
 const proche=(q,m)=>{const T=q.trace;for(let i=0;i<T.length;i+=2)if((T[i]-m.x)**2+(T[i+1]-m.y)**2<150*150)return true;return false};
 const lieux=()=>[...G.poi,...G.sites],passe=(q,nom)=>lieux().some(m=>m.nom===nom&&proche(q,m));
-const deux=(q,r)=>r.test(q.A)&&r.test(q.B),cle=q=>`${q.ville}|${q.A}|${q.B}`;
+const deux=(q,r)=>r.test(q.A)&&r.test(q.B),cle=q=>`${q.ville}|${q.A}|${q.B}`,cleV=q=>cle(q)+'|'+q.vit; // les temps du cambrioleur sont gardés par vitesse, les plus anciens sans vitesse
 // succès comptés sur plusieurs trajets : [valeur, objectif, unité]
 const COMPTE={
   'dix-bornes':()=>[E.d/1000,10,'km'],marathon:()=>[E.d/1000,42,'km'],'ville-propre':()=>[(E.da[3]||0)/1000,15,'km'],'guide-touristique':()=>[E.si.length,25],
@@ -166,16 +168,16 @@ const LIEUX={
 // ce qu'un trajet doit remplir en plus de la ville, de l'avatar, du départ, de l'arrivée et du temps
 const TEST={
   'plus-belle-avenue':q=>q.detour<.05,'royal-mile':q=>q.detour<.05,'course-des-cafes':q=>q.s>=900,supporter:q=>deux(q,STADE),'balle-de-match':q=>q.B==='Stade Roland-Garros',
-  'baguette-encore-chaude':q=>q.par>=2000&&q.t<120,flaneur:q=>q.d>=2*q.par,'premiers-pas':()=>true,'saut-de-puce':q=>q.par<600,'bonne-trotte':q=>q.par>=3000,eclair:q=>q.t<60,
+  'baguette-encore-chaude':q=>q.par>=2000,flaneur:q=>q.d>=2*q.par,'premiers-pas':()=>true,'saut-de-puce':q=>q.par<600,'bonne-trotte':q=>q.par>=3000,eclair:()=>true,
   'droit-au-but':q=>q.par>=1000&&q.detour<.02,'bon-eleve':q=>q.s>=900,'chef-de-gare':q=>deux(q,GARE),'nuit-au-musee':q=>deux(q,MUSEE),'aller-retour':q=>E.tr.includes(`${q.ville}|${q.B}|${q.A}`),
-  'sans-plaques':q=>!q.o.plaque,'trois-chefs-d-oeuvre':q=>dans(q,'Musée du Prado','Musée Thyssen-Bornemisza',"Musée national centre d'art Reina Sofía"),'vraie-pizza':q=>/^Pizzeria /.test(q.A)&&q.par>=2000&&q.t<120,
-  'en-bande':q=>q.n>1,'ville-qui-ne-dort-jamais':q=>q.B==='Times Square'&&(q.h>=22||q.h<6),'course-poursuite':q=>q.t<E.cb[cle(q)],'presque-parfait':q=>q.s>=950,'grande-traversee':q=>q.par>=8000,
+  'sans-plaques':q=>!q.o.plaque,'trois-chefs-d-oeuvre':q=>dans(q,'Musée du Prado','Musée Thyssen-Bornemisza',"Musée national centre d'art Reina Sofía"),'vraie-pizza':q=>/^Pizzeria /.test(q.A)&&q.par>=2000,
+  'en-bande':q=>q.n>1,'ville-qui-ne-dort-jamais':q=>q.B==='Times Square'&&(q.h>=22||q.h<6),'course-poursuite':q=>q.t<(E.cb[cleV(q)]??E.cb[cle(q)]),'presque-parfait':q=>q.s>=950,'grande-traversee':q=>q.par>=8000,
   'joue-la-encore':q=>q.record>0&&q.s>q.record,'pole-position':q=>q.vit===2.5&&q.par>=3000&&q.detour<.05,'a-l-aveugle':q=>!q.o.plaque&&!q.o.croise&&!q.o.repere&&q.o.tour===false&&!q.chaud,
   'ville-aux-cent-clochers':q=>new Set(lieux().filter(m=>EGLISE.test(m.nom)&&proche(q,m)).map(m=>m.nom)).size>=10,
   'quatre-cultes':q=>dans(q,'Mosquée de Gazi Husrev-bey','Vieille synagogue','Cathédrale du Cœur-de-Jésus','Cathédrale orthodoxe'),'garde-de-nuit':q=>q.par>=3000&&q.h<6,'sans-faute':q=>q.o.score==='mix'&&q.s>=990};
 function reussi(s,q){
   if(COMPTE[s.id]){const[n,but]=COMPTE[s.id]();return n>=but}
-  if(!q.fini||s.ville&&q.ville!==s.ville||s.av>=0&&q.av!==s.av||s.a&&(q.A!==s.a||q.B!==s.b)||s.max&&!(q.t<s.max))return false;
+  if(!q.fini||s.ville&&q.ville!==s.ville||s.av>=0&&q.av!==s.av||s.a&&(q.A!==s.a||q.B!==s.b)||s.max&&!(q.t<tempsMax(s,q.vit)))return false;
   return TEST[s.id]?TEST[s.id](q):!!s.a}
 // Fin d'un trajet, arrivé ou abandonné : met les compteurs à jour et rend {s: succès gagnés, l: lots ouverts}.
 function trajet(q){
@@ -185,14 +187,14 @@ function trajet(q){
   else if(q.d>0)E.se=E.sc=0;
   const gagnes=[],avant=SEUILS.filter((_,l)=>l&&lotOuvert(l)).length;
   for(let n=-1;n!==gagnes.length;){n=gagnes.length;for(const s of SUCCES)if(!E.f[s.id]&&lotOuvert(s.lot)&&reussi(s,q)){E.f[s.id]=Date.now();if(s.gain!==-1)ajouter(E.g,s.gain);gagnes.push(s)}}
-  if(q.fini){ajouter(E.tr,cle(q),400);if(q.av===24)E.cb[cle(q)]=Math.min(q.t,E.cb[cle(q)]??1e9)}
+  if(q.fini){ajouter(E.tr,cle(q),400);if(q.av===24)E.cb[cleV(q)]=Math.min(q.t,E.cb[cleV(q)]??1e9)}
   ecrire();return{s:gagnes,l:SEUILS.map((_,l)=>l).slice(avant+1).filter(lotOuvert)}}
 
 // ---------- bouton « Jouer » : une ville et un trajet qui permettent vraiment de réussir la mission
 // v : villes possibles et nombre de lieux utiles dans chacune ; a, b : départ et arrivée ; min, max : plus court chemin en mètres. Sans entrée ici : trajet au hasard.
 const PLAN={
   supporter:{v:{paris:1,marseille:1,alger:1,belfast:1,bordeaux:1,caen:1,casablanca:1,edimbourg:1,naples:1,nice:1,nouvelleorleans:1,rennes:1,rio:1,sarajevo:1,seville:1,tokyo:1},a:STADE,b:STADE},
-  'balle-de-match':{b:/^Stade Roland-Garros$/},'baguette-encore-chaude':{min:2000,max:2800,t:120},'vraie-pizza':{a:/^Pizzeria /,min:2000,max:2800,t:120},flaneur:{max:1600},
+  'balle-de-match':{b:/^Stade Roland-Garros$/},'baguette-encore-chaude':{min:2000,max:2800},'vraie-pizza':{a:/^Pizzeria /,min:2000,max:2800},flaneur:{max:1600},
   'trois-chefs-d-oeuvre':{a:/Reina Sofía/,b:/Thyssen/},'ville-qui-ne-dort-jamais':{b:/^Times Square$/},'pole-position':{min:3000,max:5000},'garde-de-nuit':{min:3000,max:5000},
   'ville-aux-cent-clochers':{a:/^Abbaye Royale aux Hommes$/,b:/^Abbaye aux Dames$/},'quatre-cultes':{a:/^Pont latin$/,b:/^Palais de la Présidence$/},'cinq-palais':{b:/^Palais /},
   'grand-chelem':{v:{paris:1,londres:1,newyork:1}},'maillot-sec':{v:{marseille:1,rio:1},b:PLAGE},
@@ -200,15 +202,16 @@ const PLAN={
   'tournee-des-operas':{v:{paris:2,lyon:1,newyork:1,londres:1,marseille:1,rome:1,belfast:1,nice:1,rennes:1},b:OPERA},
   'premier-magistrat':{v:{paris:1,londres:1,bordeaux:1,edimbourg:1,belfast:1,rennes:1,praia:1,sarajevo:1,seoul:1},b:MAIRIE}};
 const dejaFini=()=>{const l=Object.keys(E.cb).map(k=>k.split('|')).filter(k=>villeOuverte(k[0]));return l.find(k=>k[0]===C().demandee)||l[0]}; // trajet à refaire avec le cambrioleur
+const vitessePour=s=>s.id==='pole-position'?2.5:s.id==='course-poursuite'?+dejaFini()?.[3]||0:0; // vitesse imposée par la mission, ou 0
 // ville à charger, ou rien si toutes celles qui conviennent sont encore secrètes
 function villePour(s){const ici=C().demandee;if(s.ville)return villeOuverte(s.ville)?s.ville:null;if(s.id==='course-poursuite')return dejaFini()?.[0]||ici;const v=PLAN[s.id]?.v;if(!v)return ici;
   const l=Object.keys(v).filter(k=>villeOuverte(k)&&(E.e[s.id]||[]).filter(x=>x.startsWith(k)).length<v[k]);return l.includes(ici)?ici:l[0]||null}
 // [départ, arrivée] dans la ville chargée, ou rien : au hasard
-function trajetPour(s,vit){const P=G.poi,rang=n=>P.findIndex(p=>p.nom===n),paire=(a,b)=>a>=0&&b>=0?[a,b]:null;
+function trajetPour(s){const P=G.poi,rang=n=>P.findIndex(p=>p.nom===n),paire=(a,b)=>a>=0&&b>=0?[a,b]:null;
   if(s.a)return paire(rang(s.a),rang(s.b));if(s.id==='course-poursuite'){const k=dejaFini();return k&&paire(rang(k[1]),rang(k[2]))}
   const R=PLAN[s.id];if(!R)return null;const fait=E.e[s.id]||[],val=LIEUX[s.id],tous=P.map((_,i)=>i),A=tous.filter(i=>!R.a||R.a.test(P[i].nom));let B=tous.filter(i=>!R.b||R.b.test(P[i].nom));
   if(val&&R.b)B=B.filter(i=>{const x=val({ville:C().ville,B:P[i].nom,av:s.av,s:1000});return x&&!fait.includes(x)});
-  const min=R.min||0,max=Math.min(R.max||1e9,R.t?R.t*V*vit*.95:1e9),l=[];for(const a of A)for(const b of B)if(a!==b){const d=C().ecart(a,b);if(d>=500&&d<=max&&d>=min*.6)l.push([a,b,d,Math.random()])}
+  const min=R.min||0,max=R.max||1e9,l=[];for(const a of A)for(const b of B)if(a!==b){const d=C().ecart(a,b);if(d>=500&&d<=max&&d>=min*.6)l.push([a,b,d,Math.random()])}
   l.sort((p,q)=>p[3]-q[3]);if(!R.min&&!R.max){const q=l.find(p=>p[2]>=1000&&p[2]<=5000)||l[0];return q?q.slice(0,2):null}
   for(const q of l.slice(0,60)){const d=C().plusCourt(q[0],q[1])?.d;if(d>=min&&d<=max)return q.slice(0,2)}return null}
 
@@ -217,14 +220,15 @@ const cree=(t,c,...q)=>{const e=document.createElement(t);if(c)e.className=c;e.a
 const nomAv=k=>nomAvatar(k*2+(C().avatar&1)).split(',')[0],petit=s=>s[0].toLowerCase()+s.slice(1),grand=s=>s[0].toUpperCase()+s.slice(1),nomVille=v=>C().fiche(v)[1];
 const estOuvert=g=>typeof g==='string'?villeOuverte(g):avatarOuvert(g),nomGain=g=>typeof g==='string'?nomVille(g):nomAv(g);
 // condition en toutes lettres ; une ville ou un avatar encore secret n'est pas nommé
-function phrase(s){if(s.ville&&!villeOuverte(s.ville))return'Dans une ville encore secrète.';
-  return grand([s.ville&&nomVille(s.ville),s.av>=0&&(avatarOuvert(s.av)?'avec '+petit(nomAv(s.av)):'avec un avatar encore secret'),s.texte].filter(Boolean).join(', '))+'.'}
+const duree=t=>t<60?t+' s':`${t/60|0} min${t%60?' '+String(t%60).padStart(2,'0'):''}`;
+function phrase(s,vit=+C().radio('vit')){if(s.ville&&!villeOuverte(s.ville))return'Dans une ville encore secrète.';
+  return grand([s.ville&&nomVille(s.ville),s.av>=0&&(avatarOuvert(s.av)?'avec '+petit(nomAv(s.av)):'avec un avatar encore secret'),s.texte.replace('{t}',()=>`${duree(tempsMax(s,vit))} en vitesse ${VITESSES[vit]}`)].filter(Boolean).join(', '))+'.'}
 function dessinGain(g,taille=46){const c=cree('canvas');c.dataset.w=typeof g==='string'?taille*1.3:taille;c.dataset.h=taille*1.15;c.style.width=c.dataset.w+'px';c.style.height=(typeof g==='string'?taille*1.3*.625:taille*1.15)+'px';
   if(typeof g==='string')vignette(c,g);else C().portrait(c,g*2+(C().avatar&1),C().COULEURS[0]);return c}
 // panneau final : ce que le trajet vient de débloquer
 function annoncer(r,e){e.replaceChildren();e.hidden=!r||!r.s.length;e.parentNode.classList.toggle('gagne',!e.hidden);if(e.hidden)return;
   e.append(cree('h3','',r.s.length>1?`${r.s.length} missions réussies`:'Mission réussie'));
-  for(const s of r.s){const t=cree('div','',cree('b','',s.nom));t.append(cree('small','',s.gain===-1?phrase(s):`${typeof s.gain==='string'?'Nouvelle ville':'Nouvel avatar'} : ${nomGain(s.gain)}`));const l=cree('div','sgagne',t);l.prepend(s.gain===-1?cree('i','medaille'):dessinGain(s.gain));e.append(l)}
+  for(const s of r.s){const t=cree('div','',cree('b','',s.nom));t.append(cree('small','',s.gain===-1?phrase(s,C().J.vit):`${typeof s.gain==='string'?'Nouvelle ville':'Nouvel avatar'} : ${nomGain(s.gain)}`));const l=cree('div','sgagne',t);l.prepend(s.gain===-1?cree('i','medaille'):dessinGain(s.gain));e.append(l)}
   for(const l of r.l)e.append(cree('p','slot',`Le lot ${l} est ouvert : ${SUCCES.filter(s=>s.lot===l).length} nouvelles missions à tenter.`));e.scrollTop=0}
 let filtre='faire',mots=[],avantRecherche='';
 // recherche : sans accents ni majuscules, seulement dans ce que la page montre, pour ne pas trahir un secret
@@ -258,4 +262,4 @@ function villes(){lire();const g=el('vgrille');g.replaceChildren();
     if(ok)b.append(cree('span','vmed',...S.map(q=>cree('i',E.f[q.id]?'medaille fait':'medaille'))));if(ok){b.lastChild.setAttribute('aria-label',`${S.filter(q=>E.f[q.id]).length} missions réussies sur ${S.length}`);b.lastChild.setAttribute('role','img');b.onclick=()=>C().choisirVille(v)}else b.disabled=true;
     b.setAttribute('aria-pressed',v===C().demandee);g.append(b);vignette(c,v,!ok)}}
 addEventListener('DOMContentLoaded',()=>{for(const b of document.querySelectorAll('input[name=sfiltre]'))b.onchange=()=>{filtre=b.value;page()};const r=el('scherche');r.oninput=()=>chercher(r.value);r.onkeydown=e=>{if(e.key==='Enter')r.blur()}});
-return{get E(){return E},lire,trajet,total,lotOuvert,avatarOuvert,villeOuverte,tout,annoncer,page,resume,villePour,trajetPour,villes,phrase}})();
+return{get E(){return E},lire,trajet,total,lotOuvert,avatarOuvert,villeOuverte,tout,annoncer,page,resume,villePour,trajetPour,vitessePour,tempsMax,villes,phrase}})();

@@ -1,7 +1,7 @@
 // CityFogWalk. Copyright (C) 2026 elias75015. SPDX-License-Identifier: AGPL-3.0-or-later
 // CityFogWalk : garde le jeu utilisable sans réseau. Réseau d'abord : une mise à jour du site arrive tout de suite.
 // À chaque publication : augmenter VERSION ici ET les « ?v= » de index.html (même numéro).
-const VERSION = 26, CACHE = 'cityfogwalk-' + VERSION;
+const VERSION = 27, CACHE = 'cityfogwalk-' + VERSION;
 const FILES = ['./', ...['villes', 'graphe', 'avatars', 'vignettes', 'succes', 'carte', 'relais', 'salon', 'jeu', 'installer'].map(f => `./${f}.js?v=${VERSION}`), './installer.html', './installer-page.js', './mqtt.min.js', './manifest.webmanifest', './icone-192.png',
   ...['barlow-400', 'barlow-500', 'barlow-600', 'barlow-condensed-500', 'barlow-condensed-600', 'barlow-condensed-700'].flatMap(f => [`./polices/${f}.woff2`, `./polices/${f}-ext.woff2`])];
 // Le plan (data/) change rarement : la copie gardée sert d'abord. À chaque nouveau plan, augmenter le numéro de DONNEES.

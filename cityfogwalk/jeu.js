@@ -65,8 +65,8 @@ $('otout').onchange=async()=>{mem.set('toutouvert',$('otout').checked);tirer();p
 let appel=0;
 async function mission(s){const n=++appel,v=Succes.villePour(s);if(!v)return;$('succes').hidden=true;$('menu').scrollTop=0;if(s.av>=0&&avatar>>1!==s.av)choisirAvatar(s.av*2+(avatar&1));
   $('aide').textContent=`${s.nom} : ${Succes.phrase(s)}`;if(!await choisirVille(v)||n!==appel||J||Salon.z)return;
-  const o=opts();mem.set('opts',o);if(s.id==='pole-position')o.vit=2.5;const t=Succes.trajetPour(s,o.vit);if(t){$('sa').value=t[0];$('sb').value=t[1]}else hasard();mode();lancer(+$('sa').value,+$('sb').value,o,s)}
-function lancer(a,b,o,s){nouvelle(a,b,o,'solo');if(!s)return;J.mission=s;msg(`${s.nom} : ${Succes.phrase(s)}${s.a?'':` Rejoignez : ${J.B.nom}.`} Le chrono part à votre premier pas.`,9000)}
+  const o=opts();mem.set('opts',o);o.vit=vitesse(Succes.vitessePour(s)||o.vit);const t=Succes.trajetPour(s);if(t){$('sa').value=t[0];$('sb').value=t[1]}else hasard();mode();lancer(+$('sa').value,+$('sb').value,o,s)}
+function lancer(a,b,o,s){nouvelle(a,b,o,'solo');if(!s)return;J.mission=s;msg(`${s.nom} : ${Succes.phrase(s,J.vit)}${s.a?'':` Rejoignez : ${J.B.nom}.`} Le chrono part à votre premier pas.`,9000)}
 // mission abandonnée : l'itinéraire idéal reste caché, et l'arrivée aussi si elle n'a pas été dévoilée en chemin
 const cachee=()=>!!(J.mission&&J.abandon[0]),arriveeCachee=()=>cachee()&&!vu(J.B.x,J.B.y);
 function compter(fini){const p=J.J[0],q=J.fini[0],o=J.o;return Succes.trajet({fini,ville,A:J.A.nom,B:J.B.nom,av:p.av>>1,d:q?q.d:p.dist,t:q?.t,s:q?.s,par:J.par,vit:J.vit,o,chaud:!!p.chaud,n:J.J.length,trace:p.trace,h:new Date().getHours(),record:J.type==='solo'?mem.get(`rec-${ville}-${J.A.nom}-${J.B.nom}-${o.score}-${J.vit}`,0):0})}
