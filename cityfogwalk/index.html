@@ -129,6 +129,7 @@ td,th{padding:6px 4px;text-align:right;border-top:1px solid #2c5a50}th{font-weig
 #bsucces{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;text-align:left;padding:12px 14px;background:#1b4a41;border:2px solid var(--or)}#bsucces span{flex:1;display:grid}#bsucces span b{font-size:20px;line-height:1.25}#bsucces small{font-size:14.5px;line-height:1.3}#bstotal{color:var(--or);font-size:18px;white-space:nowrap}#bsucces progress{flex:0 0 100%;height:8px}#bsucces .medaille{width:26px;height:26px}
 .colle{position:sticky;bottom:0}.stete{display:flex;align-items:baseline;justify-content:space-between}#stotal{color:var(--or);font-size:20px}
 #sliste{display:grid;gap:10px;align-content:start}#sliste.cherche{min-height:70vh}#scherche{color-scheme:dark}#scherche::placeholder{color:#b9cec5}#scherche::-webkit-search-cancel-button{filter:grayscale(1) brightness(3)}#sliste h3{margin:8px 0 0;font-size:18px;display:flex;justify-content:space-between;align-items:baseline}#sliste h3 small{font-size:14px;font-weight:500;color:#c9d8cf}#sliste ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+#sliste h3 button{flex:1;display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:44px;padding:0;background:none;text-align:left;font-size:18px}#sliste h3 button>span{flex:1}#sliste h3 button::after{content:'';flex:none;width:9px;height:9px;margin:5px 5px 0 2px;border:solid var(--ink);border-width:0 2.5px 2.5px 0;transform:rotate(225deg)}#sliste h3 [aria-expanded=false]::after{margin-top:-5px;transform:rotate(45deg)}#sliste ul[hidden]{display:none}#sliste h3{margin:0}#splier{justify-self:end;padding:8px 14px;margin-bottom:-6px;font-size:15px}
 #sliste li{display:flex;gap:12px;align-items:center;background:#1b4a41;border-radius:10px;padding:10px 12px}#sliste li>div{flex:1;display:grid;gap:2px}#sliste li b{font-weight:600}#sliste li span{font-size:14.5px;line-height:1.35;color:#dbe6df}#sliste .sgain,#sliste .smeil b{color:var(--or)}#sliste li button{padding:8px 12px;flex:none}.savance{display:flex;align-items:center;gap:8px;white-space:nowrap}.savance progress{flex:1}
 .sferme{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 12px;border:1px dashed #3d7568;border-radius:10px;padding:10px 12px;color:#c9d8cf;font-size:14.5px}
 #galerie button:disabled{opacity:1;background:#3d6a60;color:var(--ink)}
@@ -220,6 +221,7 @@ progress{width:100%;accent-color:var(--or)}
   <div class="stete"><h2>Missions</h2><b id="stotal"></b></div><progress id="sbarre" aria-label="Missions réussies"></progress><p class="note" id="sreste"></p>
   <input type="search" id="scherche" placeholder="Chercher une mission" aria-label="Chercher une mission" autocomplete="off" enterkeyhint="search">
   <div class="seg" role="radiogroup" aria-label="Missions à afficher"><label><input type="radio" name="sfiltre" value="faire" checked>À faire</label><label><input type="radio" name="sfiltre" value="faits">Réussies</label><label><input type="radio" name="sfiltre" value="tous">Toutes</label></div>
+  <button id="splier" type="button"></button>
   <div id="sliste"></div><button class="go colle" id="bsretour" type="button">Retour</button>
 </div></div>
 
@@ -238,5 +240,5 @@ progress{width:100%;accent-color:var(--or)}
   <button id="fmoins" aria-label="Dézoomer la carte"><svg width="22" height="22" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M3 11h16"/></svg></button>
   <button id="ftout" aria-label="Revoir tout le trajet" hidden><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8V3h5M14 3h5v5M19 14v5h-5M8 19H3v-5"/></svg></button>
 </div></div>
-<script src="villes.js?v=32"></script><script src="graphe.js?v=32"></script><script src="avatars.js?v=32"></script><script src="vignettes.js?v=32"></script><script src="souvenirs.js?v=32"></script><script src="succes.js?v=32"></script><script src="carte.js?v=32"></script><script src="relais.js?v=32"></script><script src="salon.js?v=32"></script><script src="jeu.js?v=32"></script><script src="installer.js?v=32"></script>
+<script src="villes.js?v=33"></script><script src="graphe.js?v=33"></script><script src="avatars.js?v=33"></script><script src="vignettes.js?v=33"></script><script src="souvenirs.js?v=33"></script><script src="succes.js?v=33"></script><script src="carte.js?v=33"></script><script src="relais.js?v=33"></script><script src="salon.js?v=33"></script><script src="jeu.js?v=33"></script><script src="installer.js?v=33"></script>
 </body></html>

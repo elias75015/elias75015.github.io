@@ -303,15 +303,23 @@ function ligne(s){const fait=!!E.f[s.id],li=cree('li',fait?'fait':''),t=cree('di
   const m=fait&&meilleur(s);if(m)t.append(cree('span','smeil','Meilleur score : ',cree('b','',`${m} pts`)));
   if(lancable(s)){const mot=fait?'Rejouer':'Jouer',b=cree('button','',mot);b.type='button';b.setAttribute('aria-label',mot+' : '+s.nom);b.onclick=()=>C().mission(s);li.append(b)}
   return li}
+// lots repliés, retenus d'une visite à l'autre ; une recherche montre tout
+const replies=()=>{const l=C().mem.get('lotsplies',[]);return Array.isArray(l)?l:[]};
+function plier(b,r){b.setAttribute('aria-expanded',!r);b.parentNode.nextSibling.hidden=r}
+function majPlier(){const t=[...el('sliste').querySelectorAll('h3 button')],b=el('splier');b.hidden=t.length<2;b.textContent=t.some(x=>x.getAttribute('aria-expanded')==='true')?'Tout replier':'Tout déplier'}
+function toutPlier(){const t=[...el('sliste').querySelectorAll('h3 button')],r=t.some(x=>x.getAttribute('aria-expanded')==='true'),l=new Set(replies());for(const b of t){plier(b,r);if(r)l.add(+b.value);else l.delete(+b.value)}C().mem.set('lotsplies',[...l]);majPlier()}
+function enTete(k,...q){if(mots.length)return cree('h3','',...q);const b=cree('button','',...q);b.type='button';b.value=k;
+  b.onclick=()=>{const r=b.getAttribute('aria-expanded')==='true',l=new Set(replies());plier(b,r);if(r)l.add(k);else l.delete(k);C().mem.set('lotsplies',[...l]);majPlier()};return cree('h3','',b)}
 function page(){lire();Souvenirs.lire();const n=total(),max=SUCCES.length,suiv=SEUILS.findIndex((v,l)=>!lotOuvert(l)),l=el('sliste');
   el('stotal').textContent=`${n} sur ${max}`;el('sbarre').max=max;el('sbarre').value=n;el('sreste').textContent=suiv<0?'Tous les lots sont ouverts.':`Encore ${SEUILS[suiv]-n} mission${SEUILS[suiv]-n>1?'s':''} pour ouvrir le lot ${suiv}.`;
-  l.replaceChildren();l.classList.toggle('cherche',!!mots.length);
+  l.replaceChildren();l.classList.toggle('cherche',!!mots.length);const plis=replies();
   for(let k=0;k<SEUILS.length;k++){const S=SUCCES.filter(s=>s.lot===k),f=S.filter(s=>E.f[s.id]).length;
-    const ouvert=lotOuvert(k),titre=()=>cree('h3','',cree('span','',k?`Lot ${k}`:'Souvenirs',cree('small','',NIVEAUX[k]?` · ${NIVEAUX[k]}`:'')),cree('small','',`${f} sur ${S.length}`));
+    const ouvert=lotOuvert(k),titre=()=>enTete(k,cree('span','',k?`Lot ${k}`:'Souvenirs',cree('small','',NIVEAUX[k]?` · ${NIVEAUX[k]}`:'')),cree('small','',`${f} sur ${S.length}`));
     // lot fermé : ses missions restent secrètes, sauf celles déjà réussies
     if(!ouvert&&filtre!=='faits'&&!mots.length)l.append(cree('div','sferme',cree('b','',`Lot ${k}`,cree('small','',NIVEAUX[k]?` · ${NIVEAUX[k]}`:'')),cree('span','',`${S.length-f} missions secrètes, à partir de ${SEUILS[k]} réussies`)));
     const V=S.filter(s=>(ouvert||E.f[s.id])&&(filtre==='tous'||!!E.f[s.id]===(filtre==='faits'))).filter(trouve);if(!V.length)continue;
-    if(ouvert||filtre==='faits'||mots.length)l.append(titre());l.append(cree('ul','',...V.map(ligne)))}
+    const u=cree('ul','',...V.map(ligne));if(ouvert||filtre==='faits'||mots.length){const t=titre(),b=t.querySelector('button');l.append(t,u);if(b)plier(b,plis.includes(k))}else l.append(u)}
+  majPlier();
   if(!l.children.length)l.append(cree('p','note',mots.length?(filtre==='tous'?'Aucune mission trouvée.':filtre==='faits'?'Aucune mission trouvée parmi les réussies.':'Aucune mission trouvée parmi celles à faire.')+(suiv<0?'':' Les lots secrets ne sont pas fouillés.'):(filtre==='faits'?'Aucune mission réussie pour l’instant. Finissez un premier trajet pour commencer.':'Toutes les missions ouvertes sont réussies.')));
   for(const b of document.querySelectorAll('input[name=sfiltre]'))b.checked=b.value===filtre}
 // accueil : total, et chemin restant jusqu'au prochain lot
@@ -323,5 +331,5 @@ function villes(){lire();Souvenirs.lire();const g=el('vgrille');g.replaceChildre
   for(const v of[...o,...s]){const ok=villeOuverte(v),c=cree('canvas'),S=SUCCES.filter(q=>q.ville===v&&q.type==='V'),b=cree('button','',c,cree('b','',ok?nomVille(v):'Ville secrète'),cree('small','',ok?C().fiche(v)[2]:'À débloquer'));b.type='button';
     if(ok)b.append(cree('span','vmed',...S.map(q=>cree('i',E.f[q.id]?'medaille fait':'medaille'))));if(ok){b.lastChild.setAttribute('aria-label',`${S.filter(q=>E.f[q.id]).length} missions réussies sur ${S.length}`);b.lastChild.setAttribute('role','img');b.onclick=()=>C().choisirVille(v)}else b.disabled=true;const so=ok&&Souvenirs.pastille(v);if(so)b.append(so);
     b.setAttribute('aria-pressed',v===C().demandee);g.append(b);vignette(c,v,!ok)}}
-addEventListener('DOMContentLoaded',()=>{for(const b of document.querySelectorAll('input[name=sfiltre]'))b.onchange=()=>{filtre=b.value;page()};const r=el('scherche');r.oninput=()=>chercher(r.value);r.onkeydown=e=>{if(e.key==='Enter')r.blur()}});
+addEventListener('DOMContentLoaded',()=>{for(const b of document.querySelectorAll('input[name=sfiltre]'))b.onchange=()=>{filtre=b.value;page()};el('splier').onclick=toutPlier;const r=el('scherche');r.oninput=()=>chercher(r.value);r.onkeydown=e=>{if(e.key==='Enter')r.blur()}});
 return{get E(){return E},lire,trajet,total,lotOuvert,avatarOuvert,villeOuverte,tout,annoncer,page,resume,villePour,trajetPour,reglages,lancable,meilleur,tempsMax,villes,phrase}})();
